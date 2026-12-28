@@ -140,6 +140,9 @@ public static class ImageUtil
         {
             var header = ReadHeader(path);
             if (GifReader.IsGif(header)) return GifReader.Load(path, maxFrames);
+            // Aseprite 문서는 프레임마다 보이는 레이어를 합친 그림으로(썸네일·캔버스에 끌어 놓기 — 레이어를 보존해 여는 것은 MainForm.Aseprite.cs)
+            if (AsepriteReader.IsAseprite(header)) return AsepriteImport.Decode(path, maxFrames);
+            if (PsdFile.IsPsd(header)) return PsdFlat(path);
             if (IsPng(header))
             {
                 if (ApngReader.Load(path, maxFrames) is { } apng) return apng;
@@ -161,6 +164,8 @@ public static class ImageUtil
         {
             var header = ReadHeader(path);
             if (GifReader.IsGif(header)) return GifReader.Count(path).Frames;
+            if (AsepriteReader.IsAseprite(header)) return AsepriteReader.ReadInfo(path).Frames;
+            if (PsdFile.IsPsd(header)) return 1;
             if (IsPng(header)) return Math.Max(1, ApngReader.CountFrames(path));
             using var codec = SKCodec.Create(path);
             return codec is null ? 0 : Math.Max(1, codec.FrameCount);
@@ -169,6 +174,13 @@ public static class ImageUtil
         {
             return 0;
         }
+    }
+
+    /// <summary>Photoshop 문서를 문서 모습 그대로의 그림 한 장으로(레이어를 보존해 여는 것은 파일 열기 — <c>MainForm.OpenPsdFile</c>).</summary>
+    private static DecodedAnimation PsdFlat(string path)
+    {
+        var image = PsdImport.LoadFlat(path);
+        return new DecodedAnimation(image.Width, image.Height, [image], [Frame.DefaultDurationMs]);
     }
 
     private static byte[] ReadHeader(string path)
@@ -241,11 +253,17 @@ public static class ImageUtil
     {
         try
         {
+            if (AsepriteReader.IsAsepriteFile(path))
+            {
+                var info = AsepriteReader.ReadInfo(path);
+                return new Size(info.Width, info.Height);
+            }
             if (path.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
             {
                 var (w, h) = Chickxel.Core.IO.PngIO.ReadSize(path);
                 return new Size(w, h);
             }
+            if (MediaFormats.IsPsd(path)) return PsdImport.ReadSize(path);
             using var codec = SKCodec.Create(path);
             if (codec is null) return null;
             bool swap = codec.EncodedOrigin is SKEncodedOrigin.LeftTop or SKEncodedOrigin.RightTop or SKEncodedOrigin.RightBottom or SKEncodedOrigin.LeftBottom;

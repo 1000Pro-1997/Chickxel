@@ -82,6 +82,12 @@ public static class AssetKinds
     /// <see cref="IO.BrushFormat.RequiredAppVersion"/>)을 처음 읽는 앱 버전.
     /// </summary>
     public const string BrushEngineMinAppVersion = "1.14.173";
+    /// <summary>파티클 VFX 하나(<c>assets/vfx/*.json</c>, <see cref="Chickxel.Core.Vfx.VfxAssetFormat"/>). 앱 1.14.175부터 읽는다.</summary>
+    public const string Vfx = "vfx";
+
+    /// <summary>VFX를 처음 읽는 앱 버전.</summary>
+    public const string VfxMinAppVersion = "1.14.175";
+    public const string VfxFolder = "assets/vfx/";
 
     public static IReadOnlyList<AssetKindDefinition> All { get; } =
     [
@@ -111,6 +117,10 @@ public static class AssetKinds
             BrushTipFormat.Read,
             (value, _) => BrushTipFormat.Write((BrushTipAsset)value),
             minAppVersion: BrushTipMinAppVersion),
+        new(Vfx, VfxFolder, [".json"],
+            Chickxel.Core.Vfx.VfxAssetFormat.Read,
+            (value, id) => AssetJson.ToUtf8(Chickxel.Core.Vfx.VfxAssetFormat.Write(id, ((Chickxel.Core.Vfx.VfxAsset)value).Effect)),
+            minAppVersion: VfxMinAppVersion),
     ];
 
     public static AssetKindDefinition? Find(string? kind) => All.FirstOrDefault(definition => definition.Kind == kind);

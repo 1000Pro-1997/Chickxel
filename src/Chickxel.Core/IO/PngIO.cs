@@ -13,7 +13,7 @@ public readonly record struct PngFrame(PixelImage Image, int DurationMs);
 /// 순수 C# PNG 읽기/쓰기. 모든 표준 PNG(회색·RGB·팔레트·알파, 1~16비트, 인터레이스)를 RGBA로 읽고,
 /// 8비트 RGBA PNG로 무손실 저장한다. 감마(gAMA) 등 색 보정은 적용하지 않아 픽셀 값이 그대로 유지된다.
 /// </summary>
-public static class PngIO
+public static partial class PngIO
 {
     private static readonly byte[] Signature = [137, 80, 78, 71, 13, 10, 26, 10];
 

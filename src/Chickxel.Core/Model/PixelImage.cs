@@ -13,7 +13,7 @@ public enum Anchor
 /// <summary>
 /// RGBA 픽셀 배열 이미지. 좌표는 왼쪽 위 원점, 행 우선(<c>index = y * Width + x</c>).
 /// </summary>
-public sealed class PixelImage
+public sealed partial class PixelImage
 {
     /// <summary>허용하는 최대 가로·세로(Unity 최대 텍스처 크기).</summary>
     public const int MaxSize = 16384;

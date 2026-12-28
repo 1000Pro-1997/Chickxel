@@ -1,5 +1,6 @@
 using System.Numerics;
 using Chickxel.Core.Model;
+using Chickxel.Core.Vfx;
 
 namespace Chickxel.Core.Animation;
 
@@ -60,50 +61,108 @@ public static class AnimRenderer
     /// <summary>
     /// 그릴 차례(뒤 → 앞)로 놓은 보이는 그림들. 카메라 뒤로 넘어가거나 옆으로 선(두께 없는) 그림은 뺀다.
     /// <paramref name="snap"/>이면 돌지 않은(축에 나란한) 그림의 왼쪽 위를 가장 가까운 그림 픽셀 칸에 맞춰 옮긴다(그림으로 만들 때 — 반 픽셀 자리에서 번지지 않게).
+    /// VFX 오브젝트는 그 깊이·계층 차례에 파티클 한 장(그림이 있으면 그 앞), 애니메이션 효과는 그 오브젝트 그림 바로 뒤(또는 앞)에 한 장.
+    /// <paramref name="look"/>은 VFX를 보는 모습(<see cref="VfxLook"/> — 미리보기만, 내보내기는 늘 만든 그대로). Unity 모습은 Unity 내보내기처럼 그리는 차례를
+    /// 첫 애니메이션 0프레임의 깊이로 고정한다(Unity 정렬 순서는 z보다 먼저라 그 뒤 깊이가 바뀌어도 차례는 그대로).
     /// </summary>
-    public static List<AnimQuad> Layout(AnimScene scene, double frame, AnimView view, bool snap = false)
+    public static List<AnimQuad> Layout(AnimScene scene, double frame, AnimView view, bool snap = false, VfxLook look = VfxLook.Chickxel)
     {
         var list = new List<(AnimQuad Quad, int Order)>();
         var tree = scene.Tree();
         for (int i = 0; i < tree.Count; i++)
         {
             var o = tree[i].Object;
-            if (o.Frames.Count == 0 || !scene.IsShown(o, frame)) continue;
+            if (o.Frames.Count == 0 && o.Vfx is null) continue;
             float opacity = scene.OpacityOf(o, frame);
             if (opacity <= 0) continue;
-            // 돌린 3D 오브젝트는 모델을 돌려 다시 그린 그림을 돌리지 않은 평면에 (x, y)부터 놓는다
-            var (image, x, y, turned) = o.DrawnAt(frame, scene.Fps);
-            var world = scene.DrawMatrix(o, frame, turned);
-            float x0 = x, y0 = y, x1 = x + image.Width, y1 = y + image.Height;
-            Vector3[] local = [new(x0, y0, 0), new(x1, y0, 0), new(x1, y1, 0), new(x0, y1, 0)];
-            var corners = new Vector2[4];
-            bool ok = true;
-            for (int c = 0; c < 4 && ok; c++)
-                ok = Project(scene, view, Vector3.Transform(local[c], world), out corners[c]);
-            if (ok && snap) SnapToPixels(corners, view);
-            if (!ok || Homography(corners, image.Width, image.Height) is not { } forward || Invert(forward) is not { } inverse) continue;
-            double depth = Vector3.Transform(new Vector3((x0 + x1) / 2, (y0 + y1) / 2, 0), world).Z;
-            list.Add((new AnimQuad { Object = o, Image = image, Corners = corners, Depth = depth, Opacity = opacity, Inverse = inverse }, i));
+            if (o.Frames.Count > 0 && scene.IsShown(o, frame) && ImageQuad(scene, o, frame, view, snap, opacity) is { } quad) list.Add((quad, i));
+            // VFX 오브젝트: 꺼져도 남은 파티클은 사라질 때까지(켜짐은 방출만 막음)
+            if (o.Vfx is not null && AnimVfxRenderer.Render(scene, o, frame, view, look) is { } vfx && VfxQuad(o, vfx, opacity, view, snap) is { } particles)
+                list.Add((particles, i));
         }
         // 깊이가 같으면 계층 차례(위 → 아래 = 뒤 → 앞, 부모가 자식보다 뒤 — 유니티 계층 창과 같음)
-        var quads = list.OrderBy(q => q.Quad.Depth).ThenBy(q => q.Order).Select(q => q.Quad).ToList();
-        // 애니메이션 효과: 그 오브젝트 그림 바로 뒤(또는 앞)에 한 장으로(그림 픽셀 칸 또는 출력 해상도)
+        Func<AnimQuad, double> depthOf = q => q.Depth;
+        if (look == VfxLook.Unity)
+        {
+            var first = scene.ActiveAction == 0 ? scene : scene.WithAction(0);
+            var fixedDepth = new Dictionary<string, double>(StringComparer.Ordinal);
+            foreach (var o in first.Objects) fixedDepth[o.Id] = AnimEngineExport.DrawDepth(first, o, 0);
+            depthOf = q => fixedDepth.GetValueOrDefault(q.Object.Id, q.Depth);
+        }
+        var quads = list.OrderBy(q => depthOf(q.Quad)).ThenBy(q => q.Order).Select(q => q.Quad).ToList();
+        // 애니메이션 효과(VFX): 그 오브젝트 그림 바로 뒤(또는 앞)에 한 장으로(장면 픽셀 칸)
         foreach (var e in scene.Action.Effects)
         {
-            if (!e.VisibleAt(frame)) continue;
+            if (!e.VisibleAt(frame, scene.Fps) || scene.Find(e.ObjectId) is not { } owner) continue;
             int at = quads.FindIndex(q => !q.IsEffect && q.Object.Id == e.ObjectId);
-            if (at < 0 || AnimEffectRenderer.Render(scene, e, frame, view) is not var (image, x, y, cell)) continue;
-            float left = (float)x, top = (float)y;
-            float right = left + (float)(image.Width * cell), bottom = top + (float)(image.Height * cell);
-            Vector2[] corners = [new(left, top), new(right, top), new(right, bottom), new(left, bottom)];
-            if (Homography(corners, image.Width, image.Height) is not { } forward || Invert(forward) is not { } inverse) continue;
-            var owner = quads[at];
-            quads.Insert(e.Front ? at + 1 : at, new AnimQuad
-            {
-                Object = owner.Object, Image = image, Corners = corners, Depth = owner.Depth, Opacity = owner.Opacity, Inverse = inverse, IsEffect = true,
-            });
+            // 그림 없는 오브젝트에 붙은 VFX는 그 깊이 차례에
+            if (!scene.IsShown(owner, frame) || AnimVfxRenderer.Render(scene, e, frame, view, look) is not { } vfx) continue;
+            float opacity = at >= 0 ? quads[at].Opacity : scene.OpacityOf(owner, frame);
+            if (opacity <= 0 || VfxQuad(owner, vfx, opacity, view, snap) is not { } quad) continue;
+            double depth = depthOf(quad);
+            int index = at >= 0 ? (e.Front ? at + 1 : at) : quads.FindIndex(q => depthOf(q) > depth);
+            quads.Insert(index < 0 ? quads.Count : index, quad);
         }
+        AnimVfxRenderer.Prune(scene);
         return quads;
+    }
+
+    /// <summary>오브젝트 그림 한 장(카메라 뒤로 넘어가거나 옆으로 서면 null).</summary>
+    private static AnimQuad? ImageQuad(AnimScene scene, AnimObject o, double frame, AnimView view, bool snap, float opacity)
+    {
+        // 돌린 3D 오브젝트는 모델을 돌려 다시 그린 그림을 돌리지 않은 평면에 (x, y)부터 놓는다
+        var (image, x, y, turned) = o.DrawnAt(frame, scene.Fps);
+        var world = scene.DrawMatrix(o, frame, turned);
+        float x0 = x, y0 = y, x1 = x + image.Width, y1 = y + image.Height;
+        Vector3[] local = [new(x0, y0, 0), new(x1, y0, 0), new(x1, y1, 0), new(x0, y1, 0)];
+        var corners = new Vector2[4];
+        for (int c = 0; c < 4; c++)
+            if (!Project(scene, view, Vector3.Transform(local[c], world), out corners[c])) return null;
+        if (snap) SnapToPixels(corners, view);
+        if (Homography(corners, image.Width, image.Height) is not { } forward || Invert(forward) is not { } inverse) return null;
+        double depth = Vector3.Transform(new Vector3((x0 + x1) / 2, (y0 + y1) / 2, 0), world).Z;
+        return new AnimQuad { Object = o, Image = image, Corners = corners, Depth = depth, Opacity = opacity, Inverse = inverse };
+    }
+
+    /// <summary>VFX 그린 것 한 장(눌러 고르기에서 빠짐 — 효과 줄이면 그 오브젝트, VFX 오브젝트면 그 오브젝트).</summary>
+    private static AnimQuad? VfxQuad(AnimObject o, AnimVfxPicture vfx, float opacity, AnimView view, bool snap)
+    {
+        var corners = vfx.Corners;
+        if (snap) SnapToPixels(corners, view);
+        if (Homography(corners, vfx.Image.Width, vfx.Image.Height) is not { } forward || Invert(forward) is not { } inverse) return null;
+        return new AnimQuad { Object = o, Image = vfx.Image, Corners = corners, Depth = vfx.Depth, Opacity = opacity, Inverse = inverse, IsEffect = true };
+    }
+
+    /// <summary>
+    /// VFX 한 장(효과 <paramref name="effect"/> 또는 VFX 오브젝트 <paramref name="vfxObject"/>)을 <see cref="Layout"/>이 그리는 그대로(보이는 조건·불투명도까지)
+    /// 장면 픽셀 칸(배율 1, 그림으로 만들 때처럼 칸에 맞춤)에 그린 것: 투명 가장자리를 잘라 낸 그림과 그 왼쪽 위(장면 픽셀). 그릴 것이 없으면 null.
+    /// </summary>
+    internal static (PixelImage Image, int X, int Y)? VfxPixels(AnimScene scene, double frame, AnimEffect? effect, AnimObject? vfxObject)
+    {
+        var view = new AnimView(1, 0, 0);
+        AnimQuad? quad = null;
+        if (vfxObject is { Vfx: not null } o)
+        {
+            float opacity = scene.OpacityOf(o, frame);
+            if (opacity > 0 && AnimVfxRenderer.Render(scene, o, frame, view) is { } vfx) quad = VfxQuad(o, vfx, opacity, view, snap: true);
+        }
+        else if (effect is not null && effect.VisibleAt(frame, scene.Fps) && scene.Find(effect.ObjectId) is { } owner && scene.IsShown(owner, frame))
+        {
+            float opacity = scene.OpacityOf(owner, frame);
+            if (opacity > 0 && AnimVfxRenderer.Render(scene, effect, frame, view) is { } vfx) quad = VfxQuad(owner, vfx, opacity, view, snap: true);
+        }
+        if (quad is null) return null;
+        var (left, top, right, bottom) = quad.Bounds;
+        int x0 = (int)Math.Floor(left + 1e-4), y0 = (int)Math.Floor(top + 1e-4);
+        int w = (int)Math.Ceiling(right - 1e-4) - x0, h = (int)Math.Ceiling(bottom - 1e-4) - y0;
+        if (w <= 0 || h <= 0) return null;
+        var image = new PixelImage(w, h);
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++)
+                image.Pixels[y * w + x] = Blend(Color32.Transparent, quad, x0 + x + 0.5, y0 + y + 0.5);
+        var opaque = image.GetOpaqueBounds();
+        if (opaque.IsEmpty) return null;
+        return (opaque == image.Bounds ? image : image.Crop(opaque), x0 + opaque.X, y0 + opaque.Y);
     }
 
     /// <summary>

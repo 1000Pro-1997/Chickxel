@@ -14,7 +14,7 @@ namespace Chickxel.App;
 /// 마지막으로 누르거나 고친 팔레트가 "활성 팔레트"(머리글 아래 파란 줄)이고, 편집 메뉴의 팔레트 명령과 Claude 도구는 활성 팔레트를 쓴다.
 /// 투명 칸은 첫 팔레트 맨 앞에만 있다.
 /// </summary>
-public sealed class ColorPanel : UserControl, IHelpTargetSource
+public sealed partial class ColorPanel : UserControl, IHelpTargetSource
 {
     private readonly EditorContext _ctx;
     private readonly ColorSlot _primarySlot, _secondarySlot;
@@ -108,6 +108,7 @@ public sealed class ColorPanel : UserControl, IHelpTargetSource
         root.Children.Add(_editor);
         root.Children.Add(_paletteHost);
         Content = root;
+        InitDocumentPalette(root);
 
         ctx.ColorsChanged += (_, _) => SyncFromContext();
         ctx.RecentColorsChanged += (_, _) => _editor.SetRecent(_ctx.RecentColors);
@@ -323,6 +324,7 @@ public sealed class ColorPanel : UserControl, IHelpTargetSource
             Item(UiStrings.S_ColorPanel_SectionMenu_39B0AAF262, () => SavePalette(s)),
             Item(UiStrings.S_ColorPanel_SectionMenu_7B7D7BEB97, () => PaletteFromImage(s)),
             Item(UiStrings.S_ColorPanel_SectionMenu_65C4F22AE2, () => ConvertImage(s), _ctx.HasProject),
+            Item(UiStrings.DocPalette_UseAppPalette, () => UseAsDocumentPalette(s.PaletteName, [.. s.Grid.Colors]), _ctx.HasProject && s.Grid.Colors.Count > 0),
             new Separator(),
             Item(UiStrings.S_ColorPanel_SectionMenu_64E969B02E, () => RenamePalette(s)),
             Item(UiStrings.S_ColorPanel_SectionMenu_4C7EB2DA21, () => MovePalette(s, -1), index > 0),
@@ -339,7 +341,7 @@ public sealed class ColorPanel : UserControl, IHelpTargetSource
         for (int i = 0; i < _sections.Count; i++)
         {
             var s = _sections[i];
-            s.Grid.LeadingTransparent = i == 0;
+            s.Grid.LeadingTransparent = i == 0 && !DocumentPaletteShown;
             s.Grid.InvalidateMeasure();
             s.Grid.InvalidateVisual();
             _sectionsPanel.Children.Add(s.Root);
@@ -444,15 +446,19 @@ public sealed class ColorPanel : UserControl, IHelpTargetSource
 
     private static void SortPalette(PaletteSection s)
     {
-        var sorted = s.Grid.Colors
-            .OrderBy(c => c.ToHsv().S < 0.08f ? 1 : 0)
-            .ThenBy(c => c.ToHsv().S < 0.08f ? 0 : MathF.Round(c.ToHsv().H / 15f))
-            .ThenBy(c => c.ToHsv().V)
-            .ToList();
+        var sorted = SortedColors(s.Grid.Colors);
         s.Grid.Colors.Clear();
         s.Grid.Colors.AddRange(sorted);
         s.Grid.Commit();
     }
+
+    /// <summary>팔레트 정렬 순서: 유채색을 색상(15° 묶음) → 명도 순으로, 그 뒤에 무채색(채도 낮은 색)을 명도 순으로. 문서 팔레트 정렬도 같이 쓴다.</summary>
+    internal static List<Color32> SortedColors(IEnumerable<Color32> colors)
+        => colors
+            .OrderBy(c => c.ToHsv().S < 0.08f ? 1 : 0)
+            .ThenBy(c => c.ToHsv().S < 0.08f ? 0 : MathF.Round(c.ToHsv().H / 15f))
+            .ThenBy(c => c.ToHsv().V)
+            .ToList();
 
     private void LoadPalette(PaletteSection s)
     {
@@ -627,7 +633,7 @@ public sealed class ColorList : List<Color32>
 /// <see cref="ShowMarks"/>면 기본색과 같은 칸은 흰 테두리, 보조색과 같은 칸은 파란 테두리, 둘 다 같은 칸은 왼쪽 흰·오른쪽 파랑 반반 테두리
 /// (색이 같은 칸이 없으면 표시도 없음). <see cref="LeadingTransparent"/>면 투명 칸이 늘 맨 앞에 있다(목록에는 저장하지 않음).
 /// </summary>
-public sealed class SwatchGrid : Control
+public sealed partial class SwatchGrid : Control
 {
     private static readonly IPen PrimaryPen = new ImmutablePen(new ImmutableSolidColorBrush(Avalonia.Media.Colors.White), 2);
     private static readonly IPen SecondaryPen = new ImmutablePen(new ImmutableSolidColorBrush(AppTheme.AccentColor), 2);
@@ -760,6 +766,7 @@ public sealed class SwatchGrid : Control
                 if (primary >= 0) DrawMark(g, CellRect(primary).Inflate(1), PrimaryPen);
                 if (secondary >= 0) DrawMark(g, CellRect(secondary).Inflate(1), SecondaryPen);
             }
+            DrawDropMarker(g);
         }
     }
 
@@ -791,7 +798,7 @@ public sealed class SwatchGrid : Control
         int i = IndexAt(e.GetPosition(this), shown.Count);
         if (i == _hoverIndex) return;
         _hoverIndex = i;
-        ToolTip.SetTip(this, i < 0 ? null : shown[i].A == 0 ? UiStrings.S_ColorPanel_OnPointerMoved_D44392062E : shown[i].ToHex());
+        ToolTip.SetTip(this, i < 0 ? null : TipFor?.Invoke(i) ?? (shown[i].A == 0 ? UiStrings.S_ColorPanel_OnPointerMoved_D44392062E : shown[i].ToHex()));
         InvalidateVisual();
     }
 

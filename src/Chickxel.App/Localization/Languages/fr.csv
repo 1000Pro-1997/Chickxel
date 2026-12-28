@@ -593,6 +593,8 @@ UiStrings.Brush_Export,Exporter dans un fichier…,Export to file…
 UiStrings.Brush_Manage,Gérer les pinceaux…,Manage brushes…
 UiStrings.Brush_ManageTip,"Ouvre Gestionnaire d'assets › Installés › Pinceaux sur le pinceau choisi. Voyez vos pinceaux et ceux reçus ; utilisez, renommez, dupliquez, exportez, importez, publiez en ligne ou supprimez-les.","Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
 UiStrings.Assets_RestoreBrushes,Restaurer les pinceaux par défaut,Restore default brushes
+UiStrings.Assets_RestoreVfx,Restaurer les VFX par défaut,Restore default VFX
+UiStrings.Assets_RestoreVfxTip,Restaurer les VFX par défaut (réinstalle les VFX par défaut supprimés et met à jour les anciennes versions vers celles de l'app),Restore default VFX (reinstalls deleted default VFX and updates old versions to the app's)
 UiStrings.Assets_SourceMyBrushes,Mes pinceaux (outil Pinceau),My brushes (Brush tool)
 UiStrings.Assets_UseBrush,Peindre avec ce pinceau,Paint with this brush
 UiStrings.Assets_UseBrushTip,Passe à l'outil Pinceau avec ce pinceau et ferme la fenêtre.,Switches to the Brush tool with this brush and closes the window.
@@ -778,34 +780,21 @@ UiStrings.Anim_ExportActionCount,"{0} animation(s)","{0} animation(s)"
 UiStrings.Anim_ExportResult,"Exporté : {0}","Exported: {0}"
 UiStrings.Anim_ImportAnimations,Animations,Animations
 UiStrings.Anim_ImportAnimationsTip,"Affiche uniquement les fichiers d'animation (.chickxel-anim). Double-cliquez pour en ouvrir un ici.","Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_ImportRecent,Récents,Recent
+UiStrings.Anim_ImportRecentTip,"Fichiers utilisés récemment : ceux ajoutés ou ouverts ici, puis ceux ouverts dans l'écran Dessin. Double-cliquez pour ouvrir ; glissez sur la scène ou cliquez sur « Ajouter » pour ajouter comme objet.","Recently used files: ones added or opened here, then ones opened in the Draw screen. Double-click to open; drag onto the stage or press 'Add' to add as an object."
+UiStrings.Anim_RecentEmpty,Aucun fichier récent.,No recent files.
 UiStrings.Anim_AllKeysRow,Tout,All
 UiStrings.Anim_Untitled,"Nouvelle animation","New animation"
 UiStrings.Anim_NewTab,"Nouvelle animation (nouvel onglet)","New animation (new tab)"
 UiStrings.AnimFx_PaneTip,"Effets d'animation (à glisser sur un objet de la chronologie ou de la scène)","Animation effects (drag onto an object in the timeline or on the stage)"
 UiStrings.AnimFx_Title,"Effets d'animation","Animation effects"
 UiStrings.AnimFx_Info,"Effets issus du mouvement. Glissez un effet de la liste sur la ligne d'un objet dans la chronologie (il commence à l'image où vous le déposez) ou sur un objet de la scène (il commence à l'image actuelle). Un double-clic l'ajoute à l'objet sélectionné à l'image actuelle. Faites glisser la barre de l'effet dans la chronologie pour la déplacer, ou ses extrémités pour l'allonger. Chaque animation garde ses propres effets.","Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
-UiStrings.AnimFx_Slash,"Traînée de coup","Slash trail"
-UiStrings.AnimFx_SlashTip,"Laisse une bande en croissant là où l'arme est passée","Leaves a crescent band where the weapon swept"
-UiStrings.AnimFx_SlashInfo,"Prend le pixel le plus éloigné du pivot comme pointe de l'arme et peint, sur la grille des pixels de l'image, là où la pointe et un point intérieur sont passés. La partie la plus récente prend la couleur de bord ; les plus anciennes s'amincissent et s'estompent. À placer sur un objet dont le pivot est à la poignée, comme une épée.","Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
-UiStrings.AnimFx_Group,Effet,Effect
 UiStrings.AnimFx_Enabled,Activé,On
 UiStrings.AnimFx_Frames,Images,Frames
-UiStrings.AnimFx_Color,Couleur,Color
-UiStrings.AnimFx_Edge,"Couleur de bord","Edge color"
-UiStrings.AnimFx_Trail,"Longueur de traînée","Trail length"
-UiStrings.AnimFx_TrailTip,"Durée de la traînée (images)","How long the trail stays (frames)"
-UiStrings.AnimFx_Inner,"Début de la bande","Band start"
-UiStrings.AnimFx_InnerTip,"Où commence la bande entre le pivot et la pointe de l'arme (%) — plus haut ne dessine qu'une bande fine près de la pointe","Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
-UiStrings.AnimFx_Dither,"Tramer la partie ancienne","Dither the old part"
-UiStrings.AnimFx_DitherTip,"Dessine la partie ancienne de la traînée un pixel sur deux pour qu'elle s'estompe","Draws the older part of the trail on every other pixel so it fades out"
 UiStrings.AnimFx_Front,"Devant l'objet","In front of the object"
-UiStrings.AnimFx_FrontTip,"Dessine la traînée devant l'image de l'objet (désactivé : derrière la lame)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Supprimer l'effet","Delete effect"
 UiStrings.AnimFx_Hint,"Glissez sur un objet de la chronologie ou de la scène","Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,"Aucun effet ne correspond.","No effect matches."
-UiStrings.AnimFx_Pixel,"Peindre en pixels de l'image","Paint in picture pixels"
-UiStrings.AnimFx_PixelTip,"Activé : peint la traînée sur la grille des pixels de l'image (pixel art). Désactivé : la dessine lisse à la résolution de l'écran, avec des couleurs fondues qui s'estompent.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
-UiStrings.AnimFx_GradientInfo,"Choisissez une couleur unie ou un dégradé, comme pour les couleurs des effets de Dessin. Le dégradé va de la tête de la traînée (là où passe la lame) à la queue (la partie ancienne). Réglez le dégradé sur une couleur qui change avec le temps pour changer la couleur du début de l'effet jusqu'à sa disparition. La couleur de bord sert toujours au liseré clair par-dessus.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"Animation « {name} » introuvable. Animations : {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"Une animation « {name} » existe déjà. Sélectionnez-la ou utilisez un autre nom.","An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_PreviewCurrent,"Animation actuelle","Current animation"
@@ -901,12 +890,14 @@ UiStrings.Assets_ActionError,Impossible de terminer l'action sur l'asset : {0},C
 UiStrings.Assets_AddedAt,Ajouté,Added
 UiStrings.Assets_AllTags,Tous les tags,All tags
 UiStrings.Assets_Author,Auteur,Author
-UiStrings.Assets_BrowseNoMatch,Aucun package ne correspond.,No packages match.
-UiStrings.Assets_BrowseNothing,Aucun package à afficher.,No packages to show.
+UiStrings.Assets_AutoUpdate,Mise à jour automatique,Auto-update
+UiStrings.Assets_AutoUpdateTip,"Après la vérification quotidienne, installe les nouvelles versions des assets que vous n'avez pas modifiés et vous indique ce qui a été mis à jour. Les assets que vous avez modifiés ne sont jamais remplacés automatiquement.","After the daily check, installs new versions of assets you haven't changed and tells you what was updated. Assets you changed are never replaced automatically."
+UiStrings.Assets_AutoUpdated,Assets mis à jour automatiquement : {0},Assets updated automatically: {0}
+UiStrings.Assets_BrowseStore,Parcourir la boutique,Browse store
 UiStrings.Assets_BundledError,Impossible d'installer les assets officiels fournis avec l'application (nouvel essai au prochain démarrage) : {0},Couldn't install the official assets that come with the app (retried on the next start): {0}
 UiStrings.Assets_CancelDownload,Annuler,Cancel
-UiStrings.Assets_CannotInstall,Installation impossible sur cette version,Can't be installed on this version
 UiStrings.Assets_CheckUpdates,Rechercher des mises à jour,Check for updates
+UiStrings.Assets_CheckUpdatesTip,"Recherche maintenant de nouvelles versions dans la boutique. Sinon, l'app vérifie d'elle-même au plus une fois par jour.",Checks the store for new versions now. Otherwise the app checks by itself at most once a day.
 UiStrings.Assets_Contents,Contenu,Contents
 UiStrings.Assets_ContentsGradients,Dégradés : {0},Gradients: {0}
 UiStrings.Assets_ContentsOther,{0} : {1},{0}: {1}
@@ -957,12 +948,12 @@ UiStrings.Assets_Incompatible,Installation impossible : {0},Can't install: {0}
 UiStrings.Assets_Install,Installer,Install
 UiStrings.Assets_InstallRemoteError,Impossible d'installer le paquet téléchargé : {0},Couldn't install the downloaded package: {0}
 UiStrings.Assets_InstalledColumn,Version installée,Installed version
-UiStrings.Assets_InstalledVersion,Installé le {0},Installed {0}
 UiStrings.Assets_Kind,Type,Kind
 UiStrings.Assets_KindEffect,Preset d'effet,Effect preset
 UiStrings.Assets_KindGradient,Dégradé,Gradient
 UiStrings.Assets_KindScript,Effet scripté,Script effect
 UiStrings.Assets_KindShapeSet,Jeu de formes de stylo,Shape pen set
+UiStrings.Assets_LastChecked,vérifié le {0},checked {0}
 UiStrings.Assets_License,Licence,License
 UiStrings.Assets_LinkLoading,Chargement du paquet « {0} » ouvert depuis le site web…,Loading the package '{0}' opened from the website…
 UiStrings.Assets_LinkNotFound,"Le paquet « {0} » ouvert depuis le site web ne figure pas dans la liste en ligne. Il a peut-être été masqué ou supprimé. Si vous l'avez téléchargé depuis le site, installez-le avec Importer.","The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import."
@@ -989,10 +980,6 @@ UiStrings.Assets_Published,Publié,Published
 UiStrings.Assets_PublishedVersion,Publié le {0},Published {0}
 UiStrings.Assets_ReceivedGradientNote,Dégradé reçu ({0}). Enregistrer les modifications conserve l'original et stocke une copie dans Mes assets.,A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,Actualiser,Refresh
-UiStrings.Assets_RemoteLoading,Chargement de la liste en ligne…,Loading the online list…
-UiStrings.Assets_RemoteOffline,Liste en ligne inaccessible : voici la liste du {0}. Les assets installés restent utilisables. ({1}),"Couldn't reach the online list, so this is the list from {0}. Installed assets keep working. ({1})"
-UiStrings.Assets_RemoteOfflineEmpty,Liste en ligne inaccessible. Les assets installés restent utilisables. ({0}),Couldn't reach the online list. Installed assets keep working. ({0})
-UiStrings.Assets_RemoteStatus,Assets : {0} · liste du {1},{0} assets · list from {1}
 UiStrings.Assets_Rename,Renommer…,Rename…
 UiStrings.Assets_RestoreDefaultsDone,"Assets par défaut réinstallés : {0} ; mis à jour : {1}.",Reinstalled {0} default assets and updated {1}.
 UiStrings.Assets_RestoreDefaultsError,Impossible de restaurer les assets par défaut : {0},Couldn't restore the default assets: {0}
@@ -1032,14 +1019,14 @@ UiStrings.Assets_StoreId,ID boutique,Store ID
 UiStrings.Assets_TabInstalled,Installés,Installed
 UiStrings.Assets_TabStore,Boutique,Store
 UiStrings.Assets_TabUpdates,Mises à jour,Updates
-UiStrings.Assets_TabUpdatesCount,Mises à jour ({0}),Updates ({0})
 UiStrings.Assets_Tags,Tags,Tags
 UiStrings.Assets_Title,Gestionnaire d'assets,Asset Manager
 UiStrings.Assets_UpdateAvailable,Nouvelle version {0},New version {0}
+UiStrings.Assets_UpdateReplacesChanges,Vous avez modifié cet asset après l'avoir reçu. La mise à jour remplace vos modifications par la nouvelle version.,You changed this asset after getting it. Updating replaces your changes with the new version.
 UiStrings.Assets_UpdateRow,Installée {0} → nouvelle version {1},Installed {0} → new version {1}
+UiStrings.Assets_UpdateSkipsModified,{0} asset(s) modifié(s) ignoré(s) — mettez-les à jour un par un.,{0} changed asset(s) are skipped — update them one by one.
 UiStrings.Assets_UpdateTo,Mettre à jour vers {0},Update to {0}
 UiStrings.Assets_Updated,Mis à jour,Updated
-UiStrings.Assets_UpdatesNote,"Les nouvelles versions ne sont installées que sur votre clic. Les effets et dégradés déjà présents dans vos projets ne changent pas, et une confirmation vous est demandée avant de remplacer une ressource que vous avez modifiée.","New versions are installed only when you click. Effects and gradients already in your projects don't change, and you're asked before an asset you changed is replaced."
 UiStrings.Assets_Version,Version,Version
 UiStrings.Assets_ViewLicense,Voir la licence,View License
 UiStrings.Assets_WebPage,Ouvrir la page web,Open Web Page
@@ -1174,6 +1161,7 @@ UiStrings.Chat_Help_Example7,Ajoute deux niveaux d'ombrage comme si la lumière 
 UiStrings.Chat_Help_Example8,Agrandis le canevas à 32×32 et centre le personnage.,Enlarge the canvas to 32×32 and move the character to the center.
 UiStrings.Chat_Help_Example9,Ajoute un contour noir de 1 px au personnage et un flash d'impact blanc sur les frames 3–4.,Add a 1 px black outline to the character and a white hit flash on frames 3–4.
 UiStrings.Chat_Help_ExampleEffectMaker,"Crée un effet script qui clignote en rouge et se disperse en morceaux à l'impact, et enregistre-le dans mes effets.","Make a script effect that flashes red and scatters into pieces when hit, and save it to my effects."
+UiStrings.Chat_Help_ExampleSkinSet,"Crée des sprites de croissance en 4 étapes pour le navet, la pomme de terre, la carotte, le blé et la citrouille : les étapes en frames, un skin par culture.","Make 4-stage growth sprites for turnip, potato, carrot, wheat and pumpkin: growth stages as frames, one skin per crop."
 UiStrings.Chat_Help_ExampleTip,Insérer dans le champ de message,Put in the message box
 UiStrings.Chat_Help_ExamplesIntro,"Cliquez sur une demande pour l'insérer dans le champ de message, puis modifiez-la et envoyez-la.","Click one to put it in the message box, then edit and send it."
 UiStrings.Chat_Help_ExamplesTitle,Exemples de demandes,Example requests
@@ -1232,10 +1220,8 @@ UiStrings.Chat_History_Favorite,"Favori (épinglé en haut, jamais supprimé aut
 UiStrings.Chat_History_ImageTitle,(image),(image)
 UiStrings.Chat_History_ImagesMarker,(images : {count}),({count} images)
 UiStrings.Chat_History_Meta,{date} · {model},{date} · {model}
-UiStrings.Chat_History_NoSession,"Discussion passée ouverte, mais sans session à poursuivre : le prochain message lancera une nouvelle conversation.","Opened a past chat, but it has no session to continue, so the next message starts a new conversation."
 UiStrings.Chat_History_Open,Ouvrir cette discussion (vos messages poursuivent la même conversation),Open this chat (messages you send continue the same conversation)
 UiStrings.Chat_History_Opened,Discussion passée ouverte. Vos messages poursuivent la même conversation (les boutons d'annulation de l'époque ne sont pas restaurés).,Opened a past chat. Messages you send continue the same conversation (undo buttons from back then aren't restored).
-UiStrings.Chat_History_Recap,Discussion passée ouverte. Son dernier message a été supprimé : le prochain message lance une nouvelle session avec un résumé de la conversation restante.,"Opened a past chat. Its last message was removed, so the next message starts a new session and includes a recap of the remaining conversation."
 UiStrings.Chat_History_SaveFailed,Impossible d'enregistrer la discussion : {message},Couldn't save the chat: {message}
 UiStrings.Chat_History_StartHint,"Tapez un message ci-dessous pour lancer une nouvelle discussion, ou cliquez sur une discussion passée pour la poursuivre.","Type a message below to start a new chat, or click a past chat to continue it."
 UiStrings.Chat_History_Title,Discussions passées,Past chats
@@ -1983,6 +1969,9 @@ UiStrings.Gallery_Remove,Retirer de la liste,Remove from the list
 UiStrings.Gallery_Scale,Échelle,Scale
 UiStrings.Gallery_ShareProject,Partager aussi le fichier .chickxel modifiable,Also share the editable .chickxel file
 UiStrings.Gallery_ShareProjectScripts,Le code source des effets script est aussi publié.,The source code of script effects is uploaded too.
+UiStrings.Gallery_ShareAnimation,Partager aussi le fichier d'animation modifiable (.chickxel-anim),Also share the editable animation file (.chickxel-anim)
+UiStrings.Gallery_ShareAnimationTip,"Publie ce fichier d'animation (.chickxel-anim, avec toutes ses animations) avec l'image. Tout le monde peut le télécharger depuis la page de l'image, puis l'ouvrir et le modifier dans l'onglet Animation de Chickxel. Les chemins de dossiers de cet ordinateur, comme le dossier d'exportation, sont supprimés.","Uploads this animation file (.chickxel-anim, with all its animations) with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel's Animation tab. Folder paths on this computer, such as the export folder, are removed."
+UiStrings.Gallery_AnimationTooLarge,"Le fichier d'animation (.chickxel-anim) fait {0:0.##} Mo, au-delà de la limite de {1} Mo. Désactivez le partage du fichier pour ne publier que l'image.","The animation file (.chickxel-anim) is {0:0.##} MB, over the {1} MB limit. Turn off sharing the file to upload only the picture."
 UiStrings.Gallery_ShareProjectTip,"Publie le fichier .chickxel de ce projet avec l'image. Tout le monde peut le télécharger depuis la page de l'image, puis l'ouvrir et le modifier dans Chickxel. Les chemins de dossiers de cet ordinateur, comme le dossier d'exportation, sont supprimés. Si le projet contient des effets script, leur code source est inclus, et une confirmation est demandée avant son exécution à l'ouverture du fichier.","Uploads this project's .chickxel file with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel. Folder paths on this computer, such as the export folder, are removed. If the project has script effects, their source code is included, and people are asked before it runs when they open the file."
 UiStrings.Gallery_SignInLater,Non connecté. Vous vous connecterez lors de la publication.,Not signed in. You'll sign in when you upload.
 UiStrings.Gallery_SignedInUnknown,Connecté. Le compte est vérifié lors de la publication.,Signed in. The account is checked when you upload.
@@ -3247,6 +3236,26 @@ UiStrings.RecipeParams_Settings,Réglages liés,Linked settings
 UiStrings.RecipeParams_SettingsHint,Choisissez les réglages d'effet modifiés ensemble par cette valeur. Un paramètre ne peut lier que des réglages de même type.,Pick the effect settings this value changes together. One parameter can only link settings of the same kind.
 UiStrings.RecipeParams_Title,Paramètres du preset - {0},Preset parameters - {0}
 UiStrings.RecipeParams_UsedBy,Lié à {0},Linked to {0}
+UiStrings.Recovery_Menu,Afficher les copies de récupération…,View recovery copies…
+UiStrings.Recovery_Title,Copies de récupération,Recovery copies
+UiStrings.Recovery_CrashedIntro,Chickxel s'est fermé de façon inattendue. Les documents non enregistrés qui étaient ouverts peuvent être restaurés.,Chickxel closed unexpectedly. The unsaved documents that were open can be restored.
+UiStrings.Recovery_GroupCrashed,Ouverts lors de la fermeture inattendue de l'app,Open when the app closed unexpectedly
+UiStrings.Recovery_GroupClosed,Fermés sans enregistrer,Closed without saving
+UiStrings.Recovery_Empty,Il n'y a aucune copie de récupération.,There are no recovery copies.
+UiStrings.Recovery_RowInfo,{width}×{height} · Frames : {frames} · {time},{width}×{height} · {frames} frames · {time}
+UiStrings.Recovery_RowOriginal,Fichier d'origine : {path},Original file: {path}
+UiStrings.Recovery_KeepNote,Les documents restaurés s'ouvrent comme de nouveaux documents jamais enregistrés. Les copies non restaurées restent ici pendant {days} jours (Préférences > Général > Récupération).,"Restored documents open as new, never-saved documents. Copies you don't restore stay here for {days} days (Preferences > General > Recovery)."
+UiStrings.Recovery_KeepNoteForever,Les documents restaurés s'ouvrent comme de nouveaux documents jamais enregistrés. Les copies non restaurées restent ici jusqu'à ce que vous les supprimiez (Préférences > Général > Récupération).,"Restored documents open as new, never-saved documents. Copies you don't restore stay here until you delete them (Preferences > General > Recovery)."
+UiStrings.Recovery_Delete,Supprimer,Delete
+UiStrings.Recovery_DeleteTip,Supprime les copies de récupération des documents cochés. Action irréversible.,Deletes the recovery copies of the checked documents. This cannot be undone.
+UiStrings.Recovery_DeleteAsk,Supprimer les copies de récupération ({count}) ? Action irréversible.,Delete {count} recovery copies? This cannot be undone.
+UiStrings.Recovery_Restored,Copies de récupération restaurées comme nouveaux documents : {count},Restored {count} recovery copies as new documents
+UiStrings.Recovery_Gone,"{name} : déjà restauré dans une autre fenêtre, ou supprimé.","{name}: already restored in another window, or deleted."
+UiStrings.Recovery_RestoreFailed,{name} : restauration impossible — {error},{name}: could not be restored — {error}
+UiStrings.Recovery_WriteFailed,Échec de l'enregistrement de la copie de récupération : {error},Recovery save failed: {error}
+UiStrings.Recovery_Prefs_Title,Récupération,Recovery
+UiStrings.Recovery_Prefs_Enable,Conserver des copies de récupération des documents jamais enregistrés,Keep recovery copies of never-saved documents
+UiStrings.Recovery_Prefs_Info,"Les nouveaux documents jamais enregistrés et les images importées pas encore enregistrées en .chickxel sont enregistrés à part dans le dossier de réglages de l'app à chaque pause dans l'édition (l'enregistrement auto ne concerne que les fichiers déjà enregistrés). Si l'app se ferme de façon inattendue, elle propose de les restaurer au prochain démarrage. Les documents fermés sans enregistrer peuvent aussi être restaurés depuis Fichier > Afficher les copies de récupération… pendant la durée de conservation ; avec une durée de 0, ils sont conservés jusqu'à ce que vous les supprimiez. Les documents restaurés s'ouvrent comme de nouveaux documents jamais enregistrés.","Never-saved new documents, and imported images not yet saved as .chickxel, are saved separately to the app settings folder whenever editing pauses (autosave only covers files that were already saved). If the app closes unexpectedly, it offers to restore them the next time it starts. Documents closed without saving can also be restored from File > View recovery copies… during the retention period; with a retention period of 0 they are kept until you delete them. Restored documents open as new, never-saved documents."
 UiStrings.Refs_AddCanvas,Ajouter le canevas actuel,Add current canvas
 UiStrings.Refs_AddCanvas_Tip,"Ajoute le document ouvert (calques visibles) comme référence. Avec plusieurs frames, l'animation est conservée.",Adds the open document (visible layers) as a reference. With several frames the animation is kept.
 UiStrings.Refs_AddFiles,Ajouter des fichiers…,Add files…
@@ -3464,7 +3473,6 @@ UiStrings.S_ChatWindow_CheckAsync_F75B2590E0,Vérification…,Checking…
 UiStrings.S_ChatWindow_CommandBox_05C2558491,Copier,Copy
 UiStrings.S_ChatWindow_EndTurn_7EEAC40074,s,s
 UiStrings.S_ChatWindow_EndTurn_D19A601695,Arrêté,Stopped
-UiStrings.S_ChatWindow_FillModels_B806D71CEE,Modèle {0} (par défaut = réglage de {1}). Les changements s'appliquent dès le prochain message,{0} model (default = {1} setting). Changes apply from the next message
 UiStrings.S_ChatWindow_HookSession_365CF8E859,Erreur inconnue,Unknown error
 UiStrings.S_ChatWindow_HookSession_5674519D81,Le processus {0} s'est terminé (code {1}).,{0} process exited (code {1}).
 UiStrings.S_ChatWindow_HookSession_E1F3DD4697,Erreur : {0},Error: {0}
@@ -4449,7 +4457,7 @@ UiStrings.S_PixelTools_SetLayer_2CB582875D,masqué,hidden
 UiStrings.S_PixelTools_SetLayer_6917D3B1D2,"{0} : layer {1} ""{2}"" — {3}, opacité {4}","{0}: layer {1} ""{2}"" — {3}, opacity {4}"
 UiStrings.S_PixelTools_SetLayer_A108A37060,{0} : calque {1} « {2} » — aucune modification,"{0}: layer {1} ""{2}"" — nothing changed"
 UiStrings.S_PixelTools_SetLayer_E13C63FCCD,visible,visible
-UiStrings.S_PixelTools_SetLayer_F617978E39,"Au moins une valeur à modifier (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) est requise","At least one value to change (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) is required"
+UiStrings.S_PixelTools_SetLayer_F617978E39,"Au moins une valeur à modifier (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) est requise","At least one value to change (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) is required"
 UiStrings.S_PixelTools_SetPalette_72B3137A75,{0} : palette définie sur {1} couleurs,{0}: palette set to {1} colors
 UiStrings.S_PixelTools_SetPalette_A5313A3F06,colors : doit contenir 1~256 entrées (reçu : {0}),colors: must have 1~256 entries (got: {0})
 UiStrings.S_PixelTools_SetPalette_FD99906145,colors[{0}] : chaîne de couleur requise,colors[{0}]: color string required
@@ -5568,7 +5576,7 @@ UiStrings.ShapePen_Group,Stylo à formes,Shape pen
 UiStrings.ShapePen_ImportFailed,Ces fichiers ne peuvent pas être lus comme jeux du stylo à formes : {names},These files couldn't be read as shape pen sets: {names}
 UiStrings.ShapePen_ImportSet,Importer des jeux…,Import sets…
 UiStrings.ShapePen_Imported,Jeu « {name} » importé (formes : {count}),Imported the set '{name}' ({count} shapes)
-UiStrings.ShapePen_Info,"Tamponne la forme du jeu sélectionné, centrée là où vous cliquez (avec ses propres couleurs et opacité — les pixels transparents laissent voir ce qui est dessous, les semi-transparents se mélangent). En faisant glisser, tamponne à nouveau à chaque espacement (1 = trait continu) ; avec l'espacement optimisé, chaque tampon se place là où la forme suivante touche la précédente sans la chevaucher. Si le jeu contient plusieurs formes, l'ordre les choisit (aléatoire, dans l'ordre ou la forme sélectionnée). La symétrie (tampons retournés), le mode tuile, la sélection et le dessin hors du canevas fonctionnent comme avec le crayon, et un trait correspond à une étape d'annulation. La forme suivante s'affiche sous le curseur. Cliquez sur une vignette pour choisir la forme suivante ; ajoutez des formes depuis la sélection, le cel actuel ou des fichiers PNG (la bordure transparente est rognée). Les jeux sont enregistrés dans le dossier des paramètres de l'application.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, the order picks them (random, in order, or the selected one). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to choose the next shape; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
+UiStrings.ShapePen_Info,"Tamponne la forme du jeu sélectionné, centrée là où vous cliquez (avec ses propres couleurs et opacité — les pixels transparents laissent voir ce qui est dessous, les semi-transparents se mélangent). En faisant glisser, tamponne à nouveau à chaque espacement (1 = trait continu) ; avec l'espacement optimisé, chaque tampon se place là où la forme suivante touche la précédente sans la chevaucher. Si le jeu contient plusieurs formes, chaque tampon prend la suivante parmi les formes choisies (toutes par défaut — la vignette de mélange en tête) selon l'ordre défini (aléatoire ou dans l'ordre). La symétrie (tampons retournés), le mode tuile, la sélection et le dessin hors du canevas fonctionnent comme avec le crayon, et un trait correspond à une étape d'annulation. La forme suivante s'affiche sous le curseur. Cliquez sur une vignette pour n'utiliser que cette forme, ou Ctrl+clic (⌘) pour en choisir plusieurs ; ajoutez des formes depuis la sélection, le cel actuel ou des fichiers PNG (la bordure transparente est rognée). Les jeux sont enregistrés dans le dossier des paramètres de l'application.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, each stamp takes the next one from the picked shapes (all of them by default — the shuffle tile at the front) in the chosen order (random or in order). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to use only that shape, or Ctrl+click (⌘) to pick several; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
 UiStrings.ShapePen_ManageSets,Gérer les jeux…,Manage sets…
 UiStrings.ShapePen_ManageSetsTip,"Gérer les jeux… : ouvre Gestionnaire de ressources › Installés › Stylo à formes avec le jeu sélectionné. Consultez vos jeux et ceux reçus ; publiez sur la boutique, exportez, importez, copiez dans mes jeux, modifiez sur le canevas ou créez un jeu à partir du canevas.","Manage sets…: opens Asset Manager › Installed › Shape pen with the selected set. See your sets and received sets; publish to the store, export, import, copy to my sets, edit on canvas or make a new set from the canvas."
 UiStrings.ShapePen_NewSetHint,Nouveau jeu créé — ajoutez des formes avec « Ajouter une forme »,Created a new set — add shapes with Add shape
@@ -5578,11 +5586,11 @@ UiStrings.ShapePen_OptimizedSpacing,Espacement optimisé,Optimized spacing
 UiStrings.ShapePen_OptimizedSpacingTip,"En faisant glisser, tamponne dès que la forme suivante ne chevauche plus le tampon précédent : les tampons se touchent le long du tracé sans se chevaucher. Mesuré sur les pixels opaques des formes (les bordures transparentes ne comptent pas), avec la forme suivante réelle. Quand cette option est activée, le champ d'espacement n'est pas utilisé.","While dragging, stamps where the next shape no longer overlaps the previous stamp, so stamps touch along the drag without overlapping. Measured on the shapes' opaque pixels (transparent borders don't count), using the actual next shape. While on, the spacing box is not used."
 UiStrings.ShapePen_Order,Ordre,Order
 UiStrings.ShapePen_OrderRandom,Aléatoire,Random
-UiStrings.ShapePen_OrderRandomTip,Chaque tampon choisit une forme quelconque du jeu (jamais deux fois la même d'affilée). Mémorisé par jeu.,Each stamp picks any shape from the set (never the same one twice in a row). Remembered per set.
+UiStrings.ShapePen_OrderRandomTip,Chaque tampon prend l'une quelconque des formes choisies (jamais deux fois la même d'affilée).,Each stamp picks any of the picked shapes (never the same one twice in a row).
 UiStrings.ShapePen_OrderSelected,Sélectionnée,Selected
 UiStrings.ShapePen_OrderSelectedTip,Tamponne toujours la vignette de forme sélectionnée (en surbrillance). Mémorisé par jeu.,Always stamps the selected (highlighted) shape tile. Remembered per set.
 UiStrings.ShapePen_OrderSequential,Dans l'ordre,In order
-UiStrings.ShapePen_OrderSequentialTip,Chaque tampon utilise la forme suivante du jeu (après la dernière vient la première). Mémorisé par jeu.,Each stamp uses the set's next shape (after the last comes the first). Remembered per set.
+UiStrings.ShapePen_OrderSequentialTip,Chaque tampon utilise la forme choisie suivante dans l'ordre du jeu (après la dernière vient la première).,Each stamp uses the next picked shape in set order (after the last comes the first).
 UiStrings.ShapePen_PngFailed,{name} : impossible de lire le PNG — {error},{name}: couldn't read the PNG — {error}
 UiStrings.ShapePen_PngFilter,Images PNG,PNG images
 UiStrings.ShapePen_PngTitle,Fichiers PNG à ajouter comme formes,PNG files to add as shapes
@@ -5596,7 +5604,7 @@ UiStrings.ShapePen_Set,Ensemble,Set
 UiStrings.ShapePen_SetFileType,Ensemble du stylo à formes,Shape pen set
 UiStrings.ShapePen_SetNamePrompt,Nom de l'ensemble :,Set name:
 UiStrings.ShapePen_SetTip,Choisir l'ensemble de formes à tamponner (l'image est la première forme de l'ensemble),Pick the shape set to stamp (the picture is the set's first shape)
-UiStrings.ShapePen_ShapeTip,Cliquer pour tamponner cette forme ensuite · Clic droit : supprimer,Click to stamp this shape next · Right-click: delete
+UiStrings.ShapePen_ShapeTip,Cliquer pour n'utiliser que cette forme · Ctrl+clic (⌘ sur Mac) : ajouter aux formes choisies ou en retirer · Clic droit : supprimer,Click to use only this shape · Ctrl+click (⌘ on Mac): add to or remove from the picked shapes · Right-click: delete
 UiStrings.ShapePen_Spacing,Espacement,Spacing
 UiStrings.ShapePen_SpacingTip,"Distance entre les tampons pendant le glissement (px, 1 ou plus). 1 tamponne chaque pixel traversé, pour une trace continue. Inutilisé si l'espacement optimisé est activé.","Distance between stamps while dragging (px, 1 or more). 1 stamps on every pixel passed, leaving a continuous trail. Not used while Optimized spacing is on."
 UiStrings.ShapePen_Tint,Teinter avec la couleur actuelle,Tint with current color
@@ -8154,3 +8162,1165 @@ UiStrings.Prefs_Perf_DiskUsage,{size} utilisés actuellement,Using {size} now
 UiStrings.Prefs_Perf_DiskClear,Vider le cache disque,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,Supprime toutes les images gardées dans le dossier temporaire. Elles sont recalculées au besoin.,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,"Quand des images calculées sortent du budget mémoire (un quart de la RAM, 2 Go au plus), elles sont gardées dans le dossier temporaire au lieu d'être jetées, puis relues au lieu d'être recalculées quand vous les revoyez. Recalculer une image à effets lourds prend des centaines de ms ; la relire, environ 1 ms. Au-delà de la limite, les plus anciennes sont supprimées d'abord, et tout est supprimé à la fermeture de l'app. Les images obtenues sont identiques.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
+UiStrings.Workspace_Vfx,VFX,VFX
+UiStrings.Workspace_VfxTip,"Créez des effets de particules (étincelles, explosions, magie) pour les moteurs de jeu et exportez-les vers Unity, Godot ou une feuille de sprites","Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
+UiStrings.Vfx_Title,VFX,VFX
+UiStrings.Vfx_DefaultName,Nouveau VFX,New VFX
+UiStrings.Vfx_NewName,VFX {number},VFX {number}
+UiStrings.Vfx_CopyName,{name} copie,{name} copy
+UiStrings.Vfx_DefaultEmitter,Étincelles,Sparks
+UiStrings.Vfx_EmitterName,Émetteur,Emitter
+UiStrings.Vfx_ListTitle,Liste des VFX,VFX list
+UiStrings.Vfx_ListInfo,"Vos VFX et les VFX reçus. Les modifications sont enregistrées automatiquement après un instant. La première fois que vous modifiez un VFX reçu, l'original reste intact et vous modifiez une copie à vous nommée « nom copie ». Clic droit sur une ligne pour favori, renommer, afficher dans le gestionnaire de ressources, etc.","Your VFX and received VFX. Edits are saved automatically after a moment. When you first edit a received VFX, the original stays as it is and you edit a copy of yours named ""name copy"". Right-click a row for favorite, rename, show in asset manager and more."
+UiStrings.Vfx_New,Nouveau VFX,New VFX
+UiStrings.Vfx_NewTip,Crée un nouveau VFX avec un émetteur d'étincelles et l'enregistre dans vos ressources.,Creates a new VFX with one spark emitter and saves it to your assets.
+UiStrings.Vfx_Duplicate,Dupliquer,Duplicate
+UiStrings.Vfx_DuplicateTip,Enregistre le VFX actuel comme nouveau VFX à vous nommé « nom copie » et le modifie.,"Saves the current VFX as a new VFX of yours named ""name copy"" and edits it."
+UiStrings.Vfx_Duplicated,Copie créée. Vous modifiez maintenant la copie.,Made a copy. You are now editing the copy.
+UiStrings.Vfx_Rename,Renommer,Rename
+UiStrings.Vfx_RenameTip,Renomme le VFX actuel (il devient le nom de fichier par défaut à l'export).,Renames the current VFX (it becomes the default file name when exporting).
+UiStrings.Vfx_Import,Importer,Import
+UiStrings.Vfx_ImportTip,Importe un fichier JSON de VFX (.json) ou un paquet de ressources (.chickxel-asset) et l'ouvre.,Imports a VFX JSON file (.json) or an asset package (.chickxel-asset) and opens it.
+UiStrings.Vfx_ImportTitle,Importer un VFX,Import VFX
+UiStrings.Vfx_ImportFilter,Fichiers VFX,VFX files
+UiStrings.Vfx_ImportNoVfx,"Le paquet a été installé, mais il ne contient aucun VFX.","The package was installed, but it contains no VFX."
+UiStrings.Vfx_ImportError,Impossible d'importer le VFX : {reason},Couldn't import the VFX: {reason}
+UiStrings.Vfx_ImportWarnings,Importé avec {count} valeurs ajustées à la plage autorisée.,Imported with {count} values adjusted to the allowed range.
+UiStrings.Vfx_Publish,Publier en ligne,Publish online
+UiStrings.Vfx_PublishTip,Enregistre le VFX actuel et ouvre la fenêtre de publication (partagez-le sur la boutique du site).,Saves the current VFX and opens the asset publish window (share it on the website store).
+UiStrings.Vfx_Delete,Supprimer,Delete
+UiStrings.Vfx_DeleteTip,Demande confirmation puis supprime la ressource VFX actuelle.,"Asks, then deletes the current VFX asset."
+UiStrings.Vfx_Open,Ouvrir,Open
+UiStrings.Vfx_ReceivedNote,C'est un VFX reçu. Le modifier conserve l'original et modifie une copie à vous.,This is a received VFX. Editing it keeps the original and edits a copy of yours.
+UiStrings.Vfx_CopiedNote,Le VFX reçu a été copié dans vos VFX. L'original n'est pas modifié.,Copied the received VFX to your VFX. The original is unchanged.
+UiStrings.Vfx_Saved,« {name} » enregistré.,Saved '{name}'.
+UiStrings.Vfx_EmitterCount,{count} émetteurs,{count} emitters
+UiStrings.Vfx_EmittersTitle,Émetteurs,Emitters
+UiStrings.Vfx_EmittersInfo,"Chaque émetteur est un groupe de particules (exporté comme un Particle System enfant dans Unity, un nœud GPUParticles2D dans Godot). Ils se superposent de haut en bas (la valeur d'ordre de dessin compte d'abord) ; le bouton œil active ou désactive. Double-clic pour renommer.","Each emitter is one group of particles (exported as one child Particle System in Unity, one GPUParticles2D node in Godot). They are layered top to bottom (the draw order value comes first); the eye button turns one on or off. Double-click to rename."
+UiStrings.Vfx_EmitterAdd,Ajouter un émetteur,Add emitter
+UiStrings.Vfx_EmitterAddTip,Ajoute un émetteur par défaut après celui sélectionné (16 au maximum).,Adds a default emitter after the selected one (up to 16).
+UiStrings.Vfx_EmitterDuplicate,Dupliquer l'émetteur,Duplicate emitter
+UiStrings.Vfx_EmitterDuplicateTip,Crée un autre émetteur avec les mêmes réglages que celui sélectionné.,Makes another emitter with the same settings as the selected one.
+UiStrings.Vfx_EmitterRename,Renommer l'émetteur,Rename emitter
+UiStrings.Vfx_EmitterRenameTip,Renomme l'émetteur sélectionné (il devient le nom de l'objet enfant ou du nœud dans le moteur).,Renames the selected emitter (it becomes the child object or node name in the engine).
+UiStrings.Vfx_EmitterUp,Monter,Move up
+UiStrings.Vfx_EmitterUpTip,Monte l'émetteur sélectionné d'un cran dans la liste.,Moves the selected emitter one place up in the list.
+UiStrings.Vfx_EmitterDown,Descendre,Move down
+UiStrings.Vfx_EmitterDownTip,Descend l'émetteur sélectionné d'un cran dans la liste.,Moves the selected emitter one place down in the list.
+UiStrings.Vfx_EmitterDelete,Supprimer l'émetteur,Delete emitter
+UiStrings.Vfx_EmitterDeleteTip,Retire l'émetteur sélectionné (annuler avec Ctrl+Z).,Removes the selected emitter (undo with Ctrl+Z).
+UiStrings.Vfx_EmitterEnabledTip,Active ou désactive cet émetteur (un émetteur désactivé est exclu de l'aperçu et des exports).,Turns this emitter on or off (a disabled emitter is left out of the preview and exports).
+UiStrings.Vfx_SubTargetTag,sous,sub
+UiStrings.Vfx_NoEmitter,Aucun émetteur. Ajoutez-en un avec le bouton plus en bas à gauche.,No emitters. Add one with the plus button at the bottom left.
+UiStrings.Vfx_PlayTip,Lecture (Espace),Play (Space)
+UiStrings.Vfx_PauseTip,Pause (Espace),Pause (Space)
+UiStrings.Vfx_RestartTip,Recommencer depuis le début,Restart from the beginning
+UiStrings.Vfx_LoopViewTip,Voir en boucle : les effets ponctuels (boucle désactivée) rejouent aussi après une courte pause à la fin.,Loop view: one-shot effects (loop off) also replay after a short pause when they end.
+UiStrings.Vfx_ZoomTip,Zoom de l'aperçu (aussi avec la molette),Preview zoom (also with the mouse wheel)
+UiStrings.Vfx_BackDark,Sombre,Dark
+UiStrings.Vfx_BackLight,Clair,Light
+UiStrings.Vfx_BackChecker,Damier,Checker
+UiStrings.Vfx_BackgroundTip,Fond de l'aperçu (les étincelles additives ressortent mieux sur fond sombre),Preview background (additive sparks show best on dark)
+UiStrings.Vfx_GridTip,"Grille : une ligne tous les pixels par unité (une unité du moteur) ; les lignes bleues sont l'origine","Grid: a line every pixels-per-unit (one engine unit); the blue lines are the origin"
+UiStrings.Vfx_ResetPositionTip,Ramène l'effet et la vue à l'origine (annule le glissement).,Moves the effect and the view back to the origin (undoes dragging).
+UiStrings.Vfx_ReferenceTip,Image de référence : place l'image actuelle du document de l'onglet Dessin (calques visibles fusionnés) à la position de l'effet (pour voir un effet sur un personnage).,Reference image: places the current frame of the Draw tab's document (visible layers merged) at the effect position (to see an effect on a character).
+UiStrings.Vfx_ReferenceXTip,Décalage horizontal du centre de l'image de référence par rapport à l'effet (px),Horizontal offset of the reference image center from the effect position (px)
+UiStrings.Vfx_ReferenceYTip,"Décalage vertical du centre de l'image de référence par rapport à l'effet (px, vers le haut = +)","Vertical offset of the reference image center from the effect position (px, up is +)"
+UiStrings.Vfx_PreviewInfo,"L'aperçu dessine 1 px du monde comme 1 pixel et l'agrandit d'un nombre entier. Glisser avec le bouton gauche déplace l'effet (les émetteurs en espace monde laissent une traînée), avec le milieu ou le droit déplace la vue, la molette zoome. L'export vise le même rendu dans le moteur : même timing, mêmes directions, couleurs et tailles, mouvement presque identique.","The preview draws 1 world px as 1 pixel and scales it by a whole number. Left-drag moves the effect (world-space emitters leave a trail), middle- or right-drag pans the view, the wheel zooms. Exports aim to look the same in the engine: same timing, directions, colors and sizes, and nearly the same motion."
+UiStrings.Vfx_Readout,{count} particules · {time} s,{count} particles · {time} s
+UiStrings.Vfx_Export,Exporter…,Export…
+UiStrings.Vfx_ExportTip,"Exporte vers un prefab Unity, une scène Godot ou une feuille de sprites.","Exports to a Unity prefab, a Godot scene or a sprite sheet."
+UiStrings.Vfx_GroupEffect,Effet,Effect
+UiStrings.Vfx_Name,Nom,Name
+UiStrings.Vfx_Duration,Durée,Duration
+UiStrings.Vfx_DurationTip,Longueur d'un cycle (secondes) : durée de l'émission par seconde et base des instants de salve,"Length of one cycle (seconds): how long rate emission runs, and the base for burst times"
+UiStrings.Vfx_Loop,Boucle,Loop
+UiStrings.Vfx_LoopTip,"Activé répète (feu, aura, météo) ; désactivé joue une fois (explosion, entaille, impact)","On repeats (fire, aura, weather); off plays once (explosion, slash, hit)"
+UiStrings.Vfx_Ppu,Pixels par unité,Pixels per unit
+UiStrings.Vfx_PpuTip,Combien de pixels fait une unité du moteur (comme le Pixels Per Unit de vos sprites Unity),How many pixels one engine unit is (match your Unity sprites' Pixels Per Unit)
+UiStrings.Vfx_PpuInfo,"Toutes les valeurs sont en pixels (px), +y vers le haut. L'export Unity les convertit en unités avec cette valeur ; Godot utilise les pixels tels quels. La grille de l'aperçu utilise aussi cet espacement.","All values are in pixels (px) with +y up. Exporting to Unity converts them to units with this value; Godot uses pixels as they are. The preview grid uses this spacing too."
+UiStrings.Vfx_GroupEmitter,Émetteur,Emitter
+UiStrings.Vfx_Enabled,Activé,Enabled
+UiStrings.Vfx_Blend,Fusion,Blend
+UiStrings.Vfx_BlendAlpha,Normal,Normal
+UiStrings.Vfx_BlendAdditive,Additive (lueur),Additive (glow)
+UiStrings.Vfx_BlendTip,"Normal recouvre avec l'alpha ; additive éclaircit pour des étincelles et éclairs lumineux","Normal covers with alpha; additive brightens for glowing sparks and flashes"
+UiStrings.Vfx_Order,Ordre de dessin,Draw order
+UiStrings.Vfx_OrderTip,"Plus grand = dessiné au-dessus (Unity Order in Layer, Godot z_index).","Higher draws on top (Unity Order in Layer, Godot z_index)."
+UiStrings.Vfx_SubTargetNote,"C'est la cible de sous-émetteur d'un autre émetteur : il n'émet pas seul, il n'apparaît que lorsque les particules parentes le déclenchent.","This is another emitter's sub-emitter target, so it doesn't emit on its own; it only appears when parent particles trigger it."
+UiStrings.Vfx_GroupEmission,Émission,Emission
+UiStrings.Vfx_Rate,Débit,Rate
+UiStrings.Vfx_RateTip,Particules émises par seconde pendant l'effet (0 = salves uniquement),Particles emitted per second during the effect duration (0 = bursts only)
+UiStrings.Vfx_Bursts,Salves,Bursts
+UiStrings.Vfx_BurstTimeTip,Moment de la salve dans chaque cycle (secondes),When the burst fires within each cycle (seconds)
+UiStrings.Vfx_BurstCountTip,Combien émettre d'un coup,How many to emit at once
+UiStrings.Vfx_BurstRemoveTip,Retirer cette salve,Remove this burst
+UiStrings.Vfx_BurstAdd,Ajouter une salve,Add burst
+UiStrings.Vfx_BurstAddTip,Ajoute une salve qui émet de nombreuses particules d'un coup à un instant donné (16 au maximum).,Adds a burst that emits many particles at once at a set time (up to 16).
+UiStrings.Vfx_Max,Particules max.,Max particles
+UiStrings.Vfx_MaxTip,Nombre maximal de particules vivantes en même temps,Maximum number of particles alive at once
+UiStrings.Vfx_Delay,Délai de départ,Start delay
+UiStrings.Vfx_DelayTip,"Temps entre le début de l'effet et le départ de cet émetteur (secondes ; une seule fois, même en boucle)","Time from the effect start until this emitter starts (seconds; only once, even when looping)"
+UiStrings.Vfx_GroupLifetime,Durée de vie et espace,Lifetime & space
+UiStrings.Vfx_Lifetime,Durée de vie,Lifetime
+UiStrings.Vfx_LifetimeTip,"Durée de vie d'une particule (secondes ; une plage tire une valeur au hasard par particule)","How long one particle lives (seconds; a range picks a random value per particle)"
+UiStrings.Vfx_WorldSpace,Espace monde (laisse une traînée),World space (leaves a trail)
+UiStrings.Vfx_WorldSpaceInfo,"Activé, les particules restent là où elles sont nées : déplacer l'effet les laisse derrière comme une traînée (poussière de pas, fumée de missile). Désactivé, elles suivent l'effet (auras, feu sur un corps). Essayez de faire glisser l'effet dans l'aperçu.","When on, particles stay where they were born, so moving the effect leaves them behind like a trail (footstep dust, missile smoke). When off, they move with the effect (auras, fire on a body). Try dragging the effect in the preview."
+UiStrings.Vfx_GroupShape,Forme,Shape
+UiStrings.Vfx_ShapeKind,Forme d'émission,Spawn shape
+UiStrings.Vfx_ShapePoint,Point,Point
+UiStrings.Vfx_ShapeCircle,Cercle,Circle
+UiStrings.Vfx_ShapeRing,Anneau,Ring
+UiStrings.Vfx_ShapeBox,Boîte,Box
+UiStrings.Vfx_ShapeLine,Ligne,Line
+UiStrings.Vfx_Radius,Rayon,Radius
+UiStrings.Vfx_Thickness,Épaisseur de bande,Band thickness
+UiStrings.Vfx_ThicknessTip,"Épaisseur de bande par rapport au rayon (0 % = bord seul, 100 % = disque entier)","Band thickness relative to the radius (0% = edge only, 100% = whole disc)"
+UiStrings.Vfx_Arc,Arc,Arc
+UiStrings.Vfx_ArcTip,"Arc du cercle ou de l'anneau (360° = tour complet, sens antihoraire depuis la droite ; l'angle fixe le départ)","Arc of the circle or ring (360° = full turn, counterclockwise from the right; the angle sets the start)"
+UiStrings.Vfx_BoxSize,Taille,Size
+UiStrings.Vfx_LineLength,Longueur,Length
+UiStrings.Vfx_ShapeAngle,Angle,Angle
+UiStrings.Vfx_ShapeAngleTip,"Rotation de la forme (°, antihoraire +) : fait tourner la boîte ou la ligne ; pour un cercle ou un anneau, c'est le début de l'arc","Shape rotation (°, counterclockwise +): rotates a box or line; for a circle or ring it is where the arc starts"
+UiStrings.Vfx_Offset,Décalage,Offset
+UiStrings.Vfx_OffsetTip,"Distance du centre de la forme à l'origine de l'effet (px, +y vers le haut)","Distance of the shape center from the effect origin (px, +y up)"
+UiStrings.Vfx_GroupVelocity,Vitesse,Velocity
+UiStrings.Vfx_Direction,Direction,Direction
+UiStrings.Vfx_DialTip,"Cliquez ou faites glisser pour régler la direction (0° = droite, 90° = haut, Maj = pas de 15°). Le secteur pâle est la dispersion.","Click or drag to set the direction (0° = right, 90° = up, Shift = 15° steps). The faint wedge is the spread."
+UiStrings.Vfx_Spread,Dispersion,Spread
+UiStrings.Vfx_SpreadTip,Angle de chaque côté de la direction (180° = toutes les directions),Angle to each side of the direction (180° = all directions)
+UiStrings.Vfx_Speed,Vitesse,Speed
+UiStrings.Vfx_SpeedTip,Vitesse initiale dans la direction,Initial speed along the direction
+UiStrings.Vfx_RadialSpeed,Vitesse radiale,Radial speed
+UiStrings.Vfx_RadialSpeedTip,"Vitesse initiale vers l'extérieur depuis le centre de la forme (négative = vers l'intérieur ; explosions vers l'extérieur, aspiration vers l'intérieur)","Initial speed outward from the shape center (negative = inward; explosions go out, suction goes in)"
+UiStrings.Vfx_GroupForces,Forces,Forces
+UiStrings.Vfx_Gravity,Gravité,Gravity
+UiStrings.Vfx_GravityTip,Accélération constante (px/s²),Constant acceleration (px/s²)
+UiStrings.Vfx_GravityInfo,+y est vers le haut : utilisez un y négatif pour faire tomber (par exemple −200). Un y positif fait monter fumée et feu.,"+y is up, so use a negative y to make things fall (for example −200). A positive y makes smoke and fire rise."
+UiStrings.Vfx_RadialAccel,Accél. radiale,Radial accel
+UiStrings.Vfx_RadialAccelTip,Accélération qui éloigne du centre (négative = attire),Acceleration away from the center (negative = pulls in)
+UiStrings.Vfx_TangentialAccel,Accél. tangentielle,Tangential accel
+UiStrings.Vfx_TangentialAccelTip,"Accélération autour du centre (+ = antihoraire ; tourbillons, vortex)","Acceleration around the center (+ = counterclockwise; swirls, vortexes)"
+UiStrings.Vfx_Drag,Traînée,Drag
+UiStrings.Vfx_DragTip,"La vitesse est multipliée par e^(−valeur) chaque seconde (0 = aucune ; 2–4 arrête vite).","Speed shrinks by e^(−value) every second (0 = none; 2–4 stops quickly)."
+UiStrings.Vfx_Noise,Bruit,Noise
+UiStrings.Vfx_NoiseTip,"Force du bruit (px/s, 0 = désactivé ; lucioles, poussière, braises)","Noise strength (px/s, 0 = off; fireflies, dust, embers)"
+UiStrings.Vfx_NoiseFrequency,Fréquence,Frequency
+UiStrings.Vfx_NoiseFrequencyTip,"Fréquence du bruit (1/s ; plus élevée = tremblement plus fin)","Noise frequency (1/s; higher jitters more finely)"
+UiStrings.Vfx_GroupRotationSize,Rotation et taille,Rotation & size
+UiStrings.Vfx_StartRotation,Rotation initiale,Start rotation
+UiStrings.Vfx_Spin,Rotation,Spin
+UiStrings.Vfx_SpinTip,"Vitesse de rotation (°/s, + = antihoraire)","Spin speed (°/s, + = counterclockwise)"
+UiStrings.Vfx_Align,Aligner sur la vitesse,Align to velocity
+UiStrings.Vfx_AlignTip,"Activé, l'image s'oriente selon son déplacement (traînées, pluie, flèches) au lieu de la rotation initiale et de la rotation. Le côté droit de l'image est l'avant.","When on, the image faces where it moves (streaks, rain, arrows), instead of start rotation and spin. The image's right side is its front."
+UiStrings.Vfx_StartSize,Taille initiale,Start size
+UiStrings.Vfx_StartSizeTip,Multiplicateur de la taille en pixels de l'image (1 = telle quelle),Multiplier of the image's own pixel size (1 = as is)
+UiStrings.Vfx_SizeOverLife,Taille selon la vie,Size over life
+UiStrings.Vfx_CurveTop,Haut,Top
+UiStrings.Vfx_CurveTopTip,Valeur en haut de la zone de courbe (combien de fois la taille initiale),Value at the top of the curve area (how many times the start size)
+UiStrings.Vfx_CurvePresets,Formes,Shapes
+UiStrings.Vfx_CurvePresetsTip,Remplace la courbe par une courbe courante.,Replaces the curve with a common one.
+UiStrings.Vfx_CurveConstant,Constante,Constant
+UiStrings.Vfx_CurveShrink,Rétrécir,Shrink
+UiStrings.Vfx_CurveGrow,Grandir,Grow
+UiStrings.Vfx_CurvePop,Surgir puis disparaître,Pop and fade
+UiStrings.Vfx_CurvePulse,Pulsation,Pulse
+UiStrings.Vfx_CurveInfo,"Horizontal = vie (à gauche naissance → à droite disparition), vertical = multiplicateur de la taille initiale. Faites glisser les points, double-cliquez sur un espace vide pour en ajouter un (8 au maximum), clic droit sur un point intermédiaire pour le retirer. Les points sont reliés par des segments et exportés avec la même courbe.","Horizontal = lifetime (left born → right dies), vertical = multiplier of the start size. Drag points, double-click empty space to add one (up to 8), right-click a middle point to remove it. Points are joined by straight lines and exported to engines as the same curve."
+UiStrings.Vfx_GroupColor,Couleur,Color
+UiStrings.Vfx_StartColor,Couleur initiale,Start color
+UiStrings.Vfx_StartColorInfo,"À sa naissance, une particule prend la couleur d'un point aléatoire de ce dégradé (pour une seule couleur, mettez la même aux deux arrêts). Elle multiplie l'image blanche.","When a particle is born it takes the color at a random point of this gradient (for a single color, give both stops the same color). It multiplies the white image."
+UiStrings.Vfx_ColorOverLife,Couleur selon la vie,Color over life
+UiStrings.Vfx_ColorOverLifeInfo,Couleur multipliée par la couleur initiale de gauche (naissance) à droite (disparition). Mettez le dernier alpha à 0 pour un fondu.,Color multiplied with the start color from left (born) to right (dies). Set the last alpha to 0 to fade out.
+UiStrings.Vfx_GradientInfo,"Cliquez sur un repère sous la barre pour choisir cet arrêt, faites-le glisser sur le côté pour le déplacer. Double-cliquez sur la barre pour ajouter un arrêt (8 au maximum), clic droit pour le retirer. Cliquez sur la case de couleur pour ouvrir l'éditeur de couleur, alpha compris.","Click a marker below the bar to select that stop, drag it sideways to move it. Double-click the bar to add a stop (up to 8), right-click to remove. Click the color box to open the color editor, alpha included."
+UiStrings.Vfx_GradientRemoveTip,Retirer l'arrêt sélectionné (deux restent toujours),Remove the selected stop (two always remain)
+UiStrings.Vfx_RangeMinTip,"Minimum (s'il s'agit d'une seule valeur, le maximum suit)","Minimum (when it's a single value, the maximum follows)"
+UiStrings.Vfx_RangeMaxTip,Maximum (chaque particule tire une valeur entre min et max),Maximum (each particle picks a random value between min and max)
+UiStrings.Vfx_GroupTexture,Texture,Texture
+UiStrings.Vfx_Texture,Image,Image
+UiStrings.Vfx_TexturePickTip,Cliquez pour choisir parmi les images intégrées et celles ajoutées à ce VFX (clic droit sur une image ajoutée pour la retirer).,Click to choose from the built-in images and the images added to this VFX (right-click an added image to remove it).
+UiStrings.Vfx_TexturesBuiltin,"Intégrées (blanches ; la couleur vient de la couleur initiale)","Built-in (white; color comes from the start color)"
+UiStrings.Vfx_TexturesOwn,Images de ce VFX,Images in this VFX
+UiStrings.Vfx_TexturesOwnEmpty,Aucune pour l'instant. Ajoutez-en depuis le document Dessin ou un PNG avec les boutons ci-dessous.,None yet. Add one from the Draw document or a PNG with the buttons below.
+UiStrings.Vfx_TextureRemove,Retirer cette image,Remove this image
+UiStrings.Vfx_TextureFromLayer,Calque actuel,Current layer
+UiStrings.Vfx_TextureFromLayerTip,Ajoute le calque actuel à l'image actuelle du document Dessin (recadré sur le dessin) à ce VFX et l'utilise pour cet émetteur. Dessinez les images de particules en blanc pour que la couleur initiale puisse les teinter.,Adds the current layer at the current frame of the Draw tab's document (cropped to what's drawn) to this VFX and uses it for this emitter. Draw particle images in white so the start color can tint them.
+UiStrings.Vfx_TextureFromFrames,Images du document,Document frames
+UiStrings.Vfx_TextureFromFramesTip,"Ajoute toutes les images du document Dessin (calques visibles fusionnés) comme images d'animation, toutes recadrées sur la même zone pour éviter les tremblements. Réglez la lecture ci-dessous.","Adds all frames of the Draw tab's document (visible layers merged) as animation frames, all cropped to the same area so they don't jitter. Set frame playback below."
+UiStrings.Vfx_TextureFromFile,Ajouter une image depuis un PNG,Add image from PNG
+UiStrings.Vfx_TextureFromFileTip,Ajoute un fichier PNG à ce VFX et l'utilise pour cet émetteur.,Adds one PNG file to this VFX and uses it for this emitter.
+UiStrings.Vfx_TextureNoDocument,Aucun document n'est ouvert dans l'onglet Dessin.,No document is open in the Draw tab.
+UiStrings.Vfx_TextureEmpty,Il n'y a aucun pixel dessiné.,There are no drawn pixels.
+UiStrings.Vfx_TextureTooBig,La feuille d'image est trop grande (jusqu'à {max}px de large et de haut). Dessinez plus petit ou utilisez moins d'images.,The image sheet is too large (up to {max}px wide and high). Draw smaller or use fewer frames.
+UiStrings.Vfx_TextureTooMany,Un VFX peut contenir jusqu'à {max} images. Retirez celles qui ne servent pas.,A VFX can hold up to {max} images. Remove unused ones.
+UiStrings.Vfx_TextureLoadError,Impossible de lire l'image : {reason},Couldn't read the image: {reason}
+UiStrings.Vfx_FrameCount,{count} images,{count} frames
+UiStrings.Vfx_FrameMode,Lecture des images,Frame playback
+UiStrings.Vfx_FrameModeTip,Comment les images avancent quand l'image en contient plusieurs,How frames advance when the image has several
+UiStrings.Vfx_FrameOverLifetime,Une fois sur la durée de vie,Once over lifetime
+UiStrings.Vfx_FrameFps,En boucle à une cadence,Loop at a frame rate
+UiStrings.Vfx_FrameRandom,Une image au hasard,One random frame
+UiStrings.Vfx_FrameRate,Cadence,Frame rate
+UiStrings.Vfx_GroupTrail,Traînée,Trail
+UiStrings.Vfx_TrailOn,Dessiner une traînée,Draw a trail
+UiStrings.Vfx_TrailTip,"Dessine une ligne là où chaque particule est passée (étoiles filantes, arcs de lame). Elle prend la couleur de la particule.","Draws a line along where each particle has been (shooting stars, blade arcs). It uses the particle's color."
+UiStrings.Vfx_TrailLifetime,Longueur,Length
+UiStrings.Vfx_TrailLifetimeTip,Longueur de la traînée (secondes : jusqu'à la position d'il y a ce temps),Trail length (seconds: back to where the particle was this long ago)
+UiStrings.Vfx_TrailWidth,Largeur,Width
+UiStrings.Vfx_TrailWidthTip,"Largeur de la traînée (px en tête ; s'affine vers la fin)","Trail width (px at the head; it tapers toward the end)"
+UiStrings.Vfx_GroupSub,Sous-émetteur,Sub-emitter
+UiStrings.Vfx_SubTarget,Émetteur à déclencher,Emitter to spawn
+UiStrings.Vfx_SubNone,Aucun,None
+UiStrings.Vfx_SubInfo,"Chaque particule de cet émetteur déclenche des particules d'un autre émetteur (feux d'artifice qui éclatent en étincelles, gouttes qui éclaboussent). L'émetteur cible n'émet pas seul, seulement d'ici. Un seul niveau est permis (la cible ne peut pas avoir son propre sous-émetteur).","Each particle of this emitter spawns particles of another emitter (fireworks bursting into sparks, raindrops splashing). The target emitter doesn't emit on its own, only from here. Only one level is allowed (the target can't have its own sub-emitter)."
+UiStrings.Vfx_SubTrigger,Quand,When
+UiStrings.Vfx_SubDeath,À la mort,On death
+UiStrings.Vfx_SubBirth,À la naissance,On birth
+UiStrings.Vfx_SubCount,Nombre,Count
+UiStrings.Vfx_SubIsTargetNote,"Cet émetteur est la cible d'un autre, il ne peut donc pas avoir de sous-émetteur.","This emitter is another emitter's target, so it can't have a sub-emitter."
+UiStrings.Vfx_UnitSeconds,s,s
+UiStrings.Vfx_UnitPerSecond,/s,/s
+UiStrings.Vfx_UnitSpeed,px/s,px/s
+UiStrings.Vfx_UnitAccel,px/s²,px/s²
+UiStrings.Vfx_UnitDegPerSecond,°/s,°/s
+UiStrings.Vfx_UnitFps,fps,fps
+UiStrings.Vfx_ExportTitle,Exporter le VFX,Export VFX
+UiStrings.Vfx_ExportButton,Exporter,Export
+UiStrings.Vfx_ExportTarget,Cible,Target
+UiStrings.Vfx_TargetUnity,Prefab Unity,Unity prefab
+UiStrings.Vfx_TargetUnityInfo,"Écrit un prefab (.prefab) avec un objet enfant Particle System par émetteur, ainsi que les matériaux et textures (filtre point, sans compression). Réexporter conserve les mêmes GUID : les prefabs placés dans les scènes restent liés. Le dossier doit être dans Assets d'un projet Unity.","Writes a prefab (.prefab) with one Particle System child object per emitter, plus materials and textures (point filter, no compression). Re-exporting keeps the same GUIDs, so prefabs placed in scenes stay linked. The folder must be inside a Unity project's Assets."
+UiStrings.Vfx_TargetGodot,Scène Godot 4,Godot 4 scene
+UiStrings.Vfx_TargetGodotInfo,"Écrit une scène (.tscn) avec un nœud GPUParticles2D (ParticleProcessMaterial) par émetteur, ainsi que les textures PNG. Si le dossier est dans un projet Godot (le dossier contenant project.godot), les références utilisent des chemins res://.","Writes a scene (.tscn) with one GPUParticles2D node (ParticleProcessMaterial) per emitter, plus PNG textures. If the folder is inside a Godot project (the folder with project.godot), references use res:// paths."
+UiStrings.Vfx_TargetSheet,Feuille de sprites,Sprite sheet
+UiStrings.Vfx_TargetSheetInfo,"Pré-calcule l'effet en images et écrit une feuille PNG plus un JSON (rectangles, durées, pivot). À utiliser comme animation dans les moteurs ou outils sans système de particules.","Bakes the effect into frame images and writes one sheet PNG plus a JSON (frame rectangles, durations, pivot). Use it as an animation in engines or tools without particle systems."
+UiStrings.Vfx_ExportLocation,Emplacement,Location
+UiStrings.Vfx_ExportFolder,Dossier,Folder
+UiStrings.Vfx_ExportBrowse,Choisir un dossier,Choose folder
+UiStrings.Vfx_UnityProject,Projet Unity…,Unity project…
+UiStrings.Vfx_UnityProjectTip,Choisissez un projet enregistré dans Unity Hub et exportez dans son dossier Assets (ou son dossier VFX s'il existe).,Pick a project registered in Unity Hub and export into its Assets folder (or its VFX folder if there is one).
+UiStrings.Vfx_GodotProject,Projet Godot,Godot project
+UiStrings.Vfx_GodotProjectTip,Choisissez parmi les projets récents du gestionnaire de projets Godot et exportez dans ce dossier.,Pick from the Godot project manager's recent projects and export into that folder.
+UiStrings.Vfx_GodotNoProjects,Aucun projet Godot récent trouvé,No recent Godot projects found
+UiStrings.Vfx_ExportName,Nom de fichier,File name
+UiStrings.Vfx_ExportFps,Cadence,Frame rate
+UiStrings.Vfx_ExportFpsInfo,"Images par seconde à pré-calculer. Les effets en boucle donnent un cycle ; les effets ponctuels, jusqu'à leur fin (10 s max.).","Frames per second to bake. Looping effects bake one cycle; one-shot effects bake until they end (up to 10 s)."
+UiStrings.Vfx_ExportFiles,Fichiers à écrire,Files to write
+UiStrings.Vfx_ExportNoFolder,Choisissez un dossier de destination.,Choose a folder to export to.
+UiStrings.Vfx_ExportOverwrite,(écraser),(overwrite)
+UiStrings.Vfx_ExportNotUnity,Ce dossier ne semble pas être dans Assets d'un projet Unity. Exportez dans Assets pour qu'Unity prenne les fichiers en compte.,This folder doesn't seem to be inside a Unity project's Assets. Export inside Assets so Unity picks up the files.
+UiStrings.Vfx_ExportNotGodot,Il n'y a pas de project.godot au-dessus de ce dossier : les textures sont liées par des chemins relatifs. Exportez dans un projet Godot pour utiliser des chemins res://.,"There's no project.godot above this folder, so textures are linked with relative paths. Export inside a Godot project to use res:// paths."
+UiStrings.Vfx_ExportOpenFolder,Ouvrir le dossier après l'export,Open the folder after exporting
+UiStrings.Vfx_ExportError,Échec de l'export : {reason},Couldn't export: {reason}
+UiStrings.Vfx_ExportDone,{count} fichiers exportés vers {folder},Exported {count} files to {folder}
+UiStrings.Vfx_AssetsFilter,VFX,VFX
+UiStrings.Vfx_AssetsKind,VFX,VFX
+UiStrings.Vfx_AssetsContents,VFX : {0},VFX: {0}
+UiStrings.Vfx_AssetsEmitterCount,{0} émetteurs,{0} emitters
+UiStrings.Vfx_AssetsOpen,Ouvrir dans VFX,Open in VFX
+UiStrings.Vfx_AssetsOpenTip,Ouvre cet effet dans la page VFX de l’onglet Atelier,Open this effect on the VFX page of the Maker tab
+UiStrings.VfxAi_Title,IA VFX,VFX AI
+UiStrings.VfxAi_ButtonTip,Ouvre ou ferme le panneau IA à droite. Décrivez l'effet voulu : l'IA le crée dans cet onglet et l'affine en regardant l'aperçu (même connexion Claude Code ou Codex que le chat IA).,Opens or closes the AI panel on the right. Describe the effect you want and the AI builds it in this tab and refines it while looking at the preview (same Claude Code or Codex login as the AI chat).
+UiStrings.VfxAi_Intro,"Décrivez l'effet de particules voulu (par exemple : une explosion de feu pour un personnage de 32 px, un impact magique bleu, une neige qui tombe doucement). L'IA part d'un préréglage ou de l'effet actuel, règle les émetteurs, couleurs et textures, puis les affine en regardant l'aperçu. Chaque modification est une étape d'annulation. L'export vers Unity, Godot ou une planche de sprites se fait avec le bouton Exporter.","Describe the particle effect you want (for example: a fiery explosion for a 32px character, a blue magic hit, gently falling snow). The AI starts from a preset or the current effect, sets emitters, colors and textures, and refines them while looking at the preview. Each change is one undo step. Exporting to Unity, Godot or a sprite sheet is done with the Export button."
+UiStrings.VfxAi_Watermark,"Par exemple : un petit effet d'étincelles d'impact (Entrée pour envoyer, Maj+Entrée pour une nouvelle ligne)","For example: a small hit spark effect (Enter to send, Shift+Enter for a new line)"
+UiStrings.VfxAi_AttachPreviewTip,Joint une image de l'aperçu de l'effet.,Attach a frame of the effect preview.
+UiStrings.VfxAi_NoPreview,L'effet n'affiche encore rien à joindre.,The effect shows nothing to attach yet.
+UiStrings.Ai_Vfx_Closed,L'onglet VFX n'est pas ouvert. Demandez à l'utilisateur de l'ouvrir.,The VFX tab isn't open. Ask the user to open the VFX tab.
+UiStrings.Ai_Scope_VfxOnly,{tool} : indisponible dans l'IA VFX. Elle peut seulement regarder le dessin ouvert et modifier l'effet de l'onglet VFX.,{tool}: not available in the VFX AI. It can only look at the open drawing and change the effect in the VFX tab.
+UiStrings.Ai_Vfx_Applied,Appliqué à l'onglet VFX : {name} (une étape d'annulation).,Applied to the VFX tab: {name} (one undo step).
+UiStrings.Ai_Vfx_Picture,"Bande d'aperçu : {frames} images à {times} s, de gauche à droite, chacune {width}×{height} px, {zoom}.","Preview strip: {frames} frames at {times} s, left to right, each {width}×{height} px, {zoom}."
+UiStrings.Ai_Vfx_Warnings,Ajusté : {list},Adjusted: {list}
+UiStrings.Ai_Vfx_NoEmitter,Aucun émetteur nommé « {name} ». Émetteurs : {names},"There is no emitter named ""{name}"". Emitters: {names}"
+UiStrings.Ai_Vfx_NoPreset,Aucun préréglage « {id} ». Voir list_vfx_presets.,"There is no preset ""{id}"". See list_vfx_presets."
+UiStrings.Ai_Vfx_BadArgs,Valeur incorrecte : {detail},Wrong value: {detail}
+UiStrings.Ai_Vfx_TextureSet,"Texture « {id} » définie ({width}×{height} px, {frames} images), {zoom}. Mettez cet id dans la texture d'un émetteur pour l'utiliser.","Texture ""{id}"" set ({width}×{height} px, {frames} frames), {zoom}. Set an emitter's texture to this id to use it."
+UiStrings.Vfx_GroupRibbon,Ruban,Ribbon
+UiStrings.Vfx_Kind,Type,Kind
+UiStrings.Vfx_KindParticles,Particules,Particles
+UiStrings.Vfx_KindRibbon,Ruban,Ribbon
+UiStrings.Vfx_KindTip,"Type d'émetteur : un essaim de particules, ou un ruban qui dessine en bande le chemin parcouru par la position de l'effet (traînées d'épée, traces de mouvement).","Emitter kind: a swarm of particles, or a ribbon that draws the path the effect position travelled as a band (sword-swing trails, movement streaks)."
+UiStrings.Vfx_KindInfo,"Un ruban n'apparaît que lorsque l'effet bouge : choisissez un mouvement (Coup, Ruée…) au-dessus de l'aperçu ou faites glisser dans l'aperçu. Dans l'onglet Animation, il suit l'objet auquel il est attaché. Exporté en Trail Renderer (Unity) ou Line2D (Godot).","A ribbon shows only while the effect moves: pick a motion (Swing, Dash …) above the preview or drag in the preview. In the Animation tab it follows the object it is attached to. Exported as a Trail Renderer (Unity) or a Line2D (Godot)."
+UiStrings.Vfx_RibbonLength,Longueur,Length
+UiStrings.Vfx_RibbonLengthTip,Longueur du ruban en secondes : la bande remonte jusqu'à l'endroit où se trouvait l'effet il y a ce temps.,Ribbon length in seconds: the band reaches back to where the effect was this long ago.
+UiStrings.Vfx_RibbonWidth,Largeur,Width
+UiStrings.Vfx_RibbonWidthTip,"Largeur à la tête (px), s'amincit jusqu'à 0 à la queue.","Width at the head (px), tapering to 0 at the tail."
+UiStrings.Vfx_RibbonOffsetTip,"De la position de l'effet au point que suit le ruban (px, +y vers le haut). Tourne avec l'effet — p. ex. la pointe de la lame.","From the effect position to the point the ribbon follows (px, +y up). Rotates with the effect — e.g. the blade tip."
+UiStrings.Vfx_RibbonWorldInfo,Activé : le chemin reste dans le monde et forme une traînée (habituel). Désactivé : la bande se déplace avec l'effet.,On: the path stays in the world and forms a trail (usual). Off: the band moves along with the effect.
+UiStrings.Vfx_RibbonNote,Couleur = couleur de départ (sa première clé) × couleur sur la durée de vie (tête 0 → queue 1).,Colour = start colour (its first key) × colour over life (head 0 → tail 1).
+UiStrings.Vfx_RateOverDistance,Taux par distance,Rate over distance
+UiStrings.Vfx_RateOverDistanceTip,Particules émises par pixel parcouru par la position de l'effet (ajoutées au taux par seconde).,Particles emitted per pixel the effect position moves (added to the rate per second).
+UiStrings.Vfx_RateOverDistanceInfo,"N'émet qu'en mouvement — poussière en courant, images rémanentes en ruée. Les particules sont réparties régulièrement le long du chemin même à grande vitesse. Godot n'a pas d'équivalent et n'émet qu'au fil du temps.","Emits only while moving — dust when running, dash afterimages. Particles are spread evenly along the path even at high speed. Godot has no equivalent and emits over time only."
+UiStrings.Vfx_UnitPerPixel,/px,/px
+UiStrings.Vfx_Pivot,Pivot,Pivot
+UiStrings.Vfx_PivotCentre,Centre,Centre
+UiStrings.Vfx_PivotCentreTip,Activé : le centre de l'image est le pivot.,On: the centre of the picture is the pivot.
+UiStrings.Vfx_PivotTip,"Pivot de l'image (px depuis le coin supérieur gauche, +y vers le bas) : ce point se place sur la position de la particule et l'image tourne autour.","Pivot of the picture (px from the top-left, +y down): this point sits on the particle position and the picture rotates around it."
+UiStrings.Vfx_TextureActor,Acteur (image rémanente),Actor (afterimage)
+UiStrings.Vfx_TextureActorTip,"Chaque particule capture à sa naissance l'image actuelle de ce à quoi l'effet est attaché — images rémanentes. Dans l'onglet Animation, c'est l'image de l'objet ; ici, l'image de référence (ou un personnage de remplacement).","Each particle captures the current picture of whatever the effect is attached to when it is born — afterimages. In the Animation tab that is the object's picture; here the reference image (or a stand-in character)."
+UiStrings.Vfx_TextureActorNote,Les moteurs n'ont pas d'équivalent : cet émetteur est omis des exports Unity et Godot. Combinez-le au taux par distance pour laisser des images rémanentes en mouvement.,"Engines have no equivalent, so this emitter is left out of Unity and Godot exports. Combine it with rate over distance to leave afterimages while moving."
+UiStrings.Vfx_MotionNone,Aucun mouvement,No motion
+UiStrings.Vfx_MotionSwing,Coup,Swing
+UiStrings.Vfx_MotionDash,Ruée,Dash
+UiStrings.Vfx_MotionCircle,Cercle,Circle
+UiStrings.Vfx_MotionWalk,Marche,Walk
+UiStrings.Vfx_MotionTip,"Aperçu de mouvement : déplace et fait tourner la position de l'effet le long d'un trajet fixe pour voir rubans, taux par distance et images rémanentes sans glisser. L'image de référence (ou un personnage de remplacement) suit.","Motion preview: moves and turns the effect position along a set path so ribbons, rate over distance and afterimages show without dragging. The reference image (or a stand-in character) moves along."
+UiStrings.Vfx_ExportNotes,Différences,Differences
+UiStrings.Vfx_ExportNote_ActorSkipped,"L'émetteur « {emitter} » utilise l'image de l'acteur (image rémanente) ; les moteurs n'ont pas d'équivalent, il n'est donc pas exporté.","Emitter '{emitter}' uses the actor picture (afterimage); engines have no equivalent, so it is not exported."
+UiStrings.Vfx_ExportNote_DistanceIgnored,"« {emitter} » : Godot n'a pas d'émission par distance ; il n'émet qu'au fil du temps.","'{emitter}': Godot has no emission by distance; it emits over time only."
+UiStrings.Vfx_ExportNote_DistanceForcesWorld,"« {emitter} » : Unity n'émet par distance qu'en espace monde, cet émetteur est donc passé en espace monde.","'{emitter}': Unity emits by distance only in world space, so this emitter was switched to world space."
+UiStrings.Vfx_ExportNote_RibbonScript,Le ruban « {emitter} » est un Line2D avec un petit script dans la scène qui enregistre le chemin.,Ribbon '{emitter}' is a Line2D with a small script inside the scene that records the path.
+UiStrings.Vfx_ExportNote_RibbonWorldOnly,"Ruban « {emitter} » : le TrailRenderer d'Unity laisse toujours son chemin dans le monde, même espace monde désactivé.","Ribbon '{emitter}': Unity's TrailRenderer always leaves its path in the world, even with world space off."
+UiStrings.Vfx_ExportNote_BirthSubEmitterApprox,"« {emitter} » : Godot n'a pas de sous-émetteur à la naissance, c'est donc approché (les enfants ne se regroupent pas sur leur particule parente).","'{emitter}': Godot has no on-birth sub-emitter, so it is approximated (children don't gather on their parent particle)."
+UiStrings.Vfx_ExportNote_TrailNeedsForward,« {emitter} » : les traînées de particules n'apparaissent qu'avec le rendu Forward+ ou Mobile et remplacent le sprite par une bande.,'{emitter}': particle trails show only in the Forward+ or Mobile renderer and replace the particle sprite with a band.
+UiStrings.Vfx_ExportNote_AnimationPlayerStarts,"L'émission est lancée par l'AnimationPlayer (lecture auto). Dans l'éditeur, lisez l'AnimationPlayer pour prévisualiser.","Emission is started by the AnimationPlayer (autoplay). In the editor, play the AnimationPlayer to preview."
+UiStrings.Vfx_ExportNote_SheetActor,"« {emitter} » : la planche est générée sans image d'acteur, cet émetteur d'images rémanentes n'affiche donc rien.","'{emitter}': the sheet is baked without an actor picture, so this afterimage emitter shows nothing."
+UiStrings.Vfx_ExportNote_SheetStill,"« {emitter} » : la planche génère l'effet immobile, les rubans et le taux par distance n'apparaissent donc pas (utilisez les effets de mouvement dans l'onglet Animation).","'{emitter}': the sheet bakes the effect standing still, so ribbons and rate over distance do not appear (use moving effects in the Animation tab)."
+UiStrings.AnimFx_Vfx,VFX,VFX
+UiStrings.AnimFx_VfxTileTip,Glisser sur un objet : effet · Alt+glisser ou déposer sur la liste des objets : objet enfant,Drag onto an object: effect · Alt+drag or drop on the object list: child object
+UiStrings.AnimFx_VfxEmpty,Aucun VFX pour l’instant. Créez-en un avec le bouton Créer des VFX ci-dessus.,No VFX yet. Make one with the Make VFX button above.
+UiStrings.AnimFx_VfxOpenTab,Créer des VFX,Make VFX
+UiStrings.AnimFx_VfxOpenTabTip,Ouvre la page VFX de l’onglet Atelier pour créer et modifier des VFX. Les VFX enregistrés apparaissent ici.,Opens the VFX page in the Maker tab to make and edit VFX. Saved VFX appear here.
+UiStrings.AnimFx_VfxInfo,"Vos VFX et les VFX reçus. Glissez-en un sur la ligne d'un objet dans la timeline (il commence à l'image où vous le déposez) ou sur un objet de la scène (il commence à l'image actuelle) pour l'ajouter comme effet de cet objet : il suit l'objet et joue pendant les images de la barre d'effet. Maintenez Alt en le déposant, ou déposez-le sur une ligne de la liste des objets, pour l'ajouter plutôt comme objet VFX enfant de cet objet : un objet séparé au pivot de l'objet, avec ses propres clés, dont les clés Visible démarrent et arrêtent l'émission. Déposez-le sur un endroit vide de la scène pour y ajouter un objet VFX. Un double-clic l'ajoute à l'objet sélectionné. Les traînées d'épée (émetteurs ruban), la poussière en mouvement (taux par distance) et les images rémanentes (texture Acteur) fonctionnent dans les deux cas.","Your VFX and received VFX. Drag one onto an object row in the timeline (starts at the frame you drop on) or onto an object on the stage (starts at the current frame) to add it as an effect of that object: it follows the object and plays over the frames of the effect bar. Hold Alt while dropping, or drop onto a row of the object list, to add it as a child VFX object under that object instead: a separate object at the object's pivot with its own keys, whose Visible keys start and stop emission. Drop on an empty spot of the stage to add a VFX object there. Double-click adds it to the selected object. Sword trails (Ribbon emitters), dust while moving (rate over distance) and afterimages (Actor texture) work either way."
+UiStrings.AnimVfx_Info,"Particules d'un asset VFX (une copie est enregistrée dans le fichier d'animation). L'émission dure sur la plage d'images ; après la dernière image, aucune nouvelle particule n'apparaît et les autres s'estompent (la traîne qui s'estompe sur la barre de la timeline). Les émetteurs ruban dessinent des traînées d'épée, l'taux par distance laisse de la poussière quand l'objet bouge et les émetteurs qui utilisent la texture Acteur laissent des images rémanentes de l'objet.","Particles from a VFX asset (a copy is saved in the animation file). Emission runs over the frame range; after the last frame no new particles appear and the rest fade out (the fading tail on the timeline bar). Ribbon emitters draw sword trails, rate over distance leaves dust while the object moves, and emitters using the Actor texture leave afterimages of the object."
+UiStrings.AnimVfx_ObjectGroup,Objet VFX,VFX object
+UiStrings.AnimVfx_ObjectInfo,Un objet VFX émet ses particules à sa propre position et rotation et suit son parent. Il n'émet que lorsqu'il est visible : utilisez des clés Visible pour démarrer et arrêter l'émission (les particules déjà émises s'estompent d'elles-mêmes). On ne peut pas cliquer sur ses particules dans la scène : sélectionnez-le dans la liste des objets ou la timeline. Les émetteurs qui utilisent la texture Acteur laissent des images rémanentes de l'objet parent.,A VFX object emits its particles at its own position and rotation and follows its parent. It emits only while it is visible: use Visible keys to start and stop emission (particles already out fade on their own). Its particles can't be clicked on the stage — select it in the object list or the timeline. Emitters using the Actor texture leave afterimages of the parent object.
+UiStrings.AnimVfx_Offset,Point d'attache,Attach point
+UiStrings.AnimVfx_OffsetTip,"Position du VFX, mesurée depuis le pivot de l'objet en pixels d'image (Y vers le bas). Vous pouvez aussi faire glisser la poignée orange dans la scène.","Where the VFX sits, measured from the object's pivot in picture pixels (Y down). You can also drag the orange handle on the stage."
+UiStrings.AnimVfx_FollowRotation,Suivre la rotation,Follow rotation
+UiStrings.AnimVfx_FollowRotationTip,"Fait tourner le VFX avec l'objet (directions, formes et particules locales)","Turns the VFX with the object (directions, shapes and local particles)"
+UiStrings.AnimVfx_FrontTip,Dessine les particules devant l'image de l'objet (désactivé : derrière),Draws the particles in front of the object's picture (off: behind)
+UiStrings.AnimVfx_Seed,Graine,Seed
+UiStrings.AnimVfx_SeedTip,Change le motif aléatoire des particules,Changes the random pattern of the particles
+UiStrings.AnimVfx_Edit,Modifier dans la page VFX,Edit on VFX page
+UiStrings.AnimVfx_EditTip,"Ouvre l'asset VFX d'origine. Après l'avoir enregistré là-bas, cliquez sur Mettre à jour depuis l'asset.","Opens the VFX asset this came from. After saving it there, press Update from asset."
+UiStrings.AnimVfx_Update,Mettre à jour depuis l'asset,Update from asset
+UiStrings.AnimVfx_UpdateTip,Recopie dans cette animation la version actuelle de l'asset VFX,Copies the current version of the VFX asset into this animation again
+UiStrings.AnimVfx_NoAsset,L'asset VFX d'origine n'existe plus (la copie dans cette animation fonctionne toujours).,The source VFX asset is gone (the copy in this animation still works).
+UiStrings.AnimVfx_ToObject,En faire un objet enfant,Make child object
+UiStrings.AnimVfx_ToObjectTip,"Transforme cet effet en objet VFX sous l'objet (avec ses propres clés ; la plage d'images devient des clés Visible)","Turns this effect into a VFX object under the object (it gets its own keys; the frame range becomes Visible keys)"
+UiStrings.AnimVfx_ToEffect,En faire un effet du parent,Make effect of parent
+UiStrings.AnimVfx_ToEffectTip,Transforme cet objet VFX en effet de son objet parent (les clés Visible deviennent la plage d'images),Turns this VFX object into an effect of its parent object (the Visible keys become the frame range)
+UiStrings.Anim_AddVfxObject,Ajouter un objet VFX,Add VFX object
+UiStrings.AiPicker_Tip,Choisissez l'IA et le modèle. Changer en cours de discussion conserve la même conversation.,Choose the AI and model. Switching mid-chat keeps the same conversation.
+UiStrings.AiPicker_Search,Rechercher dans toutes les IA et modèles…,Search all AIs and models…
+UiStrings.AiPicker_NoMatch,Aucun modèle correspondant.,No matching models.
+UiStrings.AiPicker_Login,Se connecter,Sign in
+UiStrings.AiPicker_Install,Installer,Install
+UiStrings.AiPicker_Connect,Connecter,Connect
+UiStrings.AiPicker_NeedLogin,Connectez-vous à {name} pour choisir ses modèles.,Sign in to {name} to choose its models.
+UiStrings.AiPicker_NeedCli,{product} n'est pas installé.,{product} isn't installed.
+UiStrings.AiPicker_NeedKey,Ajoutez une clé API {name} ou connectez-vous à son serveur pour l'utiliser.,Add a {name} API key or connect to its server to use it.
+UiStrings.AiPicker_Effort,Effort,Effort
+UiStrings.AiPicker_EffortTip,"Un effort plus élevé réfléchit plus longtemps et peut mieux répondre, mais il est plus lent et consomme davantage de votre quota. Par défaut = le réglage propre de la CLI.","Higher effort thinks longer and may answer better, but is slower and uses more of your quota. Default = the CLI's own setting."
+UiStrings.AiEffort_Default,Par défaut,Default
+UiStrings.AiEffort_Low,Faible,Low
+UiStrings.AiEffort_Medium,Moyen,Medium
+UiStrings.AiEffort_High,Élevé,High
+UiStrings.AiEffort_XHigh,Très élevé,Extra high
+UiStrings.AiEffort_Max,Max,Max
+UiStrings.Chat_EffortChanged,Effort : {level} — s'applique à partir du prochain message.,Effort: {level} — applies from the next message.
+UiStrings.Chat_ProviderSwitched,"Passage à {name} · {model}. À partir du prochain message, cette IA reprend la conversation jusqu'ici.","Switched to {name} · {model}. From the next message, this AI continues the conversation so far."
+UiStrings.Chat_History_Handoff,Discussion passée ouverte. {name} n'a pas encore de session pour cette discussion : le prochain message inclut donc un résumé de la conversation jusqu'ici.,"Opened a past chat. {name} has no session for this chat yet, so the next message includes a recap of the conversation so far."
+UiStrings.Chat_BackToChat,Retour à la discussion,Back to chat
+UiStrings.Usage_Context,Contexte : {percent} % utilisé ({used} / {total} jetons),Context {percent}% used ({used} / {total} tokens)
+UiStrings.Usage_ContextUnknown,L'utilisation du contexte s'affiche après la première réponse de cette discussion.,Context usage appears after the first reply in this chat.
+UiStrings.Usage_Limit,Limite {name} : {percent} % utilisée,{name} limit {percent}% used
+UiStrings.Usage_LimitReset," — réinitialisée à {time}"," — resets {time}"
+UiStrings.Usage_Hours,{hours} h,{hours}-hour
+UiStrings.Usage_Weekly,Hebdomadaire,Weekly
+UiStrings.Anim_VfxNote_HiddenWithOwner,"« {name} » : si son objet ou un parent est désactivé pendant que l'effet est encore visible, le moteur retire le VFX aussitôt, particules comprises (Chickxel arrête seulement l'émission et laisse les particules disparaître).","'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
+UiStrings.Anim_VfxNote_UnityPlayMode,"Les VFX sont ajoutés comme préfabs imbriqués sous leurs objets ; le clip d'animation les active et arrête leur émission. Les particules ne bougent qu'en mode Play (en déplaçant le temps dans la fenêtre Animation, elles restent figées).",VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+"UiStrings.Anim_VfxNote_UnityRuntime","Les VFX entrent comme nœuds ChickxelVfx sous leurs objets ; le clip d'animation les démarre et pilote l'émission. En mode Play ils tournent exactement comme dans Chickxel ; faire avancer le temps dans la fenêtre Animation donne une approximation (reculer redémarre). Les bords translucides se mélangent un peu plus clairs si le projet utilise l'espace colorimétrique linéaire.","VFX go in as ChickxelVfx nodes under their objects; the animation clip starts them and controls emission. In Play mode they run exactly like Chickxel; scrubbing the Animation window forward shows an approximation (scrubbing back restarts). Translucent edges blend a little lighter when the project uses the linear color space."
+"UiStrings.Anim_VfxNote_ActorReadable","'{name}' / '{emitter}' : les émetteurs d'image rémanente exigent Read/Write activé sur la texture du sprite propriétaire (Chickxel l'active sur l'atlas qu'il écrit).","'{name}' / '{emitter}': afterimage emitters need Read/Write enabled on the owner's sprite texture (Chickxel enables it on the atlas it writes)."
+"UiStrings.Anim_VfxNote_GodotNoRuntime","Godot n'a pas encore de runtime Chickxel : les VFX sont exportés en images de pixels (identiques à Chickxel).","Godot has no Chickxel runtime yet, so VFX are exported as pixel frames (same as Chickxel)."
+UiStrings.Anim_VfxNote_GodotMethodTracks,"Les VFX sont ajoutés comme instances de scène sous leurs objets ; des pistes de méthode de l'AnimationPlayer les démarrent et les arrêtent. Ces pistes ne s'exécutent que pendant la lecture, pas en déplaçant le temps dans l'éditeur.","VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
+UiStrings.Anim_VfxNote_DistanceAsTime,"« {name} » / « {emitter} » : Godot n'a pas d'émission par distance ; l'émission se fait donc dans le temps, au taux donné par le mouvement moyen dans cette animation.","'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
+UiStrings.Vfx_ExportPixelTitle,Version pixel,Pixel version
+UiStrings.Vfx_ExportPixel,Exporter aussi la version pixel (sprites image par image),Also export the pixel version (frame-by-frame sprites)
+UiStrings.Vfx_ExportPixelInfo,"Les particules du moteur bougent de façon fluide. La version pixel est l'effet cuit en images pixel comme l'aperçu : une feuille de sprites découpée, une animation et un objet prêt à placer (prefab Unity · scène Godot), avec _pixelart à la fin du nom. Utilisez-la dans les jeux pixel perfect. Elle est cuite à la cadence ci-dessous.","Particles in the engine move smoothly. The pixel version is the effect baked into pixel frames just like the preview: a sliced sprite sheet, an animation and a ready-to-place object (Unity prefab · Godot scene), named with _pixelart at the end. Use it in pixel-perfect games. It is baked at the frame rate below."
+UiStrings.Vfx_PropNone,Mains vides,Empty hands
+UiStrings.Vfx_PropShortSword,Épée courte,Short sword
+UiStrings.Vfx_PropSword,Épée longue,Long sword
+UiStrings.Vfx_PropKatana,Katana,Katana
+UiStrings.Vfx_PropAxe,Hache,Axe
+UiStrings.Vfx_PropSpear,Lance,Spear
+UiStrings.Vfx_PropStaff,Bâton magique,Magic staff
+UiStrings.Vfx_PropTip,"Ce que le poussin tient en frappant : la position de l'effet est la poignée et l'objet tourne avec la rotation de l'effet. La pointe de l'épée longue par défaut est à 13 px de la poignée, comme le décalage du ruban du préréglage Traînée d'épée. Utilisé seulement pour l'aperçu ; enregistré avec l'effet.","What the chick holds while swinging: the effect position is its grip and it turns with the effect rotation. The default long sword's tip is 13 px from the grip, matching the Sword Trail preset's ribbon offset. Only used for previews; saved with the effect."
+UiStrings.Vfx_MotionSpeedTip,"Vitesse du mouvement (0,25–3×) : change la vitesse de la marche, de la frappe, de la ruée et du cercle. Les pas du poussin suivent la distance parcourue, ses pattes restent donc en rythme. Utilisé seulement pour l'aperçu ; enregistré avec l'effet.","Motion speed (0.25–3×): changes how fast the walk, swing, dash and circle go. The chick's steps follow the distance walked, so its feet stay in step. Only used for previews; saved with the effect."
+UiStrings.Anim_RecordOnTip,Enregistrement : les changements sur la scène ou dans l'inspecteur deviennent des clés à l'image actuelle. Cliquez pour arrêter et définir plutôt la pose de départ.,Recording: changes on the stage or in the inspector become keys at the current frame. Click to stop recording and set up the starting pose instead.
+UiStrings.Anim_RecordOffTip,Sans enregistrement : les changements définissent la pose de départ sans créer de clés (une valeur qui a déjà des clés décale toute son animation d'autant). Cliquez pour enregistrer.,Not recording: changes set the starting pose without making keys (a value that already has keys moves its whole animation by the same amount). Click to record.
+UiStrings.VfxLook_ChickxelTip,Aspect Chickxel : affiche l'effet tel que vous l'avez créé.,Chickxel look: shows the effect as you made it.
+UiStrings.VfxLook_UnityTip,"Aspect Unity : affiche l'effet tel que l'export Unity apparaît dans Unity (URP, espace colorimétrique linéaire).","Unity look: shows the effect as the Unity export looks in Unity (URP, linear color space)."
+UiStrings.VfxLook_GodotTip,Aspect Godot : affiche l'effet tel que l'export Godot apparaît dans Godot 4.,Godot look: shows the effect as the Godot export looks in Godot 4.
+UiStrings.VfxLook_Info,"Chaque moteur dessine le même effet un peu différemment. Les aspects Unity et Godot imitent le rendu de l'effet exporté dans ce moteur : la répartition de la largeur des rubans, les fonctions qui disparaissent (images rémanentes, émission par distance dans Godot), l'image où apparaît une salve, la répartition des formes en boîte et le mélange de couleurs linéaire d'Unity (le translucide paraît plus clair). Les particules utilisent des nombres aléatoires différents dans chaque moteur : seuls le style, le timing et les formes correspondent, pas chaque particule. Les exports et les feuilles de sprites ne sont pas concernés.","Each engine draws the same effect a little differently. The Unity and Godot looks imitate how the exported effect shows in that engine: how ribbon width spreads, features that drop out (afterimages, distance emission in Godot), the frame a burst appears on, how box shapes spread, and Unity's linear color blending (translucent parts look lighter). Particles use different random numbers in each engine, so only the style, timing and shapes match, not each particle. Exports and sprite sheets are not affected."
+UiStrings.Pixelate_RunStop,Arrêter,Stop
+UiStrings.Pixelate_RunStopTip,"Arrête le nettoyage et l'optimisation en cours, y compris les préréglages restants.","Stops the cleanup and optimizing that are running now, including the remaining presets."
+UiStrings.Anim_VfxModePixels,"Images en pixels (comme dans Chickxel)","Pixel frames (same as Chickxel)"
+UiStrings.Anim_VfxModeParticles,"Particules du moteur","Engine particles"
+"UiStrings.Anim_VfxModeRuntime","Runtime Chickxel (tourne dans le moteur, identique à Chickxel)","Chickxel runtime (runs in the engine, same as Chickxel)"
+"UiStrings.Anim_VfxModeInfo","Runtime Chickxel : place une fois la simulation de particules de Chickxel (ChickxelVfxRuntime.dll) et le script ChickxelVfx dans le projet Unity (Assets/Chickxel/VfxRuntime) et écrit un fichier d'effet (.bytes) par VFX. Pendant le jeu, il dessine les mêmes pixels que Chickxel à partir du mouvement réel de l'objet : bouger dans Chickxel et bouger dans Unity donnent le même résultat (les traînées et rubans en espace monde restent aussi en place). Godot n'a pas encore de runtime et reçoit des images de pixels. Images en pixels : cuit chaque VFX exactement comme Chickxel le dessine, un sprite par image de la scène, pour que le moteur affiche les mêmes pixels (aussi en déplaçant le temps dans la fenêtre Animation d'Unity ou dans l'éditeur Godot). Les images sont liées à cette animation, le VFX ne peut donc pas être modifié dans le moteur. Particules du moteur : convertit chaque VFX en systèmes de particules du moteur (Particle System et Trail Renderer dans Unity, GPUParticles2D et Line2D dans Godot). Modifiable dans le moteur et fluide, mais l'aspect diffère de Chickxel et les particules ne bougent que pendant que le jeu tourne.","Chickxel runtime: puts Chickxel's particle simulation (ChickxelVfxRuntime.dll) and the ChickxelVfx script into the Unity project once (Assets/Chickxel/VfxRuntime) and writes an effect file (.bytes) per VFX. While the game plays it draws the same pixels as Chickxel from the object's real motion, so moving in Chickxel and moving in Unity look the same (world-space trails and ribbons stay in place too). Godot has no runtime yet and gets pixel frames. Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+UiStrings.ShapePen_AllShapes,Toutes les formes,All shapes
+UiStrings.ShapePen_AllShapesTip,"Utilise toutes les formes du jeu (par défaut). Cliquez sur une vignette pour n'utiliser que cette forme, ou Ctrl+clic (⌘ sur Mac) pour en choisir plusieurs, même non adjacentes ; les tampons parcourent alors les formes choisies dans l'ordre défini.","Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.Anim_OpenEngine,Ouvrir un fichier de moteur,Open engine file
+UiStrings.Anim_OpenEngineTip,"Ouvre l'animation d'un prefab ou d'un clip Unity, ou d'une scène Godot, comme nouvelle animation. Les fichiers d'origine ne sont pas modifiés ; l'enregistrement crée un fichier d'animation Chickxel.","Opens the animation of a Unity prefab or clip, or a Godot scene, as a new animation. The original files are not changed; saving makes a Chickxel animation file."
+UiStrings.Anim_OpenUnity,Ouvrir une animation Unity…,Open Unity animation…
+UiStrings.Anim_OpenGodot,Ouvrir une scène Godot…,Open Godot scene…
+UiStrings.Anim_UnityFilter,"Prefab, clip, contrôleur Unity","Unity prefab, clip, controller"
+UiStrings.Anim_GodotFilter,Scène Godot,Godot scene
+UiStrings.Anim_EngineFilter,"Animation de moteur (Unity, Godot)","Engine animation (Unity, Godot)"
+UiStrings.Anim_EngineOpening,Ouverture de {0}…,Opening {0}…
+UiStrings.Anim_EngineScanned,{0} fichiers vérifiés,{0} files checked
+UiStrings.Anim_EngineNotes,"Ouvert, mais ces éléments n'ont pas été importés.","Opened, but these were not imported."
+UiStrings.Anim_EngineNotesMore,… et {0} de plus,… and {0} more
+UiStrings.Anim_EngineEvents,{0} événements d'animation ne sont pas importés.,{0} animation events are not imported.
+UiStrings.FileBrowser_EngineBadge,"Animation de moteur de jeu (Unity, Godot) — s'ouvre dans l'onglet Animation comme nouvelle animation","Game engine animation (Unity, Godot) — opens in the Animation tab as a new animation"
+UiStrings.Aseprite_FileFilter,"Documents Aseprite (ASEPRITE, ASE)","Aseprite documents (ASEPRITE, ASE)"
+UiStrings.Aseprite_Opened,"{name} importé : {layers} calques, {frames} frames, {tags} tags, {width}×{height}. L'original reste tel quel ; l'enregistrement écrit un nouveau fichier .chickxel.","Imported {name}: {layers} layers, {frames} frames, {tags} tags, {width}×{height}. The original is left as it is; saving writes a new .chickxel file."
+UiStrings.Aseprite_WarningsTitle,Importation Aseprite,Aseprite import
+UiStrings.Aseprite_Warnings,Certains éléments de {name} n'ont pas pu être importés tels quels.,Some things in {name} could not be imported as they are.
+UiStrings.Blend_MenuGroup,"Fusion, écrêtage, masque","Blending, Clipping, Mask"
+UiStrings.Blend_MenuSettings,Fusion et opacité…,Blending and Opacity…
+UiStrings.Blend_MenuClip,Écrêter sur le calque du dessous,Clip to Layer Below
+UiStrings.Blend_MenuMask,Utiliser comme calque de masque,Use as Mask Layer
+UiStrings.Blend_MenuAddMask,Ajouter un masque,Add Mask
+UiStrings.Blend_DialogTitle,Fusion et opacité du calque,Layer Blending and Opacity
+UiStrings.Blend_GroupBlend,Fusion,Blending
+UiStrings.Blend_ModeLabel,Mode,Mode
+UiStrings.Blend_ModeInfo,"Manière dont ce calque (avec ses enfants, s'il en a) se mélange à l'image du dessous. Normal la recouvre, Produit assombrit et Superposition éclaircit. Quand un calque parent a une opacité réduite ou un mode autre que Normal, ses enfants ne se mélangent qu'avec l'image à l'intérieur de ce parent.","How this layer (with its children, if it has any) mixes with the picture below. Normal covers it, Multiply darkens and Screen lightens. When a parent layer has lowered opacity or a mode other than Normal, its children mix only with the picture inside that parent."
+UiStrings.Blend_GroupClipMask,Écrêtage et masque,Clipping and mask
+UiStrings.Blend_ClipInfo,"Le calque n'apparaît que là où le calque non écrêté le plus proche en dessous (la base) est dessiné. Les calques écrêtés à la suite partagent la même base, et masquer la base les masque aussi. Pour le calque enfant le plus bas, la base est l'image propre du calque parent.","The layer shows only where the nearest non-clipped layer below it (the base) is drawn. Layers clipped in a row share the same base, and hiding the base hides them too. For the lowest child layer, the base is the parent layer's own picture."
+UiStrings.Blend_MaskCheck,Utiliser comme calque de masque,Use as a mask layer
+UiStrings.Blend_MaskInfo,"Un calque de masque n'est pas dessiné. Il ne laisse apparaître le calque situé juste en dessous (avec ses enfants) que là où ce calque est peint. Les zones effacées cachent le calque et les zones peintes le révèlent (la couleur n'a pas d'importance). L'opacité est la force du masque, et désactiver l'œil désactive le masque. Les frames où le masque n'a pas d'image ne sont pas masquées.","A mask layer is not drawn. It lets the layer right below it (with its children) show only where this layer is painted. Erased areas hide the layer and painted areas reveal it (the color doesn't matter). Opacity is the mask strength, and turning off the eye turns the mask off. Frames where the mask has no picture are not masked."
+UiStrings.Blend_MaskUnused,"Un calque de masque n'utilise ni le mode de fusion ni l'écrêtage, et son opacité est la force du masque.","A mask layer doesn't use the blend mode or clipping, and its opacity is the mask strength."
+UiStrings.Blend_ClipNoBase,Aucun calque en dessous sur lequel écrêter : l'écrêtage n'a aucun effet ici.,"There is no layer below to clip to, so clipping has no effect here."
+UiStrings.Blend_MaskAdded,Calque de masque ajouté au-dessus de « {0} ». Les zones effacées seront cachées.,"Added a mask layer above ""{0}"". Erased areas will be hidden."
+UiStrings.Blend_Mode_Normal,Normal,Normal
+UiStrings.Blend_Mode_Multiply,Produit,Multiply
+UiStrings.Blend_Mode_Screen,Superposition,Screen
+UiStrings.Blend_Mode_Overlay,Incrustation,Overlay
+UiStrings.Blend_Mode_Darken,Obscurcir,Darken
+UiStrings.Blend_Mode_Lighten,Éclaircir,Lighten
+UiStrings.Blend_Mode_ColorDodge,Densité couleur -,Color Dodge
+UiStrings.Blend_Mode_ColorBurn,Densité couleur +,Color Burn
+UiStrings.Blend_Mode_HardLight,Lumière crue,Hard Light
+UiStrings.Blend_Mode_SoftLight,Lumière tamisée,Soft Light
+UiStrings.Blend_Mode_Difference,Différence,Difference
+UiStrings.Blend_Mode_Exclusion,Exclusion,Exclusion
+UiStrings.Blend_Mode_Addition,Addition,Addition
+UiStrings.Blend_Mode_Subtract,Soustraction,Subtract
+UiStrings.Blend_Mode_Divide,Division,Divide
+UiStrings.Blend_Mode_Hue,Teinte,Hue
+UiStrings.Blend_Mode_Saturation,Saturation,Saturation
+UiStrings.Blend_Mode_Color,Couleur,Color
+UiStrings.Blend_Mode_Luminosity,Luminosité,Luminosity
+UiStrings.DocPalette_Title,Palette du document,Document palette
+UiStrings.DocPalette_TitleIndexed,Document · Indexé,Document · Indexed
+UiStrings.DocPalette_TitleRgb,Document · RVB,Document · RGB
+UiStrings.DocPalette_TitleTip,"La palette enregistrée dans ce document. En mode couleurs indexées, le dessin n'est stocké que dans ces couleurs, et modifier une case recolore dans tout le document chaque pixel dessiné avec elle. Double-cliquez sur une case pour modifier sa couleur ; faites glisser pour réordonner.","The palette saved in this document. In indexed color mode the artwork is stored only in these colors, and editing a slot recolors every pixel drawn with it across the document. Double-click a slot to edit its color; drag to reorder."
+UiStrings.DocPalette_MenuTip,Menu de la palette du document,Document palette menu
+UiStrings.DocPalette_SnapNote,{name} : dessine en {result},{name}: draws as {result}
+UiStrings.DocPalette_SnapTransparent,transparent,transparent
+UiStrings.DocPalette_SnapSlot,{color} (case {index}),{color} (slot {index})
+UiStrings.DocPalette_SnapTip,"En mode couleurs indexées, vous ne pouvez dessiner qu'avec la palette du document. Une couleur absente de la palette devient la couleur de palette la plus proche une fois dessinée, et une couleur semi-transparente devient opaque ou transparente selon le seuil de 50 % d'opacité. Pour dessiner avec la couleur choisie telle quelle, ajoutez-la avec « Ajouter la couleur actuelle » dans le menu de la palette du document.","In indexed color mode you can only draw with the document palette. A color that is not in the palette becomes the nearest palette color when drawn, and a semi-transparent color becomes opaque or transparent at 50% opacity. To draw with the picked color as is, add it with ""Add current color"" in the document palette menu."
+UiStrings.DocPalette_SwatchTipUsed,Case {index} · {color} · {count} px,Slot {index} · {color} · {count} px
+UiStrings.DocPalette_SwatchTip,Case {index} · {color},Slot {index} · {color}
+UiStrings.DocPalette_FromApp,Copier depuis une palette de l'app,Copy from an app palette
+UiStrings.DocPalette_FromAppItem,{name} ({count} couleurs),{name} ({count} colors)
+UiStrings.DocPalette_EditColor,Modifier la couleur de la case de la couleur principale…,Edit the color of the primary color's slot…
+UiStrings.DocPalette_Cleanup,Nettoyer la palette…,Clean up palette…
+UiStrings.DocPalette_CopyToApp,Copier vers les palettes de l'app,Copy to app palettes
+UiStrings.DocPalette_ToRgb,Convertir en mode couleurs RVB,Convert to RGB color mode
+UiStrings.DocPalette_ToIndexed,Convertir en mode couleurs indexées…,Convert to indexed color mode…
+UiStrings.DocPalette_SortLabel,Trier la palette du document,Sort document palette
+UiStrings.DocPalette_EditColorTitle,Couleur de la case {index},Color of slot {index}
+UiStrings.DocPalette_MergeAsk,"{color} se trouve déjà dans la case {index}. Fusionner les deux cases ?
+La case que vous modifiiez est supprimée, et les pixels dessinés avec elle prennent la couleur de la case {index}.","{color} is already in slot {index}. Merge the two slots?
+The slot you were editing is removed, and pixels drawn with it take the color of slot {index}."
+UiStrings.DocPalette_TooMany,La palette « {name} » compte {count} couleurs et ne peut pas servir de palette du document ({max} couleurs au maximum).,"Palette ""{name}"" has {count} colors and cannot be used as the document palette (up to {max} colors)."
+UiStrings.DocPalette_FromAppAsk,Remplacer la palette du document par « {name} » ({count} couleurs) ? Les pixels dont la couleur est absente de la nouvelle palette prennent la couleur la plus proche.,"Replace the document palette with ""{name}"" ({count} colors)? Pixels whose color is not in the new palette become the nearest color."
+UiStrings.DocPalette_CopiedToApp,Palette du document ({count} couleurs) copiée vers les palettes de l'app.,Copied the document palette ({count} colors) to the app palettes.
+UiStrings.DocPalette_NowRgb,Converti en mode couleurs RVB. La palette du document est conservée.,Converted to RGB color mode. The document palette is kept.
+UiStrings.DocPalette_UseAppPalette,Utiliser comme palette du document,Use as document palette
+UiStrings.IndexedConvert_Title,Convertir en mode couleurs indexées,Convert to indexed color mode
+UiStrings.IndexedConvert_Ok,Convertir,Convert
+UiStrings.IndexedConvert_PaletteGroup,Palette,Palette
+UiStrings.IndexedConvert_Exact,Couleurs du dessin telles quelles ({count} couleurs),Colors in the artwork as they are ({count} colors)
+UiStrings.IndexedConvert_ExactTooMany,"Couleurs du dessin telles quelles (indisponible : {count} couleurs, {max} au maximum)","Colors in the artwork as they are (unavailable: {count} colors, up to {max})"
+UiStrings.IndexedConvert_ExactNone,Couleurs du dessin telles quelles (le dessin est vide),Colors in the artwork as they are (the artwork is empty)
+UiStrings.IndexedConvert_Reduce,Réduire les couleurs — nombre de couleurs,Reduce colors — color count
+UiStrings.IndexedConvert_Document,Palette du document telle quelle ({count} couleurs),Document palette as it is ({count} colors)
+UiStrings.IndexedConvert_App,Palette de l'app,App palette
+UiStrings.IndexedConvert_Summary,{before} couleurs dans le dessin → palette de {after} couleurs,{before} colors in the artwork → palette of {after} colors
+UiStrings.IndexedConvert_Info,"En mode couleurs indexées, le dessin de chaque calque, frame et skin n'est stocké que dans les couleurs de la palette du document. Les couleurs absentes de la palette deviennent la couleur la plus proche (un motif à deux couleurs avec le tramage), et les pixels semi-transparents deviennent opaques ou transparents selon le seuil de 50 % d'opacité. Ensuite, modifier une case de la palette recolore chaque pixel dessiné avec elle, et tout ce que vous dessinez est ramené à la palette. Les tuiles des calques de tilemap, les effets de calque et l'opacité des calques sont calculés à l'affichage : des couleurs hors palette peuvent donc encore apparaître. Une seule étape d'annulation rétablit l'état d'avant la conversion.","In indexed color mode the artwork of every layer, frame and skin is stored only in the colors of the document palette. Colors that are not in the palette become the nearest color (a two-color pattern with dithering), and semi-transparent pixels become opaque or transparent at 50% opacity. From then on, editing a palette slot recolors every pixel drawn with it, and anything you draw is matched to the palette. Tiles of tilemap layers, layer effects and layer opacity are computed when drawn, so colors outside the palette can still appear. One undo step reverts the conversion."
+UiStrings.IndexedConvert_NoSource,"Aucune couleur à utiliser comme palette. Dessinez quelque chose ou ajoutez des couleurs à une palette de l'app, puis réessayez.","There are no colors to use as a palette. Draw something or add colors to an app palette, then try again."
+UiStrings.IndexedConvert_Done,Converti en mode couleurs indexées (palette de {count} couleurs).,Converted to indexed color mode (palette of {count} colors).
+UiStrings.PaletteCleanup_Title,Nettoyer la palette,Clean up palette
+UiStrings.PaletteCleanup_ColorsGroup,Pixels utilisés par couleur,Pixels used per color
+UiStrings.PaletteCleanup_Summary,{count} couleurs · {unused} inutilisées,{count} colors · {unused} unused
+UiStrings.PaletteCleanup_SummaryOther,{count} couleurs · {unused} inutilisées · {other} px dans des couleurs hors palette,{count} colors · {unused} unused · {other} px in colors outside the palette
+UiStrings.PaletteCleanup_RowUsed,{count} px,{count} px
+UiStrings.PaletteCleanup_RowUnused,inutilisée,unused
+UiStrings.PaletteCleanup_CleanGroup,Nettoyer,Clean up
+UiStrings.PaletteCleanup_RemoveUnused,Supprimer les couleurs inutilisées ({count}),Remove unused colors ({count})
+UiStrings.PaletteCleanup_RemoveUnusedTip,Supprime les cases qu'aucun cel n'utilise. Le dessin ne change pas.,Removes slots that no cel uses. The artwork does not change.
+UiStrings.PaletteCleanup_MergeSimilar,Fusionner les couleurs proches ({count}),Merge similar colors ({count})
+UiStrings.PaletteCleanup_Threshold,Seuil,Threshold
+UiStrings.PaletteCleanup_MergeTip,"Fusionne dans une case antérieure les cases dont l'écart de couleur (distance OKLab × 100) est inférieur ou égal au seuil. En mode couleurs indexées, les pixels dessinés avec une case fusionnée prennent la couleur de la case qui reste. 1–2 est un écart à peine visible ; des valeurs plus grandes fusionnent des couleurs plus différentes. Le nombre sur le bouton indique combien de cases le seuil actuel supprime.","Merges slots whose color difference (OKLab distance × 100) is at or below the threshold into an earlier slot. In indexed color mode, pixels drawn with a merged slot take the color of the slot that remains. 1–2 is a difference you can barely see; larger values merge colors that differ more. The number on the button is how many slots the current threshold removes."
+UiStrings.PaletteCleanup_Sort,Trier par teinte,Sort by hue
+UiStrings.PaletteCleanup_SortTip,"Réordonne les cases par teinte, puis par luminosité (les gris en dernier). Le dessin ne change pas, mais les numéros de case changent.","Reorders slots by hue, then brightness (grays last). The artwork does not change, but slot numbers do."
+UiStrings.PaletteCleanup_Removed,{count} cases inutilisées supprimées.,Removed {count} unused slots.
+UiStrings.PaletteCleanup_Merged,{count} cases fusionnées.,Merged {count} slots.
+UiStrings.PaletteCleanup_Sorted,Trié par teinte.,Sorted by hue.
+UiStrings.PaletteCleanup_Undo,Chaque action correspond à une étape d'annulation.,Each action is one undo step.
+UiStrings.Export_IndexedPng,Écrire en PNG indexé (à palette),Write as indexed (palette) PNG
+UiStrings.Export_IndexedPngTip,"Écrit la palette du document comme palette du PNG. Les numéros de case correspondent à ceux de la palette du document (la transparence est la dernière case), et la profondeur est de 1, 2, 4 ou 8 bits selon le nombre de couleurs. Si « Exporter pour teinte » est activé, un PNG RGBA est écrit à la place.","Writes the document palette as the PNG palette. Slot numbers match the document palette (transparency is the last slot), and the bit depth is 1, 2, 4 or 8 to fit the color count. With ""Export for tinting"" on, an RGBA PNG is written instead."
+UiStrings.Export_IndexedPngSnapped,"PNG indexé : {count} pixels semi-transparents ou de couleurs hors palette sont écrits dans la couleur de palette la plus proche (ou en transparent) — couleurs produites par les effets de calque, l'opacité ou les tuiles.","Indexed PNG: {count} pixels that are semi-transparent or in colors outside the palette are written as the nearest palette color (or transparent) — colors made by layer effects, opacity or tiles."
+UiStrings.Export_IndexedPngNoRoom,"PNG indexé : la palette compte 256 couleurs, ce qui ne laisse aucune case pour la transparence. Les images contenant des pixels transparents sont écrites en PNG RGBA.","Indexed PNG: the palette has 256 colors, leaving no slot for transparency. Images with transparent pixels are written as RGBA PNG."
+UiStrings.Export_GifDocumentPalette,Mode couleurs indexées : la palette du document sert de palette globale du GIF.,Indexed color mode: the document palette is used as the GIF global palette.
+UiStrings.Export_PngGroup,PNG,PNG
+UiStrings.BatchExport_Menu,Exporter un dossier par lot…,Batch export folder…
+UiStrings.BatchExport_Title,Exporter un dossier par lot,Batch export folder
+UiStrings.BatchExport_Run,Exporter,Export
+UiStrings.BatchExport_GroupFolder,Dossier,Folder
+UiStrings.BatchExport_Browse,Rechercher un dossier,Browse for folder
+UiStrings.BatchExport_PickTitle,Choisissez le dossier contenant les projets à exporter.,Choose the folder that holds the projects to export.
+UiStrings.BatchExport_Recursive,Inclure les sous-dossiers,Include subfolders
+UiStrings.BatchExport_GroupFiles,Fichiers trouvés,Files found
+UiStrings.BatchExport_SelectAll,Tout sélectionner,Select all
+UiStrings.BatchExport_SelectNone,Tout désélectionner,Select none
+UiStrings.BatchExport_Count,{chosen} sélectionnés sur {total} trouvés,{chosen} selected of {total} found
+UiStrings.BatchExport_PickFolderHint,Choisissez un dossier pour y trouver les projets (.chickxel) et les documents d'animation (.chickxel-anim).,Choose a folder to find the projects (.chickxel) and animation documents (.chickxel-anim) in it.
+UiStrings.BatchExport_NoFolder,Ce dossier n'existe pas.,There is no such folder.
+UiStrings.BatchExport_Scanning,Recherche…,Searching…
+UiStrings.BatchExport_NoneFound,Ce dossier ne contient aucun fichier à exporter.,This folder has no files to export.
+UiStrings.BatchExport_Rows,"{count} lignes d'exportation, dont {onSave} à l'enregistrement","{count} export rows, {onSave} on save"
+UiStrings.BatchExport_NoRows,Aucune exportation enregistrée,No saved exports
+UiStrings.BatchExport_Unreadable,Illisible,Cannot be read
+UiStrings.BatchExport_GroupOptions,Options,Options
+UiStrings.BatchExport_OnSave,Uniquement les lignes à générer à l'enregistrement,Only rows set to be made when saving
+UiStrings.BatchExport_Info,"Pour chaque fichier choisi, toutes les lignes de sa liste d'exportation enregistrée (la liste de la fenêtre Exporter) sont générées avec leurs noms, emplacements et réglages enregistrés. Activez cette option pour ne générer que les lignes générées à l'enregistrement.
+
+Les fichiers sont lus depuis le disque : les modifications non enregistrées des documents ouverts ne sont donc pas incluses. Les fichiers de projet ne sont pas modifiés et les anciens fichiers de résultat ne sont pas nettoyés.","For every chosen file, all rows of its saved export list (the list in the Export window) are made with their saved names, locations and settings. Turn this on to make only the rows that are made when saving.
+
+Files are read from disk, so unsaved changes in open documents are not included. Project files are not changed, and old result files are not cleaned up."
+UiStrings.BatchExport_Outside,Écrire aussi les lignes qui exportent hors du dossier du projet,Also write rows that export outside the project's folder
+UiStrings.BatchExport_OutsideInfo,"Si l'option est désactivée, les lignes dont l'emplacement enregistré pointe hors du dossier de ce fichier de projet (dossier parent, autre dossier ou autre lecteur) ne sont pas écrites et sont ignorées. Cela évite qu'un projet reçu d'un tiers n'écrase des fichiers à un endroit inattendu.
+
+Activez-la pour vos propres projets qui exportent ailleurs, par exemple dans le dossier d'un projet Unity.","When off, rows whose saved location points outside the folder of that project file (a parent folder, another folder or another drive) are not written and are skipped. This keeps a project you received from overwriting files somewhere unexpected.
+
+Turn it on for your own projects that export elsewhere, such as into a Unity project folder."
+UiStrings.BatchExport_OutsideHint,"Les lignes ignorées parce qu'elles pointent hors du dossier du projet sont écrites si vous activez « Écrire aussi les lignes qui exportent hors du dossier du projet » dans Options, puis réexportez.",Rows skipped for pointing outside the project's folder are written if you turn on 'Also write rows that export outside the project's folder' under Options and export again.
+UiStrings.BatchExport_GroupProgress,Progression,Progress
+UiStrings.BatchExport_Cancelling,Annulation…,Cancelling…
+UiStrings.BatchExport_Done,"Terminé, {count} fichiers","Done, {count} files"
+UiStrings.BatchExport_DoneSkipped,"{count} fichiers, {skipped} ignorés","{count} files, {skipped} skipped"
+UiStrings.BatchExport_Failed,Échec,Failed
+UiStrings.BatchExport_Cancelled,Annulé,Cancelled
+UiStrings.BatchExport_Nothing,Rien à exporter,Nothing to export
+UiStrings.Cli_PresetFileTooLarge,Le fichier de preset est trop volumineux ({mb} Mo au maximum).,The preset file is too large (up to {mb} MB).
+UiStrings.Cli_PresetFileNotObject,Ce n'est pas un JSON de preset (il doit s'agir d'un objet preset ou d'un objet de réglages d'étape).,This is not a preset JSON (it must be a preset object or a step settings object).
+UiStrings.Export_EngineTiled,Tiled (carte .tmj + tilesets .tsj),Tiled (.tmj map + .tsj tilesets)
+UiStrings.Export_EngineTiledTip,"Écrit aussi les calques de tilemap sous forme de carte JSON Tiled (.tmj) avec ses tilesets (.tsj + PNG de feuille de tuiles). Les étages en grille deviennent des calques de tuiles et les étages libres des objets tuile sur des calques d'objets ; les retournements, la rotation, les tuiles animées et les grandes tuiles sont conservés. S'ouvre dans Tiled 1.10 ou ultérieur et dans les moteurs qui lisent le JSON Tiled (Phaser et d'autres).","Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others)."
+UiStrings.Export_TilemapGroup,Tilemap,Tilemap
+UiStrings.Export_Tilemap,Exporter aussi les tilemaps,Also export tilemaps
+UiStrings.Export_TilemapUnityTip,"Écrit aussi les calques de tilemap sous forme de Tilemap Unity : PNG de feuille de tuiles avec sprites (.meta), un asset de tuiles (.asset) par tileset et un prefab (nom de la feuille + _tilemap.prefab) avec un Grid et un Tilemap par étage.","Also writes the tilemap layers as a Unity Tilemap: tile sheet PNGs with sprites (.meta), a tile asset (.asset) per tileset, and a prefab (sheet name + _tilemap.prefab) with a Grid and one Tilemap per floor."
+UiStrings.Export_TilemapGodotTip,"Écrit aussi les calques de tilemap sous forme de tilemap Godot : PNG de feuille de tuiles, une ressource TileSet (nom de la feuille + _tileset.tres) et une scène (nom de la feuille + _tilemap.tscn) avec un TileMapLayer par étage. Godot 4.3 ou ultérieur.","Also writes the tilemap layers as a Godot tilemap: tile sheet PNGs, a TileSet resource (sheet name + _tileset.tres) and a scene (sheet name + _tilemap.tscn) with one TileMapLayer per floor. Godot 4.3 or later."
+UiStrings.Export_TilemapNone,Ce document n'a aucun calque de tilemap.,This document has no tilemap layer.
+UiStrings.Export_TilePadding,Marge des tuiles,Tile padding
+UiStrings.Export_TileExtrude,Prolonger les bords,Extrude edges
+UiStrings.Export_TileExtrudeTip,"Remplit la marge avec les pixels de bord de chaque tuile au lieu de la laisser transparente, afin qu'aucune jointure n'apparaisse entre les tuiles quand le moteur met la carte à l'échelle ou que la caméra se déplace.","Fills the padding with the edge pixels of each tile instead of leaving it transparent, so no seams show between tiles when the engine scales the map or the camera moves."
+UiStrings.Export_TilePaddingInfo,"Marge (px) conservée autour de chaque tuile sur la feuille de tuiles. Si les couleurs des tuiles voisines débordent quand le moteur met la carte à l'échelle ou la fait défiler, réglez 1–2 px et activez « Prolonger les bords ». La marge extérieure de la feuille est égale à cette valeur et l'espacement entre les tuiles au double ; les deux sont écrits dans le fichier du tileset pour que le moteur les lise. 0 place les tuiles bord à bord.","Padding (px) kept around each tile on the tile sheet. If colors bleed from neighboring tiles when the engine scales the map or scrolls, set 1–2 px and turn on ""Extrude edges"". The sheet margin equals this value and the spacing between tiles is twice this value; both are written to the tileset file so the engine reads them. 0 packs tiles edge to edge."
+UiStrings.Export_TilemapUnityNote,"Les tuiles animées sont écrites en AnimatedTile du package 2D Tilemap Extras. Si le projet Unity ne contient pas ce package, elles sont écrites comme des tuiles simples affichant la première image.","Animated tiles are written as AnimatedTile from the 2D Tilemap Extras package. If the Unity project does not have that package, they are written as plain tiles showing the first image."
+UiStrings.Export_TilemapGodotNote,S'ouvre dans Godot 4.3 ou ultérieur. Les règles d'autotuiles et les formes de collision ne sont pas exportées (la carte contient les tuiles obtenues).,Opens in Godot 4.3 or later. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapTiledNote,La feuille d'images est exportée comme d'habitude. Les règles d'autotuiles et les formes de collision ne sont pas exportées (la carte contient les tuiles obtenues).,The image sheet is exported as usual. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapMoreFiles,et {count} de plus,and {count} more
+UiStrings.TilesetExport_Button,Exporter le tileset…,Export tileset…
+UiStrings.TilesetExport_ButtonTip,"Exporte uniquement ce tileset en fichiers de tileset Tiled, Godot ou Unity (avec les PNG de feuille de tuiles). Pour exporter aussi les cartes, activez l'exportation des tilemaps dans Fichier > Exporter.","Exports just this tileset as Tiled, Godot or Unity tileset files (with tile sheet PNGs). To export maps too, turn on tilemap export in File > Export."
+UiStrings.TilesetExport_Title,Exporter le tileset,Export Tileset
+UiStrings.TilesetExport_Ok,Exporter,Export
+UiStrings.TilesetExport_Format,Format,Format
+UiStrings.TilesetExport_Tiled,Tileset Tiled (.tsj),Tiled tileset (.tsj)
+UiStrings.TilesetExport_TiledTip,Écrit un tileset JSON Tiled (.tsj) pour chaque PNG de feuille de tuiles. Les tuiles de tailles différentes vont dans des feuilles séparées.,Writes a Tiled JSON tileset (.tsj) for each tile sheet PNG. Tiles of different sizes go to separate sheets.
+UiStrings.TilesetExport_Godot,TileSet Godot (.tres),Godot TileSet (.tres)
+UiStrings.TilesetExport_GodotTip,Écrit les PNG de feuille de tuiles et une ressource TileSet (.tres) qui les utilise. Godot 4.3 ou ultérieur.,Writes the tile sheet PNGs and one TileSet resource (.tres) that uses them. Godot 4.3 or later.
+UiStrings.TilesetExport_Unity,Tuiles Unity (.asset),Unity tiles (.asset)
+UiStrings.TilesetExport_UnityTip,Écrit les PNG de feuille de tuiles avec sprites (.meta) et un asset de tuiles (.asset) contenant un Tile par tuile. Choisissez un dossier situé dans le dossier Assets d'un projet Unity.,Writes the tile sheet PNGs with sprites (.meta) and a tile asset (.asset) holding a Tile for each tile. Choose a folder inside the Assets folder of a Unity project.
+UiStrings.TilesetExport_Sheet,Feuille de tuiles,Tile sheet
+UiStrings.TilesetExport_Folder,Dossier de destination,Destination folder
+UiStrings.TilesetExport_Browse,Choisir un dossier…,Choose folder…
+UiStrings.TilesetExport_NoFolder,Choisissez un dossier.,Choose a folder.
+UiStrings.TilesetExport_Done,"{count} fichiers exportés.
+{folder}","Exported {count} files.
+{folder}"
+UiStrings.Psd_FileFilter,Documents Photoshop,Photoshop documents
+UiStrings.Psd_Opened,"{name} ouvert : {layers} calque(s), {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
+UiStrings.Psd_WarningsIntro,Une partie du contenu de {name} n'a pas pu être importée telle quelle.,Some content of {name} could not be imported as is.
+UiStrings.Region_WindowTitle,Zones,Regions
+UiStrings.Region_ListGroup,Liste des zones,Region list
+UiStrings.Region_PropsGroup,Propriétés,Properties
+UiStrings.Region_FrameGroup,Cette frame ({0}),This frame ({0})
+UiStrings.Region_KindBox,Boîte,Box
+UiStrings.Region_KindPoint,Point,Point
+UiStrings.Region_AddBoxTip,"Ajouter une zone boîte : un rectangle, par exemple une hitbox. Elle commence avec une clé sur cette frame.",Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,"Ajouter une zone point : un point d'action, par exemple la bouche d'un canon ou une main. Elle commence avec une clé sur cette frame.",Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,Supprimer la zone,Delete region
+UiStrings.Region_DeleteTip,Supprime la zone sélectionnée avec ses clés sur toutes les frames.,Deletes the selected region with its keys on every frame.
+UiStrings.Region_MoveUp,Monter,Move up
+UiStrings.Region_MoveDown,Descendre,Move down
+UiStrings.Region_MoveTip,Modifie l'ordre de la liste. Les fichiers exportés listent les zones dans cet ordre.,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_Name,Nom,Name
+UiStrings.Region_Kind,Type,Kind
+UiStrings.Region_Color,Couleur,Color
+UiStrings.Region_ColorTip,La couleur dessinée sur le canevas. Également exportée comme color dans le JSON au format Aseprite et comme couleur de débogage dans les scènes Godot.,The color drawn on the canvas. Also exported as color in Aseprite-format JSON and as the debug color in Godot scenes.
+UiStrings.Region_UserData,Données utilisateur,User data
+UiStrings.Region_UserDataTip,Texte libre que le code de votre jeu peut lire (par exemple damage=3). Exporté comme data dans le JSON au format Aseprite.,Free text for your game code to read (for example damage=3). Exported as data in Aseprite-format JSON.
+UiStrings.Region_Position,Position,Position
+UiStrings.Region_Size,Taille,Size
+UiStrings.Region_Center,Centre 9-slice,9-slice center
+UiStrings.Region_CenterTip,"Le centre qui s'étire quand la boîte sert de 9-slice. Définissez-le par des bordures mesurées depuis les quatre côtés (L, R, T, B). Exporté comme center dans le JSON au format Aseprite.","The stretching center when the box is used as a 9-slice. Set it as borders measured from the four sides (L, R, T, B). Exported as center in Aseprite-format JSON."
+UiStrings.Region_Pivot,Pivot,Pivot
+UiStrings.Region_PivotTip,Un point de référence mesuré depuis le coin supérieur gauche de la boîte. Exporté comme pivot dans le JSON au format Aseprite.,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
+UiStrings.Region_AddKey,Ajouter une clé sur cette frame,Add key on this frame
+UiStrings.Region_AddKeyTip,"Ajoute une clé sur cette frame. La forme d'une clé dure jusqu'à la clé suivante : après en avoir ajouté une, les modifications ne changent la zone qu'à partir de cette frame.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_RemoveKey,Retirer la clé,Remove key
+UiStrings.Region_RemoveKeyTip,"Retire la clé de cette frame. À partir d'ici, la forme de la clé précédente se poursuit.",Removes the key on this frame. From here the previous key's shape continues.
+UiStrings.Region_EmptyKey,Aucune à partir de cette frame,None from this frame
+UiStrings.Region_EmptyKeyTip,Ajoute une clé « aucune » sur cette frame. La zone est absente jusqu'à la clé suivante (par exemple une hitbox qui n'existe que sur les frames d'attaque).,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_Keys,Frames avec clés : {0},Frames with keys: {0}
+UiStrings.Region_KeysNone,Aucune clé : elle n'apparaît sur aucune frame.,"No keys, so it appears on no frame."
+UiStrings.Region_Empty,"Aucune zone pour l'instant. Ajoutez-en une avec les boutons ci-dessous, ou faites glisser dans un espace vide du canevas avec l'outil Zone.","No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
+UiStrings.Region_NoneSelected,"Aucune zone sélectionnée. Cliquez sur une zone du canevas, ou faites glisser dans un espace vide pour en créer une.","No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Close,Fermer,Close
+UiStrings.Region_StatusNone,Absente de cette frame,Not on this frame
+UiStrings.Region_StatusPoint,"Point ({0}, {1})","Point ({0}, {1})"
+UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
+UiStrings.Region_StatusKeyed,{0} · clé,{0} · key
+UiStrings.Region_OptionsTitle,Zone,Region
+UiStrings.Region_OptionsInfo,"Place des hitbox (boîtes) et des points d'action (points) frame par frame.
+· Faites glisser dans un espace vide pour créer une zone, faites glisser une zone pour la déplacer, ou les coins et côtés d'une boîte sélectionnée pour la redimensionner (alignement sur la grille de pixels)
+· La forme d'une clé dure jusqu'à la clé suivante. Pour changer la forme sur une autre frame, ajoutez-y d'abord une clé.
+· Les touches fléchées déplacent la zone sélectionnée de 1px (Shift 8px).
+· Exportation : meta.slices dans le JSON au format Aseprite, BoxCollider2D et objets vides dans les prefabs Unity, Area2D et Marker2D dans les scènes Godot","Places hitboxes (boxes) and action points (points) per frame.
+· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
+· Arrow keys move the selected region by 1px (Shift 8px).
+· Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
+UiStrings.Region_NewKind,Nouvelle zone,New region
+UiStrings.Region_NewBoxTip,Faire glisser dans un espace vide crée une zone boîte.,Dragging empty space makes a box region.
+UiStrings.Region_NewPointTip,Cliquer dans un espace vide crée une zone point.,Clicking empty space makes a point region.
+UiStrings.Region_OpenList,Liste des zones…,Region list…
+UiStrings.Region_OpenListTip,"Ouvre la fenêtre Zones : modifiez le nom, le type, la couleur, les données utilisateur et les coordonnées exactes.","Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.UserData_LayerMenu,Données utilisateur…,User data…
+UiStrings.UserData_LayerTitle,Données utilisateur — {0},User data — {0}
+UiStrings.UserData_Prompt,"Texte libre que le code de votre jeu peut lire. Exporté comme data dans le JSON au format Aseprite ; laissez vide pour le supprimer.","Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
+UiStrings.AnimEvent_Row,Événements,Events
+UiStrings.AnimEvent_Group,Marqueur d'événement,Event marker
+UiStrings.AnimEvent_Add,Ajouter un marqueur d'événement,Add event marker
+UiStrings.AnimEvent_AddSound,Ajouter un marqueur de son…,Add sound marker…
+UiStrings.AnimEvent_AddTip,"Ajoute un marqueur d'événement à la frame actuelle. Une fois exportée vers Unity ou Godot, l'animation transmet au code de votre jeu le nom et la valeur du marqueur lorsqu'elle passe par cette frame. Vous pouvez aussi double-cliquer sur un endroit vide de la ligne d'événements en haut de la timeline, ou faire un clic droit sur cette ligne pour ajouter un marqueur de son.","Adds an event marker at the current frame. When exported to Unity or Godot, the animation tells your game code the marker's name and value as it passes that frame. You can also double-click an empty spot of the event row at the top of the timeline, or right-click the row to add a sound marker."
+UiStrings.AnimEvent_SoundPreviewTip,"Joue les sons des marqueurs de son pendant la lecture. Si l'option est désactivée, les marqueurs s'allument toujours mais restent muets. Les formats audibles dépendent de l'ordinateur (WAV sous Windows, WAV et MP3 sous macOS, WAV et OGG sous Linux).","Plays the sounds of sound markers during playback. When off, markers still light up but stay silent. The formats you can hear depend on the computer (WAV on Windows, WAV and MP3 on macOS, WAV and OGG on Linux)."
+UiStrings.AnimEvent_Kind,Type,Kind
+UiStrings.AnimEvent_KindEvent,Événement,Event
+UiStrings.AnimEvent_KindSound,Son,Sound
+UiStrings.AnimEvent_Value,Valeur,Value
+UiStrings.AnimEvent_ValueNone,Aucune,None
+UiStrings.AnimEvent_ValueText,Texte,Text
+UiStrings.AnimEvent_ValueInt,Entier,Integer
+UiStrings.AnimEvent_ValueFloat,Décimal,Decimal
+UiStrings.AnimEvent_Sound,Fichier son,Sound file
+UiStrings.AnimEvent_PickSound,Choisir un fichier son,Choose sound file
+UiStrings.AnimEvent_PickSoundTip,"Choisissez un fichier WAV, OGG ou MP3. Il est copié dans le dossier d'export lorsque vous exportez vers Unity ou Godot.","Choose a WAV, OGG or MP3 file. It is copied into the export folder when you export to Unity or Godot."
+UiStrings.AnimEvent_PlaySound,Écouter le son,Play the sound
+UiStrings.AnimEvent_Delete,Supprimer les marqueurs,Delete markers
+UiStrings.AnimEvent_DeleteTip,Supprime les marqueurs sélectionnés (comme la touche Delete).,Deletes the selected markers (same as the Delete key).
+UiStrings.AnimEvent_SelectAll,Sélectionner tous les marqueurs,Select all markers
+UiStrings.AnimEvent_DeleteAll,Supprimer tous les marqueurs,Delete all markers
+UiStrings.AnimEvent_NameInfo,"Le nom que reçoit le moteur de jeu. Unity : le script récepteur exporté en même temps reçoit une fonction portant ce nom (les caractères autres que lettres, chiffres et tirets bas deviennent des tirets bas ; les noms que Unity utilise lui-même, comme Update, reçoivent un tiret bas final) et signale le nom et la valeur via EventFired et onEvent. Godot : le nœud racine de la scène émet le signal anim_event(event_name, value) avec ce nom et cette valeur. Un marqueur de son sans nom joue seulement son son ; avec un nom, il est aussi signalé comme événement.","The name the game engine receives. Unity: the receiver script exported alongside gets a function with this name (characters other than letters, digits and underscores become underscores; names Unity uses itself, like Update, get a trailing underscore) and reports the name and value through EventFired and onEvent. Godot: the scene's root node emits the anim_event(event_name, value) signal with this name and value. A sound marker with an empty name only plays its sound; with a name it is also reported as an event."
+UiStrings.AnimEvent_Unnamed,(sans nom),(unnamed)
+UiStrings.AnimEvent_NoSound,(aucun fichier son),(no sound file)
+UiStrings.AnimEvent_NoSoundNote,"Choisissez un fichier son, sinon ce marqueur n'est pas exporté.","Choose a sound file, or this marker is not exported."
+UiStrings.AnimEvent_SoundMissing,Le fichier son est introuvable. L'exportation vers Unity ou Godot échoue tant que vous ne l'avez pas choisi à nouveau.,The sound file can't be found. Exporting to Unity or Godot fails until you choose it again.
+UiStrings.AnimEvent_SoundFormat,"Ce n'est pas un format lu à la fois par Unity et Godot (WAV, OGG, MP3) : il ne peut donc pas être exporté.","This is not a format both Unity and Godot read (WAV, OGG, MP3), so it can't be exported."
+UiStrings.AnimEvent_NoPreview,Ce format ne peut pas être écouté sur cet ordinateur. Il est tout de même exporté tel quel.,This format can't be previewed on this computer. It is still exported as is.
+UiStrings.AnimEvent_NameMissing,Un événement sans nom n'est pas exporté.,An event without a name is not exported.
+UiStrings.Timelapse_Title,Timelapse,Timelapse
+UiStrings.Timelapse_PrefsRecord,Enregistrer un timelapse dans les nouveaux documents,Record a timelapse in new documents
+UiStrings.Timelapse_PrefsInfo,"Enregistre le processus de dessin dans les documents que vous créez ou ouvrez depuis un fichier image. À chaque modification du document, une capture de la frame en cours d'édition est conservée, et les captures des actions annulées sont retirées. L'enregistrement est sauvegardé dans le fichier de projet (.chickxel) — jusqu'à {shots} captures et {megabytes} Mo ; au-delà, une capture sur deux est supprimée — et n'est pas inclus dans le fichier modifiable envoyé à la galerie. Exportez-le en GIF, APNG ou MP4 depuis Fichier > Exporter le timelapse…, où vous pouvez aussi activer ou désactiver l'enregistrement, ou l'effacer, pour chaque document. Les fichiers de projet déjà enregistrés ne sont enregistrés qu'après activation dans cette fenêtre.","Records the drawing process in documents you create or open from an image file. Each time the document changes, one shot of the frame being edited is kept, and shots of undone actions are removed. The recording is saved inside the project file (.chickxel) — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped — and is not included in the editable file uploaded to the gallery. Export it as GIF, APNG or MP4 from File > Export Timelapse…, where you can also turn recording on or off or clear it for each document. Project files you already saved record only after you turn it on there."
+UiStrings.Timelapse_ExportTitle,Exporter le timelapse,Export Timelapse
+UiStrings.Timelapse_RecordGroup,Enregistrement,Recording
+UiStrings.Timelapse_RecordThis,Enregistrer le processus de dessin de ce document,Record this document's drawing process
+UiStrings.Timelapse_RecordInfo,"Tant que cette option est activée, une capture de la frame en cours d'édition est conservée à chaque modification du document (tracés, collage, transformations, opérations sur les calques, etc.). Rien n'est conservé quand l'image reste identique, et annuler une action retire ses captures (rétablir les ramène). L'enregistrement est sauvegardé dans le fichier de projet — jusqu'à {shots} captures et {megabytes} Mo ; au-delà, une capture sur deux est supprimée et les suivantes sont prises moins souvent, afin que tout le processus reste couvert de façon régulière.","While this is on, one shot of the frame being edited is kept each time the document changes (strokes, pasting, transforms, layer operations and so on). Nothing is kept when the picture stays the same, and undoing an action removes its shots (redo brings them back). The recording is saved inside the project file — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped and later shots are taken less often so the whole process stays evenly covered."
+UiStrings.Timelapse_Shots,{count} captures enregistrées · {size},{count} shots recorded · {size}
+UiStrings.Timelapse_Clear,Effacer l'enregistrement,Clear recording
+UiStrings.Timelapse_ClearTip,Supprime tout l'enregistrement timelapse de ce document. Cette action est irréversible.,Deletes this document's whole timelapse recording. This can't be undone.
+UiStrings.Timelapse_ClearAsk,Supprimer tout l'enregistrement timelapse de ce document ({count} captures) ? Cette action est irréversible.,Delete this document's whole timelapse recording ({count} shots)? This can't be undone.
+UiStrings.Timelapse_SpeedGroup,Vitesse,Speed
+UiStrings.Timelapse_SpeedTotal,Durée totale,Total length
+UiStrings.Timelapse_SpeedEach,Par image,Per frame
+UiStrings.Timelapse_SpeedInfo,"Durée totale : répartit les captures enregistrées uniformément sur cette durée (seules certaines sont utilisées quand elles sont nombreuses ; la tenue de la dernière image s'ajoute séparément). Par image : affiche chaque capture enregistrée pendant cette durée. Une image ne peut pas durer moins de {min} ms.","Total length: spreads the recorded shots evenly over that time (only some are used when there are many; the hold on the last frame is added separately). Per frame: shows every recorded shot for that long. A frame can't be shorter than {min} ms."
+UiStrings.Timelapse_Seconds,s,s
+UiStrings.Timelapse_Scale,Échelle,Scale
+UiStrings.Timelapse_ScaleTip,Nombre de pixels que devient chaque pixel du dessin (agrandissement pixel par pixel). Le plus long côté du résultat est limité à {max} px.,How many pixels each art pixel becomes (enlarged pixel for pixel). The longer side of the result is limited to {max} px.
+UiStrings.Timelapse_Hold,Tenir la dernière image,Hold last frame
+UiStrings.Timelapse_HoldTip,Durée supplémentaire pendant laquelle l'image terminée reste affichée à la fin,How much longer the finished picture stays at the end
+UiStrings.Timelapse_Background,Arrière-plan,Background
+UiStrings.Timelapse_BgTransparent,Transparent,Transparent
+UiStrings.Timelapse_BgColor,Couleur,Color
+UiStrings.Timelapse_Mp4Info,"Le MP4 est créé avec ffmpeg (indiquez son chemin dans l'onglet Vidéo des Préférences, ou installez-le). La vidéo n'a pas de transparence : la couleur de fond la remplit.","MP4 is made with ffmpeg (set its path on the Video tab of Preferences, or install it). Video has no transparency, so the background color fills it."
+UiStrings.Timelapse_GifInfo,"Avec une couleur de fond, un GIF ne stocke que la partie qui a changé dans chaque image : le fichier est donc bien plus petit. Un arrière-plan transparent stocke l'image entière à chaque image.","With a background color, a GIF stores only the part that changed in each frame, so the file is much smaller. A transparent background stores the whole picture in every frame."
+UiStrings.Timelapse_Summary,{frames} images ({shots} captures enregistrées) · {width}×{height} px · {seconds} s,{frames} frames ({shots} shots recorded) · {width}×{height} px · {seconds} s
+UiStrings.Timelapse_Empty,Rien n'est encore enregistré. Activez l'enregistrement et dessinez pour accumuler des captures.,Nothing is recorded yet. Turn recording on and draw to collect shots.
+UiStrings.Timelapse_Unreadable,{count} captures illisibles ont été remplacées par l'image précédente.,{count} unreadable shots were replaced with the previous frame.
+UiStrings.Timelapse_Progress,Écriture du timelapse…,Writing the timelapse…
+MainStrings.Menu_Edit_ColorMode,Mode de couleur,Color mode
+MainStrings.Menu_Edit_ColorMode_Rgb,Couleurs RVB,RGB color
+MainStrings.Menu_Edit_ColorMode_Indexed,Couleurs indexées…,Indexed color…
+MainStrings.Menu_Edit_ColorMode_Cleanup,Nettoyer la palette…,Clean up palette…
+MainStrings.Tool_Region_Name,Zone,Region
+MainStrings.Tool_Region_Hint,"Hitbox et points d'action : faites glisser dans un espace vide pour créer une boîte ou un point, faites glisser une zone pour la déplacer ou un coin pour la redimensionner · Clic droit : menu des clés","Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,Zones,Regions
+MainStrings.Bar_RegionsTip,Afficher les zones : les hitbox et points d'action de cette frame sous forme de boîtes et de points colorés avec leurs noms,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,Afficher les zones,Show regions
+MainStrings.Menu_FrameLayer_Regions,"Zones (hitbox, points d'action)…","Regions (hitboxes, action points)…"
+MainStrings.Timelapse_Menu,Exporter le timelapse…,Export Timelapse…
+CoreStrings.Aseprite_InvalidFile,"Ce n'est pas un fichier Aseprite, ou son en-tête est endommagé.","Not an Aseprite file, or its header is damaged."
+CoreStrings.Aseprite_Truncated,Le fichier Aseprite se termine de façon inattendue (il n'a pas été copié entièrement ou est endommagé).,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
+CoreStrings.Aseprite_UnsupportedDepth,"Profondeur de couleur inconnue dans le fichier Aseprite : {depth} bits (seuls 32, 16 et 8 bits peuvent être ouverts).","Unknown color depth in the Aseprite file: {depth} bits (only 32, 16 and 8 bits can be opened)."
+CoreStrings.Aseprite_InvalidSize,Un canevas Aseprite de {width}×{height} ne peut pas être ouvert (chaque côté de 1 à {max} px).,An Aseprite canvas of {width}×{height} cannot be opened (each side 1 to {max} px).
+CoreStrings.Aseprite_NoFrames,Le fichier Aseprite ne contient aucune frame.,The Aseprite file has no frames.
+CoreStrings.Aseprite_InvalidFrame,L'en-tête de la frame {frame} du fichier Aseprite est endommagé.,The header of frame {frame} in the Aseprite file is damaged.
+CoreStrings.Aseprite_InvalidChunk,La frame {frame} du fichier Aseprite contient des données dont la longueur ne correspond pas.,Frame {frame} of the Aseprite file contains data whose length does not match.
+CoreStrings.Aseprite_PaletteTooLarge,La palette Aseprite est trop grande : {count} couleurs ({max} au maximum).,The Aseprite palette is too large: {count} colors (up to {max}).
+CoreStrings.Aseprite_TooManyLayers,Le fichier Aseprite contient trop de calques ({max} au maximum).,The Aseprite file has too many layers (up to {max}).
+CoreStrings.Aseprite_TooDeep,Les groupes du fichier Aseprite sont imbriqués trop profondément ({max} niveaux au maximum).,The groups in the Aseprite file are nested too deeply (up to {max} levels).
+CoreStrings.Aseprite_CelTooLarge,Un cel ou une tuile de {width}×{height} dans le fichier Aseprite ne peut pas être ouvert (chaque côté jusqu'à {max} px).,A cel or tile of {width}×{height} in the Aseprite file cannot be opened (each side up to {max} px).
+CoreStrings.Aseprite_TooMuchData,Les données d'image du fichier Aseprite sont trop volumineuses (plus de {limit} Mo une fois décompressées).,The image data in the Aseprite file is too large (more than {limit} MB when unpacked).
+CoreStrings.Aseprite_BadImageData,Les données d'image de la frame {frame} du fichier Aseprite ne peuvent pas être décompressées (les données compressées sont endommagées ou incomplètes).,The image data of frame {frame} in the Aseprite file cannot be unpacked (the compressed data is damaged or incomplete).
+CoreStrings.Aseprite_DocumentTooLarge,"Ce fichier Aseprite est trop volumineux pour être converti en document (canevas {width}×{height}, les images des cels totalisent plus de {limit} Mo).","This Aseprite file is too large to turn into a document (canvas {width}×{height}, cel images total more than {limit} MB)."
+CoreStrings.Aseprite_Warn_Indexed,Le document en couleurs indexées a été importé en couleurs RGBA (sa palette de {count} couleurs ne subsiste que dans les pixels).,The indexed-color document was imported as RGBA colors (its {count}-color palette remains only in the pixels).
+CoreStrings.Aseprite_Warn_BlendModes,{count} calque(s) avec un mode de fusion ont été importés en mode Normal : {names},{count} layer(s) with a blend mode were imported in Normal mode: {names}
+CoreStrings.Aseprite_Warn_Tilemaps,{count} calque(s) de tilemap ont été développés en pixels de calque normal (le lien avec le tileset n'est pas conservé).,{count} tilemap layer(s) were expanded into normal layer pixels (the tileset link is not kept).
+CoreStrings.Aseprite_Warn_MissingTilesets,Calques de tilemap laissés vides car l'image du tileset n'est pas dans le fichier : {names},Tilemap layers left empty because the tileset image is not inside the file: {names}
+CoreStrings.Aseprite_Warn_ReferenceLayers,{count} calque(s) de référence n'ont pas été importés.,{count} reference layer(s) were not imported.
+CoreStrings.Aseprite_Warn_ZIndex,Le z-index des cels (changements d'ordre de dessin par frame) n'a pas été importé. Les calques sont dessinés dans l'ordre des calques.,Cel z-index (per-frame draw order changes) was not imported. Layers are drawn in layer order.
+CoreStrings.Aseprite_Warn_PingPongReverse,Les tags ping-pong inversé ont été importés en ping-pong : {names},Ping-pong reverse tags were imported as ping-pong: {names}
+CoreStrings.Aseprite_Warn_Repeats,Les nombres de répétitions des tags n'ont pas été importés (réglés sur sans boucle) : {names},Tag repeat counts were not imported (set to no loop): {names}
+CoreStrings.Aseprite_Warn_Slices,{count} slice(s) n'ont pas été importées.,{count} slice(s) were not imported.
+CoreStrings.Aseprite_Warn_UserData,{count} texte(s) de données utilisateur n'ont pas été importés.,{count} user data text(s) were not imported.
+CoreStrings.Aseprite_Warn_BrokenLinks,{count} cel(s) lié(s) pointant vers un cel manquant ont été laissés vides.,{count} linked cel(s) pointing to a missing cel were left empty.
+CoreStrings.Aseprite_Warn_Unsupported,{count} calque(s) ou cel(s) dans un format inconnu de cette version n'ont pas été importés.,{count} layer(s) or cel(s) in a format this version does not know were not imported.
+CoreStrings.Aseprite_Warn_PixelRatio,Le rapport d'aspect des pixels {width}:{height} n'a pas été importé (les pixels sont affichés carrés).,The pixel aspect ratio {width}:{height} was not imported (pixels are shown square).
+CoreStrings.Aseprite_Warn_ColorProfile,Le profil de couleur (ICC ou gamma) n'a pas été appliqué. Les valeurs de couleur sont utilisées telles qu'écrites dans le fichier.,The color profile (ICC or gamma) was not applied. Color values are used as written in the file.
+CoreStrings.Psd_InvalidFile,Ce n'est pas un fichier PSD.,This is not a PSD file.
+CoreStrings.Psd_UnsupportedVersion,Version PSD non prise en charge : {version},Unsupported PSD version: {version}
+CoreStrings.Psd_Truncated,Les données PSD se terminent de façon inattendue.,The PSD data ends unexpectedly.
+CoreStrings.Psd_InvalidHeader,L'en-tête PSD n'est pas valide.,The PSD header is invalid.
+CoreStrings.Psd_ImageTooLarge,L'image est trop grande : {width}x{height} ({max} par côté au maximum),The image is too large: {width}x{height} (up to {max} per side)
+CoreStrings.Psd_UnsupportedColorMode,Mode de couleur PSD non pris en charge : {mode},Unsupported PSD color mode: {mode}
+CoreStrings.Psd_UnsupportedDepth,Profondeur de bits PSD non prise en charge : {depth},Unsupported PSD bit depth: {depth}
+CoreStrings.Psd_TooManyLayers,Trop de calques : {count} ({max} au maximum),Too many layers: {count} (up to {max})
+CoreStrings.Psd_InvalidLayer,L'enregistrement de calque {index} n'est pas valide.,Layer record {index} is invalid.
+CoreStrings.Psd_ChannelLength,La longueur de couche du calque '{name}' ne correspond pas à la taille de son image.,The channel length of layer '{name}' does not match its image size.
+CoreStrings.Psd_BadCompression,Méthode de compression PSD non prise en charge : {value},Unsupported PSD compression method: {value}
+CoreStrings.Psd_BadRle,Les données d'image compressées en RLE ne sont pas valides.,The RLE-compressed image data is invalid.
+CoreStrings.Psd_BadZip,Les données d'image compressées en ZIP ne sont pas valides.,The ZIP-compressed image data is invalid.
+CoreStrings.Psd_TooManyPixels,Les images des calques sont trop grandes : {pixels} pixels au total ({max} au maximum),The layer images are too large: {pixels} pixels in total (up to {max})
+CoreStrings.Psd_NoImage,Le PSD ne contient aucune image à lire.,The PSD has no image to read.
+CoreStrings.Psd_WarnColorMode,Les couleurs {mode} ont été converties en RVB sans profil de couleur. Les couleurs et le mélange des zones translucides peuvent différer de l'original.,{mode} colors were converted to RGB without a color profile. Colors and translucent blending may differ from the original.
+CoreStrings.Psd_WarnDepth,Les couches {depth} bits ont été réduites à 8 bits.,{depth}-bit channels were reduced to 8 bits.
+CoreStrings.Psd_WarnDepth32,Les couleurs 32 bits (HDR) ont été réduites à 8 bits. Le mélange des zones translucides peut différer de l'original.,32-bit (HDR) colors were reduced to 8 bits. Translucent blending may differ from the original.
+CoreStrings.Psd_WarnClipping,{count} calque(s) de masque d'écrêtage ont été importés sans écrêtage.,{count} clipping-mask layer(s) were imported without clipping.
+CoreStrings.Psd_WarnMasks,{count} masque(s) de fusion n'ont pas été appliqués.,{count} layer mask(s) were not applied.
+CoreStrings.Psd_WarnVectorMasks,{count} masque(s) vectoriel(s) n'ont pas été appliqués.,{count} vector mask(s) were not applied.
+CoreStrings.Psd_WarnEffects,{count} calque(s) avec des styles de calque ont été importés sans les styles.,{count} layer(s) with layer styles were imported without the styles.
+CoreStrings.Psd_WarnAdjustments,{count} calque(s) de réglage n'ont pas été importés.,{count} adjustment layer(s) were not imported.
+CoreStrings.Psd_WarnNoPixels,"{count} calque(s) sans pixels (remplissage, forme, etc.) n'ont pas été importés.","{count} layer(s) without pixels (fill, shape, etc.) were not imported."
+CoreStrings.Psd_WarnText,{count} calque(s) de texte ont été importés en pixels (le texte ne peut pas être modifié).,{count} text layer(s) were imported as pixels (the text cannot be edited).
+CoreStrings.Psd_WarnSmartObjects,{count} objet(s) dynamique(s) ont été importés en pixels.,{count} smart object(s) were imported as pixels.
+CoreStrings.Psd_WarnCropped,Les parties très éloignées du canevas de {count} calque(s) ont été rognées.,The far-outside parts of {count} layer(s) were cropped.
+CoreStrings.Psd_WarnExtraChannels,{count} couche(s) alpha/ton direct n'ont pas été importées.,{count} alpha/spot channel(s) were not imported.
+CoreStrings.Psd_WarnTight,Le document est grand : chaque calque a donc été importé comme calque positionné (à la taille de sa propre zone).,"The document is large, so every layer was imported as a positioned layer (its own area size)."
+CoreStrings.EngineImport_UnknownFile,Ce n'est pas un fichier d'animation de moteur : {name},Not an engine animation file: {name}
+CoreStrings.EngineImport_FileMissing,Fichier introuvable : {name},File not found: {name}
+CoreStrings.EngineImport_FileTooLarge,Le fichier est trop volumineux : {name},The file is too large: {name}
+CoreStrings.EngineImport_UnityNotText,"Les fichiers enregistrés par Unity au format binaire ne peuvent pas être lus : {name}. Dans Unity, réglez Project Settings > Editor > Asset Serialization sur Force Text, puis enregistrez à nouveau.","Files that Unity saved in binary form can't be read: {name}. In Unity, set Project Settings > Editor > Asset Serialization to Force Text and save again."
+CoreStrings.EngineImport_NoObjects,Aucun objet : {name},There are no objects: {name}
+CoreStrings.EngineImport_NoClip,Ce n'est pas un clip d'animation : {name},Not an animation clip: {name}
+CoreStrings.EngineImport_TooManyObjects,"Il y a trop d'objets, ou la hiérarchie est trop profonde.","There are too many objects, or the hierarchy is too deep."
+CoreStrings.EngineImport_TooManyAnimations,Il y a trop d'animations.,There are too many animations.
+CoreStrings.EngineImport_TooManyKeys,Il y a trop de clés : {name},There are too many keys: {name}
+CoreStrings.EngineImport_TooManyPictures,"Il y a trop d'images, ou elles sont trop grandes.","There are too many pictures, or they are too large."
+CoreStrings.EngineImport_TooLong,L'animation est trop longue.,The animation is too long.
+CoreStrings.EngineImport_GodotSyntax,La scène Godot ne peut pas être lue (ligne {line}).,The Godot scene can't be read (line {line}).
+CoreStrings.EngineImport_GodotNotScene,Ce n'est pas une scène Godot au format texte (.tscn) : {name},Not a Godot text scene (.tscn): {name}
+CoreStrings.EngineImport_GodotOldFormat,Seules les scènes enregistrées par Godot 4 peuvent être ouvertes : {name},Only scenes saved by Godot 4 can be opened: {name}
+CoreStrings.EngineImport_Warning_TextureMissing,"Fichier image introuvable, laissé vide : {name}","Picture file not found, left empty: {name}"
+CoreStrings.EngineImport_Warning_TextureUnreadable,"Le fichier ne peut pas être lu, laissé vide : {name}","The file can't be read, left empty: {name}"
+CoreStrings.EngineImport_Warning_SpriteMissing,"Sprite introuvable, laissé vide : {guid}","Sprite not found, left empty: {guid}"
+CoreStrings.EngineImport_Warning_PixelsPerUnit,Les sprites ayant un Pixels Per Unit différent ({from}) ont été redimensionnés à l'unité de la scène ({to}).,Sprites with a different Pixels Per Unit ({from}) were resized to the scene's unit ({to}).
+CoreStrings.EngineImport_Warning_Tint,La couleur des sprites (teinte) n'est pas importée (opacité uniquement).,Sprite color (tint) is not imported (opacity only).
+CoreStrings.EngineImport_Warning_DrawMode,Les modes de dessin Sliced et Tiled sont importés comme des sprites simples.,Sliced and Tiled draw modes are imported as plain sprites.
+CoreStrings.EngineImport_Warning_NestedPrefab,"Les prefabs et scènes imbriqués (VFX, etc.) sont ignorés : {name}",Nested prefabs and scenes (VFX and so on) are skipped: {name}
+CoreStrings.EngineImport_Warning_Particles,Les particules et les traînées sont ignorées.,Particles and trails are skipped.
+CoreStrings.EngineImport_Warning_Mesh,Les maillages 3D sont ignorés.,3D meshes are skipped.
+CoreStrings.EngineImport_Warning_Skinning,Le skinning par os (Sprite Skin) est ignoré. Les sprites sont importés sans déformation.,Bone skinning (Sprite Skin) is skipped. Sprites are imported without deformation.
+CoreStrings.EngineImport_Warning_OtherAnimators,Il y a plusieurs Animator. Seul le premier est importé : {name},There are several Animators. Only the first is imported: {name}
+CoreStrings.EngineImport_Warning_BlendTree,Les blend trees sont importés à raison d'une animation par clip.,Blend trees are imported as one animation per clip.
+CoreStrings.EngineImport_Warning_Curve,Non importé : {name},Not imported: {name}
+CoreStrings.EngineImport_Warning_Script,Les courbes sur les propriétés de script sont ignorées.,Curves on script properties are skipped.
+CoreStrings.EngineImport_Warning_Humanoid,L'animation humanoïde est ignorée.,Humanoid animation is skipped.
+CoreStrings.EngineImport_Warning_NoPrefab,Aucun prefab utilisant ce clip n'a été trouvé : seuls les objets nommés dans les courbes ont été créés (la pose de départ et les sprites proviennent des courbes).,"No prefab using this clip was found, so only the objects named in the curves were created (starting pose and sprites come from the curves)."
+CoreStrings.EngineImport_Warning_ClipMissing,Le clip ne peut pas être lu et est ignoré : {name},The clip can't be read and is skipped: {name}
+CoreStrings.EngineImport_Warning_ObjectMissing,"L'objet visé par une courbe n'existe pas, ignoré : {path}","The object a curve points to doesn't exist, skipped: {path}"
+CoreStrings.EngineImport_Warning_NoAnimations,Il n'y a aucune animation : seuls les objets ont été importés.,"There is no animation, so only the objects were imported."
+CoreStrings.EngineImport_Warning_OutsideProject,Les fichiers situés hors du projet ne sont pas lus : {path},Files outside the project are not read: {path}
+CoreStrings.EngineImport_Warning_Texture,Type de texture non importé : {type},Texture type not imported: {type}
+CoreStrings.EngineImport_Warning_NodeType,Les nœuds qui ne peuvent pas être dessinés sont importés comme objets vides : {type},Nodes that can't be drawn are imported as empty objects: {type}
+CoreStrings.EngineImport_Warning_ExternalAnimations,Les animations enregistrées dans des fichiers extérieurs à la scène ne sont pas importées.,Animations saved in files outside the scene are not imported.
+DomainStrings.Blend_Change,"Fusion, écrêtage et masque du calque","Layer blending, clipping and mask"
+DomainStrings.Blend_AddMask,Ajouter un masque,Add mask
+DomainStrings.Blend_MaskLayerName,Masque de {layer},{layer} mask
+DomainStrings.Blend_NoMaskInAutoLayout,Impossible d'ajouter un masque dans un calque qui dispose ses enfants automatiquement. Désactivez d'abord la disposition automatique.,You can't add a mask inside a layer that arranges its children automatically. Turn off auto layout first.
+DomainStrings.Indexed_ConvertToIndexed,Convertir en couleurs indexées,Convert to indexed color
+DomainStrings.Indexed_ConvertToRgba,Convertir en couleurs RVB,Convert to RGB color
+DomainStrings.Indexed_ChangeColor,Modifier une couleur de la palette,Change palette color
+DomainStrings.Indexed_AddColor,Ajouter une couleur à la palette,Add palette color
+DomainStrings.Indexed_RemoveColor,Supprimer une couleur de la palette,Remove palette color
+DomainStrings.Indexed_MoveColor,Réordonner la palette,Reorder palette
+DomainStrings.Indexed_SetPalette,Changer la palette du document,Change document palette
+DomainStrings.Indexed_MergeColors,Fusionner des couleurs de la palette,Merge palette colors
+DomainStrings.Indexed_RemoveUnused,Supprimer les couleurs inutilisées de la palette,Remove unused palette colors
+DomainStrings.Indexed_PaletteFull,La palette du document contient {max} couleurs au maximum.,The document palette holds up to {max} colors.
+DomainStrings.Indexed_DuplicateColor,Cette couleur est déjà dans la palette du document.,That color is already in the document palette.
+DomainStrings.Indexed_NeedOneColor,"En mode couleurs indexées, la palette du document doit contenir au moins une couleur.",The document palette needs at least one color in indexed color mode.
+DomainStrings.Indexed_PngNoRoom,Une palette de {colors} couleurs plus une entrée transparente dépasse 256 entrées : elle ne peut donc pas être écrite en PNG indexé.,"A palette of {colors} colors plus a transparent entry exceeds 256 entries, so it cannot be written as an indexed PNG."
+DomainStrings.Cli_UnknownCommand,Commande inconnue : {name},Unknown command: {name}
+DomainStrings.Cli_UnknownOption,Option inconnue : {option},Unknown option: {option}
+DomainStrings.Cli_MissingValue,{option} nécessite une valeur.,{option} needs a value.
+DomainStrings.Cli_NoValueExpected,{option} n'accepte pas de valeur.,{option} does not take a value.
+DomainStrings.Cli_BadFormat,"""{value}"" n'est pas un format pris en charge. Formats : {formats}","""{value}"" is not a supported format. Formats: {formats}"
+DomainStrings.Cli_BadScale,"L'échelle ""{value}"" n'est pas valide (un nombre entier de 1 à {max}).","Scale ""{value}"" is not valid (a whole number from 1 to {max})."
+DomainStrings.Cli_BadFrames,"La plage de frames ""{value}"" n'est pas valide (par exemple 3-8 ; les numéros commencent à 1).","Frame range ""{value}"" is not valid (for example 3-8; numbers start at 1)."
+DomainStrings.Cli_NoInputs,Indiquez au moins un fichier ou un dossier.,Give at least one file or folder.
+DomainStrings.Cli_NeedsFormat,"--scale, --tag et --frames nécessitent --format (sans format, la liste d'exportation enregistrée s'exécute telle quelle).","--scale, --tag and --frames need --format (without a format the saved export list runs as it is)."
+DomainStrings.Cli_OnSaveWithFormat,--on-save ne peut pas être utilisé avec --format.,--on-save cannot be used with --format.
+DomainStrings.Cli_TagAndFrames,--tag et --frames ne peuvent pas être utilisés ensemble.,--tag and --frames cannot be used together.
+DomainStrings.Cli_NeedsPreset,Indiquez --preset <nom|fichier> (voir les noms avec --list-presets).,Give --preset <name|file> (see the names with --list-presets).
+DomainStrings.Cli_Error,Erreur : {message},Error: {message}
+DomainStrings.Cli_SeeHelp,Utilisation : {command},Usage: {command}
+DomainStrings.Cli_LogFailed,"Impossible de créer le fichier journal ""{path}"" : {error}","Cannot create the log file ""{path}"": {error}"
+DomainStrings.Cli_NoFilesFound,Aucun fichier à traiter n'a été trouvé (utilisez --recursive pour inclure les sous-dossiers).,No files to process were found (use --recursive to include subfolders).
+DomainStrings.Cli_MissingInput,Fichier ou dossier inexistant : {path},No such file or folder: {path}
+DomainStrings.Cli_PresetOptimizes,(optimisation auto),(auto-optimize)
+DomainStrings.Cli_PresetSaved,Preset écrit : {path},Preset written: {path}
+DomainStrings.Cli_Error_NoPreset,"Le preset ""{name}"" est introuvable (voir les noms avec --list-presets).","Preset ""{name}"" was not found (see the names with --list-presets)."
+DomainStrings.Cli_Error_PresetUnreadable,"Impossible de lire le preset ""{name}"" : {error}","Cannot read the preset ""{name}"": {error}"
+DomainStrings.Cli_Line_Output,-> {path},-> {path}
+DomainStrings.Cli_Line_Warning,Remarque : {message},Note: {message}
+DomainStrings.Cli_Line_Nothing,"Rien à exporter dans ce fichier ; ignoré (vous pouvez indiquer un format avec --format).","Nothing to export in this file; skipped (you can give a format with --format)."
+DomainStrings.Cli_Line_Skipped,Ignoré : {path} ({reason}),Skipped: {path} ({reason})
+DomainStrings.Cli_Line_Cancelled,Annulé.,Cancelled.
+DomainStrings.Cli_Line_Failed,Échec : {message},Failed: {message}
+DomainStrings.Cli_Summary,"Terminé : {ok} réussis, {failed} en échec, {nothing} sans rien à faire, {files} fichiers écrits, {skipped} fichiers ignorés","Done: {ok} ok, {failed} failed, {nothing} with nothing to do, {files} files written, {skipped} files skipped"
+DomainStrings.Cli_Summary_DryRun,"Simulation (rien n'est écrit) : {ok} à traiter, {failed} en échec, {nothing} sans rien à faire, {files} fichiers à écrire, {skipped} fichiers à ignorer","Dry run (nothing written): {ok} to process, {failed} failed, {nothing} with nothing to do, {files} files to write, {skipped} files to skip"
+DomainStrings.Cli_Error_NotExportable,Ce n'est pas un fichier exportable (.chickxel ou .chickxel-anim).,Not an exportable file (.chickxel or .chickxel-anim).
+DomainStrings.Cli_Skip_NoTag,"le tag de plage ""{name}"" n'existe plus","range tag ""{name}"" no longer exists"
+DomainStrings.Cli_Skip_Outside,hors du dossier de base,outside the base folder
+DomainStrings.Cli_Hint_AllowOutside,Les résultats ignorés parce qu'ils pointent hors du dossier de base sont écrits si vous passez --allow-outside.,Results skipped for pointing outside the base folder are written when you pass --allow-outside.
+DomainStrings.Cli_Error_Collision,Une autre entrée de cette exécution produit déjà ce fichier : {name},Another input in this run already makes this file: {name}
+DomainStrings.Cli_Error_NoTag,"Aucun tag (animation) nommé ""{name}"". Disponibles : {names}","There is no tag (animation) named ""{name}"". Available: {names}"
+DomainStrings.Cli_Error_FrameRange,La plage de frames {from}-{to} dépasse le nombre de frames ({count}).,Frame range {from}-{to} is beyond the number of frames ({count}).
+DomainStrings.Cli_Error_Mp4NeedsAnimation,mp4 n'est produit qu'à partir de documents d'animation (.chickxel-anim).,mp4 is only made from animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_NothingToExport,Il n'y a rien à exporter.,There is nothing to export.
+DomainStrings.Cli_Error_FramesNotForAnimation,--frames ne peut pas être utilisé avec les documents d'animation (.chickxel-anim).,--frames cannot be used with animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_FormatNotForAnimation,"Les documents d'animation (.chickxel-anim) ne peuvent pas être exportés en {format} (gif, apng, frames, mp4, unity, godot).","Animation documents (.chickxel-anim) cannot be exported as {format} (gif, apng, frames, mp4, unity, godot)."
+DomainStrings.Cli_Error_TagNotForEngine,Les formats de moteur de jeu exportent toujours toutes les animations : --tag ne peut donc pas être utilisé.,"Game engine formats always export every animation, so --tag cannot be used."
+DomainStrings.Cli_Error_NoFfmpeg,"ffmpeg est introuvable : le MP4 ne peut donc pas être créé (placez-le dans le PATH ou indiquez son emplacement dans l'app, sous Préférences > Vidéo).","ffmpeg was not found, so MP4 cannot be made (put it on PATH or set its location in the app under Preferences > Video)."
+DomainStrings.Cli_Warn_ActionSkipped,"L'animation ""{name}"" n'a rien à dessiner ou est trop grande ; ignorée.","Animation ""{name}"" has nothing to draw or is too large; skipped."
+DomainStrings.Cli_Warn_FramesTrimmed,"Trop de frames ; seules les {used} premières sur {total} ont été nettoyées.","Too many frames; only the first {used} of {total} were cleaned up."
+DomainStrings.Cli_Error_UnreadableImage,L'image n'a pas pu être lue.,The image could not be read.
+DomainStrings.Cli_Error_NoSprite,Rien à nettoyer n'a été trouvé dans l'image (tout a été supprimé comme arrière-plan).,Nothing to clean up was found in the image (everything was removed as background).
+DomainStrings.Cli_Pixelate_Empty,Le résultat est entièrement transparent.,The result is fully transparent.
+DomainStrings.Cli_Pixelate_NearlyEmpty,Le résultat ne couvre qu'une partie de l'image source (la taille de cellule a été mal détectée).,The result covers only part of the source image (the cell size was detected wrongly).
+DomainStrings.Cli_Pixelate_OneColor,Le résultat n'a qu'une seule couleur.,The result has only one color.
+DomainStrings.Cli_Pixelate_TooSmall,Le résultat est trop petit.,The result is too small.
+DomainStrings.Cli_Error_WouldOverwriteSource,Le résultat écraserait le fichier source. Indiquez un autre dossier avec --out.,The result would overwrite the source file. Give another folder with --out.
+DomainStrings.TileExport_SheetTooLarge,La feuille de tuiles du tileset « {name} » est trop grande ({max}px par côté au maximum).,"The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
+DomainStrings.TileExport_ObjectLayer,{floor} · objets,{floor} · objects
+DomainStrings.TileExport_GodotRange,Les tuiles du calque « {layer} » sont hors de la plage de cellules d'une tilemap Godot (-32768 à 32767).,"Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
+DomainStrings.Region_Add,Ajouter une zone,Add region
+DomainStrings.Region_Edit,Modifier la zone,Edit region
+DomainStrings.Region_Delete,Supprimer la zone,Delete region
+DomainStrings.Region_Move,Réordonner la zone,Reorder region
+DomainStrings.Region_SetKey,Ajouter une clé de zone,Add region key
+DomainStrings.Region_RemoveKey,Retirer une clé de zone,Remove region key
+DomainStrings.Region_Shape,Modifier la forme de la zone,Change region shape
+DomainStrings.Region_UserData,Données utilisateur,User data
+DomainStrings.Region_EmptyName,Le nom de la zone est vide.,Region name is empty.
+DomainStrings.Region_DuplicateName,Une zone portant ce nom existe déjà : {name},A region with this name already exists: {name}
+DomainStrings.Region_TooMany,Un document peut contenir {max} zones au maximum.,A document can have up to {max} regions.
+DomainStrings.Region_BadFileEntries,{count} entrées de zone illisibles ont été retirées du fichier.,Removed {count} unreadable region entries from the file.
+DomainStrings.AnimEvent_SoundMissing,Fichier son d'un marqueur de son introuvable : {path},Couldn't find the sound file of a sound marker: {path}
+DomainStrings.AnimEvent_SoundFormat,"Les marqueurs de son n'acceptent que les fichiers wav, ogg ou mp3 : {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
+DomainStrings.Timelapse_IndexUnreadable,Impossible de lire l'enregistrement timelapse : le fichier s'ouvre donc sans lui (le dessin est inchangé).,"Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."
+DomainStrings.Timelapse_ShotsSkipped,{count} captures illisibles de l'enregistrement timelapse ont été ignorées.,Skipped {count} unreadable shots in the timelapse recording.
+DomainStrings.Cli_Help_Main,"Chickxel {version} - exporter et convertir sans fenêtre
+
+Utilisation :
+  {program} export <fichier|dossier>... [options]
+      Exporte des projets (.chickxel) et des documents d'animation (.chickxel-anim).
+  {program} pixelate <image|dossier>... --preset <nom|fichier> [options]
+      Convertit des images avec un preset Pixeliser.
+  {program} <commande> --help   Aide d'une commande
+  {program} --version           Version
+  Si le premier argument n'est pas une commande, la fenêtre s'ouvre comme d'habitude ([fichier], --open <fichier>, --open-folder <dossier>).
+
+Options de toutes les commandes :
+  -q, --quiet           Ne pas afficher la progression (les éléments ignorés ou en échec restent affichés).
+      --json            Afficher le résultat en un seul document JSON sur la sortie standard (ignorés et échecs sur l'erreur standard).
+      --log <fichier>   Écrire aussi tout ce qui est affiché dans ce fichier (UTF-8, un fichier existant est remplacé).
+
+Codes de sortie :
+  0   Tout a réussi (y compris les fichiers passés parce qu'ils n'ont rien à exporter)
+  1   Un élément a échoué ou a été ignoré, un chemin donné n'existe pas, ou aucun fichier à traiter n'a été trouvé
+  2   Utilisation incorrecte (rien n'a été fait)","Chickxel {version} - export and convert without a window
+
+Usage:
+  {program} export <file|folder>... [options]
+      Exports projects (.chickxel) and animation documents (.chickxel-anim).
+  {program} pixelate <image|folder>... --preset <name|file> [options]
+      Converts images with a Pixelate preset.
+  {program} <command> --help   Help for one command
+  {program} --version          Version
+  When the first argument is not a command, the window opens as usual ([file], --open <file>, --open-folder <folder>).
+
+Options for every command:
+  -q, --quiet        Do not print progress (skipped and failed items are still printed).
+      --json         Print the result as one JSON document on standard output (skip and failure text goes to standard error).
+      --log <file>   Also write everything printed to that file (UTF-8, an existing file is replaced).
+
+Exit codes:
+  0   Everything succeeded (including files passed over because they have nothing to export)
+  1   Something failed or was skipped, a given path does not exist, or no files to process were found
+  2   Wrong usage (nothing was done)"
+DomainStrings.Cli_Help_Platforms,"Exécution selon le système :
+  Windows   Chickxel.exe est un programme fenêtré. Son texte s'affiche dans le terminal qui l'a lancé, mais certains shells
+            n'attendent pas qu'il se termine.
+    Fichiers batch (.bat, .cmd), cmd /c
+        Lancez-le tel quel : le shell attend et %ERRORLEVEL% contient le code de sortie.
+    Saisie directe à l'invite cmd
+        cmd n'attend pas : l'invite revient d'abord et %ERRORLEVEL% ne change pas. Lancez-le avec start /wait :
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        Pour envoyer le texte dans un fichier, ajoutez /b (sans /b, > n'atteint pas le fichier et le texte reste dans le terminal) :
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Lancé directement, PowerShell n'attend pas et $LASTEXITCODE ne change pas. Utilisez un pipe ou Start-Process :
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Passez aussi par un pipe pour les variables et les fichiers ($t = .\Chickxel.exe ... et > out.txt n'attendent pas et restent vides) :
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Lancez-le tel quel : bash attend et $? contient le code de sortie. Le texte envoyé vers un pipe ou un fichier est en UTF-8.
+    Redirection de la sortie
+        Dans cmd, > fichier et | programme fonctionnent comme d'habitude (texte dans la page de codes de la console). À l'invite cmd,
+        | fait attendre cmd, mais %ERRORLEVEL% est celui du dernier programme. Out-File de PowerShell écrit dans l'encodage propre
+        à PowerShell (UTF-16 en 5.1, UTF-8 en 7). Lancé sans terminal (raccourci, Planificateur de tâches), utilisez --log <fichier>
+        pour conserver le texte (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art","Running on each OS:
+  Windows   Chickxel.exe is a windowed program. Its text shows in the terminal it was started from, but some shells
+            do not wait for it to finish.
+    Batch files (.bat, .cmd), cmd /c
+        Run it as it is: the shell waits and %ERRORLEVEL% holds the exit code.
+    Typed directly at a cmd prompt
+        cmd does not wait: the prompt returns first and %ERRORLEVEL% does not change. Start it with start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        To send the text to a file, add /b (without /b, > does not reach the file and the text shows in the terminal):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Run directly, PowerShell does not wait and $LASTEXITCODE does not change. Pipe the output or use Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Use a pipe for variables and files too ($t = .\Chickxel.exe ... and > out.txt do not wait and stay empty):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Run it as it is: bash waits and $? holds the exit code. Text sent to a pipe or file is UTF-8.
+    Redirecting output
+        In cmd, > file and | program work as usual (text is in the console code page). At a cmd prompt | makes cmd wait,
+        but %ERRORLEVEL% is that of the last program. PowerShell's Out-File writes in PowerShell's own encoding
+        (UTF-16 in 5.1, UTF-8 in 7). When started without a terminal (shortcut, Task Scheduler), use --log <file>
+        to keep the text (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art"
+DomainStrings.Cli_Help_Export,"Utilisation : {program} export <fichier|dossier>... [options]
+
+Exporte des projets (.chickxel) et des documents d'animation (.chickxel-anim) sans fenêtre. Indiquez un dossier pour exporter tous ses fichiers.
+Les fichiers sont seulement lus (ils ne sont pas enregistrés et les anciens fichiers de résultat ne sont pas mis à la corbeille).
+
+Sans --format
+  La liste d'exportation enregistrée dans le fichier est générée telle quelle : chaque ligne de la liste de la fenêtre Exporter de l'app
+  (feuilles d'images, GIF, APNG, PNG par frame, fichiers Unity, Godot et JSON) avec son nom, son emplacement et ses réglages enregistrés. Les fichiers à liste vide sont passés.
+
+Avec --format <format>
+  Seul ce format est écrit, au nom du fichier, dans le dossier --out (à côté du fichier s'il est omis). Les autres réglages de feuille,
+  comme la disposition, l'espacement et les skins, restent tels qu'enregistrés.
+    sheet             Feuille de frames (format d'image enregistré)
+    png jpg tga bmp   Feuille de frames dans ce format d'image
+    atlas             Atlas de calques (<nom>_parts)
+    frames            PNG par frame (<nom>_001.png ...)
+    gif apng          Image animée (boucle infinie, arrière-plan transparent, vitesse d'origine ; le fichier apng est <nom>.png)
+    json              Feuille de frames + données JSON (format Aseprite)
+    unity             Feuille + .meta (avec l'atlas de calques, la Sprite Library, le prefab et les animations activés dans le projet)
+    godot             Feuille de frames + SpriteFrames (.tres) ; godot-scene écrit aussi la scène AnimatedSprite2D (.tscn)
+    mp4               Documents d'animation uniquement (nécessite ffmpeg)
+  Les documents d'animation (.chickxel-anim) acceptent gif, apng, frames, mp4, unity et godot.
+
+Options :
+  -o, --out <dossier>  Dossier de résultat. Les dossiers en entrée conservent leur structure de sous-dossiers. Sans --format,
+                       les chemins relatifs enregistrés et les noms par défaut sont résolus par rapport à ce dossier.
+  -f, --format <format>  {formats}
+      --scale <N>      Échelle (feuilles 1-16, gif/apng/frames 1-10, mp4 1-32). Avec --format.
+      --tag <nom>      Uniquement les frames de ce tag (documents d'animation : uniquement l'animation de ce nom). Avec --format.
+      --frames <a-b>   Uniquement ces frames (numéros de la timeline : à partir de 1, fin incluse). Projets uniquement, avec --format.
+                       Pour les formats de feuille, revient à exporter un document ne gardant que ces frames (numéros de cellule selon les frames gardées).
+  -r, --recursive      Inclure les sous-dossiers
+      --on-save        Uniquement les lignes de la liste enregistrée marquées comme à générer à l'enregistrement (ce que l'app génère en enregistrant)
+      --allow-outside  Écrire aussi quand un chemin enregistré pointe hors du dossier de base (le dossier du fichier, ou le dossier --out).
+                       Sinon, ces lignes ne sont pas écrites ; elles sont ignorées et signalées (code de sortie 1).
+      --dry-run        Ne rien écrire ; afficher seulement les fichiers qui seraient créés.
+
+Si deux fichiers d'une même exécution produisent le même fichier de résultat, le second n'est pas écrit et est signalé en échec.
+
+Exemples :
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json","Usage: {program} export <file|folder>... [options]
+
+Exports projects (.chickxel) and animation documents (.chickxel-anim) without a window. Give a folder to export every file in it.
+Files are only read (they are not saved, and old result files are not moved to the trash).
+
+Without --format
+  The export list saved in the file is made as it is: every row in the list of the app's Export window (image sheets, GIF, APNG,
+  PNG per frame, Unity, Godot and JSON files) with its saved name, location and settings. Files with an empty list are passed over.
+
+With --format <format>
+  Only that format is written, named after the file, to the --out folder (next to the file when omitted). The other sheet settings
+  such as layout, spacing and skins stay as saved.
+    sheet             Frame sheet (saved image format)
+    png jpg tga bmp   Frame sheet in that image format
+    atlas             Layer atlas (<name>_parts)
+    frames            PNG per frame (<name>_001.png ...)
+    gif apng          Animated image (loops forever, transparent background, original speed; the apng file is <name>.png)
+    json              Frame sheet + JSON data (Aseprite format)
+    unity             Sheet + .meta (with the layer atlas, Sprite Library, prefab and animations turned on in the project)
+    godot             Frame sheet + SpriteFrames (.tres); godot-scene also writes the AnimatedSprite2D scene (.tscn)
+    mp4               Animation documents only (needs ffmpeg)
+  Animation documents (.chickxel-anim) accept gif, apng, frames, mp4, unity and godot.
+
+Options:
+  -o, --out <folder>   Result folder. Folder inputs keep their subfolder structure. Without --format, saved relative paths and
+                       default names are resolved against this folder.
+  -f, --format <format>  {formats}
+      --scale <N>      Scale (sheets 1-16, gif/apng/frames 1-10, mp4 1-32). With --format.
+      --tag <name>     Only the frames of that tag (for animation documents, only the animation with that name). With --format.
+      --frames <a-b>   Only those frames (timeline numbers: from 1, end included). Projects only, with --format.
+                       For sheet formats this equals exporting a document that keeps only those frames (cell numbers follow the kept frames).
+  -r, --recursive      Include subfolders
+      --on-save        Only the rows of the saved list marked to be made when saving (what the app makes on save)
+      --allow-outside  Also write when a saved path points outside the base folder (the file's folder, or the --out folder).
+                       Otherwise such rows are not written; they are skipped and reported (exit code 1).
+      --dry-run        Write nothing; only show the files that would be made.
+
+When two files in one run would make the same result file, the later one is not written and is reported as failed.
+
+Examples:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json"
+DomainStrings.Cli_Help_Pixelate,"Utilisation : {program} pixelate <image|dossier>... --preset <nom|fichier> [options]
+              {program} pixelate --list-presets
+
+Convertit des fichiers image (PNG, JPG, BMP, GIF, WebP, etc.) avec un preset Pixeliser. Cela revient à choisir ce preset dans la fenêtre
+Pixeliser et à appuyer sur Nettoyer (un preset à optimisation automatique lance l'optimisation et écrit le résultat le mieux noté).
+Les images animées sont nettoyées frame par frame. Les fichiers source ne sont pas modifiés.
+
+Options :
+  -p, --preset <nom|fichier>     Nom du preset (enregistré dans l'app, insensible à la casse) ou fichier JSON de preset
+      --list-presets             Afficher les noms de preset. Les noms entre [crochets] sont les noms fixes des presets intégrés (utilisables avec --preset dans toute langue).
+      --export-preset <fichier>  Écrire le preset choisi avec --preset dans un fichier JSON (à utiliser sur un autre ordinateur avec --preset <fichier>).
+  -o, --out <dossier>            Dossier de résultat (le dossier ""{folder}"" à côté de la source s'il est omis). Les dossiers en entrée conservent leur structure de sous-dossiers.
+  -f, --format <png|chickxel>    png (par défaut) : <nom>.png pour une frame, <nom>_001.png ... pour plusieurs
+                                 chickxel : fichier de projet <nom>.chickxel (une frame chacun)
+  -r, --recursive                Inclure les sous-dossiers
+      --dry-run                  Ne rien écrire ; afficher seulement les fichiers qui seraient créés (le nettoyage n'est pas lancé : les noms PNG supposent une seule frame).
+
+Si un résultat devait écraser son fichier source, cette image n'est pas écrite et est signalée en échec. Les images situées dans le dossier
+de résultat ne sont pas lues comme sources.
+
+Exemples :
+  {program} pixelate art --preset ""Par défaut"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel","Usage: {program} pixelate <image|folder>... --preset <name|file> [options]
+       {program} pixelate --list-presets
+
+Converts image files (PNG, JPG, BMP, GIF, WebP and so on) with one Pixelate preset. It is the same as choosing that preset in the
+Pixelate window and pressing Clean up (a preset that auto-optimizes runs the optimization and writes the highest-scoring result).
+Animated images are cleaned up frame by frame. Source files are not changed.
+
+Options:
+  -p, --preset <name|file>     Preset name (saved in the app, case-insensitive) or a preset JSON file
+      --list-presets           Show the preset names. Names in [brackets] are fixed names of built-in presets (usable with --preset in any language).
+      --export-preset <file>   Write the preset chosen with --preset to a JSON file (use it on another computer with --preset <file>).
+  -o, --out <folder>           Result folder (the ""{folder}"" folder next to the source when omitted). Folder inputs keep their subfolder structure.
+  -f, --format <png|chickxel>  png (default): <name>.png for one frame, <name>_001.png ... for several
+                               chickxel: project file <name>.chickxel (one frame each)
+  -r, --recursive              Include subfolders
+      --dry-run                Write nothing; only show the files that would be made (cleanup is not run, so PNG names assume one frame).
+
+When a result would overwrite its source file, that image is not written and is reported as failed. Images inside the result folder
+are not read as sources.
+
+Examples:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel"
+CoreStrings.Aseprite_Warn_IndexedAlpha,"Les documents indexés ne peuvent pas contenir de pixels semi-transparents ; {count} pixel(s) semi-transparent(s) ont donc été rendus opaques (alpha 128 ou plus) ou transparents.","Indexed documents cannot hold semi-transparent pixels, so {count} semi-transparent pixel(s) were made opaque (alpha 128 or more) or transparent."
+CoreStrings.Aseprite_Warn_PaletteDuplicates,"La palette du document ne peut pas contenir deux fois la même couleur ; {count} case(s) de palette en double ont donc été supprimées (les cases suivantes remontent).","The document palette cannot hold the same color twice, so {count} duplicate palette entry(ies) were removed (later entries move up)."
+CoreStrings.Aseprite_Warn_GroupBlending,Les calques avec un mode de fusion dans un groupe se mélangent aussi avec le dessin hors du groupe (Aseprite ne les mélange qu'au sein du groupe) : {names},Blend-mode layers inside a group also blend with artwork outside the group (Aseprite blends them only within the group): {names}
+CoreStrings.Aseprite_Warn_UserDataColors,"{count} couleur(s) attachée(s) au document, aux calques ou aux cels (couleurs de données utilisateur) n'ont pas été importées.","{count} color(s) attached to the document, layers or cels (user data colors) were not imported."
+CoreStrings.Aseprite_Warn_UserDataProperties,{count} table(s) de propriétés de données utilisateur (valeurs utilisées par les extensions) n'ont pas été importées.,{count} user data properties table(s) (values used by extensions) were not imported.
+CoreStrings.Psd_WarnBlendSubstituted,{count} calque(s) utilisent un mode de fusion que Chickxel n'a pas et ont été importés avec le mode le plus proche : {layers},{count} layer(s) use a blend mode that Chickxel doesn't have and were imported with the closest mode: {layers}
+CoreStrings.Psd_WarnGroupBlending,Les modes de fusion dans {count} groupe(s) peuvent se mélanger différemment de Photoshop : {layers},Blend modes inside {count} group(s) may mix differently than in Photoshop: {layers}
+CoreStrings.Psd_WarnVectorAsPixels,{count} masque(s) vectoriel(s) ont été importés comme calques de masque (pixels).,{count} vector mask(s) were imported as mask layers (pixels).
+CoreStrings.Psd_WarnMaskDensity,La densité de {count} masque(s) de fusion utilisés avec un masque vectoriel n'a pas été appliquée.,The density of {count} layer mask(s) used together with a vector mask was not applied.
+CoreStrings.Psd_WarnMaskFeather,Le contour progressif (flou du bord) de {count} masque(s) n'a pas été appliqué.,The feather (edge blur) of {count} mask(s) was not applied.
+CoreStrings.Psd_WarnMaskHidesAll,{count} calque(s) entièrement cachés par leur masque ont été importés comme calques masqués.,{count} layer(s) fully hidden by their mask were imported as hidden layers.
+CoreStrings.EngineImport_UnityUnreadable,Impossible de lire le fichier Unity : {name},Could not read the Unity file: {name}
+CoreStrings.EngineImport_Warning_EventArguments,"Un seul argument texte, entier ou décimal de l'événement {name} est conservé (ses autres arguments ne sont pas importés).","Only one text, integer or decimal argument of the event {name} is carried over (its other arguments are not imported)."
+DomainStrings.Cli_Help_PixelateRepeat,"Quand il vous faut le même résultat à chaque fois :
+  Un preset à optimisation auto avec limite de temps écrit le meilleur des essais qu'il a pu lancer dans ce délai ; la même image
+  peut donc sortir légèrement différente d'une exécution à l'autre (selon la charge de l'ordinateur). --list-presets affiche la
+  limite de temps de ces presets.
+  Pour des résultats identiques, utilisez un preset qui n'optimise pas, ou un fichier de preset sans limite de temps : écrivez le
+  preset avec --export-preset, mettez ""Seconds"" à 0 dans ce fichier et passez-le avec --preset <fichier>. Il s'arrête alors
+  uniquement au nombre d'essais (""Trials""), et la même image donne le même résultat (moins d'essais finissent plus vite).","When you need the same result every time:
+  An auto-optimizing preset with a time limit writes the best of the trials it managed to run in that time, so the same image
+  can come out slightly different from run to run (depending on how busy the computer is). --list-presets shows the time
+  limit of such presets.
+  For identical results use a preset that does not optimize, or a preset file without a time limit: write the preset with
+  --export-preset, change ""Seconds"" to 0 in that file and pass it with --preset <file>. It then ends by the number of
+  trials (""Trials"") only, so the same image gives the same result (fewer trials finish sooner)."
+DomainStrings.Cli_PresetTimeLimit,(limite de temps de {seconds} s - les résultats peuvent varier d'une exécution à l'autre),({seconds} s time limit - results can differ between runs)
+CoreStrings.Psd_TooDeep,Les groupes du PSD sont imbriqués trop profondément ({max} niveaux au maximum).,The groups in the PSD are nested too deeply (up to {max} levels).
+CoreStrings.EngineImport_GodotUnreadable,Impossible de lire la scène Godot : {name},Could not read the Godot scene: {name}
+DomainStrings.TileExport_MapTooLarge,"Les tuiles sont trop éloignées, la carte Tiled serait donc trop grande ({width}×{height} cases ; {max} cases au maximum en tout).","The tiles are too far apart, so the Tiled map would be too large ({width}×{height} cells; up to {max} cells in all)."
+DomainStrings.AnimEvent_SoundTooLarge,Le fichier son d'un marqueur de son est trop volumineux ({mb} Mo au maximum) : {path},The sound file of a sound marker is too large (up to {mb} MB): {path}
+UiStrings.AnimFx_Slash,"Traînée de coup","Slash trail"
+UiStrings.AnimFx_Group,Effet,Effect
+UiStrings.AnimFx_Color,Couleur,Color
+UiStrings.AnimFx_Edge,"Couleur de bord","Edge color"
+UiStrings.AnimFx_Trail,"Longueur de traînée","Trail length"
+UiStrings.AnimFx_Inner,"Début de la bande","Band start"
+UiStrings.AnimFx_Dither,"Tramer la partie ancienne","Dither the old part"
+UiStrings.AnimFx_Pixel,"Peindre en pixels de l'image","Paint in picture pixels"

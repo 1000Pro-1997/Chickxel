@@ -20,6 +20,9 @@ public sealed partial class EditorContext
     private int _shapePenSpacing = 1;
     private bool _shapePenOptimizedSpacing = true;
     private readonly StampPicker _shapePenPicker = new();
+    /// <summary>모양 칸에서 고른 모양 번호(작은 것부터). null = 무작위 칸(모든 모양).</summary>
+    private List<int>? _shapePenSelection;
+    private StampOrder _shapePenOrder = StampOrder.Random;
     private IReadOnlyList<StampSet> _installedShapeSets = [];
 
     /// <summary>세트 모음이 바뀜(세트·모양 더하기·지우기, 이름·순서, 기본 세트 되돌리기) — 메인 창이 파일에 저장한다.</summary>
@@ -72,20 +75,20 @@ public sealed partial class EditorContext
            ?? (Chickxel.Core.Assets.OfficialShapeSets.AssetIdOfRetired(_shapePenSetId) is { } official ? _installedShapeSets.FirstOrDefault(s => s.Id == official) : null)
            ?? AllShapeSets.FirstOrDefault();
 
-    /// <summary>고른 세트 id. 고르면 첫 모양(차례대로 = 처음, 무작위 = 아무거나)부터.</summary>
+    /// <summary>고른 세트 id. 고르면 무작위 칸(모든 모양)으로 돌아가 첫 모양(차례로 = 처음, 무작위 = 아무거나)부터.</summary>
     public string? ShapePenSetId
     {
         get => ShapePenSet?.Id;
         set
         {
             _shapePenSetId = value;
-            var set = ShapePenSet;
-            _shapePenIndex = set is null ? 0 : _shapePenPicker.First(set.Shapes.Count, set.Order);
+            _shapePenSelection = null;
+            _shapePenIndex = _shapePenPicker.First(ShapePenPool, _shapePenOrder);
             ShapePenChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 
-    /// <summary>다음에 찍을 모양 번호(고른 세트 안, 도구 설정에서 눌러 고를 수 있음).</summary>
+    /// <summary>다음에 찍을 모양 번호(고른 세트 안).</summary>
     public int ShapePenIndex
     {
         get => ShapePenSet is { Shapes.Count: > 0 } set ? Math.Clamp(_shapePenIndex, 0, set.Shapes.Count - 1) : 0;
@@ -100,11 +103,72 @@ public sealed partial class EditorContext
     /// <summary>다음에 찍을 모양(세트가 비었으면 null).</summary>
     public PixelImage? ShapePenShape => ShapePenSet is { Shapes.Count: > 0 } set ? set.Shapes[ShapePenIndex] : null;
 
-    /// <summary>도장을 찍은 뒤: 세트 순서(무작위·차례대로)대로 다음 모양으로 넘긴다.</summary>
+    /// <summary>
+    /// 고른 모양 가운데 다음을 고르는 방법(도구 설정 — 세트마다가 아니라 모양 펜 하나, 받은 세트도 바꿀 수 있음): 무작위 또는 차례로.
+    /// 예전 '선택된 것'은 차례로로 읽는다(모양 하나만 고르면 늘 그 모양).
+    /// </summary>
+    public StampOrder ShapePenOrder
+    {
+        get => _shapePenOrder;
+        set
+        {
+            value = value == StampOrder.Random ? StampOrder.Random : StampOrder.Sequential;
+            if (_shapePenOrder == value) return;
+            _shapePenOrder = value;
+            OptionsChanged();
+            ShapePenChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    /// <summary>무작위 칸(모든 모양)을 고른 상태인지.</summary>
+    public bool ShapePenAllShapes => _shapePenSelection is null;
+
+    /// <summary>찍을 후보 모양 번호(작은 것부터): 고른 모양들, 무작위 칸이면 세트의 모든 모양.</summary>
+    public IReadOnlyList<int> ShapePenPool
+    {
+        get
+        {
+            int count = ShapePenSet?.Shapes.Count ?? 0;
+            if (_shapePenSelection is { } chosen && chosen.Where(i => i < count).ToList() is { Count: > 0 } kept) return kept;
+            return Enumerable.Range(0, count).ToList();
+        }
+    }
+
+    /// <summary>모양 칸 <paramref name="index"/>가 고른 모양인지(무작위 칸이면 모두 아님 — 칸은 무작위 칸만 고른 것으로 보인다).</summary>
+    public bool IsShapePenSelected(int index) => _shapePenSelection?.Contains(index) == true;
+
+    /// <summary>무작위 칸: 세트의 모든 모양을 후보로.</summary>
+    public void SelectAllShapePenShapes()
+    {
+        _shapePenSelection = null;
+        _shapePenIndex = _shapePenPicker.First(ShapePenPool, _shapePenOrder);
+        ShapePenChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// 모양 칸을 누름: 그 모양만 고른다. <paramref name="toggle"/>(Ctrl·⌘)이면 고른 것에 더하거나 뺀다(무작위 칸이었으면 그 모양부터 새로 고름,
+    /// 모두 빼면 무작위 칸). 고른 것 가운데 첫 모양을 다음에 찍는다(눌러 더한 모양이면 그 모양).
+    /// </summary>
+    public void SelectShapePenShape(int index, bool toggle)
+    {
+        if (ShapePenSet is not { } set || (uint)index >= (uint)set.Shapes.Count) return;
+        if (!toggle || _shapePenSelection is null) _shapePenSelection = [index];
+        else if (!_shapePenSelection.Remove(index))
+        {
+            _shapePenSelection.Add(index);
+            _shapePenSelection.Sort();
+        }
+        if (_shapePenSelection.Count == 0) _shapePenSelection = null;
+        _shapePenIndex = _shapePenSelection?.Contains(index) == true ? index : _shapePenPicker.First(ShapePenPool, _shapePenOrder);
+        ShapePenChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>도장을 찍은 뒤: 고른 모양 가운데 순서(무작위·차례로)대로 다음 모양으로 넘긴다.</summary>
     public void AdvanceShapePen()
     {
-        if (ShapePenSet is not { Shapes.Count: > 1 } set) return;
-        _shapePenIndex = _shapePenPicker.Next(ShapePenIndex, set.Shapes.Count, set.Order);
+        var pool = ShapePenPool;
+        if (pool.Count <= 1) return;
+        _shapePenIndex = _shapePenPicker.Next(ShapePenIndex, pool, _shapePenOrder);
         ShapePenChanged?.Invoke(this, EventArgs.Empty);
     }
 

@@ -508,7 +508,7 @@ public sealed partial class FileBrowserPanel : UserControl
             };
             // 애니메이션 파일(.chickxel-anim)도 묶음 머리로: 내보낸 {이름}@{애니메이션}.gif 등이 그 아래에 펼쳐진다
             projects = SpriteProject.FileExtensions.Append(AnimSceneFile.Extension).SelectMany(e => Directory.EnumerateFiles(folder, "*" + e, options)).ToList();
-            media = Directory.EnumerateFiles(folder, "*", options).Where(p => MediaFormats.KindOf(p) is MediaKind.Image or MediaKind.Video or MediaKind.Model).ToList();
+            media = Directory.EnumerateFiles(folder, "*", options).Where(p => MediaFormats.KindOf(p) is MediaKind.Image or MediaKind.Video or MediaKind.Model || IsEngineAnimation(p)).ToList();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -519,7 +519,7 @@ public sealed partial class FileBrowserPanel : UserControl
         var family = ProjectFamily.Group(projects, media, project => IsAnimation(project) ? [] : ProjectIO.GetRegisteredExportPaths(project, App.PathCipher));
         var grouped = family.Values.SelectMany(c => c).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var shown = projects.Concat(media.Where(m => !grouped.Contains(m)));
-        if (_animationsOnly) shown = shown.Where(IsAnimation);
+        if (_animationsOnly) shown = shown.Where(p => IsAnimation(p) || IsEngineAnimation(p));
         var files = SetGroups(shown.Order(StringComparer.OrdinalIgnoreCase), family, (_search.Text ?? "").Trim());
 
         var pending = new List<(string Path, DateTime Stamp)>();
@@ -636,6 +636,11 @@ public sealed partial class FileBrowserPanel : UserControl
             tile.Children.Insert(0, new IconView(VectorIcon.Film, AppTheme.DimTextBrush, 1.6) { Width = 30, Height = 30, IsHitTestVisible = false });
             tile.Children.Add(MediaBadge(VectorIcon.Film, UiStrings.FileBrowser_AnimationBadge));
         }
+        else if (IsEngineAnimation(path))
+        {
+            tile.Children.Insert(0, new IconView(VectorIcon.Film, AppTheme.DimTextBrush, 1.6) { Width = 30, Height = 30, IsHitTestVisible = false });
+            tile.Children.Add(MediaBadge(VectorIcon.Film, UiStrings.FileBrowser_EngineBadge));
+        }
         else if (MediaFormats.KindOf(path) is MediaKind.Video or MediaKind.Model)
         {
             // 썸네일(영상은 ffmpeg로 뽑은 첫 프레임, 3D 모델은 그린 그림)이 오기 전·못 만들 때 보이는 그림 + 오른쪽 아래 배지.
@@ -678,7 +683,8 @@ public sealed partial class FileBrowserPanel : UserControl
         return item;
     }
 
-    private static DateTime SafeStamp(string path)
+    /// <summary>파일을 고친 시각(썸네일이 낡았는지 가리는 값 — 읽을 수 없으면 가장 이른 시각).</summary>
+    internal static DateTime SafeStamp(string path)
     {
         try { return File.GetLastWriteTimeUtc(path); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return DateTime.MinValue; }
@@ -699,9 +705,7 @@ public sealed partial class FileBrowserPanel : UserControl
                 WriteableBitmap thumb;
                 try
                 {
-                    var img = IsProject(path) ? ProjectIO.LoadThumbnail(path, App.PathCipher)
-                        : IsAnimation(path) ? AnimationThumbnail(path)
-                        : LoadPreview(path, ffmpeg, token);
+                    var img = PreviewImage(path, ffmpeg, token);
                     if (img is null) continue;
                     thumb = ImageUtil.MakeThumbnail(img, ThumbSize);
                 }
@@ -728,6 +732,16 @@ public sealed partial class FileBrowserPanel : UserControl
     }
 
     /// <summary>
+    /// 파일 썸네일의 원본 그림(목록 칸과 '최근 사용' 줄이 같이 씀): 프로젝트는 넣어 둔 썸네일, 애니메이션 파일은 처음 프레임, 그림·영상·3D 모델은 미리보기.
+    /// 엔진 애니메이션 파일이거나 만들 수 없으면 null. 읽다가 나는 오류(IO·형식)는 부른 쪽이 받는다.
+    /// </summary>
+    internal static PixelImage? PreviewImage(string path, Lazy<string?> ffmpeg, CancellationToken token)
+        => IsProject(path) ? ProjectIO.LoadThumbnail(path, App.PathCipher)
+            : IsAnimation(path) ? AnimationThumbnail(path)
+            : IsEngineAnimation(path) ? null
+            : LoadPreview(path, ffmpeg, token);
+
+    /// <summary>
     /// 그림·영상·3D 모델 썸네일 원본: 그림은 첫 프레임(PNG·GIF는 직접, 나머지는 SkiaSharp), 영상·AVIF·HEIC는 ffmpeg가 있으면 뽑은 첫 프레임,
     /// 3D 모델은 기본 각도로 그린 그림. 못 만들면 null(영상·모델은 필름·상자 그림이 남음).
     /// </summary>
@@ -739,6 +753,8 @@ public sealed partial class FileBrowserPanel : UserControl
             var pose = ModelPose.Pose(scene);
             return ModelRenderer.Render(pose, new ModelRenderSettings { Width = ThumbSize * 2, Height = ThumbSize * 2 }, ModelRenderer.Bounds(pose), token);
         }
+        // Photoshop 문서는 합성 그림을 필요한 줄만 건너뛰며 읽는다(큰 문서도 빠름).
+        if (MediaFormats.IsPsd(path)) return PsdImport.LoadPreview(path, ThumbSize * 2, token);
         if (!MediaFormats.NeedsFfmpeg(path) || ImageUtil.CountFrames(path) > 0)
             return ImageUtil.DecodeAnimation(path, maxFrames: 1)?.Images[0];
         return ffmpeg.Value is { } exe ? FfmpegTool.FirstFrame(exe, path, ThumbSize * 2, token) : null;
@@ -1383,6 +1399,9 @@ public sealed partial class FileBrowserPanel : UserControl
 
     private static bool IsAnimation(string path) => path.EndsWith(AnimSceneFile.Extension, StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>게임 엔진의 애니메이션 파일(Unity 프리팹·클립, Godot 씬 — 애니메이션 탭에서 새 애니메이션으로 엶)인지.</summary>
+    private static bool IsEngineAnimation(string path) => AnimEngineImport.IsListed(path);
+
     /// <summary>애니메이션 파일 썸네일: 고른 애니메이션의 처음 프레임(그림이 닿는 범위, 배율 1). 그릴 것이 없으면 null.</summary>
     private static PixelImage? AnimationThumbnail(string path)
     {
@@ -1428,7 +1447,7 @@ public sealed partial class FileBrowserPanel : UserControl
     /// <summary>감시 스레드에서 불린다.</summary>
     private void OnFsEvent(object sender, FileSystemEventArgs e)
     {
-        bool isListed = MediaFormats.KindOf(e.FullPath) != MediaKind.None;
+        bool isListed = MediaFormats.KindOf(e.FullPath) != MediaKind.None || IsEngineAnimation(e.FullPath);
         bool isDir = e.ChangeType != WatcherChangeTypes.Changed && !Path.HasExtension(e.FullPath);
         if (!isListed && !isDir && !e.FullPath.EndsWith(".meta", StringComparison.OrdinalIgnoreCase)
             && !e.FullPath.EndsWith(SidecarIO.Extension, StringComparison.OrdinalIgnoreCase)) return;

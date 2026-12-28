@@ -11,7 +11,7 @@ namespace Chickxel.Core.Assets;
 public sealed record BundledPackage(string Kind, string PackageId, string Version, Func<byte[]> Build, Func<AssetEntry, bool> Matches, bool ReplacesLocalCopies = false);
 
 /// <summary>
-/// 앱에 든 공식 패키지(<see cref="All"/> — 공식 효과, 기본 그라데이션, 기본 모양 펜 세트, 기본 브러시 모양, 기본 브러시)를 저장소에 기본으로 넣는다(출처 <see cref="AssetSources.Bundled"/>, 작성자 <c>chickxel</c>와
+/// 앱에 든 공식 패키지(<see cref="All"/> — 공식 효과, 기본 그라데이션, 기본 모양 펜 세트, 기본 브러시 모양, 기본 브러시, 기본 VFX)를 저장소에 기본으로 넣는다(출처 <see cref="AssetSources.Bundled"/>, 작성자 <c>chickxel</c>와
 /// 버전이 있는 받은 에셋 — 개발자 계정은 그 자리에서 고치고 새 버전으로 올린다). 처음 실행에 모두 넣고, 앱에 든 버전이 더 새로우면 고치지 않은 것만 업데이트한다.
 /// 사용자가 지운 패키지는 다시 넣지 않고(한 번 넣은 패키지 ID를 <see cref="StateFileName"/>에 기억) 종류별 되돌리기(<c>restoreKind</c>)만 지운 것을 다시 넣는다.
 /// </summary>
@@ -21,7 +21,7 @@ public static class BundledPackages
     public const string StateFileName = "bundled-effects.json";
 
     /// <summary>앱에 든 공식 패키지(넣는 차례 = 목록 차례).</summary>
-    public static IReadOnlyList<BundledPackage> All => _all ??= [.. OfficialEffectPackages.Bundled, .. OfficialGradientPackages.Bundled, .. OfficialShapeSets.Bundled, .. OfficialBrushTips.Bundled, .. OfficialBrushes.Bundled];
+    public static IReadOnlyList<BundledPackage> All => _all ??= [.. OfficialEffectPackages.Bundled, .. OfficialGradientPackages.Bundled, .. OfficialShapeSets.Bundled, .. OfficialBrushTips.Bundled, .. OfficialBrushes.Bundled, .. OfficialVfx.Bundled];
 
     private static IReadOnlyList<BundledPackage>? _all;
 

@@ -227,13 +227,22 @@ public static class Ui
         b.Padding = new Thickness(7, 4);
         b.HorizontalContentAlignment = HorizontalAlignment.Center;
         b.VerticalContentAlignment = VerticalAlignment.Center;
-        Avalonia.Automation.AutomationProperties.SetName(b, name);
-        TipTitles.AddOrUpdate(b, name);
-        return b.Tone(ToneOf(icon)).Tip(null);
+        return b.Named(name).Tone(ToneOf(icon)).Tip(null);
     }
 
-    /// <summary>기호만 있는 단추의 이름(<see cref="ActionButton"/> — 풍선 맨 위 굵은 줄).</summary>
+    /// <summary>기호만 있는 컨트롤의 이름(<see cref="Named{T}"/> — 풍선 맨 위 굵은 줄).</summary>
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Control, string> TipTitles = new();
+
+    /// <summary>
+    /// 기호만 있는 컨트롤(동작 단추·그림만 있는 탭)에 이름을 붙인다: 화면 읽기 이름이자 풍선 맨 위의 파란 굵은 줄.
+    /// 설명은 이 뒤에 <see cref="Tip{T}"/>로 붙인다(설명이 없어도 <c>Tip(null)</c>을 불러야 이름 풍선이 뜬다).
+    /// </summary>
+    public static T Named<T>(this T control, string name) where T : Control
+    {
+        Avalonia.Automation.AutomationProperties.SetName(control, name);
+        TipTitles.AddOrUpdate(control, name);
+        return control;
+    }
 
     /// <summary>풍선 내용: 파란 굵은 이름 줄 + (있으면) 보통 글씨 설명.</summary>
     private static Control TitledTip(string title, string? text)
@@ -498,7 +507,7 @@ public static class Ui
         VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
     };
 
-    /// <summary>도움말 풍선. 기호만 있는 단추(<see cref="ActionButton"/>)면 이름 줄(파란 굵은 글씨) 아래에 붙인다.</summary>
+    /// <summary>도움말 풍선. 이름을 붙인 기호만 있는 컨트롤(<see cref="Named{T}"/> — <see cref="ActionButton"/>·그림만 있는 탭)이면 이름 줄(파란 굵은 글씨) 아래에 붙인다.</summary>
     public static T Tip<T>(this T control, string? tip) where T : Control
     {
         string? text = tip is null ? null : Shortcut(tip);
@@ -642,19 +651,17 @@ public static class Ui
         => Ask(owner, message, title ?? UiStrings.S_Ui_Warn_A8228BB7D9, MessageButtons.OK, MessageIcon.Warning);
 
     /// <summary>
-    /// 메시지 상자(WinForms MessageBox.Show 대신). 창 닫기 단추는 취소(YesNo는 아니요)다.
+    /// 메시지 상자(WinForms MessageBox.Show 대신). 창 닫기 단추는 취소(YesNo는 아니요)다. Enter = 확인(예), Esc = 취소(아니요).
     /// <paramref name="okText"/>·<paramref name="cancelText"/> = 확인(예)·취소(아니요) 단추 글자를 바꿀 때.
     /// <paramref name="noText"/> = <see cref="MessageButtons.YesNoCancel"/>의 아니요 단추 글자를 바꿀 때.
-    /// <paramref name="enterConfirms"/> = 묻는 상자도 확인(예)에 초점을 둬 Enter로 답하게 할 때(사용자가 그 상자에 따로 시킨 곳만).
     /// </summary>
     public static DialogResult Ask(Visual? owner, string message, string title, MessageButtons buttons, MessageIcon icon = MessageIcon.None,
-        string? okText = null, string? cancelText = null, string? noText = null, bool enterConfirms = false)
+        string? okText = null, string? cancelText = null, string? noText = null)
     {
         var dialog = new MessageDialog(message, title, buttons, icon);
         if (okText is not null) dialog.SetOkText(okText);
         if (cancelText is not null) dialog.SetCancelText(cancelText);
         if (noText is not null) dialog.SetNoText(noText);
-        if (enterConfirms && buttons != MessageButtons.OK) dialog.Opened += (_, _) => dialog.FocusOk();
         return dialog.ShowDialog(owner);
     }
 
@@ -1179,6 +1186,9 @@ public class DialogBase : Window
             if (!_closedRaised) OnClosed(EventArgs.Empty);
         }, DispatcherPriority.Background);
     }
+
+    /// <summary>마지막 <see cref="CloseHosted"/>가 닫기로 갔는지(닫혔거나 닫힘 처리를 기다리는 중 — 닫기 처리기가 물렸으면 false).</summary>
+    internal bool CloseAccepted => _closedRaised || _lastClosing is not { Cancel: true };
 }
 
 /// <summary>메시지 상자.</summary>
@@ -1210,12 +1220,9 @@ internal sealed class MessageDialog : DialogBase
                 break;
         }
         _noOnClose = buttons == MessageButtons.YesNo;
-        // 알림(확인 하나)만 확인에 초점을 둬 Enter·Esc로 닫는다. 묻는 상자는 단추에 초점을 두지 않아 Enter로 답하지 않는다.
-        if (buttons == MessageButtons.OK) Opened += (_, _) => OkButton.Focus();
+        // 확인(예)에 초점을 둬 Enter = 확인(예), Esc = 취소(아니요 — 알림은 확인). Tab으로 다른 단추에 옮기면 Enter는 그 단추.
+        Opened += (_, _) => OkButton.Focus();
     }
-
-    /// <summary>확인(예) 단추에 초점을 둔다 — Enter로 누르게(<see cref="Ui.Ask"/>의 enterConfirms).</summary>
-    public void FocusOk() => OkButton.Focus();
 
     public void SetOkText(string text) => OkButton.Content = text;
 

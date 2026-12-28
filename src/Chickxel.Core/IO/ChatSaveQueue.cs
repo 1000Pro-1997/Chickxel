@@ -84,10 +84,10 @@ public sealed class ChatSaveQueue
         }
     }
 
-    /// <summary>저장할 모습: 값은 그대로, 줄 목록만 복사(끝난 차례의 줄은 더 바뀌지 않음).</summary>
+    /// <summary>저장할 모습: 값은 그대로, 줄 목록과 세션 표만 복사(끝난 차례의 줄은 더 바뀌지 않고, 세션 칸은 바뀌지 않는 레코드).</summary>
     public static SavedChat Snapshot(SavedChat chat) => new()
     {
         Id = chat.Id, Provider = chat.Provider, Title = chat.Title, Model = chat.Model, CreatedUtc = chat.CreatedUtc, UpdatedUtc = chat.UpdatedUtc,
-        SessionId = chat.SessionId, SessionDirectory = chat.SessionDirectory, NeedsRecap = chat.NeedsRecap, Favorite = chat.Favorite, Items = [.. chat.Items],
+        Sessions = chat.Sessions is null ? null : new(chat.Sessions), Favorite = chat.Favorite, Items = [.. chat.Items],
     };
 }

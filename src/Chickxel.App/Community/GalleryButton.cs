@@ -6,7 +6,7 @@ using Chickxel.Core.Model;
 namespace Chickxel.App;
 
 /// <summary>
-/// 메뉴 줄 오른쪽, 계정 단추 바로 왼쪽의 갤러리 단추(가게 아이콘): 누르면 파일 > 갤러리에 올리기와 같다(문서가 없으면 꺼짐).
+/// 메뉴 줄 오른쪽, 계정 단추 바로 왼쪽의 갤러리 단추(가게 아이콘): 누르면 파일 > 갤러리에 올리기와 같다(문서가 없으면 꺼짐) — VFX·기능 제작 탭에서는 그 화면의 올리기, 올릴 수 없는 도구 탭에서는 꺼짐(<see cref="MainForm.UpdateGalleryButton"/>).
 /// 그림이 있는 문서를 손으로 저장하면(자동 저장은 아님) 약 6초 동안 반짝여 공유를 권한다 — 공용 강조 반짝임(<see cref="Sparkle"/>)으로
 /// 아이콘 뒤에 강조색 빛이 숨 쉬듯 퍼지고 작은 별이 번갈아 반짝이며, 아이콘도 그 세기만큼 강조색으로 물든다.
 /// 누르면 바로 멈추고, 한 문서는 이번 실행에서 한 번만 반짝인다(갤러리에 올린 뒤 다시 저장하면 또).
@@ -25,7 +25,7 @@ internal sealed class GalleryButton : Button
     {
         _sparkle = new Sparkle(_icon) { Width = 32, Height = 22 };
         _sparkle.Pulsed += Tint;
-        _sparkle.Stopped += () => this.Tip(UiStrings.Gallery_ButtonTip);
+        _sparkle.Stopped += () => this.Tip(_tip);
         Content = _sparkle;
         Background = Brushes.Transparent;
         BorderThickness = new Thickness(0);
@@ -34,12 +34,22 @@ internal sealed class GalleryButton : Button
         MinHeight = 0;
         Focusable = false;
         VerticalAlignment = VerticalAlignment.Center;
-        this.Tip(UiStrings.Gallery_ButtonTip);
+        this.Tip(_tip);
         Click += (_, _) =>
         {
             Stop();
             upload();
         };
+    }
+
+    /// <summary>반짝이지 않을 때의 풍선 글(작업 화면 탭마다 — 에셋을 올리는 화면이면 그 올리기 설명).</summary>
+    private string _tip = UiStrings.Gallery_ButtonTip;
+
+    /// <summary>풍선 글을 바꾼다(null = 갤러리에 올리기). 반짝이는 중이면 멈춘 뒤에 보인다.</summary>
+    public void SetTip(string? tip)
+    {
+        _tip = tip ?? UiStrings.Gallery_ButtonTip;
+        if (!IsSparkling) this.Tip(_tip);
     }
 
     protected override Type StyleKeyOverride => typeof(Button);

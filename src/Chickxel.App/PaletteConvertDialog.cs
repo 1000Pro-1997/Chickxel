@@ -266,7 +266,7 @@ public sealed class PaletteConvertDialog : DialogBase
         => new() { GroupName = group, Content = text, Foreground = AppTheme.TextBrush };
 
     /// <summary>체커 위에 이미지를 정수 배율로 맞춰 보이는 미리보기 칸(제목 포함).</summary>
-    private sealed class ImageView : Control
+    internal sealed class ImageView : Control
     {
         private readonly string _caption;
         private WriteableBitmap? _bitmap;

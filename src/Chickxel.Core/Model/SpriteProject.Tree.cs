@@ -405,6 +405,9 @@ public sealed partial class SpriteProject
             Visible = src.Visible,
             Locked = false,
             Opacity = src.Opacity,
+            BlendMode = src.BlendMode,
+            ClipToBelow = src.ClipToBelow,
+            IsMask = src.IsMask,
             Kind = src.Kind,
             Parent = src.Parent,
             Collapsed = src.Collapsed,
@@ -417,6 +420,7 @@ public sealed partial class SpriteProject
             Effects = src.Effects,
             Tiles = src.Tiles,
             Model = src.Model,
+            UserData = src.UserData,
         };
         var skinMap = new Dictionary<Skin, Skin>();
         if (!src.IsTilemap)

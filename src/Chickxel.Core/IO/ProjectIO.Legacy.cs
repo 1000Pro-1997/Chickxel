@@ -10,12 +10,12 @@ public static partial class ProjectIO
 {
     // ───────────── 판 ─────────────
 
-    /// <summary>읽을 수 있는 판인지 확인한다: 이 판이 쓰는 가장 새 판(<see cref="FreeFloorVersion"/>)보다 새 파일은 열지 않는다.</summary>
+    /// <summary>읽을 수 있는 판인지 확인한다: 이 판이 쓰는 가장 새 판(<see cref="LayerBlendVersion"/>)보다 새 파일은 열지 않는다.</summary>
     private static void EnsureReadableVersion(int version)
     {
-        if (version > FreeFloorVersion)
+        if (version > LayerBlendVersion)
             throw new InvalidDataException(
-                Chickxel.Core.Localization.DomainStrings.FormatProject_NewerVersion(version: version, current: FreeFloorVersion));
+                Chickxel.Core.Localization.DomainStrings.FormatProject_NewerVersion(version: version, current: LayerBlendVersion));
     }
 
     /// <summary>버전 4 이하: 부위만 피벗이 있었다(일반 레이어·그룹은 캔버스 피벗을 옮겨 받음 — <see cref="MigrateCanvasPivots"/>).</summary>

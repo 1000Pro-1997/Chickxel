@@ -13,6 +13,8 @@ public enum MakerPage
 {
     /// <summary>스크립트 효과.</summary>
     Effects,
+    /// <summary>파티클 VFX(<see cref="VfxWorkspace"/> — 본 창이 이 쪽에 넣음).</summary>
+    Vfx,
     /// <summary>붓 모양(브러시 모양 그리기).</summary>
     BrushTips,
     /// <summary>브러시 도구의 브러시.</summary>
@@ -38,7 +40,7 @@ public enum MakerPage
 /// "정보" 옆 규칙 단추는 효과 규칙·API 창(<see cref="Ai.ScriptGuideWindow"/> — 복사해 다른 AI에 붙여 넣음)을, "미리보기" 옆 AI 단추는 창 오른쪽에
 /// AI 칸(<see cref="Ai.ToolAiPanel.ForEffectMaker"/>)을 연다. AI는 효과 만들기 도구(<c>get_effect_maker_source</c> 등)로 이 창의 원문만 고친다.
 /// </summary>
-public sealed class EffectMakerWindow : Window, IWorkspaceAi
+public sealed class EffectMakerWindow : Window, IWorkspaceAi, IWorkspacePublish, IWorkspaceUndo
 {
     private const int PreviewBox = 300;
     /// <summary>대상 도움말(F1) 가이드 쪽.</summary>
@@ -131,6 +133,8 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     private readonly ShapeSetMakerView _shapeMaker;
     private readonly GradientMakerView _gradientMaker;
     private Control _effectsPage = null!;
+    /// <summary>VFX 쪽 자리: VFX 만들기(<see cref="VfxWorkspace"/>)의 내용을 본 창이 넣는다(<see cref="EmbedVfx"/> — 처음 이 쪽을 볼 때 만듦).</summary>
+    private readonly Border _vfxPage = new() { Background = AppTheme.BackBrush };
     private Control[] _pageViews = [];
     /// <summary>효과 쪽 올리기 단추의 반짝임(새로 만든 효과를 손으로 저장하면 올리기를 권함).</summary>
     private readonly PublishNudge _uploadNudge;
@@ -139,6 +143,12 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
 
     /// <summary>효과 쪽을 보고 있는지.</summary>
     private bool OnEffectsPage => _pages.SelectedIndex == (int)MakerPage.Effects;
+
+    /// <summary>VFX 쪽을 보고 있는지.</summary>
+    private bool OnVfxPage => _pages.SelectedIndex == (int)MakerPage.Vfx;
+
+    /// <summary>VFX 쪽에 넣은 VFX 만들기(아직 만들지 않았으면 null).</summary>
+    private VfxWorkspace? Vfx => _vfxPage.Child is not null ? _workspaceHost?.CurrentVfxWorkspace : null;
 
     /// <summary>붓 모양 쪽을 보고 있는지.</summary>
     private bool OnTipPage => _pages.SelectedIndex == (int)MakerPage.BrushTips;
@@ -155,7 +165,57 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         if (_pages.SelectedIndex != index) _pages.SelectedIndex = index;
         for (int i = 0; i < _pageViews.Length; i++) _pageViews[i].IsVisible = i == index;
         if (index > 0 && index < _pageViews.Length) _pageViews[index].Focus();
+        // VFX 쪽을 처음 보면 VFX 만들기를 만든다(본 창이 이 쪽에 넣음 — 쪽이 먼저 그려지게 미룸)
+        if (index == (int)MakerPage.Vfx && _vfxPage.Child is null && _workspaceHost is { } host)
+            Dispatcher.UIThread.Post(() => { if (OnVfxPage && _vfxPage.Child is null && !_shutDown) host.OpenVfxTab(); }, DispatcherPriority.Background);
+        // VFX가 화면에 보이는지 다시 보게(미리보기 재생·AI 칸 처음 열기)
+        _workspaceHost?.ToolPageChanged();
+        _dock?.UpdateGalleryButton();
+        // 붓 모양·브러시 쪽을 처음 볼 때 AI 칸을 연다(사용자가 닫아 두었으면 그대로)
+        if (index == (int)MakerPage.BrushTips) OpenAiOnFirstShow(_tipMaker.AiToggle, AiPanelMemory.TipMaker);
+        else if (index == (int)MakerPage.Brushes) OpenAiOnFirstShow(_brushMaker.AiToggle, AiPanelMemory.BrushMaker);
         _dock?.UpdateAiButton();
+    }
+
+    /// <summary>지금 쪽의 올리기 단추(효과·붓 모양·브러시 — 다른 쪽은 없음): 본 창 탭이면 메뉴 줄 갤러리 단추가 대신 누른다.</summary>
+    Button? IWorkspacePublish.PublishButton => OnEffectsPage ? _upload : OnVfxPage ? (Vfx as IWorkspacePublish)?.PublishButton
+        : OnTipPage ? _tipMaker.PublishButton : OnBrushPage ? _brushMaker.PublishButton : null;
+
+    string IWorkspacePublish.PublishTip => OnVfxPage ? UiStrings.Vfx_PublishTip : OnTipPage ? UiStrings.TipMaker_PublishTip : OnBrushPage ? UiStrings.Brush_PublishTip : UiStrings.EffectMaker_UploadTip;
+
+    /// <summary>편집 > 실행 취소·다시 실행(본 창 탭 안): VFX 쪽이면 VFX의 것(다른 쪽은 각 칸의 입력란이 맡음).</summary>
+    bool IWorkspaceUndo.UndoStep() => OnVfxPage && Vfx is IWorkspaceUndo vfx && vfx.UndoStep();
+
+    bool IWorkspaceUndo.RedoStep() => OnVfxPage && Vfx is IWorkspaceUndo vfx && vfx.RedoStep();
+
+    /// <summary>본 창이 VFX 만들기의 내용을 VFX 쪽에 넣었다: 그 쪽을 보인다.</summary>
+    internal void EmbedVfx(Control content)
+    {
+        _vfxPage.Child = content;
+        Vfx?.SetOwnAiToggle(_dock is null);
+        ShowPage((int)MakerPage.Vfx);
+    }
+
+    /// <summary>VFX 만들기가 닫혀 내용을 뺀다(다시 이 쪽을 보면 새로 만듦).</summary>
+    internal void RemoveVfx(Control content)
+    {
+        if (ReferenceEquals(_vfxPage.Child, content)) _vfxPage.Child = null;
+        if (OnVfxPage) _dock?.UpdateAiButton();
+    }
+
+    /// <summary>VFX 쪽을 보인다(본 창이 VFX를 앞으로 가져올 때 — 따로 뜬 창이면 창도 앞으로).</summary>
+    internal void ShowVfxPage()
+    {
+        if (!OnVfxPage) ShowPage((int)MakerPage.Vfx);
+        if (_dock is null && IsVisible) Activate();
+    }
+
+    /// <summary>이미 처음 보일 때 AI 칸 열기를 마친 쪽의 AI 단추.</summary>
+    private readonly HashSet<ToggleButton> _aiShownOnce = [];
+
+    private void OpenAiOnFirstShow(ToggleButton toggle, string key)
+    {
+        if (_aiShownOnce.Add(toggle) && AiPanelMemory.ShouldOpen(key) && !toggle.On()) toggle.IsChecked = true;
     }
 
     /// <summary>붓 모양 쪽을 보이고 그 칸을 돌려준다(AI 도구가 부름).</summary>
@@ -309,8 +369,8 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         // 따로 고른 효과가 없으면 새 스크립트로 시작한다(들어가자마자 만들 수 있게).
         if (assetId is not null) window.TryOpen(assetId);
         else window.NewScript(ScriptTemplates.Starter);
-        // 고칠 수 있는 효과를 열었으면 AI 칸을 연다. 열지 못했으면(단추가 꺼짐·AI 서버 실패) 넣어 둔 너비를 되돌린다.
-        if (window._aiToggle.IsEnabled) window._aiToggle.IsChecked = true;
+        // 고칠 수 있는 효과를 열었으면 AI 칸을 연다(사용자가 닫아 두었으면 그대로). 열지 않았으면(닫아 둠·단추가 꺼짐·AI 서버 실패) 넣어 둔 너비를 되돌린다.
+        if (window._aiToggle.IsEnabled && AiPanelMemory.ShouldOpen(AiPanelMemory.EffectMaker)) window._aiToggle.IsChecked = true;
         if (window._aiPreSized)
         {
             window._aiPreSized = false;
@@ -342,6 +402,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         _aiToggle.IsVisible = false;
         _tipMaker.AiToggle.IsVisible = false;
         _brushMaker.AiToggle.IsVisible = false;
+        Vfx?.SetOwnAiToggle(false);
         _awayForScene = false;
         Content = null;
         // 떼어 낸 내용의 배치 대기를 이 창에서 먼저 비운다(다른 창에 붙인 뒤 이 창의 배치가 돌면 "wrong LayoutManager"로 멈춤).
@@ -363,6 +424,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         _aiToggle.IsVisible = true;
         _tipMaker.AiToggle.IsVisible = true;
         _brushMaker.AiToggle.IsVisible = true;
+        Vfx?.SetOwnAiToggle(true);
         main.UpdateAiButton();
         _awayForScene = false;
         Content = _fullContent;
@@ -382,20 +444,25 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     }
 
     /// <summary>AI 칸을 열 수 있는지(효과 쪽에서 고칠 수 있는 효과가 열려 있거나 붓 모양·브러시 쪽 — 위 막대 AI 단추가 이 칸을 열지 정함). 다른 쪽에는 AI 칸이 없다.</summary>
-    bool IWorkspaceAi.AiAvailable => PageAiToggle is not null || OnEffectsPage && _aiToggle.IsEnabled;
+    bool IWorkspaceAi.AiAvailable => OnVfxPage ? Vfx is IWorkspaceAi { AiAvailable: true } : PageAiToggle is not null || OnEffectsPage && _aiToggle.IsEnabled;
 
     /// <summary>AI 칸이 열려 있는지.</summary>
-    bool IWorkspaceAi.AiOpen => PageAiToggle is { } page ? page.On() : OnEffectsPage && _aiToggle.On();
+    bool IWorkspaceAi.AiOpen => OnVfxPage ? Vfx is IWorkspaceAi { AiOpen: true } : PageAiToggle is { } page ? page.On() : OnEffectsPage && _aiToggle.On();
 
     /// <summary>AI 칸을 열고 닫는다(탭 안에 넣었을 때 위 막대 AI 단추).</summary>
     void IWorkspaceAi.ToggleAi()
     {
+        if (OnVfxPage)
+        {
+            if (Vfx is IWorkspaceAi vfx) vfx.ToggleAi();
+            return;
+        }
         if (PageAiToggle is null && !OnEffectsPage) return;
         var toggle = PageAiToggle ?? _aiToggle;
         toggle.IsChecked = !toggle.On();
     }
 
-    string IWorkspaceAi.AiButtonTip => OnTipPage ? UiStrings.TipMakerAi_ButtonTip : OnBrushPage ? UiStrings.BrushMakerAi_ButtonTip : UiStrings.EffectMakerAi_ButtonTip;
+    string IWorkspaceAi.AiButtonTip => OnVfxPage ? UiStrings.VfxAi_ButtonTip : OnTipPage ? UiStrings.TipMakerAi_ButtonTip : OnBrushPage ? UiStrings.BrushMakerAi_ButtonTip : UiStrings.EffectMakerAi_ButtonTip;
 
     /// <summary>끄기(작업 화면 탭 우클릭 '도구 초기화'): 고친 것을 버릴지 물은 뒤 닫는다(창이면 창 닫기와 같음).</summary>
     private void RequestClose()
@@ -408,7 +475,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     internal bool CloseDocked()
     {
         if (_dock is not { } main) return true;
-        if (!ConfirmDiscard()) return false;
+        if (!main.CloseVfxTool() || !ConfirmDiscard()) return false;
         _discardConfirmed = true;
         main.UndockWorkspace(MainForm.Workspace.EffectMaker);
         _dock = null;
@@ -558,6 +625,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
             ShowAiPanel(_aiToggle.On());
             _dock?.UpdateAiButton();
         };
+        AiPanelMemory.Track(_aiToggle, AiPanelMemory.EffectMaker);
         _aiToggle.HelpAt(HelpPage, anchor: "AI (right of the Preview header");
         var previewHeader = new DockPanel { LastChildFill = true };
         DockPanel.SetDock(_aiToggle, Dock.Right);
@@ -646,7 +714,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         // 본 창 탭 안에서도 대상 도움말(F1)이 이 화면 쪽을 찾게 창과 같은 쪽을 내용에도 붙인다. 탭으로 바꿀 때 포커스를 받아 키(Ctrl+S)가 여기로 온다.
         root.Focusable = true;
         root.HelpAt(HelpPage);
-        // 기능 제작: 위 쪽 탭 = 효과(이 창의 원래 내용) · 붓 모양 · 브러시 · 모양 펜 세트 · 그라데이션(차례 = MakerPage)
+        // 기능 제작: 위 쪽 탭 = 효과(이 창의 원래 내용) · VFX(본 창이 VFX 만들기를 넣음) · 붓 모양 · 브러시 · 모양 펜 세트 · 그라데이션(차례 = MakerPage)
         _tipMaker = new BrushTipMakerView(ctx, () => DialogOwner, MainEditor);
         _tipMaker.AiChanged += () => _dock?.UpdateAiButton();
         _brushMaker = new BrushMakerView(ctx, () => DialogOwner, MainEditor);
@@ -654,6 +722,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         _shapeMaker = new ShapeSetMakerView(ctx, () => DialogOwner, MainEditor);
         _gradientMaker = new GradientMakerView(ctx, () => DialogOwner, MainEditor);
         _pages.Add(UiStrings.AiMaker_Effects, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Sparkles, r, 14, b), UiStrings.AiMaker_EffectsTip);
+        _pages.Add(UiStrings.Workspace_Vfx, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Flame, r, 14, b), UiStrings.Workspace_VfxTip);
         _pages.Add(UiStrings.AiMaker_BrushTips, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Grid3x3, r, 14, b), UiStrings.AiMaker_BrushTipsTip);
         _pages.Add(UiStrings.AiMaker_Brushes, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Brush, r, 14, b), UiStrings.AiMaker_BrushesTip);
         _pages.Add(UiStrings.AiMaker_ShapeSets, (g, r, b) => VectorIcons.Draw(g, VectorIcon.Star, r, 14, b), UiStrings.AiMaker_ShapeSetsTip);
@@ -664,9 +733,17 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         DockPanel.SetDock(_pages, Dock.Top);
         pages.Children.Add(_pages);
         _effectsPage = root;
-        _pageViews = [root, _tipMaker, _brushMaker, _shapeMaker, _gradientMaker];
+        _pageViews = [root, _vfxPage, _tipMaker, _brushMaker, _shapeMaker, _gradientMaker];
         foreach (var page in _pageViews) page.IsVisible = page == root;
-        pages.Children.Add(new Panel { Children = { root, _tipMaker, _brushMaker, _shapeMaker, _gradientMaker } });
+        pages.Children.Add(new Panel { Children = { root, _vfxPage, _tipMaker, _brushMaker, _shapeMaker, _gradientMaker } });
+        // 따로 뜬 창이면 VFX 쪽의 실행 취소·다시 실행을 여기서(본 창 탭 안이면 본 창의 편집 메뉴가 IWorkspaceUndo로 보냄)
+        _vfxPage.KeyDown += (_, e) =>
+        {
+            if (_dock is not null || e.Handled || !Ui.HasCommand(e.KeyModifiers) || e.Key is not (Key.Z or Key.Y) || e.Source is TextBox || Vfx is not IWorkspaceUndo vfx) return;
+            if (e.Key == Key.Y || e.KeyModifiers.HasFlag(KeyModifiers.Shift)) vfx.RedoStep();
+            else vfx.UndoStep();
+            e.Handled = true;
+        };
         Content = _fullContent = pages;
 
         // ── 작게 보기(메인 편집기에서 장면을 고치는 동안): 미리보기와 크게 보기 단추만. 미리보기를 누르거나 단추를 누르면 원래 크기로
@@ -723,11 +800,11 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         AppCommunity.Client.AccountsChanged += _onAccountsChanged;
         Closing += (_, e) =>
         {
-            if (!_discardConfirmed && !ConfirmDiscard()) e.Cancel = true;
+            if (!_discardConfirmed && (_workspaceHost?.CloseVfxTool() == false || !ConfirmDiscard())) e.Cancel = true;
         };
         Closed += (_, _) => Shutdown();
         RebuildList();
-        LoadRemote(fetch: true);
+        LoadRemote();
         UpdateButtons();
     }
 
@@ -842,16 +919,17 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
     }
 
     /// <summary>
-    /// 온라인 목록을 읽는다: 먼저 받아 둔 목록(cache)으로 보이고, <paramref name="fetch"/>면 목록을 새로 받아 다시 보인다(받지 못하면 cache 그대로).
+    /// 온라인 목록을 읽는다: 앱이 함께 쓰는 상점 업데이트 목록(<see cref="StoreUpdates.Snapshot"/> — 받아 둔 목록)으로 보이고, 마지막 확인에서 하루가 지났을 때만
+    /// 목록을 새로 받아 다시 보인다(<see cref="StoreUpdates.CheckAsync"/> — 받지 못하면 받아 둔 목록 그대로).
     /// 웹과 다른 효과 표시와 이 계정으로 올렸지만 이 컴퓨터에 없는 효과 줄에 쓴다.
     /// </summary>
-    private async void LoadRemote(bool fetch)
+    private async void LoadRemote()
     {
-        if (AppAssets.Remote.LoadCache() is { } cached) ShowRemote(cached);
-        if (!fetch) return;
+        ShowRemote(StoreUpdates.Snapshot);
+        if (!StoreUpdates.IsDue) return;
         try
         {
-            ShowRemote(await AppAssets.Remote.FetchCatalogAsync(_closing.Token));
+            ShowRemote(await StoreUpdates.CheckAsync(force: false, _closing.Token));
         }
         catch (OperationCanceledException)
         {
@@ -975,7 +1053,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
             return;
         }
         if (Ui.Ask(DialogOwner, string.Format(CultureInfo.CurrentCulture, UiStrings.EffectMaker_RevertQuestion, entry.DisplayName, web.Version), UiStrings.EffectMaker_Title,
-                MessageButtons.YesNo, MessageIcon.Question, enterConfirms: true) != DialogResult.Yes) return;
+                MessageButtons.YesNo, MessageIcon.Question) != DialogResult.Yes) return;
         if (id == _shownId && !ConfirmDiscard()) return;
         _downloadingId = web.Id;
         RebuildList();
@@ -2400,7 +2478,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         {
             if (MainEditor() is not { } main)
             {
-                _aiToggle.IsChecked = false;
+                AiPanelMemory.CloseQuietly(_aiToggle);
                 return;
             }
             _aiHost.Child = new Border { Background = AppTheme.PanelBrush, BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = BusySpinner.Busy(UiStrings.EffectMakerAi_Preparing) };
@@ -2457,7 +2535,7 @@ public sealed class EffectMakerWindow : Window, IWorkspaceAi
         if (mcp is null)
         {
             _aiHost.Child = null;
-            _aiToggle.IsChecked = false;
+            AiPanelMemory.CloseQuietly(_aiToggle);
             return;
         }
         _aiPanel = Ai.ToolAiPanel.ForEffectMaker(mcp, ((Ai.IAiHost)main).Settings, main.ShowAiChat, () => _aiToggle.IsChecked = false, CanvasImage, PreviewFrame);

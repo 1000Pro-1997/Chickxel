@@ -21,6 +21,27 @@ public sealed class AnimSourceSprites
     public int Count { get; private set; }
 
     /// <summary>
+    /// 문서가 Unity(<c>.meta</c>)로 내보내는 PNG 이미지 경로들(프로젝트 시트와 목록의 시트 줄 — 레이어 아틀라스와 프레임 시트, 아직 없는 파일도).
+    /// <paramref name="unityRoot"/>(애니메이션을 내보낼 Unity 프로젝트)와 다른 프로젝트에 있는 이미지는 뺀다.
+    /// </summary>
+    public static IEnumerable<string> UnityImages(SpriteProject project, string path, string? unityRoot)
+    {
+        var paths = new List<string>();
+        foreach (var sheet in project.Export.AllSheets)
+        {
+            if (sheet.Engine != ExportEngine.Unity || sheet.ImageFormat != ExportImageFormat.Png) continue;
+            using var _ = ProjectExport.UseSheet(sheet);
+            var (frames, parts) = ProjectExport.GetOutputPaths(project, path);
+            paths.AddRange(parts.Concat(frames).Where(p => SameUnityProject(p, unityRoot)));
+        }
+        return paths;
+    }
+
+    /// <summary><paramref name="path"/>가 Unity 프로젝트 <paramref name="unityRoot"/> 안에 있는지(둘 다 어느 Unity 프로젝트에도 없으면 같다고 봄).</summary>
+    public static bool SameUnityProject(string path, string? unityRoot)
+        => string.Equals(UnityProjectLocator.FindProjectRoot(path), unityRoot, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
     /// 이미지 파일들(그 옆 <c>.meta</c>가 있는 것만)의 스프라이트를 읽는다. <paramref name="scenePixelsPerUnit"/>는 애니메이션 장면의 유닛당 픽셀 —
     /// 텍스처 PPU가 그 정수배가 아니면 크기가 맞지 않아 그 파일은 쓰지 않는다. 읽지 못하는 파일은 건너뛴다.
     /// </summary>

@@ -21,6 +21,12 @@ public sealed record GifOptions
     /// <summary>재생 속도(프레임 길이를 바꿈). 기본은 프레임 길이 그대로.</summary>
     public GifTiming Timing { get; init; } = GifTiming.Original;
 
+    /// <summary>
+    /// 인덱스 색 모드 문서의 팔레트(null = 그림의 색으로 정함): 투명 자리까지 256칸에 들어가면 이 색들을 칸 차례 그대로 전역 팔레트로 쓴다
+    /// (투명이 있으면 0번이 투명이고 팔레트는 1번부터). 팔레트에 없는 색(배경 합성·레이어 효과가 만든 색)은 가장 가까운 칸이 된다.
+    /// </summary>
+    public IReadOnlyList<Color32>? Palette { get; init; }
+
     public const int MaxScale = 64;
 }
 
@@ -40,7 +46,7 @@ public sealed record GifInfo(int Width, int Height, int FrameCount, int TotalMs,
 /// </list>
 /// 임시 파일에 쓴 뒤 바꿔치기한다(<see cref="ImageWriter"/>와 같음).
 /// </summary>
-public static class GifWriter
+public static partial class GifWriter
 {
     /// <summary>브라우저가 이보다 짧은 지연을 느리게(보통 100ms) 바꾸므로 쓰는 최소 지연(1/100초).</summary>
     public const int MinDelayCs = 2;
@@ -89,6 +95,8 @@ public static class GifWriter
         }
         bool exact = all.Count <= limit;
         uint[]? global = exact ? BuildExactPalette(all, transparent) : null;
+        uint[]? document = DocumentPalette(options.Palette, limit, transparent);
+        if (document is not null) (global, exact) = (document, true);
 
         var delays = DelaysCs(frames.Select(f => options.Timing.DurationMs(f.DurationMs)));
         var bw = new BinaryWriter(stream);
@@ -167,7 +175,7 @@ public static class GifWriter
         }
         bw.Write((byte)0x3B);
         bw.Flush();
-        if (global is not null) maxColors = all.Count;
+        if (global is not null) maxColors = document is not null ? document.Length - (transparent ? 1 : 0) : all.Count;
         return new GifInfo(sw, sh, frames.Count, delays.Sum() * 10, maxColors, exact, transparent);
     }
 
@@ -216,6 +224,17 @@ public static class GifWriter
             for (int i = 0; i < src.Length; i++)
                 dst[i] = src[i].A < 128 ? 0u : src[i].Argb | 0xFF000000u;
         return dst;
+    }
+
+    /// <summary>문서 팔레트를 칸 차례 그대로 쓴 전역 팔레트(투명이 있으면 0번이 투명 자리). 팔레트가 없거나 <paramref name="limit"/>칸을 넘으면 null.</summary>
+    private static uint[]? DocumentPalette(IReadOnlyList<Color32>? palette, int limit, bool transparent)
+    {
+        if (palette is null) return null;
+        var colors = Edit.IndexedPalette.Normalize(palette);
+        if (colors.Length == 0 || colors.Length > limit) return null;
+        var table = new uint[colors.Length + (transparent ? 1 : 0)];
+        for (int i = 0; i < colors.Length; i++) table[i + (transparent ? 1 : 0)] = colors[i].Argb;
+        return table;
     }
 
     /// <summary>색 목록 그대로의 팔레트(투명이 있으면 0번이 투명 자리).</summary>

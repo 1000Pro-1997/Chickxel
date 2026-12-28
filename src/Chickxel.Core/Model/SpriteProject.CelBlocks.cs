@@ -136,6 +136,9 @@ public sealed partial class SpriteProject
                 {
                     Visible = src.Visible,
                     Opacity = src.Opacity,
+                    BlendMode = src.BlendMode,
+                    ClipToBelow = src.ClipToBelow,
+                    IsMask = src.IsMask,
                     Kind = src.Kind,
                     Parent = item.Parent >= 0 ? made[item.Parent] : null,
                     Collapsed = src.Collapsed,

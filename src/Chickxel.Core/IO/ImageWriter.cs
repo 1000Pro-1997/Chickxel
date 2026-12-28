@@ -12,14 +12,18 @@ public static class ImageWriter
     public static void Save(PixelImage image, string path, ExportImageFormat format, int jpegQuality = 90) => Save(image, path, format, jpegQuality, null);
 
     /// <param name="stage">진행(PNG만 줄마다, 단위: 픽셀).</param>
-    internal static void Save(PixelImage image, string path, ExportImageFormat format, int jpegQuality, WorkStage? stage)
+    /// <param name="indexedPalette">PNG를 인덱스 PNG로 쓸 팔레트(null = RGBA). 칸이 모자라면(256색 + 투명 픽셀) RGBA로 쓴다 — <see cref="ProjectExport.CheckIndexedPng"/>가 미리 알려 준다.</param>
+    internal static void Save(PixelImage image, string path, ExportImageFormat format, int jpegQuality, WorkStage? stage, IReadOnlyList<Color32>? indexedPalette = null)
     {
         var full = Path.GetFullPath(path);
         var temp = full + ".chickxel-tmp";
         try
         {
             using (var fs = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
-                Save(image, fs, format, jpegQuality, stage);
+            {
+                if (format != ExportImageFormat.Png || indexedPalette is null || !PngIO.TrySaveIndexed(image, new Edit.IndexedPalette(indexedPalette), fs, stage, out _))
+                    Save(image, fs, format, jpegQuality, stage);
+            }
             FileReplace.Commit(temp, full);
         }
         finally

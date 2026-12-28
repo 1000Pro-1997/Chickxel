@@ -35,7 +35,7 @@ internal static class ModelAiShots
         var panelType = typeof(ModelImportDialog).Assembly.GetType("Chickxel.App.Ai.ToolAiPanel")!;
         Func<Chickxel.Core.Model.PixelImage?> none = () => null;
         var panel = (Control)panelType.GetMethod("ForModelMaker")!.Invoke(null,
-            [mcp, App.Settings, (Action)(() => { }), (Action)(() => toggle.IsChecked = false), none, none])!;
+            [mcp, App.Settings, (Action<AiProvider>)(_ => { }), (Action)(() => toggle.IsChecked = false), none, none])!;
         var session = new ScriptSession(mcp.Tools)
         {
             ToolTiming = (id, elapsed) =>

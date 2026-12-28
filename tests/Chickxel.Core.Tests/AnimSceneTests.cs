@@ -532,61 +532,28 @@ public class AnimSceneTests
     }
 
     [Fact]
-    public void SlashEffect_PaintsWhereTheBladeSwept_FadesAfterItsEnd_AndRoundTrips()
+    public void Unrecorded_change_sets_the_starting_pose_and_keeps_the_motion_shape()
     {
-        // 칼: 피벗(손잡이)이 왼쪽 끝, 오른쪽으로 10픽셀 — 0 → 4 프레임에 90° 휘두름
-        var blade = new PixelImage(10, 1);
-        blade.Clear(Red);
-        var sword = new AnimObject { Name = "Sword", PivotX = 0, PivotY = 0.5f };
-        sword.Frames.Add(blade);
-        sword.Set(AnimProperty.RotationZ, 0, 0);
-        sword.Set(AnimProperty.RotationZ, 90, 4);
-        var scene = new AnimScene { Perspective = false };
-        scene.Objects.Add(sword);
-        var fx = new AnimEffect { ObjectId = sword.Id, From = 0, To = 4, Trail = 3, Dither = false, Color = Blue, Edge = Color32.White, Pixel = true };
-        scene.Action.Effects.Add(fx);
-        var view = new AnimView(1, 20, 20);
-        PixelImage Render(double frame)
-        {
-            var image = new PixelImage(40, 40);
-            AnimRenderer.Render(scene, frame, image, view, snap: true);
-            return image;
-        }
-        // 휘두르는 중: 칼날 뒤(지나온 쪽)에 궤적 — 그림 픽셀로 칠하면 비치는 정도가 세 단계(35 · 65 · 100%, 픽셀 아트)
-        var mid = Render(2);
-        var trail = mid.Pixels.Where(c => c.A > 0 && c != Red).ToList();
-        Assert.NotEmpty(trail);
-        Assert.All(trail, c => Assert.Contains(c.A, new byte[] { 89, 166, 255 }));
-        Assert.Contains(Color32.White, trail);
-        // 칼날은 그대로 앞에 보임(궤적은 뒤)
-        fx.Enabled = false;
-        Assert.Equal(Render(2).Pixels.Count(c => c == Red), mid.Pixels.Count(c => c == Red));
-        fx.Enabled = true;
-        // 부드럽게(픽셀 칸에 맞추지 않음): 가장자리가 반투명으로 이어지고 칼날은 그대로
-        fx.Pixel = false;
-        var smooth = Render(2);
-        Assert.Contains(smooth.Pixels, c => c.A is > 0 and < 255);
-        Assert.Equal(mid.Pixels.Count(c => c == Red), smooth.Pixels.Count(c => c == Red));
-        fx.Pixel = true;
-        // 끝 프레임 뒤 궤적 길이만큼 지나면 사라짐, 길이는 궤적이 사라질 때까지
-        Assert.Equal(8, scene.Length);
-        Assert.DoesNotContain(Blue, Render(7.5).Pixels);
-        // 그라데이션 띠(머리 → 꼬리): 일반색이 아닌 그라데이션 색이 칠해짐
-        var green = new Color32(0, 255, 0);
-        fx.Gradient = new EffectColorGradient { Stops = [new Chickxel.Core.Edit.GradientStop(0, green), new Chickxel.Core.Edit.GradientStop(1, green)] };
-        Assert.Contains(Render(2).Pixels, c => c.A > 0 && c.G > c.B && c != Red);
-        var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + AnimSceneFile.Extension);
-        try
-        {
-            AnimSceneFile.Save(scene, path);
-            var back = AnimSceneFile.Load(path).Action.Effects.Single();
-            Assert.True(back.Pixel);
-            Assert.Equal(green, back.Gradient!.Stops[0].Color);
-            Assert.Equal((fx.Id, sword.Id, 0, 4, 3f, false, Blue, Color32.White), (back.Id, back.ObjectId, back.From, back.To, back.Trail, back.Dither, back.Color, back.Edge));
-        }
-        finally
-        {
-            File.Delete(path);
-        }
+        var o = Sprite(Red);
+        // 키 없는 값: 기본값만 바뀌고 키는 생기지 않는다
+        o.SetUnrecorded(AnimProperty.RotationZ, 30, 10);
+        Assert.Null(o.TrackOf(AnimProperty.RotationZ));
+        Assert.Equal(30, o.Evaluate(AnimProperty.RotationZ, 0));
+        // 키 있는 값: 그 시점이 새 값이 되게 모든 키가 같은 만큼 옮겨진다(움직임 모양 그대로, 키 수 그대로)
+        o.Set(AnimProperty.PositionX, 0, 0);
+        o.Set(AnimProperty.PositionX, 10, 10);
+        o.SetUnrecorded(AnimProperty.PositionX, 25, 5);
+        Assert.Equal(2, o.TrackOf(AnimProperty.PositionX)!.Keys.Count);
+        Assert.Equal((20f, 25f, 30f), (o.Evaluate(AnimProperty.PositionX, 0), o.Evaluate(AnimProperty.PositionX, 5), o.Evaluate(AnimProperty.PositionX, 10)));
+        // 불투명도는 0~1 안으로
+        o.Set(AnimProperty.Opacity, 1, 0);
+        o.Set(AnimProperty.Opacity, 0.5f, 10);
+        o.SetUnrecorded(AnimProperty.Opacity, 1, 10);
+        Assert.Equal((1f, 1f), (o.Evaluate(AnimProperty.Opacity, 0), o.Evaluate(AnimProperty.Opacity, 10)));
+        // 켜짐: 그 시점에 쓰이는 키만
+        o.Set(AnimProperty.Active, 1, 0);
+        o.Set(AnimProperty.Active, 0, 8);
+        o.SetUnrecorded(AnimProperty.Active, 0, 3);
+        Assert.Equal((0f, 0f, 2), (o.Evaluate(AnimProperty.Active, 0), o.Evaluate(AnimProperty.Active, 9), o.TrackOf(AnimProperty.Active)!.Keys.Count));
     }
 }

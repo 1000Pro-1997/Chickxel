@@ -381,6 +381,12 @@ internal sealed class HistorySnapshotDto
     public List<HistoryEntryRefsDto>? EntryRefs { get; set; }
     /// <summary>타일셋: [이름표, 조각 해시(타일셋 파일 내용)] (없으면 생략).</summary>
     public List<string[]>? Tilesets { get; set; }
+    /// <summary>색 모드("Indexed", 없으면 RGB).</summary>
+    public string? ColorMode { get; set; }
+    /// <summary>문서 팔레트("#RRGGBB" 목록, 없으면 빈 팔레트).</summary>
+    public List<string>? Palette { get; set; }
+    /// <summary>영역 목록과 레이어·태그의 사용자 데이터(없으면 생략).</summary>
+    public HistoryAnnotationsDto? Annotations { get; set; }
 }
 
 internal sealed class HistoryLayerDto
@@ -390,6 +396,10 @@ internal sealed class HistoryLayerDto
     public bool Visible { get; set; }
     public bool Locked { get; set; }
     public byte Opacity { get; set; }
+    /// <summary>블렌드 모드(없으면 보통)·아래 레이어에 클리핑·마스크 레이어(없으면 끔).</summary>
+    public LayerBlendMode? Blend { get; set; }
+    public bool? Clip { get; set; }
+    public bool? Mask { get; set; }
     public LayerKind Kind { get; set; }
     public int Parent { get; set; }
     public int[] Part { get; set; } = [];

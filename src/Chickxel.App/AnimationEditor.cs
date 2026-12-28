@@ -42,6 +42,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     private readonly CheckBox _smooth = Ui.Check(UiStrings.Anim_Smooth, App.Settings.AnimSmoothPlayback);
     private readonly Dictionary<AnimTool, ToggleButton> _toolButtons = new();
     private readonly Button _play;
+    /// <summary>녹화 단추(<see cref="Recording"/>).</summary>
+    private readonly Button _record = new() { Padding = new Thickness(7, 5), Focusable = false, BorderThickness = new Thickness(1) };
     private readonly NumericUpDown _frameBox, _fps;
     /// <summary>프레임 하나 길이(초 — 1 ÷ 초당 프레임). 넣으면 가장 가까운 정수 초당 프레임으로 바뀌고 이 칸도 그 값에 맞춰짐.</summary>
     private readonly NumericUpDown _frameSeconds;
@@ -133,6 +135,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         _stage = new AnimationStage(this);
         _timeline = new AnimationTimeline(this);
         _play = Ui.IconButton(VectorIcon.Play, UiStrings.Anim_Play, (_, _) => TogglePlay());
+        _record.Click += (_, _) => SetRecording(!Recording);
+        SetRecording(true);
         _loop = new ToggleButton { Content = new IconView(VectorIcon.Repeat) { Width = 14, Height = 14 }, Padding = new Thickness(5, 4), IsChecked = true, Focusable = false }
             .Tip(UiStrings.Anim_LoopTip);
         _smooth.Focusable = false;
@@ -186,6 +190,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             {
                 BuildActionBar(),
                 Gap(),
+                _record,
                 Ui.IconButton(VectorIcon.SkipBack, UiStrings.Anim_First, (_, _) => SetFrame(0)),
                 Ui.IconButton(VectorIcon.ChevronLeft, UiStrings.Anim_PrevKey, (_, _) => JumpKey(-1)),
                 _play,
@@ -195,6 +200,8 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
                 Gap(),
                 Ui.Label(UiStrings.Anim_Frame), _frameBox,
                 _timing,
+                Gap(),
+                BuildEventBar(),
                 Gap(),
                 _graph, _wide, _popOut,
             },
@@ -349,8 +356,9 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             ("", _exportInBetween),
             ("", _exportInfo),
             ("", export)));
-        BuildEffectInspector(Rows);
-        var inspector = new StackPanel { Spacing = 2, Margin = new Thickness(6, 4, 8, 4), Children = { _effectPanel, _objectPanel, sceneBox, exportBox } };
+        BuildVfxInspector(Rows);
+        BuildEventInspector(Rows);
+        var inspector = new StackPanel { Spacing = 2, Margin = new Thickness(6, 4, 8, 4), Children = { _eventPanel, _vfxEffectPanel, _objectPanel, sceneBox, exportBox } };
         Grid.SetIsSharedSizeScope(inspector, true);
         var right = new ScrollViewer { Content = inspector, Background = AppTheme.PanelBrush, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled };
 
@@ -391,6 +399,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         AddFooterLeft(Ui.Row(
             Ui.Button(VectorIcon.FilePlus, UiStrings.Anim_New, (_, _) => Dispatcher.UIThread.Post(NewScene)),
             Ui.Button(VectorIcon.FolderOpen, UiStrings.Anim_Open, (_, _) => Dispatcher.UIThread.Post(OpenFile)),
+            EngineOpenButton(),
             Ui.Button(VectorIcon.Save, UiStrings.Anim_Save, (_, _) => Dispatcher.UIThread.Post(() => SaveFile(false))),
             Ui.Button(UiStrings.Anim_SaveAs, (_, _) => Dispatcher.UIThread.Post(() => SaveFile(true)))));
         // 단추 줄 오른쪽: 내보내기(Ctrl+E — 움직이는 그림·영상·Unity·Godot)
@@ -402,10 +411,10 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         AddRootHandler(DragDrop.DragOverEvent, (_, e) =>
         {
             e.Handled = true;
-            // 효과 칸에서 끈 효과: 타임라인 오브젝트 줄이나 무대 오브젝트에
-            if (_dragEffect is not null)
+            // 효과 칸에서 끈 VFX: 오브젝트 효과(Alt·계층 줄 = 자식 VFX 오브젝트)
+            if (_dragVfx is not null)
             {
-                e.DragEffects = EffectDragOver(e) ? DragDropEffects.Copy : DragDropEffects.None;
+                e.DragEffects = VfxDragOver(e) ? DragDropEffects.Copy : DragDropEffects.None;
                 return;
             }
             // 열린 문서 목록에서 끈 문서
@@ -416,21 +425,22 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
                 return;
             }
             var files = DroppedFiles(e);
-            e.DragEffects = files.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+            e.DragEffects = files.Count > 0 || DroppedEngineFiles(e).Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
             ShowDropPreview(files, StagePoint(e));
         });
         AddRootHandler(DragDrop.DragLeaveEvent, (_, _) =>
         {
             ClearDropPreview();
             _timeline.ShowEffectDrop(null);
+            _hierarchy.ShowVfxDrop(null);
         });
         AddRootHandler(DragDrop.DropEvent, (_, e) =>
         {
             e.Handled = true;
             ClearDropPreview();
-            if (_dragEffect is { } kind)
+            if (_dragVfx is { } vfx)
             {
-                EffectDrop(e, kind);
+                VfxDrop(e, vfx);
                 return;
             }
             // 무대에 놓으면 놓은 자리에, 다른 곳이면 무대 가운데
@@ -441,6 +451,9 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
                 Dispatcher.UIThread.Post(() => AddProject(doc.Project(), doc.Path ?? doc.Name, at));
                 return;
             }
+            // 엔진 애니메이션 파일(Unity·Godot)은 오브젝트로 넣지 않고 새 애니메이션으로 연다
+            var engineFiles = DroppedEngineFiles(e);
+            if (engineFiles.Count > 0) Dispatcher.UIThread.Post(() => engineFiles.ForEach(f => OpenEnginePath(f)));
             var files = DroppedFiles(e);
             if (files.Count > 0) Dispatcher.UIThread.Post(() => AddFiles(files, at));
         });
@@ -700,6 +713,13 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             row.Children.Add(group);
         }
         var s = App.Settings;
+        // VFX 모습(Chickxel·Unity·Godot): 무대·미리보기의 VFX를 그 엔진으로 내보낸 모습으로(VFX 탭과 같은 설정 — 내보내기·그림으로 만들기와는 상관없음)
+        row.Children.Add(VfxLookPicker.Create(_ =>
+        {
+            _stage.InvalidateVisual();
+            _preview?.Invalidate();
+        }));
+        row.Children.Add(new Border { Width = 1, Height = 16, Margin = new Thickness(4, 0), Background = AppTheme.BorderBrush, VerticalAlignment = VerticalAlignment.Center });
         row.Children.Add(BuildBackdropToggle());
         row.Children.Add(new Border { Width = 1, Height = 16, Margin = new Thickness(4, 0), Background = AppTheme.BorderBrush, VerticalAlignment = VerticalAlignment.Center });
         Add(UiStrings.Anim_SnapMove, UiStrings.Anim_SnapMoveTip, UiStrings.Anim_SnapMoveTitle, "px", 0.01m, 1000, 2, [0.5m, 1, 2, 4, 8, 16],
@@ -1244,24 +1264,58 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     }
 
     /// <summary>
-    /// 켜고 끈다(유니티 게임 오브젝트 켜기처럼 — 지금 프레임에 켜짐 키). <paramref name="o"/>가 고른 것 중 하나면 고른 것 모두를.
+    /// 켜고 끈다(유니티 게임 오브젝트 켜기처럼 — 녹화 중이면 지금 프레임에 켜짐 키, 아니면 처음 상태). <paramref name="o"/>가 고른 것 중 하나면 고른 것 모두를.
     /// </summary>
     internal void SetActive(AnimObject o, bool on)
     {
         var targets = IsSelected(o) ? SelectedObjects.ToList() : [o];
         Change(null, () =>
         {
-            foreach (var t in targets) t.Set(AnimProperty.Active, on ? 1 : 0, Frame);
+            foreach (var t in targets) Put(t, AnimProperty.Active, on ? 1 : 0);
         });
     }
 
-    /// <summary>값을 바꾼다(키가 있거나 녹화 중이면 지금 프레임에 키 — <see cref="AnimObject.Set"/>).</summary>
+    /// <summary>값을 바꾼다(<see cref="Put"/> — 녹화 중이면 지금 프레임에 키, 아니면 처음 상태).</summary>
     internal void SetValue(AnimObject o, AnimProperty p, float value, string? merge)
     {
         PushUndo(merge is null ? null : merge + o.Id);
-        o.Set(p, value, Frame);
+        Put(o, p, value);
         Edited();
     }
+
+    /// <summary>
+    /// 녹화(재생 줄의 빨간 원 단추 — 유니티 녹화처럼). 켜져 있으면 무대·인스펙터에서 바꾼 값이 지금 프레임의 키가 되고, 꺼져 있으면 키 없이 처음 상태를 바꾼다
+    /// (<see cref="AnimObject.SetUnrecorded"/>). 탭을 열 때마다 켜진 채로 시작한다.
+    /// </summary>
+    internal bool Recording { get; private set; } = true;
+
+    /// <summary>무대·인스펙터의 값 바꾸기 하나: 녹화 중이면 지금 프레임에 키, 아니면 처음 상태(움직임은 그만큼 같이 옮겨 모양 유지).</summary>
+    internal void Put(AnimObject o, AnimProperty p, float value)
+    {
+        if (Recording) o.Set(p, value, Frame);
+        else o.SetUnrecorded(p, value, Frame);
+    }
+
+    private void SetRecording(bool on)
+    {
+        Recording = on;
+        _record.Content = RecordMark(on);
+        if (on) _record.BorderBrush = RecordBrush;
+        else _record.ClearValue(BorderBrushProperty);
+        _record.Tip(on ? UiStrings.Anim_RecordOnTip : UiStrings.Anim_RecordOffTip);
+    }
+
+    private static readonly IBrush RecordBrush = new SolidColorBrush(Color.FromRgb(229, 72, 77));
+
+    /// <summary>녹화 단추 그림: 켜짐 = 빨간 동그라미, 꺼짐 = 회색 테두리 동그라미.</summary>
+    private static Control RecordMark(bool on) => new Avalonia.Controls.Shapes.Ellipse
+    {
+        Width = 12,
+        Height = 12,
+        Fill = on ? RecordBrush : null,
+        Stroke = on ? null : AppTheme.DimTextBrush,
+        StrokeThickness = 1.6,
+    };
 
     // ───────────── 인스펙터 값 기준(로컬·글로벌) ─────────────
 
@@ -1379,7 +1433,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             return;
         }
         PushUndo("field:" + p + o.Id);
-        foreach (var (property, v) in changed) o.Set(property, v, Frame);
+        foreach (var (property, v) in changed) Put(o, property, v);
         Edited();
     }
 
@@ -1409,6 +1463,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         from.RemoveAt(from.Count - 1);
         _mergeKey = null;
         SelectedKeys.Clear();
+        SelectedEvents.Clear();
         _dirty = true;
         UpdateTitle();
         ShowFrame(Frame);
@@ -1493,7 +1548,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     private void AddFromFile()
     {
         var paths = Ui.OpenFiles(this, UiStrings.Anim_AddFile, _folder(),
-            new FileFilter(UiStrings.Anim_ImageFilter, "*.png", "*.gif", "*.webp", "*.apng", "*.jpg", "*.jpeg", "*.bmp", "*.chickxel"));
+            new FileFilter(UiStrings.Anim_ImageFilter, [.. InsertExtensions.Select(ext => "*" + ext)]));
         AddFiles(paths);
     }
 
@@ -1507,6 +1562,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             if (at is { } p) Place(Roots(objects, DropOffset(n) + CenterOffset(loaded)), p);
             n++;
             AddImported(objects, loaded.Project, path);
+            MarkRecent(path);
         }
     }
 
@@ -1523,9 +1579,13 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         return new Vector(project.Width * (pivot.X - 0.5), project.Height * (0.5 - pivot.Y));
     }
 
+    /// <summary>오브젝트로 넣을 수 있는 파일(그림·움직이는 그림·Chickxel 문서)의 확장자 — 파일 고르기 창·끌어 놓기·최근 사용 목록이 같이 쓴다.</summary>
+    private static readonly string[] InsertExtensions = [".png", ".gif", ".webp", ".apng", ".jpg", ".jpeg", ".bmp", ".chickxel"];
+
+    private static bool IsInsertable(string path) => InsertExtensions.Contains(Path.GetExtension(path), StringComparer.OrdinalIgnoreCase);
+
     private static List<string> DroppedFiles(DragEventArgs e)
-        => e.DataTransfer.TryGetFiles()?.Select(f => f.TryGetLocalPath()).OfType<string>()
-            .Where(p => Path.GetExtension(p).ToLowerInvariant() is ".png" or ".gif" or ".webp" or ".apng" or ".jpg" or ".jpeg" or ".bmp" or ".chickxel").ToList() ?? [];
+        => e.DataTransfer.TryGetFiles()?.Select(f => f.TryGetLocalPath()).OfType<string>().Where(IsInsertable).ToList() ?? [];
 
     /// <summary>
     /// 읽은 파일을 넣을 오브젝트로 만든다(장면에는 아직 넣지 않음). Chickxel 문서는 레이어 그대로(<see cref="AnimProjectImport"/> — 맨 위 단계 레이어마다
@@ -1662,25 +1722,25 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         _stage.DropPreview = null;
     }
 
-    // ───────────── 가져오기 칸(파일 · 열린 문서) ─────────────
+    // ───────────── 가져오기 칸(파일 · 열린 문서 · 최근 사용) ─────────────
 
     private readonly FileBrowserPanel _browser;
 
     /// <summary>가져오기 칸의 파일 브라우저(메인 창이 폴더를 바꾸면 같이 바꾼다).</summary>
     internal FileBrowserPanel Browser => _browser;
     private readonly ListBox _docList = new() { Margin = new Thickness(2), Background = AppTheme.InputBrush };
+    private readonly ListBox _recentList = new() { Margin = new Thickness(2), Background = AppTheme.InputBrush };
+
+    /// <summary>가져오기 칸 머리 탭(탭 차례 그대로).</summary>
+    private enum ImportKind { Files, Animations, Documents, Recent }
 
     /// <summary>
-    /// 맨 왼쪽 가져오기 칸: 위 단추로 '파일'(메인 창과 같은 파일 브라우저 — 두 번 누르거나 무대로 끌어 놓으면 넣음)과 '열린 문서'(탭 목록 — 두 번 누르거나 '넣기', 무대로 끌어 놓기)를 바꿔 본다.
+    /// 맨 왼쪽 가져오기 칸: 머리 탭(그림만 — 이름·설명은 풍선)으로 '파일'(메인 창과 같은 파일 브라우저 — 두 번 누르면 열고 무대로 끌어 놓으면 넣음),
+    /// '애니메이션'(같은 브라우저에서 애니메이션 파일만), '열린 문서'(탭 목록 — 두 번 누르거나 '넣기', 무대로 끌어 놓기), '최근 사용'(<see cref="BuildRecentPane"/>)을 바꿔 본다.
     /// </summary>
     private Control BuildImportPane()
     {
-        // 두 번 누른 파일: 애니메이션 파일은 여기서 열고, 그림은 그리기 화면에서 연다(오브젝트로 넣기는 무대로 끌어 놓기·'그림 넣기')
-        _browser.FileActivated += (_, path) => Dispatcher.UIThread.Post(() =>
-        {
-            if (path.EndsWith(AnimSceneFile.Extension, StringComparison.OrdinalIgnoreCase)) OpenPath(path);
-            else _openInDraw(path, null);
-        });
+        _browser.FileActivated += (_, path) => Dispatcher.UIThread.Post(() => ActivateFile(path));
         _docList.DoubleTapped += (_, _) => AddSelectedDocument();
         // 문서를 무대(또는 창 어디든)로 끌어 놓으면 넣는다 — 무대에 놓으면 놓은 자리에
         _docList.AddHandler(PointerPressedEvent, (_, e) =>
@@ -1704,50 +1764,215 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         docTools.Children.Add(addDoc);
         DockPanel.SetDock(docTools, Dock.Bottom);
         var docs = new DockPanel { Children = { docTools, _docList } };
+        var recent = BuildRecentPane();
 
         var host = new Border { Child = _browser };
-        // 단추 글자는 칸이 좁으면 줄임표로 잘림(마우스를 올리면 풍선에 이름)
-        static ToggleButton HeadButton(VectorIcon icon, string text, string? tip)
+        var kinds = new TabStrip(TabStripKind.Compact);
+        kinds.Add(VectorIcon.FolderOpen, UiStrings.Anim_ImportFiles);
+        kinds.Add(VectorIcon.Film, UiStrings.Anim_ImportAnimations, UiStrings.Anim_ImportAnimationsTip);
+        kinds.Add(VectorIcon.Image, UiStrings.Anim_ImportDocuments);
+        kinds.Add(VectorIcon.Clock, UiStrings.Anim_ImportRecent, UiStrings.Anim_ImportRecentTip);
+        kinds.SelectionChanged += (_, _) =>
         {
-            var label = new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(5, 0, 0, 0) };
-            var glyph = Ui.Icon(icon, 13);
-            DockPanel.SetDock(glyph, Dock.Left);
-            return new ToggleButton
+            var kind = (ImportKind)kinds.SelectedIndex;
+            // 파일·애니메이션은 같은 파일 브라우저(애니메이션 = 애니메이션 파일만)
+            if (kind is ImportKind.Files or ImportKind.Animations) _browser.AnimationsOnly = kind == ImportKind.Animations;
+            host.Child = kind switch
             {
-                Content = new DockPanel { Children = { glyph, label } },
-                Focusable = false,
-                HorizontalAlignment = HorizontalAlignment.Stretch,
-                HorizontalContentAlignment = HorizontalAlignment.Left,
-                MinWidth = 0,
-            }.Tip(tip is null ? text : text + " — " + tip);
-        }
-        var files = HeadButton(VectorIcon.FolderOpen, UiStrings.Anim_ImportFiles, null);
-        files.IsChecked = true;
-        var animations = HeadButton(VectorIcon.Film, UiStrings.Anim_ImportAnimations, UiStrings.Anim_ImportAnimationsTip);
-        var opened = HeadButton(VectorIcon.Image, UiStrings.Anim_ImportDocuments, null);
-        // 0 = 파일, 1 = 애니메이션 파일만(같은 파일 브라우저), 2 = 열린 문서
-        void Show(int mode)
+                ImportKind.Documents => docs,
+                ImportKind.Recent => recent,
+                _ => _browser,
+            };
+            _recentShown = kind == ImportKind.Recent;
+            if (kind == ImportKind.Documents) RefreshDocuments();
+            else if (_recentShown) RefreshRecent();
+        };
+        kinds.SelectedIndex = (int)ImportKind.Files;
+        // 다른 화면에서 파일을 열거나 지우고 돌아오면 최근 사용 목록도 그 사이 바뀐 대로
+        OnScreenChanged += () =>
         {
-            files.IsChecked = mode == 0;
-            animations.IsChecked = mode == 1;
-            opened.IsChecked = mode == 2;
-            if (mode < 2) _browser.AnimationsOnly = mode == 1;
-            host.Child = mode < 2 ? _browser : docs;
-            if (mode == 2) RefreshDocuments();
-        }
-        files.Click += (_, _) => Show(0);
-        animations.Click += (_, _) => Show(1);
-        opened.Click += (_, _) => Show(2);
-        // 늘 한 줄(단추 셋 + 정보박스): 좁으면 넓은 단추부터 줄어 글자가 잘림
-        var head = new ShrinkRow { Margin = new Thickness(4, 4, 4, 2) };
-        foreach (var c in new Control[] { files, animations, opened, Ui.InfoBadge(UiStrings.Anim_ImportInfo) })
-        {
-            c.Margin = new Thickness(0, 0, 0, 2);
-            c.VerticalAlignment = VerticalAlignment.Center;
-            head.Children.Add(c);
-        }
+            if (IsOnScreen && _recentShown) RefreshRecent();
+        };
+        // 머리 줄: 탭(왼쪽) + 정보박스(오른쪽 끝). 칸이 아주 좁으면 탭이 먼저 자리를 잡고 정보박스가 잘린다
+        var info = Ui.InfoBadge(UiStrings.Anim_ImportInfo);
+        info.VerticalAlignment = VerticalAlignment.Center;
+        DockPanel.SetDock(info, Dock.Right);
+        var head = new DockPanel { Margin = new Thickness(4, 4, 4, 2), LastChildFill = false, Children = { kinds, info } };
         DockPanel.SetDock(head, Dock.Top);
         return new DockPanel { Background = AppTheme.PanelBrush, Children = { head, host } };
+    }
+
+    private static bool IsAnimationFile(string path) => path.EndsWith(AnimSceneFile.Extension, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// 가져오기 칸에서 두 번 누른 파일(파일·최근 사용 탭): 애니메이션 파일·엔진 애니메이션 파일은 여기서 열고, 그림·문서는 그리기 화면에서 연다
+    /// (오브젝트로 넣기는 무대로 끌어 놓기·'넣기'·'그림 넣기').
+    /// </summary>
+    private void ActivateFile(string path)
+    {
+        if (IsAnimationFile(path)) OpenPath(path);
+        else if (AnimEngineImport.IsEngineFile(path)) OpenEnginePath(path);
+        else _openInDraw(path, null);
+    }
+
+    // ── 최근 사용
+
+    private const int RecentThumbSize = 40;
+
+    /// <summary>'최근 사용' 탭을 보고 있는지(쓴 파일이 바뀌면 목록을 다시 만듦).</summary>
+    private bool _recentShown;
+    /// <summary>최근 사용 줄의 썸네일(경로 → 파일을 고친 시각과 그림 — 파일이 그대로면 목록을 다시 만들 때 다시 읽지 않음).</summary>
+    private readonly Dictionary<string, (DateTime Stamp, WriteableBitmap Thumb)> _recentThumbs = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>뒤에서 도는 최근 사용 썸네일 읽기(목록을 다시 만들면 취소).</summary>
+    private CancellationTokenSource? _recentLoading;
+
+    /// <summary>
+    /// '최근 사용' 탭: 최근에 쓴 파일 줄(<see cref="RefreshRecent"/>)과 아래 '넣기'. 파일 탭처럼 두 번 누르면 열고(<see cref="ActivateFile"/>),
+    /// 무대로 끌어 놓으면 넣는다(파일 탭에서 끈 파일과 같은 파일 끌어 놓기 — 창의 놓기 처리가 그대로 받음).
+    /// </summary>
+    private Control BuildRecentPane()
+    {
+        _recentList.DoubleTapped += (_, e) =>
+        {
+            if (RecentAt(e.Source) is { } path) Dispatcher.UIThread.Post(() => ActivateFile(path));
+        };
+        (string Path, Avalonia.Point At)? press = null;
+        _recentList.AddHandler(PointerPressedEvent, (_, e) =>
+        {
+            press = e.GetCurrentPoint(_recentList).Properties.IsLeftButtonPressed && RecentAt(e.Source) is { } path ? (path, e.GetPosition(_recentList)) : null;
+        }, RoutingStrategies.Tunnel | RoutingStrategies.Bubble, handledEventsToo: true);
+        _recentList.AddHandler(PointerMovedEvent, (_, e) =>
+        {
+            if (press is not { } start) return;
+            var at = e.GetPosition(_recentList);
+            if (Math.Abs(at.X - start.At.X) + Math.Abs(at.Y - start.At.Y) < 6) return;
+            press = null;
+            StartRecentDrag(e, start.Path);
+        }, handledEventsToo: true);
+        _recentList.AddHandler(PointerReleasedEvent, (_, _) => press = null, handledEventsToo: true);
+        // 넣기: 고른 줄이 오브젝트로 넣을 수 있는 파일일 때만(애니메이션 파일은 두 번 눌러 엶)
+        string? Insertable() => _recentList.SelectedItem is ListBoxItem { Tag: string path } && IsInsertable(path) ? path : null;
+        var add = Ui.Button(VectorIcon.Plus, UiStrings.Anim_AddSelected, (_, _) =>
+        {
+            if (Insertable() is { } path) AddFiles([path]);
+        });
+        add.IsEnabled = false;
+        _recentList.SelectionChanged += (_, _) => add.IsEnabled = Insertable() is not null;
+        Closed += (_, _) => _recentLoading?.Cancel();
+        var tools = new DockPanel { Margin = new Thickness(4, 2), Children = { add } };
+        DockPanel.SetDock(tools, Dock.Bottom);
+        return new DockPanel { Children = { tools, _recentList } };
+    }
+
+    private static string? RecentAt(object? source)
+        => (source as Visual) is { } v ? Avalonia.VisualTree.VisualExtensions.FindAncestorOfType<ListBoxItem>(v, includeSelf: true)?.Tag as string : null;
+
+    /// <summary>최근 사용 줄을 끌어 낸다(파일 탭에서 끌 때와 같은 파일 끌어 놓기 — 무대에 놓으면 그 자리에 넣음).</summary>
+    private async void StartRecentDrag(PointerEventArgs e, string path)
+    {
+        e.Pointer.Capture(null);
+        if (TopLevel.GetTopLevel(_recentList)?.StorageProvider is not { } storage || await storage.TryGetFileFromPathAsync(path) is not { } file) return;
+        var data = new DataTransfer();
+        data.Add(DataTransferItem.CreateFile(file));
+        await DragDrop.DoDragDropAsync(e, data, DragDropEffects.Copy);
+    }
+
+    /// <summary>
+    /// 애니메이션 탭에서 쓴 파일(오브젝트로 넣은 그림·문서, 열거나 저장한 애니메이션 파일)을 최근 사용 목록 맨 앞에 둔다.
+    /// '최근 사용' 탭을 보고 있으면 목록도 다시 만든다.
+    /// </summary>
+    private void MarkRecent(string path)
+    {
+        AppSettings.PushRecent(App.Settings.AnimRecentFiles, Path.GetFullPath(path));
+        if (_recentShown) RefreshRecent();
+    }
+
+    /// <summary>줄의 둘째 글: 파일이 든 폴더 이름(드라이브 뿌리는 그대로).</summary>
+    private static string FolderName(string path)
+    {
+        if (Path.GetDirectoryName(path) is not { Length: > 0 } dir) return "";
+        var name = Path.GetFileName(Path.TrimEndingDirectorySeparator(dir));
+        return name.Length > 0 ? name : dir;
+    }
+
+    /// <summary>
+    /// 최근 사용 목록을 다시 만든다: 애니메이션 탭에서 쓴 파일(<see cref="AppSettings.AnimRecentFiles"/>) 다음에 그리기 화면에서 최근에 연 파일
+    /// (<see cref="AppSettings.RecentFiles"/>) — 지금 있고 여기서 쓸 수 있는 파일만, 겹치면 앞의 것. 줄 = 썸네일(파일 탭과 같은 그림, 뒤에서 읽음)·이름·폴더 이름, 풍선 = 전체 경로.
+    /// </summary>
+    private void RefreshRecent()
+    {
+        _recentLoading?.Cancel();
+        _recentLoading = null;
+        var selected = (_recentList.SelectedItem as ListBoxItem)?.Tag as string;
+        _recentList.Items.Clear();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var paths = App.Settings.AnimRecentFiles.Concat(App.Settings.RecentFiles)
+            .Where(p => seen.Add(p) && (IsInsertable(p) || IsAnimationFile(p) || AnimEngineImport.IsEngineFile(p)) && File.Exists(p)).ToList();
+        // 목록에서 빠진 파일의 썸네일은 버린다
+        foreach (var gone in _recentThumbs.Keys.Except(paths, StringComparer.OrdinalIgnoreCase).ToList())
+        {
+            _recentThumbs.Remove(gone, out var old);
+            old.Thumb.Dispose();
+        }
+        if (paths.Count == 0)
+        {
+            _recentList.Items.Add(new ListBoxItem { Content = Ui.Label(UiStrings.Anim_RecentEmpty), IsEnabled = false });
+            return;
+        }
+        var pending = new List<(string Path, DateTime Stamp, Image Image)>();
+        foreach (var path in paths)
+        {
+            var image = new Image { Width = RecentThumbSize, Height = RecentThumbSize };
+            RenderOptions.SetBitmapInterpolationMode(image, BitmapInterpolationMode.None);
+            var tile = new Panel { Width = RecentThumbSize, Height = RecentThumbSize, VerticalAlignment = VerticalAlignment.Center };
+            // 그림이 아닌 파일(애니메이션·엔진 파일)은 썸네일이 오기 전·없을 때 필름 그림
+            if (!IsInsertable(path)) tile.Children.Add(new IconView(VectorIcon.Film, AppTheme.DimTextBrush, 1.6) { Width = 22, Height = 22, IsHitTestVisible = false });
+            tile.Children.Add(image);
+            var stamp = FileBrowserPanel.SafeStamp(path);
+            if (_recentThumbs.TryGetValue(path, out var cached) && cached.Stamp == stamp) image.Source = cached.Thumb;
+            else pending.Add((path, stamp, image));
+            var name = new TextBlock { Text = Path.GetFileName(path), TextTrimming = TextTrimming.CharacterEllipsis };
+            var folder = new TextBlock { Text = FolderName(path), FontSize = AppTheme.SmallFontSize, Foreground = AppTheme.DimTextBrush, TextTrimming = TextTrimming.CharacterEllipsis };
+            var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0), Children = { name, folder } };
+            DockPanel.SetDock(tile, Dock.Left);
+            var item = new ListBoxItem { Content = new DockPanel { Children = { tile, text } }, Tag = path, Padding = new Thickness(3) };
+            ToolTip.SetTip(item, path);
+            _recentList.Items.Add(item);
+            if (string.Equals(path, selected, StringComparison.OrdinalIgnoreCase)) _recentList.SelectedItem = item;
+        }
+        if (pending.Count == 0) return;
+        var loading = _recentLoading = new CancellationTokenSource();
+        var token = loading.Token;
+        var ffmpeg = new Lazy<string?>(() => FfmpegTool.Locate(App.Settings));
+        Task.Run(() =>
+        {
+            foreach (var (path, stamp, image) in pending)
+            {
+                if (token.IsCancellationRequested) return;
+                WriteableBitmap thumb;
+                try
+                {
+                    if (FileBrowserPanel.PreviewImage(path, ffmpeg, token) is not { } picture) continue;
+                    thumb = ImageUtil.MakeThumbnail(picture, RecentThumbSize);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException)
+                {
+                    continue;
+                }
+                Dispatcher.UIThread.Post(() =>
+                {
+                    // 그 사이 목록을 다시 만들었으면 이 줄은 이미 없다(새 읽기가 따로 돈다)
+                    if (token.IsCancellationRequested)
+                    {
+                        thumb.Dispose();
+                        return;
+                    }
+                    if (_recentThumbs.Remove(path, out var old)) old.Thumb.Dispose();
+                    _recentThumbs[path] = (stamp, thumb);
+                    image.Source = thumb;
+                });
+            }
+        }, token);
     }
 
     /// <summary>열린 문서 목록을 다시 만든다(문서 탭이 바뀌었을 수 있음).</summary>
@@ -1899,6 +2124,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         try
         {
             RefreshEffectInspector();
+            RefreshEventInspector();
             var o = Selected;
             _objectPanel.IsVisible = o is not null;
             if (o is not null)
@@ -2141,6 +2367,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         }
         if (Frame >= _scene.Length - 1) ShowFrame(0);
         StartClock(Frame);
+        StartEventPreview(Frame);
         _timer.Start();
         _play.Content = new IconView(VectorIcon.Pause) { Width = 14, Height = 14 };
     }
@@ -2154,10 +2381,12 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
         _timer.Interval = TimeSpan.FromSeconds(_smooth.On() ? 1.0 / 60 : 1.0 / Math.Max(1, _scene.Fps));
     }
 
-    private void StopPlayback()
+    /// <param name="cutSound">틀던 소리 마커의 소리도 멈추는지(끝까지 가서 멈췄으면 마지막 소리는 끝까지 들려줌).</param>
+    private void StopPlayback(bool cutSound = true)
     {
         if (!_timer.IsEnabled) return;
         _timer.Stop();
+        StopEventPreview(cutSound);
         _play.Content = new IconView(VectorIcon.Play) { Width = 14, Height = 14 };
         if (ViewFrame == Frame) return;
         ViewFrame = Frame;
@@ -2172,10 +2401,11 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
     {
         int length = Math.Max(1, _scene.Length);
         double at = _playStart + _clock.Elapsed.TotalSeconds * Math.Max(1, _scene.Fps);
+        PreviewEvents(_loop.On() ? at % length : Math.Min(at, length - 1));
         if (!_loop.On() && at >= length - 1)
         {
             ShowFrame(length - 1);
-            StopPlayback();
+            StopPlayback(cutSound: false);
             return;
         }
         at %= length;
@@ -2218,7 +2448,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
                 if (Selected is { } all) SelectRowKeys(all, null);
                 break;
             case Key.Delete or Key.Back when !cmd:
-                if (SelectedKeys.Count > 0) DeleteSelectedKeys();
+                if (SelectedKeys.Count > 0 || SelectedEvents.Count > 0) DeleteSelectedKeysAndEvents();
                 else if (SelectedEffect is { } fx) DeleteEffect(fx);
                 else RemoveSelected();
                 break;
@@ -2251,16 +2481,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
 
     private void OpenFile()
     {
-        if (Ui.OpenFile(this, UiStrings.Anim_Open, _folder(), new FileFilter(UiStrings.Anim_FileFilter, "*" + AnimSceneFile.Extension)) is not { } path) return;
-        try
-        {
-            if (TabOf(path) is { } open) SwitchTab(open);
-            else OpenScene(AnimSceneFile.Load(path), path);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException or FormatException)
-        {
-            Ui.Error(this, string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_OpenFailed, ex.Message));
-        }
+        if (Ui.OpenFile(this, UiStrings.Anim_Open, _folder(), new FileFilter(UiStrings.Anim_FileFilter, "*" + AnimSceneFile.Extension)) is { } path) OpenPath(path);
     }
 
     private bool SaveFile(bool saveAs)
@@ -2290,6 +2511,7 @@ internal sealed partial class AnimationEditor : DialogBase, IWorkspaceUndo, IWor
             return false;
         }
         _path = path;
+        MarkRecent(path);
         _dirty = false;
         UpdateTitle();
         SaveOpenTabs();

@@ -5,13 +5,14 @@ using Chickxel.Core.Effects;
 using Chickxel.Core.IO;
 using Chickxel.Core.Model;
 using Chickxel.Core.Scene3D;
+using Chickxel.Core.Vfx;
 
 namespace Chickxel.Core.Animation;
 
 /// <summary>
 /// 애니메이션 파일(.chickxel-anim): JSON 하나에 무대·카메라·오브젝트(이름·부모·피벗·기본값·키)를 담고, 그림은 프레임마다 PNG를 base64로 적는다(파일 하나로 옮길 수 있게).
 /// </summary>
-public static class AnimSceneFile
+public static partial class AnimSceneFile
 {
     public const string Extension = ".chickxel-anim";
     private const string Format = "chickxel-animation";
@@ -21,11 +22,38 @@ public static class AnimSceneFile
     {
         ArgumentNullException.ThrowIfNull(scene);
         var tmp = path + ".tmp";
-        File.WriteAllText(tmp, ToJson(scene).ToJsonString(new JsonSerializerOptions { WriteIndented = false }));
+        var root = ToJson(scene);
+        RelativeSounds(root, path);
+        File.WriteAllText(tmp, root.ToJsonString(new JsonSerializerOptions { WriteIndented = false }));
         File.Move(tmp, path, overwrite: true);
     }
 
-    public static AnimScene Load(string path) => FromJson(JsonNode.Parse(File.ReadAllText(path)) ?? throw new InvalidDataException("empty"));
+    public static AnimScene Load(string path)
+    {
+        var scene = FromJson(JsonNode.Parse(File.ReadAllText(path)) ?? throw new InvalidDataException("empty"));
+        ResolveSounds(scene, path);
+        return scene;
+    }
+
+    /// <summary>
+    /// 남에게 줄 애니메이션 파일 바이트(UTF-8 JSON — <see cref="Save"/>와 같은 내용, 모든 애니메이션 포함). 이 컴퓨터의 경로는 뺀다:
+    /// 오브젝트를 넣어 온 곳(<see cref="AnimObject.Source"/>)은 파일 이름만, 내보내기 목록의 폴더는 비움(기본 폴더).
+    /// </summary>
+    public static byte[] ToSharingBytes(AnimScene scene)
+    {
+        ArgumentNullException.ThrowIfNull(scene);
+        var root = ToJson(scene);
+        foreach (var o in root["objects"]!.AsArray().OfType<JsonObject>())
+            if (o["source"]?.GetValue<string>() is { } source)
+            {
+                var name = source[(source.LastIndexOfAny(['/', '\\']) + 1)..];
+                o["source"] = name.Length > 0 ? name : null;
+            }
+        if (root["exports"] is JsonArray exports)
+            foreach (var e in exports.OfType<JsonObject>()) e["folder"] = null;
+        StripSoundFolders(root);
+        return JsonSerializer.SerializeToUtf8Bytes(root);
+    }
 
     public static JsonObject ToJson(AnimScene scene)
     {
@@ -62,6 +90,10 @@ public static class AnimSceneFile
                 ["clip"] = o.BaseClip == AnimClip.Default ? null : ClipJson(o.BaseClip),
                 ["values"] = values,
                 ["tracks"] = tracks,
+                // VFX 오브젝트: 효과(그림 포함)·가져온 에셋·시드
+                ["vfx"] = o.Vfx is { } fx ? VfxJson.Write(fx) : null,
+                ["vfxAssetId"] = o.Vfx is null ? null : o.VfxAssetId,
+                ["seed"] = o.Vfx is null || o.VfxSeed == 1 ? null : o.VfxSeed,
             });
         }
         return new JsonObject
@@ -88,6 +120,7 @@ public static class AnimSceneFile
                         .Select(o => KeyValuePair.Create(o.Key, (JsonNode?)TracksJson(o.Value))))
                     : null,
                 ["effects"] = a.Effects.Count == 0 ? null : new JsonArray([.. a.Effects.Where(e => scene.Find(e.ObjectId) is not null).Select(e => (JsonNode)EffectJson(e))]),
+                ["events"] = EventsJson(a.Events),
             })]),
             ["exports"] = scene.Exports.Count == 0 ? null : new JsonArray([.. scene.Exports.Select(e => (JsonNode)new JsonObject
             {
@@ -96,6 +129,7 @@ public static class AnimSceneFile
                 ["folder"] = e.Folder,
                 ["actions"] = e.Actions is null ? null : new JsonArray([.. e.Actions.Select(a => (JsonNode)a)]),
                 ["onSave"] = e.OnSave,
+                ["vfxMode"] = e.IsEngine ? e.VfxMode.ToString() : null,
             })]),
         };
     }
@@ -108,17 +142,17 @@ public static class AnimSceneFile
         ["from"] = e.From,
         ["to"] = e.To,
         ["enabled"] = e.Enabled ? null : false,
-        ["color"] = e.Color.ToHex(),
-        ["edge"] = e.Edge.ToHex(),
-        ["trail"] = e.Trail,
-        ["inner"] = e.Inner,
-        ["dither"] = e.Dither,
         ["front"] = e.Front ? true : null,
-        ["pixel"] = e.Pixel,
-        ["gradient"] = e.Gradient is { } g ? EffectCodec.WriteGradients(new Dictionary<string, EffectColorGradient> { ["color"] = g }) : null,
+        // VFX: 효과(그림 포함)·가져온 에셋·시드·붙는 점·회전 따름
+        ["vfx"] = e.Vfx is { } fx ? VfxJson.Write(fx) : null,
+        ["vfxAssetId"] = e.VfxAssetId,
+        ["seed"] = e.Seed == 1 ? null : e.Seed,
+        ["offsetX"] = e.OffsetX == 0 ? null : e.OffsetX,
+        ["offsetY"] = e.OffsetY == 0 ? null : e.OffsetY,
+        ["followRotation"] = e.FollowRotation ? null : false,
     };
 
-    /// <summary>효과 한 줄(모르는 종류·오브젝트 없음은 null).</summary>
+    /// <summary>효과 한 줄(모르는 종류 — 예전의 베기 궤적 <c>Slash</c> 등 — ·오브젝트 없음은 null).</summary>
     private static AnimEffect? ReadEffect(JsonObject n)
     {
         if (!Enum.TryParse<AnimEffectKind>((string?)n["kind"], out var kind) || !Enum.IsDefined(kind) || (string?)n["object"] is not { } owner) return null;
@@ -126,16 +160,30 @@ public static class AnimSceneFile
         e.From = Math.Max(0, (int?)n["from"] ?? 0);
         e.To = Math.Max(e.From, (int?)n["to"] ?? e.From);
         e.Enabled = (bool?)n["enabled"] ?? true;
-        if (Color32.TryParseHex((string?)n["color"], out var color)) e.Color = color;
-        if (Color32.TryParseHex((string?)n["edge"], out var edge)) e.Edge = edge;
-        e.Trail = Math.Clamp((float?)n["trail"] ?? e.Trail, 0.25f, 60);
-        e.Inner = Math.Clamp((int?)n["inner"] ?? e.Inner, 0, 100);
-        e.Dither = (bool?)n["dither"] ?? e.Dither;
         e.Front = (bool?)n["front"] ?? false;
-        e.Pixel = (bool?)n["pixel"] ?? true;
-        if (n["gradient"] is JsonObject gradient && EffectCodec.ReadGradients(gradient).TryGetValue("color", out var g)) e.Gradient = g;
+        e.Vfx = ReadVfx(n["vfx"]);
+        e.VfxAssetId = (string?)n["vfxAssetId"];
+        e.Seed = (int?)n["seed"] ?? 1;
+        e.OffsetX = Finite((double?)n["offsetX"]);
+        e.OffsetY = Finite((double?)n["offsetY"]);
+        e.FollowRotation = (bool?)n["followRotation"] ?? true;
         return e;
     }
+
+    /// <summary>넣어 둔 VFX(JSON 객체가 아니면 null — 틀린 값은 <see cref="VfxJson.Read"/>가 고침).</summary>
+    private static VfxEffect? ReadVfx(JsonNode? node) => node is JsonObject o ? VfxJson.Read(o, []) : null;
+
+    /// <summary>
+    /// 내보내기 줄의 VFX 방식(<c>vfxMode</c>). 치킥셀 런타임이 생기기 전에 쓴 파일은 <c>vfx</c>에 그때의 기본값(픽셀 프레임 — "치킥셀과 같게")이나
+    /// 고른 엔진 파티클을 적어 두었다: 엔진 파티클(엔진에서 고친 프리팹이 있을 수 있음)만 그대로 두고, 나머지와 값이 없는 줄은 지금 기본값(치킥셀 런타임)으로 연다.
+    /// </summary>
+    private static AnimVfxMode ReadVfxMode(JsonNode entry)
+    {
+        if (Enum.TryParse<AnimVfxMode>((string?)entry["vfxMode"], out var mode) && Enum.IsDefined(mode)) return mode;
+        return (string?)entry["vfx"] == nameof(AnimVfxMode.Particles) ? AnimVfxMode.Particles : AnimVfxMode.Runtime;
+    }
+
+    private static double Finite(double? v) => v is { } x && double.IsFinite(x) ? x : 0;
 
     private static JsonObject TracksJson(IReadOnlyDictionary<AnimProperty, AnimTrack> source)
     {
@@ -273,6 +321,12 @@ public static class AnimSceneFile
             foreach (var (p, t) in ReadTracks(node["tracks"])) o.Tracks[p] = t;
             if (node["clip"] is JsonObject baseClip) o.BaseClip = ParseClip(baseClip);
             if (node["model"] is JsonObject modelNode) o.Model = ParseModel(modelNode, o.Frames.Count);
+            if (ReadVfx(node["vfx"]) is { } vfx)
+            {
+                o.Vfx = vfx;
+                o.VfxAssetId = (string?)node["vfxAssetId"];
+                o.VfxSeed = (int?)node["seed"] ?? 1;
+            }
             scene.Objects.Add(o);
         }
         // 애니메이션들(예전 파일은 하나뿐 — 이름 없음). 고른 것의 키는 위 오브젝트에
@@ -289,6 +343,7 @@ public static class AnimSceneFile
                         if (ReadTracks(tracks) is { Count: > 0 } read) stored[id] = read;
                 foreach (var node in a?["effects"]?.AsArray() ?? [])
                     if (node is JsonObject effect && ReadEffect(effect) is { } read) action.Effects.Add(read);
+                ReadEvents(a?["events"], action);
                 scene.Actions.Add(action);
             }
             scene.SetActiveAction(active);
@@ -302,6 +357,7 @@ public static class AnimSceneFile
                     Folder = (string?)e["folder"],
                     Actions = e["actions"] is JsonArray names ? [.. names.Select(n => (string?)n).OfType<string>()] : null,
                     OnSave = (bool?)e["onSave"] ?? false,
+                    VfxMode = ReadVfxMode(e),
                 });
         // 없는 부모·고리를 이루는 부모는 끊는다
         foreach (var o in scene.Objects)

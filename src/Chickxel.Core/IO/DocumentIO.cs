@@ -78,11 +78,12 @@ public static class DocumentIO
         => Save(doc, pngPath, writeMeta, format, jpegQuality, null);
 
     /// <param name="stage">이미지 쓰기 진행(단위: 픽셀).</param>
-    internal static void Save(Document doc, string? pngPath, bool writeMeta, ExportImageFormat format, int jpegQuality, WorkStage? stage)
+    /// <param name="indexedPalette">PNG를 인덱스 PNG로 쓸 팔레트(null = RGBA — <see cref="ImageWriter"/>).</param>
+    internal static void Save(Document doc, string? pngPath, bool writeMeta, ExportImageFormat format, int jpegQuality, WorkStage? stage, IReadOnlyList<Color32>? indexedPalette = null)
     {
         var path = pngPath ?? doc.Path ?? throw new InvalidOperationException(Chickxel.Core.Localization.DomainStrings.Document_NoSavePath);
         path = Path.GetFullPath(path);
-        ImageWriter.Save(doc.Image, path, format, jpegQuality, stage);
+        ImageWriter.Save(doc.Image, path, format, jpegQuality, stage, indexedPalette);
         // 예전 버전이 쓴 사이드카는 이제 낡은 정보이고 열 때 메타보다 먼저 읽히므로 지운다.
         var sidecar = SidecarIO.GetPath(path);
         if (File.Exists(sidecar)) File.Delete(sidecar);

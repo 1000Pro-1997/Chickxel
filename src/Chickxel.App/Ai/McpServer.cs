@@ -21,6 +21,8 @@ public enum McpScope
     TipMaker,
     /// <summary>기능 제작의 브러시 AI 칸: 열린 그림 보기와 브러시 도구만(<see cref="PixelTools.BrushMakerScopeTools"/>).</summary>
     BrushMaker,
+    /// <summary>VFX 탭의 AI 칸: 열린 그림 보기와 VFX 도구만(<see cref="PixelTools.VfxScopeTools"/>).</summary>
+    Vfx,
     /// <summary>
     /// 외부 AI 연결(<c>Chickxel --mcp</c> 다리로 들어온 다른 AI 앱): 사용자에게 묻기를 뺀 도구 중 사용자가 외부 연결에 켠 묶음만
     /// (<see cref="McpToolAccess"/> — 파일 열기·그림 생성은 처음엔 꺼짐). 채팅 차례의 편집 범위·첨부 그림은 쓰지 않는다.
@@ -79,6 +81,7 @@ public sealed class McpServer : IDisposable
         ModelMakerToken = NewToken();
         TipMakerToken = NewToken();
         BrushMakerToken = NewToken();
+        VfxToken = NewToken();
     }
 
     /// <summary>외부 AI 연결이 도구를 부름(도구 이름). UI 스레드.</summary>
@@ -173,6 +176,9 @@ public sealed class McpServer : IDisposable
     /// <summary>브러시 범위(<see cref="McpScope.BrushMaker"/>)의 무작위 토큰.</summary>
     public string BrushMakerToken { get; }
 
+    /// <summary>VFX 범위(<see cref="McpScope.Vfx"/>)의 무작위 토큰.</summary>
+    public string VfxToken { get; }
+
     /// <summary><paramref name="scope"/>의 토큰.</summary>
     public string TokenFor(McpScope scope) => scope switch
     {
@@ -180,6 +186,7 @@ public sealed class McpServer : IDisposable
         McpScope.ModelMaker => ModelMakerToken,
         McpScope.TipMaker => TipMakerToken,
         McpScope.BrushMaker => BrushMakerToken,
+        McpScope.Vfx => VfxToken,
         _ => Token,
     };
 
@@ -433,9 +440,10 @@ public sealed class McpServer : IDisposable
         bool model = CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(ModelMakerToken));
         bool tip = CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(TipMakerToken));
         bool brush = CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(BrushMakerToken));
+        bool vfx = CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(VfxToken));
         bool external = _externalToken is { } token && CryptographicOperations.FixedTimeEquals(given, Encoding.UTF8.GetBytes(token));
         return full ? McpScope.Full : maker ? McpScope.EffectMaker : model ? McpScope.ModelMaker : tip ? McpScope.TipMaker : brush ? McpScope.BrushMaker
-            : external ? McpScope.External : null;
+            : vfx ? McpScope.Vfx : external ? McpScope.External : null;
     }
 
     /// <summary><paramref name="scope"/>에서 <paramref name="name"/> 도구를 쓸 수 있는지(3D 모델 탭 도구는 그 AI 칸에서만).</summary>
@@ -445,6 +453,7 @@ public sealed class McpServer : IDisposable
         McpScope.ModelMaker => PixelTools.ModelMakerScopeTools.Contains(name),
         McpScope.TipMaker => PixelTools.TipMakerScopeTools.Contains(name),
         McpScope.BrushMaker => PixelTools.BrushMakerScopeTools.Contains(name),
+        McpScope.Vfx => PixelTools.VfxScopeTools.Contains(name),
         _ when PixelTools.ModelMakerTools.Contains(name) || PixelTools.TipMakerTools.Contains(name) || PixelTools.BrushMakerTools.Contains(name) => false,
         McpScope.Full => _chatAccess.Allows(name, scope),
         _ => _externalAccess.Allows(name, scope),
@@ -681,6 +690,7 @@ public sealed class McpServer : IDisposable
                         McpScope.ModelMaker => UiStrings.FormatAi_Scope_ModelMakerOnly(tool: name),
                         McpScope.TipMaker => UiStrings.FormatAi_Scope_TipMakerOnly(tool: name),
                         McpScope.BrushMaker => UiStrings.FormatAi_Scope_BrushMakerOnly(tool: name),
+                        McpScope.Vfx => UiStrings.FormatAi_Scope_VfxOnly(tool: name),
                         _ when PixelTools.ModelMakerTools.Contains(name) => UiStrings.FormatAi_Scope_ModelMakerTool(tool: name),
                         _ when PixelTools.TipMakerTools.Contains(name) => UiStrings.FormatAi_Scope_TipMakerTool(tool: name),
                         _ when PixelTools.BrushMakerTools.Contains(name) => UiStrings.FormatAi_Scope_BrushMakerTool(tool: name),

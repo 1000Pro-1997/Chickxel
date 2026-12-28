@@ -39,8 +39,8 @@ public sealed partial class LayerEffectsDialog
 
     private static string F(string format, params object?[] args) => string.Format(CultureInfo.CurrentCulture, format, args);
 
-    /// <summary>강조색 바탕의 단추(마우스를 올려도 바탕 유지).</summary>
-    private static Button AccentButton(VectorIcon icon, string text, Action onClick)
+    /// <summary>강조색 바탕의 단추(마우스를 올려도 바탕 유지) — 에셋 관리자의 모두 업데이트도 쓴다.</summary>
+    internal static Button AccentButton(VectorIcon icon, string text, Action onClick)
     {
         var b = Ui.Button(icon, text, (_, _) => onClick());
         b.Background = AppTheme.AccentBrush;
@@ -100,7 +100,7 @@ public sealed partial class LayerEffectsDialog
         _updatesProgressRow.IsVisible = false;
     }
 
-    /// <summary>온라인 목록을 받아 효과 에셋 업데이트를 찾는다(받지 못하면 그 까닭).</summary>
+    /// <summary>온라인 목록을 바로 받아(사용자가 누른 확인 — 하루 한 번 제한과 관계없이, <see cref="StoreUpdates.CheckAsync"/>) 효과 에셋 업데이트를 찾는다(받지 못하면 그 까닭).</summary>
     private async void CheckUpdates()
     {
         if (_updatesWork is not null) return;
@@ -109,7 +109,7 @@ public sealed partial class LayerEffectsDialog
         bool warning = false;
         try
         {
-            var snapshot = await EffectUpdates.FetchAsync(work.Token);
+            var snapshot = await StoreUpdates.CheckAsync(force: true, work.Token);
             if (snapshot.Error is { } error)
             {
                 status = F(UiStrings.EffectUpdates_FetchFailed, error.Message);

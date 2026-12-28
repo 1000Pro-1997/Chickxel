@@ -37,6 +37,8 @@ internal sealed class BrushMakerView : UserControl
 
     /// <summary>"AI" 단추(켜짐 = 오른쪽 AI 칸 열림 — 탭 안에서는 숨기고 위 막대 AI 단추가 이것을 켜고 끔).</summary>
     internal ToggleButton AiToggle { get; }
+    /// <summary>올리기 단추(내 브러시일 때만 켜짐 — 메뉴 줄 갤러리 단추가 대신 누름).</summary>
+    internal Button PublishButton => _publish;
 
     /// <summary>AI 칸을 열거나 닫았다(위 막대 AI 단추를 맞춤).</summary>
     internal event Action? AiChanged;
@@ -114,6 +116,7 @@ internal sealed class BrushMakerView : UserControl
             ShowAiPanel(AiToggle.On());
             AiChanged?.Invoke();
         };
+        AiPanelMemory.Track(AiToggle, AiPanelMemory.BrushMaker);
         DockPanel.SetDock(AiToggle, Dock.Top);
         right.Children.Insert(0, AiToggle);
 
@@ -281,7 +284,7 @@ internal sealed class BrushMakerView : UserControl
         {
             if (_main() is not { } main)
             {
-                AiToggle.IsChecked = false;
+                AiPanelMemory.CloseQuietly(AiToggle);
                 return;
             }
             _aiHost.Child = new Border { Background = AppTheme.PanelBrush, BorderBrush = AppTheme.BorderBrush, BorderThickness = new Thickness(1), Child = BusySpinner.Busy(UiStrings.EffectMakerAi_Preparing) };
@@ -301,7 +304,7 @@ internal sealed class BrushMakerView : UserControl
         if (mcp is null)
         {
             _aiHost.Child = null;
-            AiToggle.IsChecked = false;
+            AiPanelMemory.CloseQuietly(AiToggle);
             return;
         }
         _aiPanel = Ai.ToolAiPanel.ForBrushMaker(mcp, ((Ai.IAiHost)main).Settings, main.ShowAiChat, () => AiToggle.IsChecked = false, CanvasImage,

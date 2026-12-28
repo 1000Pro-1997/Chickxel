@@ -116,6 +116,7 @@ internal sealed class PictureGallery : UserControl
                 {
                     var picture = SpriteProject.IsProjectFile(path) ? ProjectIO.LoadThumbnail(path, App.PathCipher)
                         : MediaFormats.NeedsFfmpeg(path) ? null
+                        : MediaFormats.IsPsd(path) ? PsdImport.LoadPreview(path, ThumbPixels, token)
                         : ImageUtil.DecodeAnimation(path, maxFrames: 1)?.Images[0];
                     if (picture is null) continue;
                     thumb = ImageUtil.MakeThumbnail(picture, ThumbPixels);

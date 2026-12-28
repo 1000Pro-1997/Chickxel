@@ -16,7 +16,7 @@ public sealed partial class AssetManagerWindow
     /// <summary>세트 모음을 가진 메인 창(모양 펜 거르기의 내 세트 — 없으면 받은 세트만 보임).</summary>
     private readonly MainForm? _main;
     private readonly EditorContext? _shapeCtx;
-    private readonly Button _restoreEffects, _restoreGradients, _restoreSets, _newSetFromCanvas;
+    private readonly Button _restoreEffects, _restoreGradients, _restoreSets, _restoreVfx, _newSetFromCanvas;
 
     /// <summary>목록 한 줄의 고를 키(내 모양 펜 세트).</summary>
     private static string ShapeSetKey(string id) => "shape:" + id;
@@ -30,13 +30,13 @@ public sealed partial class AssetManagerWindow
     }
 
     /// <summary>
-    /// 도구 설정의 "세트 관리…": 설치됨 탭의 모양 펜 거르기로 열고 <paramref name="setId"/>(내 세트 또는 받은 세트 — 받은 세트의 이름표 = 에셋 ID)를 고른다.
+    /// 도구 설정의 "세트 관리…": 에셋 관리자의 모양 펜 거르기로 열고 <paramref name="setId"/>(내 세트 또는 받은 세트 — 받은 세트의 이름표 = 에셋 ID)를 고른다.
     /// </summary>
     public static void OpenShapeSets(Window owner, string? setId)
     {
         AppAssets.ShowProblems(owner);
         var main = MainOf(owner);
-        var window = new AssetManagerWindow(AssetKinds.ShapeSet, null, AssetManagerTab.Installed, main);
+        var window = new AssetManagerWindow(AssetKinds.ShapeSet, null, main);
         if (setId is not null)
         {
             window._selectKey = main?.ShapeSetContext.ShapeSets.Find(setId) is not null ? ShapeSetKey(setId) : AssetKey(setId);
@@ -49,13 +49,14 @@ public sealed partial class AssetManagerWindow
 
     private StampSet? SelectedSet => (_list.SelectedItem as ListBoxItem)?.Tag as StampSet;
 
-    /// <summary>도구 막대: 거르기 종류의 "기본값 되돌리기"(효과·그라데이션·세트), 모양 펜 거르기면 "캔버스에서 새 세트"도.</summary>
+    /// <summary>도구 막대: 거르기 종류의 "기본값 되돌리기"(효과·그라데이션·세트·VFX), 모양 펜 거르기면 "캔버스에서 새 세트"도.</summary>
     private void ShowToolbarFor()
     {
         bool shapes = IsShapeSetFilter, gradients = _filter.SelectedIndex == FilterIndex(AssetKinds.Gradient);
-        _restoreEffects.IsVisible = !shapes && !gradients && !IsBrushFilter;
+        _restoreEffects.IsVisible = _filter.SelectedIndex == FilterIndex(AssetKinds.EffectScript);
         _restoreGradients.IsVisible = gradients;
         _restoreSets.IsVisible = shapes;
+        _restoreVfx.IsVisible = _filter.SelectedIndex == FilterIndex(AssetKinds.Vfx);
         _newBrush.IsVisible = _restoreBrushes.IsVisible = IsBrushFilter && _shapeCtx is not null;
         _newSetFromCanvas.IsVisible = shapes && _shapeCtx is not null;
     }

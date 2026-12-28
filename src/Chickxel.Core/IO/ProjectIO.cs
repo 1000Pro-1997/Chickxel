@@ -54,6 +54,12 @@ public static partial class ProjectIO
     /// 자유 층을 모르는 옛 판이 픽셀 기준점을 칸으로 잘못 읽고 저장하며 지우지 않게 한다(옛 판은 더 새 파일이라 열지 않음).
     /// </summary>
     public const int FreeFloorVersion = 8;
+
+    /// <summary>
+    /// 9 = 8 + 레이어 블렌드 모드·클리핑·마스크(레이어의 <c>blend</c>·<c>clip</c>·<c>mask</c>). 그것을 쓰는 레이어가 있는 파일만 9로 써서, 모르는 옛 판이
+    /// 마스크 레이어를 그림으로 그리거나 저장하며 설정을 지우지 않게 한다(옛 판은 더 새 파일이라 열지 않음).
+    /// </summary>
+    public const int LayerBlendVersion = 9;
     public const string ProjectEntryName = "project.json";
     public const string ThumbnailEntryName = "thumbnail.png";
 
@@ -144,7 +150,8 @@ public static partial class ProjectIO
         }
         var outputs = Enum.GetValues<ExportImageFormat>().Select(f => f.Extension())
             .Append(ProjectExport.SpriteLibraryExtension).Append(".gif").Append(ProjectExport.PrefabExtension).Append(ProjectExport.ClipExtension).Append(ProjectExport.ControllerExtension)
-            .Append(ProjectExport.GodotResourceExtension).Append(ProjectExport.GodotSceneExtension).Append(ProjectExport.JsonDataExtension).ToArray();
+            .Append(ProjectExport.GodotResourceExtension).Append(ProjectExport.GodotSceneExtension).Append(ProjectExport.JsonDataExtension)
+            .Append(TiledExport.MapExtension).Append(TiledExport.TilesetExtension).Append(ProjectExport.TileAssetExtension).ToArray();
         foreach (var file in ResolveRecord(dto.Exported, fullProjectPath) ?? [])
             if (outputs.Contains(Path.GetExtension(file), StringComparer.OrdinalIgnoreCase) && !paths.Contains(file, StringComparer.OrdinalIgnoreCase))
                 paths.Add(file);
@@ -493,6 +500,8 @@ public static partial class ProjectIO
             }
             ApplyCelLinks(project, files, links);
             ApplyCelLinkColors(project, files, dto.CelLinkColors);
+            project.ConformLoaded();
+            ReadTimelapse(zip, project, warnings);
             return project;
         }
     }
@@ -588,7 +597,8 @@ public static partial class ProjectIO
 
     private static ProjectDto ToDto(SpriteProject p, string? projectPath) => new()
     {
-        Version = p.Layers.Any(l => l.Tiles is { FreePlacement: true } or { FreeFloors.Length: > 0 }) ? FreeFloorVersion : CurrentVersion,
+        Version = p.UsesLayerBlending ? LayerBlendVersion
+            : p.Layers.Any(l => l.Tiles is { FreePlacement: true } or { FreeFloors.Length: > 0 }) ? FreeFloorVersion : CurrentVersion,
         Width = p.Width,
         Height = p.Height,
         Layers = p.Layers.Select(l => new LayerDto
@@ -597,6 +607,9 @@ public static partial class ProjectIO
             Visible = l.Visible,
             Locked = l.Locked,
             Opacity = l.Opacity,
+            Blend = l.BlendMode == LayerBlendMode.Normal ? null : l.BlendMode,
+            Clip = l.ClipToBelow ? true : null,
+            Mask = l.IsMask ? true : null,
             Kind = l.Kind switch { LayerKind.Part => FileLayerKind.Part, LayerKind.Tilemap => FileLayerKind.Tilemap, _ => null },
             Parent = l.Parent is { } parent ? p.IndexOf(parent) : null,
             Collapsed = l.Collapsed ? true : null,
@@ -618,6 +631,7 @@ public static partial class ProjectIO
             TileLocked = l.Tiles is { LockedFloors.Length: > 0 } tl ? [.. tl.LockedFloors] : null,
             TileFreePlacement = l.Tiles is { FreePlacement: true } ? true : null,
             TileFreeFloors = l.Tiles is { FreeFloors.Length: > 0 } tf ? [.. tf.FreeFloors] : null,
+            UserData = l.UserData.Length > 0 ? l.UserData : null,
         }).ToList(),
         Frames = p.Frames.Select(f => new FrameDto
         {
@@ -634,7 +648,9 @@ public static partial class ProjectIO
         Tags = p.Tags.Select(t => new TagDto
         {
             Name = t.Name, From = t.From, To = t.To, Direction = t.Direction, Loop = t.Loop, Color = t.Color.ToHex(),
+            UserData = t.UserData.Length > 0 ? t.UserData : null,
         }).ToList(),
+        Regions = RegionDto.From(p.Regions),
         PivotLayer = p.PivotLayer is { } pivotLayer && p.IndexOf(pivotLayer) is >= 0 and var pli ? pli : null,
         Unity = UnityDto.From(p.Sprite),
         Export = ExportDto.From(p.Export, p),
@@ -649,6 +665,8 @@ public static partial class ProjectIO
         CelLinks = CelLinksOf(p, out var colors),
         CelLinkColors = colors,
         Tilesets = p.AllTilesets.Count == 0 ? null : p.AllTilesets.Select(t => new TilesetRefDto { Key = t.Key, Path = TilesetPathFor(t.SourcePath, projectPath) }).ToList(),
+        ColorMode = ColorModeDto(p.ColorMode),
+        Palette = PaletteDto(p.Palette),
     };
 
     /// <summary>
@@ -785,6 +803,9 @@ public static partial class ProjectIO
                 Visible = l.Visible,
                 Locked = l.Locked,
                 Opacity = (byte)Math.Clamp(l.Opacity, 0, 255),
+                BlendMode = l.Blend is { } blend && Enum.IsDefined(blend) ? blend : LayerBlendMode.Normal,
+                ClipToBelow = l.Clip == true,
+                IsMask = l.Mask == true,
                 Kind = kind,
                 Collapsed = l.Collapsed == true,
                 EffectsCollapsed = l.EffectsCollapsed == true,
@@ -881,8 +902,10 @@ public static partial class ProjectIO
                 Direction = t.Direction,
                 Loop = t.Loop,
                 Color = Color32.TryParseHex(t.Color, out var c) ? c : AnimationTag.DefaultColors[p.Tags.Count % AnimationTag.DefaultColors.Count],
+                UserData = Region.TrimUserData(t.UserData),
             });
         }
+        ReadAnnotations(p, dto, files, warnings);
 
         ApplySettings(p, dto, cipher);
         if (fallback is not null) fallback.Pivot = p.Sprite.DefaultPivot;
@@ -891,6 +914,8 @@ public static partial class ProjectIO
         if (files.Legacy) p.ConvertedFromVersion = dto.Version;
         ReadSkinPresets(p, dto, files);
         if (dto.Export is { } export) ApplySheets(p, export, files, warnings);
+        var indexed = ReadIndexed(dto.ColorMode, dto.Palette);
+        p.SetIndexedRaw(indexed.Mode, indexed.Palette);
         return (p, files);
     }
 
@@ -1014,10 +1039,12 @@ public static partial class ProjectIO
         x.ImageFormat = Enum.IsDefined(e.ImageFormat) ? e.ImageFormat : ExportImageFormat.Png;
         x.JpegQuality = e.JpegQuality;
         x.TintBase = e.TintBase == true;
+        x.IndexedPng = e.IndexedPng != false;
         x.SingleFrameIndex = e.SingleFrame;
         // 엔진이 없던 파일: Unity .meta 켬 = Unity, 끔·자동 = 없음(자동은 경로를 아는 Load가 다시 정함 — LegacyAutoEngine)
         x.Engine = e.Engine is { } engine && Enum.IsDefined(engine) ? engine : e.WriteMeta == true ? ExportEngine.Unity : ExportEngine.None;
         x.GodotScene = e.GodotScene == true;
+        TileExportDto.Apply(x, e.Tiles);
         x.WriteSpriteLibrary = e.SpriteLibrary == true;
         x.WritePrefab = e.Prefab == true;
         x.WriteAnimations = e.Animations == true;
@@ -1048,6 +1075,7 @@ public static partial class ProjectIO
                 Background = a.Background is { } bg && Color32.TryParseHex(bg, out var c) ? c : null,
                 Timing = new GifTiming { Mode = Enum.IsDefined(a.TimingMode) ? a.TimingMode : GifTimingMode.Original, Speed = a.Speed > 0 ? a.Speed : 1, Fps = a.Fps > 0 ? a.Fps : GifTiming.DefaultFps },
                 OnSave = a.OnSave,
+                IndexedPng = a.IndexedPng != false,
             }));
         }
         x.KeepImportedRects = e.KeepImportedRects;

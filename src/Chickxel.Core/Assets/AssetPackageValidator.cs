@@ -195,7 +195,8 @@ public static class AssetPackageValidator
 
     /// <summary>패키지 안 파일 하나의 크기 한도(JSON, 스크립트, 미리보기, 그 밖).</summary>
     internal static long MaxBytes(string path, AssetPackageLimits limits)
-        => path.EndsWith(".json", StringComparison.Ordinal) ? limits.MaxJsonBytes
+        => path.StartsWith(AssetKinds.VfxFolder, StringComparison.Ordinal) && path.EndsWith(".json", StringComparison.Ordinal) ? limits.MaxVfxBytes
+            : path.EndsWith(".json", StringComparison.Ordinal) ? limits.MaxJsonBytes
             : path.EndsWith(".js", StringComparison.Ordinal) ? limits.MaxScriptBytes
             : IsPreviewPath(path) ? limits.MaxPreviewBytes
             : limits.MaxFileBytes;

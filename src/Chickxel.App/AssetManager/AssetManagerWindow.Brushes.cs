@@ -17,12 +17,12 @@ public sealed partial class AssetManagerWindow
     /// <summary>목록 한 줄의 고를 키(내 브러시).</summary>
     private static string BrushKey(string id) => "brush:" + id;
 
-    /// <summary>도구 설정의 "브러시 관리": 설치됨 탭의 브러시 거르기로 열고 <paramref name="brushId"/>(내 브러시 또는 받은 브러시 — 받은 브러시의 이름표 = 에셋 ID)를 고른다.</summary>
+    /// <summary>도구 설정의 "브러시 관리": 에셋 관리자의 브러시 거르기로 열고 <paramref name="brushId"/>(내 브러시 또는 받은 브러시 — 받은 브러시의 이름표 = 에셋 ID)를 고른다.</summary>
     public static void OpenBrushes(Window owner, string? brushId)
     {
         AppAssets.ShowProblems(owner);
         var main = MainOf(owner);
-        var window = new AssetManagerWindow(AssetKinds.Brush, null, AssetManagerTab.Installed, main);
+        var window = new AssetManagerWindow(AssetKinds.Brush, null, main);
         if (brushId is not null)
         {
             window._selectKey = main?.ShapeSetContext.Brushes.Find(brushId) is not null ? BrushKey(brushId) : AssetKey(brushId);

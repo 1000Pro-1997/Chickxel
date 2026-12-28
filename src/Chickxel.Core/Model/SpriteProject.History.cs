@@ -347,6 +347,9 @@ public sealed partial class SpriteProject
                 Visible = s.Visible,
                 Locked = s.Locked,
                 Opacity = s.Opacity,
+                Blend = s.BlendMode == LayerBlendMode.Normal ? null : s.BlendMode,
+                Clip = s.ClipToBelow ? true : null,
+                Mask = s.IsMask ? true : null,
                 Kind = s.Kind,
                 Parent = s.Parent is { } parent ? ids.Of(parent) : 0,
                 Part = [s.PartSize.Width, s.PartSize.Height, s.PartOffset.X, s.PartOffset.Y],
@@ -409,6 +412,9 @@ public sealed partial class SpriteProject
                 }).ToList()
                 : null,
             Tilesets = _tilesets.Length == 0 ? null : _tilesets.OrderBy(kv => kv.Key, StringComparer.Ordinal).Select(kv => new[] { kv.Key, tilesetBlob(kv.Value) }).ToList(),
+            ColorMode = ProjectIO.ColorModeDto(_colorMode),
+            Palette = ProjectIO.PaletteDto(_palette),
+            Annotations = _annotations.ToDto(ids),
         };
 
         private static HistorySheetRefsDto Refs(SheetOptions o, HistoryIdTable ids) => new()
@@ -469,7 +475,10 @@ public sealed partial class SpriteProject
                             FreeFloors = [.. (l.TileFreeFloors ?? []).Distinct()],
                         }
                         : null,
-                    l.Model is { } modelHash ? model(modelHash) : null)).ToArray(),
+                    l.Model is { } modelHash ? model(modelHash) : null)
+                {
+                    BlendMode = l.Blend is { } blend && Enum.IsDefined(blend) ? blend : LayerBlendMode.Normal, ClipToBelow = l.Clip == true, IsMask = l.Mask == true,
+                }).ToArray(),
                 _frames = d.Frames.Select((f, i) => (r.Frame(f.Id), f.DurationMs, f.Pivot?.ToPivot(), f.Name, layerPivots[i].ToArray(),
                     (f.PartShifts ?? []).Select(s => s is [var l, var x, var y] ? KeyValuePair.Create(r.Layer(l), new Point(x, y)) : throw Corrupt()).ToArray(),
                     (f.ModelPoses ?? []).Select(p => KeyValuePair.Create(r.Layer(p.Layer), p.ToTransform() ?? throw Corrupt())).ToArray())).ToArray(),
@@ -492,6 +501,9 @@ public sealed partial class SpriteProject
                 _sprite = sprite,
                 _export = export,
                 _tilesets = (d.Tilesets ?? []).Select(t => t is [var key, var hash] ? KeyValuePair.Create(key, tileset(hash)) : throw Corrupt()).ToArray(),
+                _colorMode = ProjectIO.ReadIndexed(d.ColorMode, d.Palette).Mode,
+                _palette = ProjectIO.ReadIndexed(d.ColorMode, d.Palette).Palette,
+                _annotations = AnnotationState.FromDto(d.Annotations, r, d.Frames.Count),
             };
         }
 

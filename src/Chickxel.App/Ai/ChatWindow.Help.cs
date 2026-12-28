@@ -49,7 +49,7 @@ public sealed partial class ChatWindow
     private void PrepareHelp()
     {
         if (_shutdown || _helpScroll.Content is not null) return;
-        _helpScroll.Content = BuildHelp(text => _visible.Prefill(text));
+        _helpScroll.Content = BuildHelp(text => _conv.Prefill(text));
         _helpHost.Child!.Measure(new Avalonia.Size(HelpPanelWidth - 1, Math.Max(1, ClientSize.Height)));
     }
 
@@ -211,7 +211,7 @@ public sealed partial class ChatWindow
         string[] examples =
         [
             UiStrings.Chat_Help_Example1, UiStrings.Chat_Help_Example2, UiStrings.Chat_Help_Example3, UiStrings.Chat_Help_Example4,
-            UiStrings.Chat_Help_Example5, UiStrings.Chat_Help_Example6, UiStrings.Chat_Help_Example7, UiStrings.Chat_Help_Example8,
+            UiStrings.Chat_Help_Example5, UiStrings.Chat_Help_Example6, UiStrings.Chat_Help_ExampleSkinSet, UiStrings.Chat_Help_Example7, UiStrings.Chat_Help_Example8,
             UiStrings.Chat_Help_Example9, UiStrings.Chat_Help_Example10, UiStrings.Chat_Help_ExampleEffectMaker,
         ];
         foreach (var example in examples)

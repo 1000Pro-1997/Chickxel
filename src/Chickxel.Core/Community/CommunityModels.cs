@@ -103,10 +103,11 @@ public sealed record CommunitySupporter(string Name)
 
 /// <summary>
 /// 올린 그림 하나(<c>Art</c> JSON 중 앱이 쓰는 것): ID, 제목, 대표 그림(첫 그림, <c>image</c>)의 주소(사이트 기준 경로)·크기·프레임 수·형식(png·gif),
-/// 올린 순서의 모든 그림(<c>images</c>, 첫 그림 = 대표 — 예전 서버면 대표 그림 하나), 같이 올린 <c>.chickxel</c> 파일(없거나 예전 서버면 null).
+/// 올린 순서의 모든 그림(<c>images</c>, 첫 그림 = 대표 — 예전 서버면 대표 그림 하나), 같이 올린 <c>.chickxel</c> 파일(<c>project</c>)과
+/// 애니메이션 탭에서 올린 <c>.chickxel-anim</c> 파일(<c>animation</c>)(없거나 예전 서버면 null).
 /// </summary>
 public sealed record CommunityArt(string Id, string Title, string ImageUrl, int Width, int Height, int Frames, string Type,
-    IReadOnlyList<CommunityArtImage> Images, CommunityArtProject? Project = null)
+    IReadOnlyList<CommunityArtImage> Images, CommunityArtFile? Project = null, CommunityArtFile? Animation = null)
 {
     internal static CommunityArt Read(JsonNode? node)
     {
@@ -115,7 +116,7 @@ public sealed record CommunityArt(string Id, string Title, string ImageUrl, int 
         var images = o["images"] is JsonArray list ? list.Select(CommunityArtImage.Read).Where(i => i.Url.Length > 0).ToList() : [];
         if (images.Count == 0) images.Add(cover);
         return new CommunityArt(CommunityJson.Required(o, "id"), CommunityJson.String(o["title"]) ?? "",
-            cover.Url, cover.Width, cover.Height, cover.Frames, cover.Type, images, CommunityArtProject.Read(o["project"]));
+            cover.Url, cover.Width, cover.Height, cover.Frames, cover.Type, images, CommunityArtFile.Read(o["project"]), CommunityArtFile.Read(o["animation"]));
     }
 }
 
@@ -134,12 +135,12 @@ public sealed record CommunityArtImage(string Url, string Type, int Width, int H
     }
 }
 
-/// <summary>그림과 같이 올린 편집용 <c>.chickxel</c> 파일(<c>Art.project</c> JSON): 받을 주소(사이트 기준 경로), 바이트 수.</summary>
-public sealed record CommunityArtProject(string Url, int Bytes)
+/// <summary>그림과 같이 올린 편집용 파일(<c>Art.project</c>의 <c>.chickxel</c>·<c>Art.animation</c>의 <c>.chickxel-anim</c> JSON): 받을 주소(사이트 기준 경로), 바이트 수.</summary>
+public sealed record CommunityArtFile(string Url, int Bytes)
 {
     /// <summary>없거나(<c>null</c>·예전 서버) 주소가 없으면 null.</summary>
-    internal static CommunityArtProject? Read(JsonNode? node)
-        => node is JsonObject o && CommunityJson.String(o["url"]) is { Length: > 0 } url ? new CommunityArtProject(url, CommunityJson.Int(o["bytes"])) : null;
+    internal static CommunityArtFile? Read(JsonNode? node)
+        => node is JsonObject o && CommunityJson.String(o["url"]) is { Length: > 0 } url ? new CommunityArtFile(url, CommunityJson.Int(o["bytes"])) : null;
 }
 
 /// <summary>올린 에셋 패키지(<c>AssetDetail</c> JSON 중 앱이 쓰는 것): 패키지 ID, 버전, 이름, 카탈로그 검토 값.</summary>
@@ -156,10 +157,11 @@ public sealed record CommunityPackage(string Id, string Version, string Name, st
 /// <summary>
 /// 갤러리에 올릴 그림: 보일 순서의 그림들(<see cref="Images"/>, 첫 그림 = 대표, <see cref="CommunityRules.MaxArtImages"/>장까지), 제목, 설명, 태그,
 /// 같이 올릴 편집용 <c>.chickxel</c> 바이트(<see cref="Chickxel.Core.IO.ProjectIO.SaveForSharing"/>, 없으면 null), 그림 페이지에서 방문자에게
-/// PNG/GIF 받기 버튼을 보일지(<c>AllowDownload</c>, 끄면 올린 사람과 관리자에게만 보임 — 편집용 파일 받기와는 별개).
+/// PNG/GIF 받기 버튼을 보일지(<c>AllowDownload</c>, 끄면 올린 사람과 관리자에게만 보임 — 편집용 파일 받기와는 별개),
+/// 애니메이션 탭에서 같이 올릴 <c>.chickxel-anim</c> 바이트(<see cref="Chickxel.Core.Animation.AnimSceneFile.ToSharingBytes"/>, 없으면 null).
 /// </summary>
 public sealed record ArtUpload(IReadOnlyList<ArtUploadImage> Images, string Title, string Description, IReadOnlyList<string> Tags, byte[]? Project = null,
-    bool AllowDownload = true);
+    bool AllowDownload = true, byte[]? Animation = null);
 
 /// <summary>올릴 그림 한 장: 파일 바이트(PNG나 GIF)와 형식.</summary>
 public sealed record ArtUploadImage(byte[] Data, CommunityArtType Type);
@@ -181,6 +183,8 @@ public static partial class CommunityRules
     public const int MaxPackageBytes = 8 << 20;
     /// <summary>그림과 같이 올리는 <c>.chickxel</c> 파일 한도(서버와 같음).</summary>
     public const int MaxProjectBytes = 8 * 1024 * 1024;
+    /// <summary>애니메이션 탭에서 그림과 같이 올리는 <c>.chickxel-anim</c> 파일 한도(서버와 같음).</summary>
+    public const int MaxAnimationBytes = 8 * 1024 * 1024;
 
     /// <summary>로그인 제공자 값(<c>/login?provider=</c>, <c>/api/auth/{provider}/start</c>).</summary>
     public static readonly IReadOnlyList<string> Providers = ["google", "github", "discord"];

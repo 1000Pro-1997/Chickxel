@@ -222,6 +222,7 @@ public static partial class ProjectExport
         }
         sb.Append("centered = false\n");
         sb.Append(CultureInfo.InvariantCulture, $"offset = Vector2({F(-px)}, {F(-py)})\n");
+        AppendGodotRegions(sb, project, sheets, scale, px, py);
         return sb.ToString();
     }
 
@@ -288,9 +289,11 @@ public static partial class ProjectExport
                 w.WriteNumber("from", index[0]);
                 w.WriteNumber("to", index[^1]);
                 w.WriteString("direction", tag.Direction switch { TagDirection.Reverse => "reverse", TagDirection.PingPong => "pingpong", _ => "forward" });
+                if (tag.UserData.Length > 0) w.WriteString("data", tag.UserData);
                 w.WriteEndObject();
             }
             w.WriteEndArray();
+            WriteAnnotationMeta(w, project, sheet);
             w.WriteEndObject();
             w.WriteEndObject();
         }

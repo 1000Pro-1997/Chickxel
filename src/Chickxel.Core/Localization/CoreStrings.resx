@@ -197,4 +197,113 @@
   <data name="RewardSlot_NameStyle" xml:space="preserve"><value>이름 효과</value><comment>레벨 보상 칸 이름.</comment></data>
   <data name="Login_BrowserDone" xml:space="preserve"><value>Chickxel에 로그인했습니다. 창을 닫아도 됩니다.</value><comment>앱 로그인 뒤 브라우저에 보이는 쪽.</comment></data>
   <data name="Login_BrowserFailed" xml:space="preserve"><value>로그인하지 못했습니다. Chickxel로 돌아가 다시 시도하세요.</value><comment>앱 로그인이 실패했을 때 브라우저에 보이는 쪽.</comment></data>
+  <data name="Aseprite_InvalidFile" xml:space="preserve"><value>Aseprite 파일이 아니거나 머리글이 잘못되었습니다.</value></data>
+  <data name="Aseprite_Truncated" xml:space="preserve"><value>Aseprite 파일이 중간에 끊겼습니다(파일이 덜 복사됐거나 망가졌습니다).</value></data>
+  <data name="Aseprite_UnsupportedDepth" xml:space="preserve"><value>Aseprite 파일의 색 깊이를 알 수 없습니다: {depth}비트(32·16·8비트만 엽니다).</value><comment>depth = 머리에 적힌 픽셀당 비트 수.</comment></data>
+  <data name="Aseprite_InvalidSize" xml:space="preserve"><value>Aseprite 캔버스 크기 {width}×{height}는 열 수 없습니다(한 변 1~{max}px).</value><comment>width, height = 머리에 적힌 캔버스 픽셀 크기, max = 한 변 최대 픽셀.</comment></data>
+  <data name="Aseprite_NoFrames" xml:space="preserve"><value>Aseprite 파일에 프레임이 없습니다.</value></data>
+  <data name="Aseprite_InvalidFrame" xml:space="preserve"><value>Aseprite 파일의 {frame}번째 프레임 머리글이 잘못되었습니다.</value><comment>frame = 프레임 번호(1부터).</comment></data>
+  <data name="Aseprite_InvalidChunk" xml:space="preserve"><value>Aseprite 파일의 {frame}번째 프레임에 길이가 맞지 않는 데이터가 있습니다.</value><comment>frame = 프레임 번호(1부터).</comment></data>
+  <data name="Aseprite_PaletteTooLarge" xml:space="preserve"><value>Aseprite 팔레트가 너무 큽니다: {count}색(최대 {max}색).</value><comment>count = 파일에 적힌 색 수, max = 허용하는 최대 수.</comment></data>
+  <data name="Aseprite_TooManyLayers" xml:space="preserve"><value>Aseprite 파일의 레이어가 너무 많습니다(최대 {max}개).</value><comment>max = 허용하는 최대 레이어 수.</comment></data>
+  <data name="Aseprite_TooDeep" xml:space="preserve"><value>Aseprite 파일의 그룹이 너무 깊게 겹쳐 있습니다(최대 {max}단계).</value><comment>max = 허용하는 최대 그룹 깊이.</comment></data>
+  <data name="Aseprite_CelTooLarge" xml:space="preserve"><value>Aseprite 파일의 셀·타일 크기 {width}×{height}는 열 수 없습니다(한 변 최대 {max}px).</value><comment>width, height = 셀(또는 타일·펼친 타일맵)의 픽셀 크기, max = 한 변 최대 픽셀.</comment></data>
+  <data name="Aseprite_TooMuchData" xml:space="preserve"><value>Aseprite 파일의 그림 데이터가 너무 큽니다(풀면 {limit}MB를 넘음).</value><comment>limit = 풀어 둘 수 있는 데이터 한도(MB).</comment></data>
+  <data name="Aseprite_BadImageData" xml:space="preserve"><value>Aseprite 파일의 {frame}번째 프레임 그림 데이터를 풀 수 없습니다(압축 데이터가 망가졌거나 모자랍니다).</value><comment>frame = 프레임 번호(1부터).</comment></data>
+  <data name="Aseprite_DocumentTooLarge" xml:space="preserve"><value>이 Aseprite 파일은 문서로 옮기기에 너무 큽니다(캔버스 {width}×{height}, 셀 그림 합이 {limit}MB를 넘음).</value><comment>width, height = 캔버스 픽셀 크기, limit = 문서 셀 그림 합 한도(MB).</comment></data>
+  <data name="Aseprite_Warn_Indexed" xml:space="preserve"><value>인덱스 색 문서를 RGBA 색으로 바꿔 가져왔습니다(팔레트 {count}색은 그림에만 남음).</value><comment>가져오기 알림. count = 팔레트 색 수.</comment></data>
+  <data name="Aseprite_Warn_BlendModes" xml:space="preserve"><value>블렌드 모드를 쓰는 레이어 {count}개를 보통 모드로 가져왔습니다: {names}</value><comment>가져오기 알림. count = 레이어 수, names = 레이어 이름들.</comment></data>
+  <data name="Aseprite_Warn_Tilemaps" xml:space="preserve"><value>타일맵 레이어 {count}개를 보통 레이어 그림으로 펼쳐 가져왔습니다(타일셋 연결은 남지 않음).</value><comment>가져오기 알림. count = 레이어 수.</comment></data>
+  <data name="Aseprite_Warn_MissingTilesets" xml:space="preserve"><value>타일셋 그림이 파일 안에 없어 비워 둔 타일맵 레이어: {names}</value><comment>가져오기 알림. names = 레이어 이름들.</comment></data>
+  <data name="Aseprite_Warn_ReferenceLayers" xml:space="preserve"><value>참조 레이어 {count}개는 가져오지 않았습니다.</value><comment>가져오기 알림. count = 레이어 수.</comment></data>
+  <data name="Aseprite_Warn_ZIndex" xml:space="preserve"><value>셀의 z-index(프레임마다 그리는 차례 바꾸기)는 가져오지 않았습니다. 레이어 차례대로 그립니다.</value><comment>가져오기 알림.</comment></data>
+  <data name="Aseprite_Warn_PingPongReverse" xml:space="preserve"><value>왕복(역방향부터) 태그를 왕복으로 가져왔습니다: {names}</value><comment>가져오기 알림. names = 태그 이름들.</comment></data>
+  <data name="Aseprite_Warn_Repeats" xml:space="preserve"><value>태그의 되풀이 횟수는 가져오지 않았습니다(반복 꺼짐으로 둠): {names}</value><comment>가져오기 알림. names = 태그 이름들.</comment></data>
+  <data name="Aseprite_Warn_Slices" xml:space="preserve"><value>슬라이스 {count}개는 가져오지 않았습니다.</value><comment>가져오기 알림. count = 슬라이스 수.</comment></data>
+  <data name="Aseprite_Warn_UserData" xml:space="preserve"><value>사용자 데이터(글) {count}개는 가져오지 않았습니다.</value><comment>가져오기 알림. count = 글이 적힌 사용자 데이터 수.</comment></data>
+  <data name="Aseprite_Warn_BrokenLinks" xml:space="preserve"><value>가리키는 셀이 없는 링크 셀 {count}개는 비워 두었습니다.</value><comment>가져오기 알림. count = 셀 수.</comment></data>
+  <data name="Aseprite_Warn_Unsupported" xml:space="preserve"><value>이 버전이 모르는 형식의 레이어·셀 {count}개는 가져오지 않았습니다.</value><comment>가져오기 알림. count = 레이어·셀 수.</comment></data>
+  <data name="Aseprite_Warn_PixelRatio" xml:space="preserve"><value>픽셀 비율 {width}:{height}는 가져오지 않았습니다(정사각형 픽셀로 보임).</value><comment>가져오기 알림. width, height = 픽셀 가로:세로 비율.</comment></data>
+  <data name="Aseprite_Warn_ColorProfile" xml:space="preserve"><value>색 프로필(ICC·감마)은 적용하지 않았습니다. 색 값은 파일에 적힌 그대로입니다.</value><comment>가져오기 알림.</comment></data>
+  <data name="Aseprite_Warn_IndexedAlpha" xml:space="preserve"><value>인덱스 색 문서에는 반투명한 픽셀을 둘 수 없어 반투명 픽셀 {count}개를 불투명하게(알파 128 이상) 또는 투명하게 바꿨습니다.</value><comment>가져오기 알림. count = 바뀐 픽셀 수(반투명한 팔레트 색이나 셀 불투명도 때문에 반투명했던 픽셀).</comment></data>
+  <data name="Aseprite_Warn_PaletteDuplicates" xml:space="preserve"><value>문서 팔레트에는 같은 색을 두 번 둘 수 없어 겹치는 팔레트 칸 {count}개를 뺐습니다(그 뒤 칸의 번호가 당겨짐).</value><comment>가져오기 알림. count = 뺀 팔레트 칸 수.</comment></data>
+  <data name="Aseprite_Warn_GroupBlending" xml:space="preserve"><value>그룹 안의 블렌드 모드 레이어가 그룹 밖 그림과도 섞입니다(Aseprite는 그룹 안에서만 섞음): {names}</value><comment>가져오기 알림. names = 레이어 이름들.</comment></data>
+  <data name="Aseprite_Warn_UserDataColors" xml:space="preserve"><value>문서·레이어·셀에 붙인 색(사용자 데이터 색) {count}개는 가져오지 않았습니다.</value><comment>가져오기 알림. count = 색이 붙은 사용자 데이터 수.</comment></data>
+  <data name="Aseprite_Warn_UserDataProperties" xml:space="preserve"><value>사용자 데이터의 속성 표(확장 기능이 쓰는 값) {count}개는 가져오지 않았습니다.</value><comment>가져오기 알림. count = 속성 표가 있는 사용자 데이터 수.</comment></data>
+  <data name="Psd_InvalidFile" xml:space="preserve"><value>PSD 파일이 아닙니다.</value></data>
+  <data name="Psd_UnsupportedVersion" xml:space="preserve"><value>지원하지 않는 PSD 버전: {version}</value><comment>version = 파일 머리의 버전 번호.</comment></data>
+  <data name="Psd_Truncated" xml:space="preserve"><value>PSD 데이터가 중간에 끝났습니다.</value></data>
+  <data name="Psd_InvalidHeader" xml:space="preserve"><value>PSD 머리 정보가 잘못되었습니다.</value></data>
+  <data name="Psd_ImageTooLarge" xml:space="preserve"><value>그림이 너무 큽니다: {width}x{height} (한 변 {max}까지)</value><comment>width, height = PSD 문서 크기, max = 캔버스 한 변의 한도.</comment></data>
+  <data name="Psd_UnsupportedColorMode" xml:space="preserve"><value>지원하지 않는 PSD 색 모드: {mode}</value><comment>mode = 색 모드 이름이나 번호(Multichannel 등).</comment></data>
+  <data name="Psd_UnsupportedDepth" xml:space="preserve"><value>지원하지 않는 PSD 비트 깊이: {depth}</value><comment>depth = 채널당 비트 수.</comment></data>
+  <data name="Psd_TooManyLayers" xml:space="preserve"><value>레이어가 너무 많습니다: {count}개 ({max}개까지)</value><comment>count = 파일에 적힌 레이어 수, max = 한도.</comment></data>
+  <data name="Psd_InvalidLayer" xml:space="preserve"><value>{index}번째 레이어의 정보가 잘못되었습니다.</value><comment>index = 레이어 기록 번호(1부터).</comment></data>
+  <data name="Psd_ChannelLength" xml:space="preserve"><value>레이어 '{name}'의 채널 길이가 그림 크기와 맞지 않습니다.</value><comment>name = 레이어 이름.</comment></data>
+  <data name="Psd_BadCompression" xml:space="preserve"><value>지원하지 않는 PSD 압축 방식: {value}</value><comment>value = 압축 방식 번호.</comment></data>
+  <data name="Psd_BadRle" xml:space="preserve"><value>RLE로 압축한 그림 데이터가 잘못되었습니다.</value></data>
+  <data name="Psd_BadZip" xml:space="preserve"><value>ZIP으로 압축한 그림 데이터가 잘못되었습니다.</value></data>
+  <data name="Psd_TooManyPixels" xml:space="preserve"><value>레이어 그림이 너무 큽니다: 모두 {pixels}픽셀 ({max}픽셀까지)</value><comment>pixels = 풀어 둘 픽셀 수의 합, max = 한도.</comment></data>
+  <data name="Psd_TooDeep" xml:space="preserve"><value>PSD의 그룹이 너무 깊게 겹쳐 있습니다(최대 {max}단계).</value><comment>max = 허용하는 최대 그룹 깊이(큰 문서에서는 따로 모아 얹는 그룹·클리핑·마스크가 겹친 단계 수).</comment></data>
+  <data name="Psd_NoImage" xml:space="preserve"><value>PSD에 읽을 그림이 없습니다.</value></data>
+  <data name="Psd_WarnColorMode" xml:space="preserve"><value>{mode} 색을 색 프로필 없이 RGB로 바꿨습니다. 색과 반투명한 곳의 섞임이 원본과 다를 수 있습니다.</value><comment>PSD 가져오기 알림. mode = 색 모드 이름(CMYK, Lab, Duotone).</comment></data>
+  <data name="Psd_WarnDepth" xml:space="preserve"><value>채널당 {depth}비트 색을 8비트로 줄였습니다.</value><comment>PSD 가져오기 알림. depth = 16.</comment></data>
+  <data name="Psd_WarnDepth32" xml:space="preserve"><value>32비트(HDR) 색을 8비트로 줄였습니다. 반투명한 곳의 섞임이 원본과 다를 수 있습니다.</value><comment>PSD 가져오기 알림(32비트 문서는 Photoshop이 선형 빛으로 섞음).</comment></data>
+  <data name="Psd_WarnClipping" xml:space="preserve"><value>클리핑 마스크로 쓰이는 레이어 {count}개를 클리핑 없이 가져왔습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnMasks" xml:space="preserve"><value>레이어 마스크 {count}개는 적용하지 않았습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnVectorMasks" xml:space="preserve"><value>벡터 마스크 {count}개는 적용하지 않았습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnEffects" xml:space="preserve"><value>레이어 스타일이 있는 레이어 {count}개를 스타일 없이 가져왔습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnAdjustments" xml:space="preserve"><value>조정 레이어 {count}개는 가져오지 않았습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnNoPixels" xml:space="preserve"><value>픽셀이 없는 레이어(채우기·모양 등) {count}개는 가져오지 않았습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnText" xml:space="preserve"><value>글자 레이어 {count}개를 그림으로 가져왔습니다(글자를 고칠 수 없습니다).</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnSmartObjects" xml:space="preserve"><value>스마트 오브젝트 {count}개를 그림으로 가져왔습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnCropped" xml:space="preserve"><value>캔버스에서 멀리 나간 레이어 {count}개의 바깥 부분을 잘랐습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnExtraChannels" xml:space="preserve"><value>알파·스폿 채널 {count}개는 가져오지 않았습니다.</value><comment>PSD 가져오기 알림(저장한 선택 영역 등 색이 아닌 채널).</comment></data>
+  <data name="Psd_WarnTight" xml:space="preserve"><value>문서가 커서 모든 레이어를 자리 있는 레이어(자기 영역 크기)로 가져왔습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnBlendSubstituted" xml:space="preserve"><value>Chickxel에 없는 블렌드 모드를 쓰는 레이어 {count}개를 가장 가까운 모드로 가져왔습니다: {layers}</value><comment>PSD 가져오기 알림. layers = "레이어 이름 (Photoshop 모드 → 가져온 모드)"를 쉼표로 이은 것(모드 이름은 영어).</comment></data>
+  <data name="Psd_WarnGroupBlending" xml:space="preserve"><value>그룹 {count}개 안의 블렌드 모드는 Photoshop과 다르게 섞일 수 있습니다: {layers}</value><comment>PSD 가져오기 알림. layers = 그룹 이름을 쉼표로 이은 것.</comment></data>
+  <data name="Psd_WarnVectorAsPixels" xml:space="preserve"><value>벡터 마스크 {count}개를 마스크 레이어(그림)로 가져왔습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnMaskDensity" xml:space="preserve"><value>벡터 마스크와 함께 쓰인 레이어 마스크 {count}개의 농도는 적용하지 않았습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnMaskFeather" xml:space="preserve"><value>마스크 {count}개의 페더(가장자리 흐림)는 적용하지 않았습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="Psd_WarnMaskHidesAll" xml:space="preserve"><value>마스크가 전부 가리는 레이어 {count}개를 숨긴 레이어로 가져왔습니다.</value><comment>PSD 가져오기 알림.</comment></data>
+  <data name="EngineImport_UnknownFile" xml:space="preserve"><value>엔진 애니메이션 파일이 아닙니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_FileMissing" xml:space="preserve"><value>파일을 찾을 수 없습니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_FileTooLarge" xml:space="preserve"><value>파일이 너무 큽니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_UnityNotText" xml:space="preserve"><value>Unity가 바이너리로 저장한 파일은 읽을 수 없습니다: {name}. Unity의 Project Settings &gt; Editor &gt; Asset Serialization을 Force Text로 바꾼 뒤 다시 저장하세요.</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_UnityUnreadable" xml:space="preserve"><value>Unity 파일을 읽을 수 없습니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_NoObjects" xml:space="preserve"><value>오브젝트가 없습니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_NoClip" xml:space="preserve"><value>애니메이션 클립이 아닙니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_TooManyObjects" xml:space="preserve"><value>오브젝트가 너무 많거나 계층이 너무 깊습니다.</value></data>
+  <data name="EngineImport_TooManyAnimations" xml:space="preserve"><value>애니메이션이 너무 많습니다.</value></data>
+  <data name="EngineImport_TooManyKeys" xml:space="preserve"><value>키가 너무 많습니다: {name}</value><comment>name = 클립 파일 이름이나 애니메이션 이름.</comment></data>
+  <data name="EngineImport_TooManyPictures" xml:space="preserve"><value>그림이 너무 많거나 너무 큽니다.</value></data>
+  <data name="EngineImport_TooLong" xml:space="preserve"><value>애니메이션이 너무 깁니다.</value></data>
+  <data name="EngineImport_GodotSyntax" xml:space="preserve"><value>Godot 씬을 읽을 수 없습니다({line}번째 줄).</value><comment>line = 줄 번호.</comment></data>
+  <data name="EngineImport_GodotNotScene" xml:space="preserve"><value>Godot 글 씬(.tscn)이 아닙니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_GodotOldFormat" xml:space="preserve"><value>Godot 4에서 저장한 씬만 열 수 있습니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_GodotUnreadable" xml:space="preserve"><value>Godot 씬을 읽을 수 없습니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_Warning_TextureMissing" xml:space="preserve"><value>그림 파일을 찾을 수 없어 비워 둡니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_Warning_TextureUnreadable" xml:space="preserve"><value>읽을 수 없는 파일이라 비워 둡니다: {name}</value><comment>name = 파일 이름.</comment></data>
+  <data name="EngineImport_Warning_SpriteMissing" xml:space="preserve"><value>스프라이트를 찾을 수 없어 비워 둡니다: {guid}</value><comment>guid = 텍스처 파일 이름이나 guid 앞부분.</comment></data>
+  <data name="EngineImport_Warning_PixelsPerUnit" xml:space="preserve"><value>유닛당 픽셀이 다른 스프라이트({from})를 장면 단위({to})에 맞춰 크기를 바꿨습니다.</value><comment>from = 스프라이트의 유닛당 픽셀, to = 장면의 유닛당 픽셀.</comment></data>
+  <data name="EngineImport_Warning_Tint" xml:space="preserve"><value>스프라이트 색(틴트)은 가져오지 않습니다(불투명도만).</value></data>
+  <data name="EngineImport_Warning_DrawMode" xml:space="preserve"><value>Sliced·Tiled 그리기는 보통 스프라이트로 가져옵니다.</value></data>
+  <data name="EngineImport_Warning_NestedPrefab" xml:space="preserve"><value>넣어 둔 다른 프리팹·씬(VFX 등)은 건너뜁니다: {name}</value><comment>name = 오브젝트(노드) 이름.</comment></data>
+  <data name="EngineImport_Warning_Particles" xml:space="preserve"><value>파티클·궤적은 건너뜁니다.</value></data>
+  <data name="EngineImport_Warning_Mesh" xml:space="preserve"><value>3D 메시는 건너뜁니다.</value></data>
+  <data name="EngineImport_Warning_Skinning" xml:space="preserve"><value>뼈대 스키닝(Sprite Skin)은 건너뜁니다. 스프라이트는 변형 없이 가져옵니다.</value></data>
+  <data name="EngineImport_Warning_OtherAnimators" xml:space="preserve"><value>Animator가 여럿입니다. 처음 것만 가져옵니다: {name}</value><comment>name = 가져온 Animator(AnimationPlayer)가 달린 오브젝트 이름.</comment></data>
+  <data name="EngineImport_Warning_BlendTree" xml:space="preserve"><value>블렌드 트리는 그 안의 클립을 하나씩 애니메이션으로 가져옵니다.</value></data>
+  <data name="EngineImport_Warning_Curve" xml:space="preserve"><value>가져오지 않는 값: {name}</value><comment>name = 엔진의 속성·곡선 이름.</comment></data>
+  <data name="EngineImport_Warning_Script" xml:space="preserve"><value>스크립트 값의 곡선은 건너뜁니다.</value></data>
+  <data name="EngineImport_Warning_Humanoid" xml:space="preserve"><value>휴머노이드 애니메이션은 건너뜁니다.</value></data>
+  <data name="EngineImport_Warning_NoPrefab" xml:space="preserve"><value>이 클립을 쓰는 프리팹을 찾지 못해 곡선에 나온 오브젝트만 만들었습니다(처음 자리·그림은 곡선의 것).</value></data>
+  <data name="EngineImport_Warning_ClipMissing" xml:space="preserve"><value>클립을 읽을 수 없어 건너뜁니다: {name}</value><comment>name = 상태·클립 이름.</comment></data>
+  <data name="EngineImport_Warning_ObjectMissing" xml:space="preserve"><value>곡선이 가리키는 오브젝트가 없어 건너뜁니다: {path}</value><comment>path = 오브젝트 경로.</comment></data>
+  <data name="EngineImport_Warning_NoAnimations" xml:space="preserve"><value>애니메이션이 없어 오브젝트만 가져왔습니다.</value></data>
+  <data name="EngineImport_Warning_OutsideProject" xml:space="preserve"><value>프로젝트 밖을 가리키는 파일은 읽지 않습니다: {path}</value><comment>path = 씬에 적힌 리소스 경로.</comment></data>
+  <data name="EngineImport_Warning_Texture" xml:space="preserve"><value>가져오지 않는 텍스처 종류: {type}</value><comment>type = Godot 리소스 종류.</comment></data>
+  <data name="EngineImport_Warning_NodeType" xml:space="preserve"><value>그리지 못하는 노드는 자리만 가져옵니다: {type}</value><comment>type = Godot 노드 종류.</comment></data>
+  <data name="EngineImport_Warning_ExternalAnimations" xml:space="preserve"><value>씬 밖 파일에 저장된 애니메이션은 가져오지 않습니다.</value></data>
+  <data name="EngineImport_Warning_EventArguments" xml:space="preserve"><value>이벤트 {name}의 인자는 글·정수·실수 중 하나만 옮깁니다(나머지 인자는 가져오지 않음).</value><comment>name = 이벤트(함수) 이름.</comment></data>
 </root>

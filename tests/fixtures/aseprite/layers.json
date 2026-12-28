@@ -1,0 +1,65 @@
+{ "frames": [
+   {
+    "filename": "layers 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 24, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 16 },
+    "sourceSize": { "w": 24, "h": 16 },
+    "duration": 80
+   },
+   {
+    "filename": "layers 1.aseprite",
+    "frame": { "x": 24, "y": 0, "w": 24, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 16 },
+    "sourceSize": { "w": 24, "h": 16 },
+    "duration": 120
+   },
+   {
+    "filename": "layers 2.aseprite",
+    "frame": { "x": 48, "y": 0, "w": 24, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 16 },
+    "sourceSize": { "w": 24, "h": 16 },
+    "duration": 250
+   },
+   {
+    "filename": "layers 3.aseprite",
+    "frame": { "x": 72, "y": 0, "w": 24, "h": 16 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 24, "h": 16 },
+    "sourceSize": { "w": 24, "h": 16 },
+    "duration": 60
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.6-x64",
+  "format": "RGBA8888",
+  "size": { "w": 96, "h": 16 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "pp", "from": 0, "to": 3, "direction": "pingpong", "repeat": "1", "color": "#000000ff" },
+   { "name": "idle", "from": 0, "to": 1, "direction": "forward", "color": "#ff0000ff", "data": "tag note" },
+   { "name": "walk", "from": 1, "to": 3, "direction": "reverse", "repeat": "3", "color": "#000000ff" },
+   { "name": "ppr", "from": 2, "to": 3, "direction": "pingpong_reverse", "color": "#0000ffff" }
+  ],
+  "layers": [
+   { "name": "bg", "opacity": 255, "blendMode": "normal", "color": "#c86432ff", "data": "background layer", "properties": {"speed": 3} },
+   { "name": "body" },
+   { "name": "torso", "group": "body", "opacity": 255, "blendMode": "normal" },
+   { "name": "head", "group": "body" },
+   { "name": "face", "group": "head", "opacity": 255, "blendMode": "normal" },
+   { "name": "front", "opacity": 255, "blendMode": "normal", "cels": [{ "frame": 0, "color": "#01020304", "data": "big cel" }] },
+   { "name": "locked", "opacity": 255, "blendMode": "normal" }
+  ],
+  "slices": [
+   { "name": "hit", "color": "#00ff00ff", "data": "slice note", "keys": [{ "frame": 0, "bounds": {"x": 2, "y": 3, "w": 10, "h": 8 }, "center": {"x": 1, "y": 2, "w": 6, "h": 4 }, "pivot": {"x": 5, "y": 7 } }] },
+   { "name": "plain", "keys": [{ "frame": 0, "bounds": {"x": -2, "y": 0, "w": 4, "h": 4 } }] }
+  ]
+ }
+}

@@ -11,10 +11,11 @@ namespace CatalogBuilder;
 /// <c>--gradients &lt;폴더&gt;</c>는 같은 방식으로 앱에 넣지 않는 공식 그라데이션 패키지만 쓴다(<see cref="LocalGradients"/>).
 /// <c>--brushes &lt;폴더&gt;</c>는 같은 방식으로 공식 브러시 패키지(기본 브러시 여섯 가지 포함)만 쓴다(<see cref="LocalBrushes"/>).
 /// <c>--brush-tips &lt;폴더&gt;</c>는 같은 방식으로 공식 브러시 모양 패키지만 쓴다(<see cref="LocalBrushTips"/>).
+/// <c>--vfx &lt;폴더&gt;</c>는 같은 방식으로 공식 기본 VFX 패키지만 쓴다(<see cref="LocalVfx"/>).
 /// </summary>
 public static class Program
 {
-    private const string Usage = "usage: dotnet run --project tools/CatalogBuilder -- [--check | --shape-sets <output folder> | --gradients <output folder> | --brushes <output folder> | --brush-tips <output folder>]";
+    private const string Usage = "usage: dotnet run --project tools/CatalogBuilder -- [--check | --shape-sets <output folder> | --gradients <output folder> | --brushes <output folder> | --brush-tips <output folder> | --vfx <output folder>]";
 
     public static int Main(string[] args)
     {
@@ -22,6 +23,7 @@ public static class Program
         if (args is ["--gradients", var gradients]) return LocalGradients.Write(Path.GetFullPath(gradients));
         if (args is ["--brushes", var brushes]) return LocalBrushes.Write(Path.GetFullPath(brushes));
         if (args is ["--brush-tips", var tips]) return LocalBrushTips.Write(Path.GetFullPath(tips));
+        if (args is ["--vfx", var vfx]) return LocalVfx.Write(Path.GetFullPath(vfx));
         bool check = args.Contains("--check");
         if (args.Any(arg => arg != "--check"))
         {

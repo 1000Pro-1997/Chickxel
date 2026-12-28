@@ -26,6 +26,7 @@ internal sealed partial class AnimationEditor
     /// </summary>
     private string DefaultName()
     {
+        if (_tabs[_activeTab].ImportedName is { } imported) return imported;
         var tree = _scene.Tree();
         if (tree.Select(t => t.Object.Source).FirstOrDefault(s => !string.IsNullOrWhiteSpace(s)) is { } source)
             return Chickxel.Core.IO.FileNames.Stem(source);
@@ -89,7 +90,7 @@ internal sealed partial class AnimationEditor
                     before += lengths[k];
                     if (action < 0)
                     {
-                        done.AddRange(AnimEngineExport.Export(scene, folder, entry.Name, entry.Engine, entry.Engine == AnimEngine.Unity ? sources : null));
+                        done.AddRange(AnimEngineExport.Export(scene, folder, entry.Name, entry.Engine, entry.Engine == AnimEngine.Unity ? sources : null, entry.VfxMode));
                         progress.Report(before);
                         continue;
                     }
@@ -119,8 +120,9 @@ internal sealed partial class AnimationEditor
     }
 
     /// <summary>
-    /// 갤러리에 올리기(메인 창 갤러리 단추 — 애니메이션 탭을 보고 있을 때): 고른 애니메이션을 그린 프레임으로 문서를 만들어 올리기 창을 연다
-    /// (GIF·PNG 고르기, 프레임 범위는 문서와 같음).
+    /// 갤러리에 올리기(메인 창 갤러리 단추 — 애니메이션 탭을 보고 있을 때): 고른 애니메이션을 부드럽게(키 사이를 이어 그려 초당 50장 —
+    /// <see cref="AnimFileExport.SmoothSteps"/>, 갤러리 프레임 한도를 넘으면 초당 장 수를 낮춤) 그린 프레임으로 문서를 만들어 올리기 창을 연다
+    /// (처음 줄은 모든 프레임 GIF, 편집용 파일 공유는 이 장면의 <c>.chickxel-anim</c>).
     /// </summary>
     internal void UploadToGallery()
     {
@@ -135,25 +137,30 @@ internal sealed partial class AnimationEditor
             Ui.Info(this, tooLarge ? string.Format(CultureInfo.CurrentCulture, UiStrings.Anim_ExportTooLarge, PixelImage.MaxSize) : UiStrings.Anim_ExportEmpty, UiStrings.Anim_Title);
             return;
         }
-        var frames = ProgressDialog<AnimFrames>.Run(this, UiStrings.Anim_Export, UiStrings.Anim_ExportProgress, AnimFileExport.FrameCount(scene, scene.ActiveAction),
-            (progress, token) => AnimFileExport.Render(scene, scene.ActiveAction, progress.Report, token)!);
+        int steps = AnimFileExport.SmoothSteps(scene, scene.ActiveAction, Chickxel.Core.Community.CommunityRules.MaxArtFrames);
+        var frames = ProgressDialog<AnimFrames>.Run(this, UiStrings.Anim_Export, UiStrings.Anim_ExportProgress, scene.Length * steps,
+            (progress, token) => AnimFileExport.Render(scene, scene.ActiveAction, progress.Report, token, steps)!);
         if (frames is null || Ui.WindowOf(this) is not Window owner) return;
         var name = ExportBaseName() + (scene.Actions.Count > 1 ? " — " + ActionName(scene.Action) : "");
         var project = SpriteProject.FromFrames(frames.Images, [.. Enumerable.Repeat(frames.FrameMs, frames.Images.Count)], name);
-        GalleryUploadDialog.Run(project, Math.Clamp(Frame, 0, frames.Images.Count - 1), owner);
+        GalleryUploadDialog.Run(project, Math.Clamp(Frame * steps, 0, frames.Images.Count - 1), owner, animation: scene);
     }
 
-    /// <summary>애니메이션 파일을 탭으로 연다(파일 목록·파일 > 열기 — 이미 열려 있으면 그 탭으로). 열었으면 true.</summary>
+    /// <summary>
+    /// 애니메이션 파일을 탭으로 연다(파일 목록·파일 > 열기·최근 사용 — 이미 열려 있으면 그 탭으로). 열었으면 true이고 최근 사용 목록에 올린다.
+    /// </summary>
     internal bool OpenPath(string path)
     {
         if (TabOf(path) is { } open)
         {
             SwitchTab(open);
+            MarkRecent(path);
             return true;
         }
         try
         {
             OpenScene(AnimSceneFile.Load(path), path);
+            MarkRecent(path);
             return true;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException or FormatException)

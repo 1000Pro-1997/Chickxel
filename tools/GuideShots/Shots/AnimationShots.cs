@@ -28,7 +28,7 @@ internal static class AnimationShots
     /// <paramref name="files"/> = 왼쪽 가져오기 칸을 펼칠지(끄면 가운데 칸이 넓어져 재생 줄이 한 줄에 들어감).
     /// <paramref name="preview"/> = 인스펙터 위 미리보기 칸을 펼칠지(끄면 제목 줄만 남아 인스펙터가 길어짐).
     /// </summary>
-    private static (MainForm Main, Window Ed, AnimScene Scene) Open(ShotKit k, string? select = "Weapon", int frame = 10, Action? settings = null, int height = 900, bool files = true, int timeline = 0, bool preview = true)
+    internal static (MainForm Main, Window Ed, AnimScene Scene) Open(ShotKit k, string? select = "Weapon", int frame = 10, Action? settings = null, int height = 900, bool files = true, int timeline = 0, bool preview = true)
     {
         var path = PartsSample.Build(k);
         App.Settings.FilesVisible = true;
@@ -55,13 +55,13 @@ internal static class AnimationShots
         return (main, ed, scene);
     }
 
-    private static AnimObject Obj(AnimScene scene, string name) => scene.Objects.First(o => o.Name == name);
+    internal static AnimObject Obj(AnimScene scene, string name) => scene.Objects.First(o => o.Name == name);
 
     /// <summary>
     /// 키: Character가 오른쪽으로 깡충(X 천천히 시작·멈춤, Y 위로 갔다 내려옴), Head 까딱, Weapon 휘두르기(지나쳤다 돌아옴).
     /// 이 키는 'attack' 애니메이션이고, 키 없는 'walk' 애니메이션이 하나 더 있다(파일 하나에 애니메이션 여럿).
     /// </summary>
-    private static void Keys(AnimScene scene)
+    internal static void Keys(AnimScene scene)
     {
         void Key(string name, AnimProperty p, AnimEase ease, params (int Frame, float Delta)[] keys)
         {
@@ -82,21 +82,21 @@ internal static class AnimationShots
         Key("Weapon", AnimProperty.RotationZ, AnimEase.BackOut, (0, 0), (8, 40), (16, -50), (24, 0));
     }
 
-    private static Control Stage(Window ed) => ShotKit.Get<Control>(ed, "_stage");
-    private static Control Timeline(Window ed) => ShotKit.Get<Control>(ed, "_timeline");
-    private static Control Hierarchy(Window ed) => ShotKit.Get<Control>(ed, "_hierarchy");
+    internal static Control Stage(Window ed) => ShotKit.Get<Control>(ed, "_stage");
+    internal static Control Timeline(Window ed) => ShotKit.Get<Control>(ed, "_timeline");
+    internal static Control Hierarchy(Window ed) => ShotKit.Get<Control>(ed, "_hierarchy");
 
     /// <summary>창 좌표 사각형 여럿을 모두 담는 사각형.</summary>
-    private static Rect Union(Visual top, params Control[] controls)
+    internal static Rect Union(Visual top, params Control[] controls)
         => controls.Select(c => ShotKit.Bounds(c, top)).Aggregate((a, b) => a.Union(b));
 
     /// <summary><paramref name="root"/> 안에서 글자가 <paramref name="text"/>인 단추(보이는 것).</summary>
-    private static Control ButtonWithText(Visual root, string text)
+    internal static Control ButtonWithText(Visual root, string text)
         => ShotKit.All<TextBlock>(root).First(t => t.Text == text && t.IsEffectivelyVisible)
             .GetVisualAncestors().OfType<Button>().First();
 
     /// <summary>애니메이션 화면 전체의 뿌리(단추 줄까지 — 본 창 탭 안에 넣은 내용).</summary>
-    private static Control Root(Window ed) => (Control)ShotKit.Get<Control>(ed, "_shell").Parent!;
+    internal static Control Root(Window ed) => (Control)ShotKit.Get<Control>(ed, "_shell").Parent!;
 
     /// <summary>계층 목록 <paramref name="o"/> 줄의 창 좌표(줄 차례 = 장면 나무 차례 — 모두 펼친 상태).</summary>
     private static Rect HierarchyRow(Window ed, MainForm main, AnimScene scene, AnimObject o)
@@ -147,15 +147,19 @@ internal static class AnimationShots
 
     // ───────────── 그림 넣기 ─────────────
 
-    /// <summary>가져오기 칸(열린 문서)과 계층 위 '그림 넣기' 메뉴: ① 파일 ② 애니메이션 ③ 열린 문서 ④ 넣기 ⑤ 새로 고침 ⑥ 그림 넣기.</summary>
+    /// <summary>
+    /// 가져오기 칸(열린 문서 탭)과 계층 위 '그림 넣기' 메뉴: ① 파일 ② 애니메이션 ③ 열린 문서 ④ 넣기 ⑤ 새로 고침 ⑥ 그림 넣기
+    /// (머리 탭의 넷째 '최근 사용'은 가이드 글을 고칠 때 번호를 더한다).
+    /// </summary>
     [Shot("animation-add")]
     public static void Add(ShotKit k)
     {
         var (main, ed, _) = Open(k, height: 600);
         var importPane = (DockPanel)ShotKit.Get<Control>(ed, "_importPane");
-        var head = (Panel)importPane.Children[0];
-        var toggles = head.Children.OfType<ToggleButton>().ToList();
-        k.Click(toggles[2]);
+        // 머리 탭(그림만): 파일 · 애니메이션 · 열린 문서 · 최근 사용
+        var kinds = ShotKit.All<Chickxel.App.TabStrip>(importPane).First();
+        var tabs = ((Panel)kinds.Child!).Children;
+        kinds.SelectedIndex = 2;
         var docList = ShotKit.Get<ListBox>(ed, "_docList");
         docList.SelectedIndex = 0;
         k.Settle(200);
@@ -168,7 +172,7 @@ internal static class AnimationShots
         var area = Union(main, importPane, hierarchyPane);
         k.Save(main, "animation-add", crop: area, marks:
         [
-            toggles[0], toggles[1], toggles[2], addDoc, refresh, add,
+            tabs[0], tabs[1], tabs[2], addDoc, refresh, add,
         ]);
     }
 
@@ -443,13 +447,13 @@ internal static class AnimationShots
         });
         var row = ShotKit.Get<StackPanel>(ed, "_snapRow");
         var groups = row.Children.OfType<StackPanel>().ToList();
-        // groups[0] = 배경 그림, 1~3 = 이동·회전·크기 스냅
-        var toggles = groups.Skip(1).Select(g => g.Children.OfType<ToggleButton>().First()).ToList();
-        var arrow = groups[3].Children.OfType<Button>().First(b => b is not ToggleButton);
+        // groups[0] = VFX 모습, 1 = 배경 그림, 2~4 = 이동·회전·크기 스냅
+        var toggles = groups.Skip(2).Select(g => g.Children.OfType<ToggleButton>().First()).ToList();
+        var arrow = groups[4].Children.OfType<Button>().First(b => b is not ToggleButton);
         k.Click(toggles[0], MouseButton.Right);
         k.Settle(300);
         var popup = ShotKit.OpenPopups.LastOrDefault()?.Child as Control;
-        var crop = Union(main, [.. groups]).Inflate(new Thickness(16, 8));
+        var crop = Union(main, [.. groups.Skip(1)]).Inflate(new Thickness(16, 8));
         var marks = new List<Mark> { Union(main, toggles.ToArray()).Inflate(2), arrow };
         if (popup is not null)
         {
@@ -474,7 +478,8 @@ internal static class AnimationShots
         });
         var stage = Stage(ed);
         var row = ShotKit.Get<StackPanel>(ed, "_snapRow");
-        var toggle = row.Children.OfType<StackPanel>().First().Children.OfType<ToggleButton>().First();
+        // 0 = VFX 모습, 1 = 배경 그림
+        var toggle = row.Children.OfType<StackPanel>().ElementAt(1).Children.OfType<ToggleButton>().First();
         k.Click(toggle, MouseButton.Right);
         k.Settle(300);
         var popup = ShotKit.OpenPopups.LastOrDefault()?.Child as Control;
@@ -701,7 +706,7 @@ internal static class AnimationShots
     // ───────────── 애니메이션 효과 ─────────────
 
     /// <summary>
-    /// 애니메이션 효과(베타): Weapon에 베기 궤적(8~15 프레임)을 넣고 고른 12 프레임 화면. ① 효과 단추 ② 효과 칸 ③ 타임라인 효과 줄 ④ 무대의 궤적 ⑤ 인스펙터 효과 묶음.
+    /// 애니메이션 효과(베타): Weapon에 칼 궤적 VFX(8~15 프레임)를 넣고 고른 12 프레임 화면. ① 효과 단추 ② 효과 칸 ③ 타임라인 효과 줄 ④ 무대의 궤적 ⑤ 인스펙터 효과 묶음.
     /// 효과 줄이 보이게 Character는 접는다.
     /// </summary>
     [Shot("animation-effects")]
@@ -709,18 +714,19 @@ internal static class AnimationShots
     {
         var (main, ed, scene) = Open(k, frame: 12, files: false, settings: () => App.Settings.AnimEffectsVisible = true);
         var weapon = Obj(scene, "Weapon");
-        // 베기 궤적은 피벗에서 가장 먼 픽셀(칼끝)이 지나간 자리: 피벗을 손잡이 끝(그림 오른쪽 아래)으로 옮기고 그림은 제자리에 둔다
+        // 칼 궤적은 무기 끝(피벗에서 가장 먼 픽셀)에 붙인다: 피벗을 손잡이 끝(그림 오른쪽 아래)으로 옮기고 그림은 제자리에 둔다
         var sword = weapon.Frames[0];
         float dx = sword.Width - 2 - weapon.PivotX, dy = sword.Height - 2 - weapon.PivotY;
         weapon.PivotX += dx;
         weapon.PivotY += dy;
         weapon.Values[AnimProperty.PositionX] = weapon.BaseValue(AnimProperty.PositionX) + dx;
         weapon.Values[AnimProperty.PositionY] = weapon.BaseValue(AnimProperty.PositionY) + dy;
-        // 밝은 주황 띠를 그림 앞에(늑대 옷 위에서도 보이게), 궤적을 조금 길게
+        // 기본 칼 궤적 VFX를 그림 앞에(늑대 옷 위에서도 보이게), 칼끝에
+        var tip = AnimWeaponTip.Offset(weapon);
         var fx = new AnimEffect
         {
-            Kind = AnimEffectKind.Slash, ObjectId = weapon.Id, From = 8, To = 15, Trail = 5, Inner = 20, Front = true,
-            Color = new Color32(255, 150, 60), Edge = new Color32(255, 246, 200),
+            Kind = AnimEffectKind.Vfx, ObjectId = weapon.Id, From = 8, To = 15, Front = true, OffsetX = tip.X, OffsetY = tip.Y,
+            Vfx = Chickxel.Core.Vfx.VfxPresets.All.First(p => p.Id == "sword-trail").Create(),
         };
         scene.Action.Effects.Add(fx);
         ShotKit.Get<HashSet<string>>(ed, "Collapsed").Add(Obj(scene, "Character").Id);
@@ -748,7 +754,7 @@ internal static class AnimationShots
             ShotKit.Bounds(ShotKit.Get<Control>(ed, "_effectsPane"), main).Deflate(2),
             new Rect(t.X + 1, t.Y + 22 + row * 20, t.Width - 2, 20),
             trailRect,
-            ShotKit.Get<Control>(ed, "_effectPanel"),
+            ShotKit.Get<Control>(ed, "_vfxEffectPanel"),
         ]);
     }
 

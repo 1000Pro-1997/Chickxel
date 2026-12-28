@@ -82,6 +82,8 @@ public static class GifReader
                 if (!r.TryRead(desc)) break;
                 int x = BinaryPrimitives.ReadUInt16LittleEndian(desc), y = BinaryPrimitives.ReadUInt16LittleEndian(desc.AsSpan(2));
                 int w = BinaryPrimitives.ReadUInt16LittleEndian(desc.AsSpan(4)), h = BinaryPrimitives.ReadUInt16LittleEndian(desc.AsSpan(6));
+                // 캔버스보다 큰 칸은 없다(곱이 int를 넘어 배열을 못 만드는 크기도 여기서 걸러진다)
+                if (w > PixelImage.MaxSize || h > PixelImage.MaxSize) throw new InvalidDataException(Localization.CoreStrings.Gif_InvalidFile);
                 int packed = desc[8];
                 var table = globalTable;
                 if ((packed & 0x80) != 0)

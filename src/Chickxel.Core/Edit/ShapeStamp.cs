@@ -38,6 +38,34 @@ public sealed class StampPicker
         int pick = _random.Next(count - 1);
         return pick >= current ? pick + 1 : pick;
     }
+
+    /// <summary>
+    /// 고른 모양들(<paramref name="pool"/> — 세트 안 번호, 작은 것부터) 가운데 첫 모양: 무작위면 아무거나, 차례로면 맨 앞. 비었으면 0.
+    /// </summary>
+    public int First(IReadOnlyList<int> pool, StampOrder order)
+        => pool.Count == 0 ? 0 : order == StampOrder.Random ? pool[_random.Next(pool.Count)] : pool[0];
+
+    /// <summary>
+    /// 고른 모양들(<paramref name="pool"/> — 작은 것부터) 가운데 <paramref name="current"/> 다음 모양. 차례로면 <paramref name="current"/>보다 큰 첫 번호(없으면 맨 앞),
+    /// 무작위면 <paramref name="current"/>를 뺀 나머지에서(하나면 늘 그것). 선택된 것(<see cref="StampOrder.Selected"/>)은 차례로와 같다.
+    /// </summary>
+    public int Next(int current, IReadOnlyList<int> pool, StampOrder order)
+    {
+        if (pool.Count == 0) return 0;
+        if (pool.Count == 1) return pool[0];
+        if (order != StampOrder.Random)
+        {
+            foreach (int i in pool)
+                if (i > current) return i;
+            return pool[0];
+        }
+        int at = -1;
+        for (int i = 0; i < pool.Count; i++)
+            if (pool[i] == current) at = i;
+        if (at < 0) return pool[_random.Next(pool.Count)];
+        int pick = _random.Next(pool.Count - 1);
+        return pool[pick >= at ? pick + 1 : pick];
+    }
 }
 
 /// <summary>

@@ -589,6 +589,8 @@ UiStrings.Brush_Export,导出为文件…,Export to file…
 UiStrings.Brush_Manage,管理画笔…,Manage brushes…
 UiStrings.Brush_ManageTip,打开资源管理器 › 已安装 › 画笔并显示所选画笔。查看你的画笔和收到的画笔；可使用、重命名、复制、导出、导入、在线发布或删除。,"Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
 UiStrings.Assets_RestoreBrushes,恢复默认画笔,Restore default brushes
+UiStrings.Assets_RestoreVfx,恢复默认 VFX,Restore default VFX
+UiStrings.Assets_RestoreVfxTip,恢复默认 VFX(重新安装已删除的默认 VFX，并把旧版本更新为应用内的版本),Restore default VFX (reinstalls deleted default VFX and updates old versions to the app's)
 UiStrings.Assets_SourceMyBrushes,我的画笔（画笔工具）,My brushes (Brush tool)
 UiStrings.Assets_UseBrush,用此画笔绘制,Paint with this brush
 UiStrings.Assets_UseBrushTip,切换到画笔工具并选中此画笔，然后关闭窗口。,Switches to the Brush tool with this brush and closes the window.
@@ -774,34 +776,21 @@ UiStrings.Anim_ExportActionCount,"{0} 个动画","{0} animation(s)"
 UiStrings.Anim_ExportResult,已导出：{0},"Exported: {0}"
 UiStrings.Anim_ImportAnimations,动画,Animations
 UiStrings.Anim_ImportAnimationsTip,只显示动画文件（.chickxel-anim）。双击即可在此打开。,"Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_ImportRecent,最近使用,Recent
+UiStrings.Anim_ImportRecentTip,最近使用的文件：先是在此添加或打开的文件，然后是在绘图界面中打开的文件。双击即可打开；拖到舞台上或点击“添加”可添加为对象。,"Recently used files: ones added or opened here, then ones opened in the Draw screen. Double-click to open; drag onto the stage or press 'Add' to add as an object."
+UiStrings.Anim_RecentEmpty,没有最近使用的文件。,No recent files.
 UiStrings.Anim_AllKeysRow,全部,All
 UiStrings.Anim_Untitled,新动画,"New animation"
 UiStrings.Anim_NewTab,新动画（新标签页）,"New animation (new tab)"
 UiStrings.AnimFx_PaneTip,动画效果（拖到时间轴或舞台上的对象）,"Animation effects (drag onto an object in the timeline or on the stage)"
 UiStrings.AnimFx_Title,动画效果,"Animation effects"
 UiStrings.AnimFx_Info,由动作产生的效果。从列表把效果拖到时间轴的对象行（从放下的帧开始）或舞台上的对象（从当前帧开始）。双击会添加到所选对象的当前帧。在时间轴拖动效果条可移动它，拖动两端可拉长。每个动画各自保存效果。,"Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
-UiStrings.AnimFx_Slash,斩击轨迹,"Slash trail"
-UiStrings.AnimFx_SlashTip,在武器挥过的地方留下月牙形的带,"Leaves a crescent band where the weapon swept"
-UiStrings.AnimFx_SlashInfo,把对象图中离枢轴最远的像素当作武器尖端，在图像像素网格上涂出尖端和内侧点扫过的地方。最新的部分用边缘色，较旧的部分变细并消失。请加在枢轴位于握柄处的对象上，例如剑。,"Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
-UiStrings.AnimFx_Group,效果,Effect
 UiStrings.AnimFx_Enabled,开启,On
 UiStrings.AnimFx_Frames,帧,Frames
-UiStrings.AnimFx_Color,颜色,Color
-UiStrings.AnimFx_Edge,边缘色,"Edge color"
-UiStrings.AnimFx_Trail,轨迹长度,"Trail length"
-UiStrings.AnimFx_TrailTip,轨迹保留多久（帧）,"How long the trail stays (frames)"
-UiStrings.AnimFx_Inner,带起点,"Band start"
-UiStrings.AnimFx_InnerTip,带在枢轴到武器尖端之间的起点（%）——越大只在尖端附近画细带,"Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
-UiStrings.AnimFx_Dither,旧的部分间隔绘制,"Dither the old part"
-UiStrings.AnimFx_DitherTip,轨迹较旧的部分隔一个像素画一个，产生消散感,"Draws the older part of the trail on every other pixel so it fades out"
 UiStrings.AnimFx_Front,在对象前面,"In front of the object"
-UiStrings.AnimFx_FrontTip,开启时把轨迹画在对象图的前面（关闭：刀刃后面）,"Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,删除效果,"Delete effect"
 UiStrings.AnimFx_Hint,拖到时间轴或舞台上的对象,"Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,没有匹配的效果。,"No effect matches."
-UiStrings.AnimFx_Pixel,按图像像素绘制,"Paint in picture pixels"
-UiStrings.AnimFx_PixelTip,开启：按图像像素网格绘制轨迹（像素画）。关闭：以屏幕分辨率平滑绘制，颜色渐变并淡出。,"On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
-UiStrings.AnimFx_GradientInfo,像绘图效果的颜色一样选择单色或渐变。渐变从轨迹头部（刀刃此刻经过的一侧）涂到尾部（较旧的一侧）。把渐变设为随时间变化的单一颜色，颜色会从效果开始到消失一直变化。边缘色仍用于上面的亮边。,"Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,找不到动画“{name}”。现有动画：{animations},"Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,已有名为“{name}”的动画。请选择它或换个名称。,"An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_PreviewCurrent,当前动画,"Current animation"
@@ -878,12 +867,14 @@ UiStrings.Assets_ActionError,无法完成资源操作：{0},Couldn't complete th
 UiStrings.Assets_AddedAt,添加时间,Added
 UiStrings.Assets_AllTags,所有标签,All tags
 UiStrings.Assets_Author,作者,Author
-UiStrings.Assets_BrowseNoMatch,没有匹配的包。,No packages match.
-UiStrings.Assets_BrowseNothing,没有可显示的包。,No packages to show.
+UiStrings.Assets_AutoUpdate,自动更新,Auto-update
+UiStrings.Assets_AutoUpdateTip,每天检查一次后，自动安装未修改资源的新版本，并告诉你更新了哪些。你修改过的资源不会被自动替换。,"After the daily check, installs new versions of assets you haven't changed and tells you what was updated. Assets you changed are never replaced automatically."
+UiStrings.Assets_AutoUpdated,已自动更新资源：{0},Assets updated automatically: {0}
+UiStrings.Assets_BrowseStore,浏览商店,Browse store
 UiStrings.Assets_BundledError,无法安装应用自带的官方资源（将在下次启动时重试）：{0},Couldn't install the official assets that come with the app (retried on the next start): {0}
 UiStrings.Assets_CancelDownload,取消,Cancel
-UiStrings.Assets_CannotInstall,无法在此版本上安装,Can't be installed on this version
 UiStrings.Assets_CheckUpdates,检查更新,Check for updates
+UiStrings.Assets_CheckUpdatesTip,立即检查商店中是否有新版本。不点也没关系，应用每天最多自动检查一次。,Checks the store for new versions now. Otherwise the app checks by itself at most once a day.
 UiStrings.Assets_Contents,内容,Contents
 UiStrings.Assets_ContentsGradients,渐变：{0},Gradients: {0}
 UiStrings.Assets_ContentsOther,{0}：{1},{0}: {1}
@@ -934,12 +925,12 @@ UiStrings.Assets_Incompatible,无法安装：{0},Can't install: {0}
 UiStrings.Assets_Install,安装,Install
 UiStrings.Assets_InstallRemoteError,无法安装已下载的资源包：{0},Couldn't install the downloaded package: {0}
 UiStrings.Assets_InstalledColumn,已安装版本,Installed version
-UiStrings.Assets_InstalledVersion,已安装 {0},Installed {0}
 UiStrings.Assets_Kind,类型,Kind
 UiStrings.Assets_KindEffect,效果预设,Effect preset
 UiStrings.Assets_KindGradient,渐变,Gradient
 UiStrings.Assets_KindScript,脚本效果,Script effect
 UiStrings.Assets_KindShapeSet,形状笔组,Shape pen set
+UiStrings.Assets_LastChecked,{0} 已检查,checked {0}
 UiStrings.Assets_License,许可证,License
 UiStrings.Assets_LinkLoading,正在加载从网站打开的包“{0}”…,Loading the package '{0}' opened from the website…
 UiStrings.Assets_LinkNotFound,从网站打开的包“{0}”不在在线列表中，可能已被隐藏或删除。如果你已从网站下载该包，请通过导入进行安装。,"The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import."
@@ -966,10 +957,6 @@ UiStrings.Assets_Published,已发布,Published
 UiStrings.Assets_PublishedVersion,已发布 {0},Published {0}
 UiStrings.Assets_ReceivedGradientNote,收到的渐变（{0}）。保存修改时原件保持不变，副本将存入“我的资源”。,A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,刷新,Refresh
-UiStrings.Assets_RemoteLoading,正在加载在线列表…,Loading the online list…
-UiStrings.Assets_RemoteOffline,无法连接在线列表，显示的是 {0} 获取的列表。已安装的资源仍可正常使用。（{1}）,"Couldn't reach the online list, so this is the list from {0}. Installed assets keep working. ({1})"
-UiStrings.Assets_RemoteOfflineEmpty,无法连接在线列表。已安装的资源仍可正常使用。（{0}）,Couldn't reach the online list. Installed assets keep working. ({0})
-UiStrings.Assets_RemoteStatus,资源：{0} · {1} 获取的列表,{0} assets · list from {1}
 UiStrings.Assets_Rename,重命名…,Rename…
 UiStrings.Assets_RestoreDefaultsDone,已重新安装 {0} 个默认资源，更新 {1} 个。,Reinstalled {0} default assets and updated {1}.
 UiStrings.Assets_RestoreDefaultsError,无法恢复默认资源：{0},Couldn't restore the default assets: {0}
@@ -1009,14 +996,14 @@ UiStrings.Assets_StoreId,商店 ID,Store ID
 UiStrings.Assets_TabInstalled,已安装,Installed
 UiStrings.Assets_TabStore,商店,Store
 UiStrings.Assets_TabUpdates,更新,Updates
-UiStrings.Assets_TabUpdatesCount,更新 ({0}),Updates ({0})
 UiStrings.Assets_Tags,标签,Tags
 UiStrings.Assets_Title,资源管理器,Asset Manager
 UiStrings.Assets_UpdateAvailable,新版本 {0},New version {0}
+UiStrings.Assets_UpdateReplacesChanges,这是收到后修改过的资源。更新会用新版本替换你的修改。,You changed this asset after getting it. Updating replaces your changes with the new version.
 UiStrings.Assets_UpdateRow,已安装 {0} → 新版本 {1},Installed {0} → new version {1}
+UiStrings.Assets_UpdateSkipsModified,已跳过 {0} 个修改过的资源（请逐个更新）。,{0} changed asset(s) are skipped — update them one by one.
 UiStrings.Assets_UpdateTo,更新到 {0},Update to {0}
 UiStrings.Assets_Updated,已修改,Updated
-UiStrings.Assets_UpdatesNote,只有在你点击时才会安装新版本。已放入项目的效果和渐变不会改变，替换你修改过的素材前会先询问。,"New versions are installed only when you click. Effects and gradients already in your projects don't change, and you're asked before an asset you changed is replaced."
 UiStrings.Assets_Version,版本,Version
 UiStrings.Assets_ViewLicense,查看许可证,View License
 UiStrings.Assets_WebPage,打开网页,Open Web Page
@@ -1151,6 +1138,7 @@ UiStrings.Chat_Help_Example7,按光源来自左上方，添加两级明暗。,Ad
 UiStrings.Chat_Help_Example8,将画布扩大到 32×32，并把角色移到中央。,Enlarge the canvas to 32×32 and move the character to the center.
 UiStrings.Chat_Help_Example9,给角色添加 1 px 黑色轮廓线，并在第 3–4 帧添加白色受击闪光。,Add a 1 px black outline to the character and a white hit flash on frames 3–4.
 UiStrings.Chat_Help_ExampleEffectMaker,用脚本制作一个受击时闪红光并碎裂四散的效果，并保存到我的效果中。,"Make a script effect that flashes red and scatters into pieces when hit, and save it to my effects."
+UiStrings.Chat_Help_ExampleSkinSet,为芜菁、土豆、胡萝卜、小麦和南瓜制作 4 个阶段的生长精灵图：生长阶段用帧，每种作物一个皮肤。,"Make 4-stage growth sprites for turnip, potato, carrot, wheat and pumpkin: growth stages as frames, one skin per crop."
 UiStrings.Chat_Help_ExampleTip,放入输入框,Put in the message box
 UiStrings.Chat_Help_ExamplesIntro,点击即可放入输入框，修改后发送。,"Click one to put it in the message box, then edit and send it."
 UiStrings.Chat_Help_ExamplesTitle,示例请求,Example requests
@@ -1209,10 +1197,8 @@ UiStrings.Chat_History_Favorite,收藏（置顶，永不自动删除）,"Favorit
 UiStrings.Chat_History_ImageTitle,（图像）,(image)
 UiStrings.Chat_History_ImagesMarker,（图像 {count} 张）,({count} images)
 UiStrings.Chat_History_Meta,{date} · {model},{date} · {model}
-UiStrings.Chat_History_NoSession,已打开过去的对话，但没有可继续的会话，下一条消息将开始新对话。,"Opened a past chat, but it has no session to continue, so the next message starts a new conversation."
 UiStrings.Chat_History_Open,打开此对话（发送的消息将继续同一对话）,Open this chat (messages you send continue the same conversation)
 UiStrings.Chat_History_Opened,已打开过去的对话。发送的消息将继续同一对话（当时的撤销按钮不会恢复）。,Opened a past chat. Messages you send continue the same conversation (undo buttons from back then aren't restored).
-UiStrings.Chat_History_Recap,已打开过去的对话。其最后一条消息已被删除，因此下一条消息将开始新会话，并附上剩余对话的摘要。,"Opened a past chat. Its last message was removed, so the next message starts a new session and includes a recap of the remaining conversation."
 UiStrings.Chat_History_SaveFailed,无法保存对话：{message},Couldn't save the chat: {message}
 UiStrings.Chat_History_StartHint,在下方输入消息开始新对话，或点击过去的对话继续。,"Type a message below to start a new chat, or click a past chat to continue it."
 UiStrings.Chat_History_Title,过去的对话,Past chats
@@ -1960,6 +1946,9 @@ UiStrings.Gallery_Remove,从列表中移除,Remove from the list
 UiStrings.Gallery_Scale,缩放,Scale
 UiStrings.Gallery_ShareProject,同时共享可编辑的 .chickxel 文件,Also share the editable .chickxel file
 UiStrings.Gallery_ShareProjectScripts,脚本效果的源代码也会一并上传。,The source code of script effects is uploaded too.
+UiStrings.Gallery_ShareAnimation,同时共享可编辑的动画文件 (.chickxel-anim),Also share the editable animation file (.chickxel-anim)
+UiStrings.Gallery_ShareAnimationTip,将此动画文件（.chickxel-anim，包含所有动画）与图片一起上传。任何人都可以在图片页面下载，并在 Chickxel 的动画标签页中打开和编辑。本机的文件夹路径（如导出文件夹）会被移除。,"Uploads this animation file (.chickxel-anim, with all its animations) with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel's Animation tab. Folder paths on this computer, such as the export folder, are removed."
+UiStrings.Gallery_AnimationTooLarge,动画文件 (.chickxel-anim) 大小为 {0:0.##} MB，超过了 {1} MB 的上限。请关闭文件共享，仅上传图片。,"The animation file (.chickxel-anim) is {0:0.##} MB, over the {1} MB limit. Turn off sharing the file to upload only the picture."
 UiStrings.Gallery_ShareProjectTip,将此项目的 .chickxel 文件与图片一起上传。任何人都可以在图片页面下载，并在 Chickxel 中打开和编辑。本机的文件夹路径（如导出文件夹）会被移除。如果项目包含脚本效果，其源代码也会包含在内，他人打开文件时会先询问是否运行。,"Uploads this project's .chickxel file with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel. Folder paths on this computer, such as the export folder, are removed. If the project has script effects, their source code is included, and people are asked before it runs when they open the file."
 UiStrings.Gallery_SignInLater,未登录。上传时将进行登录。,Not signed in. You'll sign in when you upload.
 UiStrings.Gallery_SignedInUnknown,已登录。上传时将验证账号。,Signed in. The account is checked when you upload.
@@ -3201,6 +3190,26 @@ UiStrings.RecipeParams_Settings,关联设置,Linked settings
 UiStrings.RecipeParams_SettingsHint,选择此值要一起更改的效果设置。一个参数只能关联同一类型的设置。,Pick the effect settings this value changes together. One parameter can only link settings of the same kind.
 UiStrings.RecipeParams_Title,预设参数 - {0},Preset parameters - {0}
 UiStrings.RecipeParams_UsedBy,已关联到 {0},Linked to {0}
+UiStrings.Recovery_Menu,查看恢复副本…,View recovery copies…
+UiStrings.Recovery_Title,恢复副本,Recovery copies
+UiStrings.Recovery_CrashedIntro,Chickxel 意外关闭了。可以还原当时打开的未保存文档。,Chickxel closed unexpectedly. The unsaved documents that were open can be restored.
+UiStrings.Recovery_GroupCrashed,应用意外关闭时打开的文档,Open when the app closed unexpectedly
+UiStrings.Recovery_GroupClosed,未保存就关闭的文档,Closed without saving
+UiStrings.Recovery_Empty,没有恢复副本。,There are no recovery copies.
+UiStrings.Recovery_RowInfo,{width}×{height} · 帧：{frames} · {time},{width}×{height} · {frames} frames · {time}
+UiStrings.Recovery_RowOriginal,原始文件：{path},Original file: {path}
+UiStrings.Recovery_KeepNote,还原的文档会作为从未保存过的新文档打开。未还原的副本会在这里保留 {days} 天（首选项 > 常规 > 恢复）。,"Restored documents open as new, never-saved documents. Copies you don't restore stay here for {days} days (Preferences > General > Recovery)."
+UiStrings.Recovery_KeepNoteForever,还原的文档会作为从未保存过的新文档打开。未还原的副本会一直保留在这里，直到你将其删除（首选项 > 常规 > 恢复）。,"Restored documents open as new, never-saved documents. Copies you don't restore stay here until you delete them (Preferences > General > Recovery)."
+UiStrings.Recovery_Delete,删除,Delete
+UiStrings.Recovery_DeleteTip,删除已勾选文档的恢复副本。此操作无法撤销。,Deletes the recovery copies of the checked documents. This cannot be undone.
+UiStrings.Recovery_DeleteAsk,要删除 {count} 个恢复副本吗？此操作无法撤销。,Delete {count} recovery copies? This cannot be undone.
+UiStrings.Recovery_Restored,已将 {count} 个恢复副本还原为新文档,Restored {count} recovery copies as new documents
+UiStrings.Recovery_Gone,{name}：已在其他窗口中还原，或已被删除。,"{name}: already restored in another window, or deleted."
+UiStrings.Recovery_RestoreFailed,{name}：无法还原 — {error},{name}: could not be restored — {error}
+UiStrings.Recovery_WriteFailed,保存恢复副本失败：{error},Recovery save failed: {error}
+UiStrings.Recovery_Prefs_Title,恢复,Recovery
+UiStrings.Recovery_Prefs_Enable,为从未保存过的文档保留恢复副本,Keep recovery copies of never-saved documents
+UiStrings.Recovery_Prefs_Info,从未保存过的新文档，以及导入后尚未保存为 .chickxel 的图像，会在每次编辑暂停时单独保存到应用的设置文件夹（自动保存只负责已保存过的文件）。如果应用意外关闭，下次启动时会询问是否还原。未保存就关闭的文档在保留期限内也可以通过 文件 > 查看恢复副本… 还原；保留期限为 0 时会一直保留到你将其删除。还原的文档会作为从未保存过的新文档打开。,"Never-saved new documents, and imported images not yet saved as .chickxel, are saved separately to the app settings folder whenever editing pauses (autosave only covers files that were already saved). If the app closes unexpectedly, it offers to restore them the next time it starts. Documents closed without saving can also be restored from File > View recovery copies… during the retention period; with a retention period of 0 they are kept until you delete them. Restored documents open as new, never-saved documents."
 UiStrings.Refs_AddCanvas,添加当前画布,Add current canvas
 UiStrings.Refs_AddCanvas_Tip,将当前打开的文档（可见图层）添加为参考。有多个帧时保留动画。,Adds the open document (visible layers) as a reference. With several frames the animation is kept.
 UiStrings.Refs_AddFiles,添加文件…,Add files…
@@ -3418,7 +3427,6 @@ UiStrings.S_ChatWindow_CheckAsync_F75B2590E0,正在检查…,Checking…
 UiStrings.S_ChatWindow_CommandBox_05C2558491,复制,Copy
 UiStrings.S_ChatWindow_EndTurn_7EEAC40074,秒,s
 UiStrings.S_ChatWindow_EndTurn_D19A601695,已停止,Stopped
-UiStrings.S_ChatWindow_FillModels_B806D71CEE,{0} 模型（默认 = {1} 设置）。更改从下一条消息起生效,{0} model (default = {1} setting). Changes apply from the next message
 UiStrings.S_ChatWindow_HookSession_365CF8E859,未知错误,Unknown error
 UiStrings.S_ChatWindow_HookSession_5674519D81,{0} 进程已退出（代码 {1}）。,{0} process exited (code {1}).
 UiStrings.S_ChatWindow_HookSession_E1F3DD4697,错误：{0},Error: {0}
@@ -4403,7 +4411,7 @@ UiStrings.S_PixelTools_SetLayer_2CB582875D,隐藏,hidden
 UiStrings.S_PixelTools_SetLayer_6917D3B1D2,"{0}：layer {1} ""{2}"" — {3}，不透明度 {4}","{0}: layer {1} ""{2}"" — {3}, opacity {4}"
 UiStrings.S_PixelTools_SetLayer_A108A37060,"{0}：layer {1} ""{2}"" — 无任何更改","{0}: layer {1} ""{2}"" — nothing changed"
 UiStrings.S_PixelTools_SetLayer_E13C63FCCD,可见,visible
-UiStrings.S_PixelTools_SetLayer_F617978E39,至少需要一个要更改的值（name、visible、opacity、pivot_x、pivot_y、clear_frame_pivots）,"At least one value to change (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) is required"
+UiStrings.S_PixelTools_SetLayer_F617978E39,至少需要一个要更改的值（name、visible、opacity、blend、clip、mask、pivot_x、pivot_y、clear_frame_pivots）,"At least one value to change (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) is required"
 UiStrings.S_PixelTools_SetPalette_72B3137A75,{0}：调色板已设为 {1} 种颜色,{0}: palette set to {1} colors
 UiStrings.S_PixelTools_SetPalette_A5313A3F06,colors：必须为 1~256 项（收到：{0}）,colors: must have 1~256 entries (got: {0})
 UiStrings.S_PixelTools_SetPalette_FD99906145,colors[{0}]：需要颜色字符串,colors[{0}]: color string required
@@ -5522,7 +5530,7 @@ UiStrings.ShapePen_Group,形状笔,Shape pen
 UiStrings.ShapePen_ImportFailed,以下文件无法作为形状笔集合读取：{names},These files couldn't be read as shape pen sets: {names}
 UiStrings.ShapePen_ImportSet,导入集合…,Import sets…
 UiStrings.ShapePen_Imported,已导入集合“{name}”（{count} 个形状）,Imported the set '{name}' ({count} shapes)
-UiStrings.ShapePen_Info,以点击位置为中心盖印所选集合的形状（使用形状自身的颜色和不透明度 — 透明像素保留下方内容，半透明像素混合）。拖动时按间距重复盖印（1 = 连续轨迹）；开启优化间距时，每次盖印落在下一个形状与上一个刚好相接且不重叠的位置。集合有多个形状时，按顺序选取（随机、依次或所选）。对称（盖印翻转）、平铺模式、选区和画布外绘制与铅笔相同，一笔为一步撤销。光标下会显示下一个形状。点击形状格可选择下一个形状；可从选区、当前单元格或 PNG 文件添加形状（裁去透明边缘）。集合保存在应用设置文件夹中。,"Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, the order picks them (random, in order, or the selected one). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to choose the next shape; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
+UiStrings.ShapePen_Info,以点击位置为中心盖印所选集合的形状（使用形状自身的颜色和不透明度 — 透明像素保留下方内容，半透明像素混合）。拖动时按间距重复盖印（1 = 连续轨迹）；开启优化间距时，每次盖印落在下一个形状与上一个刚好相接且不重叠的位置。集合有多个形状时，每次盖印按设定的顺序（随机或依次）从选中的形状（默认为全部 — 最前面的随机格）中取下一个。对称（盖印翻转）、平铺模式、选区和画布外绘制与铅笔相同，一笔为一步撤销。光标下会显示下一个形状。点击形状格只使用该形状，Ctrl+单击（⌘）可选择多个；可从选区、当前单元格或 PNG 文件添加形状（裁去透明边缘）。集合保存在应用设置文件夹中。,"Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, each stamp takes the next one from the picked shapes (all of them by default — the shuffle tile at the front) in the chosen order (random or in order). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to use only that shape, or Ctrl+click (⌘) to pick several; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
 UiStrings.ShapePen_ManageSets,管理集合…,Manage sets…
 UiStrings.ShapePen_ManageSetsTip,管理集合…：打开资源管理器 › 已安装 › 形状笔并显示所选集合。可查看你的集合和收到的集合；发布到商店、导出、导入、复制到我的集合、在画布上编辑或从画布新建集合。,"Manage sets…: opens Asset Manager › Installed › Shape pen with the selected set. See your sets and received sets; publish to the store, export, import, copy to my sets, edit on canvas or make a new set from the canvas."
 UiStrings.ShapePen_NewSetHint,已新建集合 — 请用“添加形状”添加形状,Created a new set — add shapes with Add shape
@@ -5532,11 +5540,11 @@ UiStrings.ShapePen_OptimizedSpacing,优化间距,Optimized spacing
 UiStrings.ShapePen_OptimizedSpacingTip,拖动时，在下一个形状不再与上一个盖印重叠的位置盖印，使盖印沿拖动方向相接而不重叠。按形状的不透明像素测量（透明边缘不计），并使用实际的下一个形状。开启时不使用间距值。,"While dragging, stamps where the next shape no longer overlaps the previous stamp, so stamps touch along the drag without overlapping. Measured on the shapes' opaque pixels (transparent borders don't count), using the actual next shape. While on, the spacing box is not used."
 UiStrings.ShapePen_Order,顺序,Order
 UiStrings.ShapePen_OrderRandom,随机,Random
-UiStrings.ShapePen_OrderRandomTip,每次盖印从集合中任选一个形状（不会连续两次相同）。按集合分别记忆。,Each stamp picks any shape from the set (never the same one twice in a row). Remembered per set.
+UiStrings.ShapePen_OrderRandomTip,每次盖印从选中的形状中任选一个（不会连续两次相同）。,Each stamp picks any of the picked shapes (never the same one twice in a row).
 UiStrings.ShapePen_OrderSelected,所选,Selected
 UiStrings.ShapePen_OrderSelectedTip,始终盖印所选（高亮）的形状格。按集合分别记忆。,Always stamps the selected (highlighted) shape tile. Remembered per set.
 UiStrings.ShapePen_OrderSequential,依次,In order
-UiStrings.ShapePen_OrderSequentialTip,每次盖印使用集合中的下一个形状（最后一个之后回到第一个）。按集合分别记忆。,Each stamp uses the set's next shape (after the last comes the first). Remembered per set.
+UiStrings.ShapePen_OrderSequentialTip,每次盖印按集合顺序使用下一个选中的形状（最后一个之后回到第一个）。,Each stamp uses the next picked shape in set order (after the last comes the first).
 UiStrings.ShapePen_PngFailed,{name}：无法读取 PNG — {error},{name}: couldn't read the PNG — {error}
 UiStrings.ShapePen_PngFilter,PNG 图像,PNG images
 UiStrings.ShapePen_PngTitle,要添加为形状的 PNG 文件,PNG files to add as shapes
@@ -5550,7 +5558,7 @@ UiStrings.ShapePen_Set,集合,Set
 UiStrings.ShapePen_SetFileType,形状笔集合,Shape pen set
 UiStrings.ShapePen_SetNamePrompt,集合名称：,Set name:
 UiStrings.ShapePen_SetTip,选择要盖印的形状集合（图标为集合的第一个形状）,Pick the shape set to stamp (the picture is the set's first shape)
-UiStrings.ShapePen_ShapeTip,单击：下次盖印此形状 · 右键：删除,Click to stamp this shape next · Right-click: delete
+UiStrings.ShapePen_ShapeTip,单击：只使用此形状 · Ctrl+单击（Mac 上为 ⌘）：加入或移出选中的形状 · 右键：删除,Click to use only this shape · Ctrl+click (⌘ on Mac): add to or remove from the picked shapes · Right-click: delete
 UiStrings.ShapePen_Spacing,间距,Spacing
 UiStrings.ShapePen_SpacingTip,拖动时印记之间的距离（px，至少为 1）。为 1 时在经过的每个像素上盖印，形成连续轨迹。开启“优化间距”时不使用。,"Distance between stamps while dragging (px, 1 or more). 1 stamps on every pixel passed, leaving a continuous trail. Not used while Optimized spacing is on."
 UiStrings.ShapePen_Tint,用当前颜色着色,Tint with current color
@@ -8154,3 +8162,1165 @@ UiStrings.Prefs_Perf_DiskUsage,当前已用 {size},Using {size} now
 UiStrings.Prefs_Perf_DiskClear,清空磁盘缓存,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,删除临时文件夹中保存的所有帧。需要时会重新计算。,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,计算好的帧被挤出内存预算（内存的 1/4，最多 2 GB）时，不丢弃而是放到临时文件夹，再次查看时直接读取而不重新计算。带重效果的帧重新计算要几百毫秒，读取约 1 毫秒。超过容量时先删最旧的，关闭应用时全部删除。结果图像相同。,"When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
+UiStrings.Workspace_Vfx,VFX,VFX
+UiStrings.Workspace_VfxTip,制作游戏引擎用的粒子特效（火花、爆炸、魔法），并导出到 Unity、Godot 或精灵表,"Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
+UiStrings.Vfx_Title,VFX,VFX
+UiStrings.Vfx_DefaultName,新 VFX,New VFX
+UiStrings.Vfx_NewName,VFX {number},VFX {number}
+UiStrings.Vfx_CopyName,{name} 副本,{name} copy
+UiStrings.Vfx_DefaultEmitter,火花,Sparks
+UiStrings.Vfx_EmitterName,发射器,Emitter
+UiStrings.Vfx_ListTitle,VFX 列表,VFX list
+UiStrings.Vfx_ListInfo,你的 VFX 和收到的 VFX。修改会在片刻后自动保存。第一次修改收到的 VFX 时，原件保持不变，会复制成名为“名称 副本”的你的 VFX 再修改。右键单击一行可收藏、重命名、在资源管理器中查看等。,"Your VFX and received VFX. Edits are saved automatically after a moment. When you first edit a received VFX, the original stays as it is and you edit a copy of yours named ""name copy"". Right-click a row for favorite, rename, show in asset manager and more."
+UiStrings.Vfx_New,新建 VFX,New VFX
+UiStrings.Vfx_NewTip,新建一个含一个火花发射器的 VFX，并保存到你的资源。,Creates a new VFX with one spark emitter and saves it to your assets.
+UiStrings.Vfx_Duplicate,复制,Duplicate
+UiStrings.Vfx_DuplicateTip,将当前 VFX 另存为名为“名称 副本”的新 VFX 并编辑它。,"Saves the current VFX as a new VFX of yours named ""name copy"" and edits it."
+UiStrings.Vfx_Duplicated,已创建副本。现在编辑的是副本。,Made a copy. You are now editing the copy.
+UiStrings.Vfx_Rename,重命名,Rename
+UiStrings.Vfx_RenameTip,重命名当前 VFX（导出时作为默认文件名）。,Renames the current VFX (it becomes the default file name when exporting).
+UiStrings.Vfx_Import,导入,Import
+UiStrings.Vfx_ImportTip,导入 VFX JSON 文件（.json）或资源包（.chickxel-asset）并打开。,Imports a VFX JSON file (.json) or an asset package (.chickxel-asset) and opens it.
+UiStrings.Vfx_ImportTitle,导入 VFX,Import VFX
+UiStrings.Vfx_ImportFilter,VFX 文件,VFX files
+UiStrings.Vfx_ImportNoVfx,资源包已安装，但其中没有 VFX。,"The package was installed, but it contains no VFX."
+UiStrings.Vfx_ImportError,无法导入 VFX：{reason},Couldn't import the VFX: {reason}
+UiStrings.Vfx_ImportWarnings,已导入，有 {count} 个值被调整到允许范围。,Imported with {count} values adjusted to the allowed range.
+UiStrings.Vfx_Publish,在线发布,Publish online
+UiStrings.Vfx_PublishTip,保存当前 VFX 并打开资源发布窗口（在网站商店分享）。,Saves the current VFX and opens the asset publish window (share it on the website store).
+UiStrings.Vfx_Delete,删除,Delete
+UiStrings.Vfx_DeleteTip,确认后删除当前 VFX 资源。,"Asks, then deletes the current VFX asset."
+UiStrings.Vfx_Open,打开,Open
+UiStrings.Vfx_ReceivedNote,这是收到的 VFX。修改时原件保持不变，会复制成你的 VFX 再修改。,This is a received VFX. Editing it keeps the original and edits a copy of yours.
+UiStrings.Vfx_CopiedNote,已将收到的 VFX 复制为你的 VFX。原件未改变。,Copied the received VFX to your VFX. The original is unchanged.
+UiStrings.Vfx_Saved,已保存“{name}”。,Saved '{name}'.
+UiStrings.Vfx_EmitterCount,{count} 个发射器,{count} emitters
+UiStrings.Vfx_EmittersTitle,发射器,Emitters
+UiStrings.Vfx_EmittersInfo,每个发射器是一组粒子（导出为 Unity 的一个子 Particle System、Godot 的一个 GPUParticles2D 节点）。从上到下依次叠加绘制（先看绘制顺序值），眼睛按钮可开关。双击可重命名。,"Each emitter is one group of particles (exported as one child Particle System in Unity, one GPUParticles2D node in Godot). They are layered top to bottom (the draw order value comes first); the eye button turns one on or off. Double-click to rename."
+UiStrings.Vfx_EmitterAdd,添加发射器,Add emitter
+UiStrings.Vfx_EmitterAddTip,在所选发射器后添加默认发射器（最多 16 个）。,Adds a default emitter after the selected one (up to 16).
+UiStrings.Vfx_EmitterDuplicate,复制发射器,Duplicate emitter
+UiStrings.Vfx_EmitterDuplicateTip,用相同设置再创建一个所选发射器。,Makes another emitter with the same settings as the selected one.
+UiStrings.Vfx_EmitterRename,重命名发射器,Rename emitter
+UiStrings.Vfx_EmitterRenameTip,重命名所选发射器（在引擎中作为子对象或节点名）。,Renames the selected emitter (it becomes the child object or node name in the engine).
+UiStrings.Vfx_EmitterUp,上移,Move up
+UiStrings.Vfx_EmitterUpTip,将所选发射器在列表中上移一位。,Moves the selected emitter one place up in the list.
+UiStrings.Vfx_EmitterDown,下移,Move down
+UiStrings.Vfx_EmitterDownTip,将所选发射器在列表中下移一位。,Moves the selected emitter one place down in the list.
+UiStrings.Vfx_EmitterDelete,删除发射器,Delete emitter
+UiStrings.Vfx_EmitterDeleteTip,删除所选发射器（可按 Ctrl+Z 撤销）。,Removes the selected emitter (undo with Ctrl+Z).
+UiStrings.Vfx_EmitterEnabledTip,开关此发射器（关闭的发射器不参与预览和导出）。,Turns this emitter on or off (a disabled emitter is left out of the preview and exports).
+UiStrings.Vfx_SubTargetTag,子,sub
+UiStrings.Vfx_NoEmitter,没有发射器。请用左下角的加号按钮添加。,No emitters. Add one with the plus button at the bottom left.
+UiStrings.Vfx_PlayTip,播放 (Space),Play (Space)
+UiStrings.Vfx_PauseTip,暂停 (Space),Pause (Space)
+UiStrings.Vfx_RestartTip,从头重新播放,Restart from the beginning
+UiStrings.Vfx_LoopViewTip,循环查看：单次效果（关闭循环）结束后也会稍停再重新播放。,Loop view: one-shot effects (loop off) also replay after a short pause when they end.
+UiStrings.Vfx_ZoomTip,预览缩放（也可用滚轮）,Preview zoom (also with the mouse wheel)
+UiStrings.Vfx_BackDark,深色,Dark
+UiStrings.Vfx_BackLight,浅色,Light
+UiStrings.Vfx_BackChecker,棋盘格,Checker
+UiStrings.Vfx_BackgroundTip,预览背景（叠加混合的火花在深色背景上更明显）,Preview background (additive sparks show best on dark)
+UiStrings.Vfx_GridTip,网格：每个像素/单位（引擎的 1 单位）一条线，蓝线为原点,"Grid: a line every pixels-per-unit (one engine unit); the blue lines are the origin"
+UiStrings.Vfx_ResetPositionTip,将特效和视图移回原点（撤销拖动）。,Moves the effect and the view back to the origin (undoes dragging).
+UiStrings.Vfx_ReferenceTip,参考图：把绘制标签页文档的当前帧（合并可见图层）放在特效位置（查看角色身上的特效时）。,Reference image: places the current frame of the Draw tab's document (visible layers merged) at the effect position (to see an effect on a character).
+UiStrings.Vfx_ReferenceXTip,参考图中心相对特效位置的水平偏移（px）,Horizontal offset of the reference image center from the effect position (px)
+UiStrings.Vfx_ReferenceYTip,参考图中心相对特效位置的垂直偏移（px，向上为 +）,"Vertical offset of the reference image center from the effect position (px, up is +)"
+UiStrings.Vfx_PreviewInfo,预览以 1 世界 px 画 1 像素，再按整数倍放大。左键拖动 = 移动特效（世界空间发射器会留下拖尾），中键或右键拖动 = 平移视图，滚轮 = 缩放。导出后在引擎中的时间、方向、颜色、大小相同（运动几乎相同）。,"The preview draws 1 world px as 1 pixel and scales it by a whole number. Left-drag moves the effect (world-space emitters leave a trail), middle- or right-drag pans the view, the wheel zooms. Exports aim to look the same in the engine: same timing, directions, colors and sizes, and nearly the same motion."
+UiStrings.Vfx_Readout,{count} 个粒子 · {time} 秒,{count} particles · {time} s
+UiStrings.Vfx_Export,导出…,Export…
+UiStrings.Vfx_ExportTip,导出为 Unity 预制体、Godot 场景或精灵表。,"Exports to a Unity prefab, a Godot scene or a sprite sheet."
+UiStrings.Vfx_GroupEffect,特效,Effect
+UiStrings.Vfx_Name,名称,Name
+UiStrings.Vfx_Duration,时长,Duration
+UiStrings.Vfx_DurationTip,一个周期的长度（秒）：持续发射的时间，也是爆发时间的基准,"Length of one cycle (seconds): how long rate emission runs, and the base for burst times"
+UiStrings.Vfx_Loop,循环,Loop
+UiStrings.Vfx_LoopTip,开启时循环（火焰、光环、天气），关闭时播放一次（爆炸、斩击、受击）,"On repeats (fire, aura, weather); off plays once (explosion, slash, hit)"
+UiStrings.Vfx_Ppu,像素/单位,Pixels per unit
+UiStrings.Vfx_PpuTip,引擎的 1 单位等于多少像素（与 Unity 精灵的 Pixels Per Unit 一致）,How many pixels one engine unit is (match your Unity sprites' Pixels Per Unit)
+UiStrings.Vfx_PpuInfo,所有数值以像素（px）为单位，向上为 +y。导出到 Unity 时用此值换算为单位，Godot 直接使用像素。预览网格间距也是此值。,"All values are in pixels (px) with +y up. Exporting to Unity converts them to units with this value; Godot uses pixels as they are. The preview grid uses this spacing too."
+UiStrings.Vfx_GroupEmitter,发射器,Emitter
+UiStrings.Vfx_Enabled,启用,Enabled
+UiStrings.Vfx_Blend,混合,Blend
+UiStrings.Vfx_BlendAlpha,正常,Normal
+UiStrings.Vfx_BlendAdditive,叠加（发光）,Additive (glow)
+UiStrings.Vfx_BlendTip,正常 = 按透明度覆盖，叠加 = 提亮，用于发光的火花和闪光,"Normal covers with alpha; additive brightens for glowing sparks and flashes"
+UiStrings.Vfx_Order,绘制顺序,Draw order
+UiStrings.Vfx_OrderTip,数值越大越靠上绘制（Unity Order in Layer、Godot z_index）。,"Higher draws on top (Unity Order in Layer, Godot z_index)."
+UiStrings.Vfx_SubTargetNote,这是其他发射器的子发射器目标，因此不会自行发射，只在父粒子触发时出现。,"This is another emitter's sub-emitter target, so it doesn't emit on its own; it only appears when parent particles trigger it."
+UiStrings.Vfx_GroupEmission,发射,Emission
+UiStrings.Vfx_Rate,发射速率,Rate
+UiStrings.Vfx_RateTip,特效时长内每秒发射的粒子数（0 = 仅爆发）,Particles emitted per second during the effect duration (0 = bursts only)
+UiStrings.Vfx_Bursts,爆发,Bursts
+UiStrings.Vfx_BurstTimeTip,每个周期内爆发的时间（秒）,When the burst fires within each cycle (seconds)
+UiStrings.Vfx_BurstCountTip,一次发射的数量,How many to emit at once
+UiStrings.Vfx_BurstRemoveTip,删除此爆发,Remove this burst
+UiStrings.Vfx_BurstAdd,添加爆发,Add burst
+UiStrings.Vfx_BurstAddTip,添加在指定时间一次发射多个粒子的爆发（最多 16 个）。,Adds a burst that emits many particles at once at a set time (up to 16).
+UiStrings.Vfx_Max,最大粒子数,Max particles
+UiStrings.Vfx_MaxTip,同时存在的最大粒子数,Maximum number of particles alive at once
+UiStrings.Vfx_Delay,启动延迟,Start delay
+UiStrings.Vfx_DelayTip,从特效开始到此发射器开始的时间（秒，循环时也只在第一次）,"Time from the effect start until this emitter starts (seconds; only once, even when looping)"
+UiStrings.Vfx_GroupLifetime,寿命与空间,Lifetime & space
+UiStrings.Vfx_Lifetime,寿命,Lifetime
+UiStrings.Vfx_LifetimeTip,单个粒子的存活时间（秒，若为范围则每个粒子随机取值）,"How long one particle lives (seconds; a range picks a random value per particle)"
+UiStrings.Vfx_WorldSpace,世界空间（留下拖尾）,World space (leaves a trail)
+UiStrings.Vfx_WorldSpaceInfo,开启时粒子留在出生位置，移动特效时会像拖尾一样留在后面（脚步扬尘、导弹烟雾）。关闭时随特效一起移动（光环、身上的火焰）。可在预览中拖动特效试试。,"When on, particles stay where they were born, so moving the effect leaves them behind like a trail (footstep dust, missile smoke). When off, they move with the effect (auras, fire on a body). Try dragging the effect in the preview."
+UiStrings.Vfx_GroupShape,形状,Shape
+UiStrings.Vfx_ShapeKind,生成形状,Spawn shape
+UiStrings.Vfx_ShapePoint,点,Point
+UiStrings.Vfx_ShapeCircle,圆,Circle
+UiStrings.Vfx_ShapeRing,圆环,Ring
+UiStrings.Vfx_ShapeBox,矩形,Box
+UiStrings.Vfx_ShapeLine,线,Line
+UiStrings.Vfx_Radius,半径,Radius
+UiStrings.Vfx_Thickness,环带厚度,Band thickness
+UiStrings.Vfx_ThicknessTip,相对半径的环带厚度（0% = 仅边缘，100% = 整个圆面）,"Band thickness relative to the radius (0% = edge only, 100% = whole disc)"
+UiStrings.Vfx_Arc,弧度,Arc
+UiStrings.Vfx_ArcTip,圆或圆环的弧度（360° = 一整圈，从右侧逆时针，起点由角度决定）,"Arc of the circle or ring (360° = full turn, counterclockwise from the right; the angle sets the start)"
+UiStrings.Vfx_BoxSize,大小,Size
+UiStrings.Vfx_LineLength,长度,Length
+UiStrings.Vfx_ShapeAngle,角度,Angle
+UiStrings.Vfx_ShapeAngleTip,形状旋转角度（°，逆时针为 +）：旋转矩形或线；圆或圆环则为弧的起点,"Shape rotation (°, counterclockwise +): rotates a box or line; for a circle or ring it is where the arc starts"
+UiStrings.Vfx_Offset,偏移,Offset
+UiStrings.Vfx_OffsetTip,形状中心相对特效原点的偏移（px，向上为 +y）,"Distance of the shape center from the effect origin (px, +y up)"
+UiStrings.Vfx_GroupVelocity,速度,Velocity
+UiStrings.Vfx_Direction,方向,Direction
+UiStrings.Vfx_DialTip,单击或拖动设置方向（0° = 右，90° = 上，Shift = 15° 一档）。浅色扇形为扩散范围。,"Click or drag to set the direction (0° = right, 90° = up, Shift = 15° steps). The faint wedge is the spread."
+UiStrings.Vfx_Spread,扩散,Spread
+UiStrings.Vfx_SpreadTip,向方向两侧扩散的角度（180° = 所有方向）,Angle to each side of the direction (180° = all directions)
+UiStrings.Vfx_Speed,速率,Speed
+UiStrings.Vfx_SpeedTip,沿方向的初始速率,Initial speed along the direction
+UiStrings.Vfx_RadialSpeed,径向速率,Radial speed
+UiStrings.Vfx_RadialSpeedTip,从形状中心向外的初始速率（负值 = 向内；爆炸向外，吸入向内）,"Initial speed outward from the shape center (negative = inward; explosions go out, suction goes in)"
+UiStrings.Vfx_GroupForces,力,Forces
+UiStrings.Vfx_Gravity,重力,Gravity
+UiStrings.Vfx_GravityTip,恒定加速度（px/s²）,Constant acceleration (px/s²)
+UiStrings.Vfx_GravityInfo,+y 向上，要让粒子下落请把 y 设为负值（例如 −200）。烟和火把 y 设为正值会上升。,"+y is up, so use a negative y to make things fall (for example −200). A positive y makes smoke and fire rise."
+UiStrings.Vfx_RadialAccel,径向加速,Radial accel
+UiStrings.Vfx_RadialAccelTip,远离中心的加速度（负值 = 吸引）,Acceleration away from the center (negative = pulls in)
+UiStrings.Vfx_TangentialAccel,切向加速,Tangential accel
+UiStrings.Vfx_TangentialAccelTip,绕中心旋转方向的加速度（+ = 逆时针；漩涡、旋风）,"Acceleration around the center (+ = counterclockwise; swirls, vortexes)"
+UiStrings.Vfx_Drag,阻力,Drag
+UiStrings.Vfx_DragTip,速度每秒乘以 e^(−值)（0 = 无，2~4 很快停下）。,"Speed shrinks by e^(−value) every second (0 = none; 2–4 stops quickly)."
+UiStrings.Vfx_Noise,噪波,Noise
+UiStrings.Vfx_NoiseTip,噪波强度（px/s，0 = 关闭；萤火虫、尘埃、余烬）,"Noise strength (px/s, 0 = off; fireflies, dust, embers)"
+UiStrings.Vfx_NoiseFrequency,频率,Frequency
+UiStrings.Vfx_NoiseFrequencyTip,噪波频率（1/s，越大抖动越细）,"Noise frequency (1/s; higher jitters more finely)"
+UiStrings.Vfx_GroupRotationSize,旋转与大小,Rotation & size
+UiStrings.Vfx_StartRotation,初始旋转,Start rotation
+UiStrings.Vfx_Spin,旋转速度,Spin
+UiStrings.Vfx_SpinTip,旋转速度（°/s，+ = 逆时针）,"Spin speed (°/s, + = counterclockwise)"
+UiStrings.Vfx_Align,朝向运动方向,Align to velocity
+UiStrings.Vfx_AlignTip,开启后图像朝向运动方向（火花线、雨丝、箭矢），取代初始旋转和旋转速度。图像的右侧为前方。,"When on, the image faces where it moves (streaks, rain, arrows), instead of start rotation and spin. The image's right side is its front."
+UiStrings.Vfx_StartSize,初始大小,Start size
+UiStrings.Vfx_StartSizeTip,乘以图像原始像素大小的倍率（1 = 原样）,Multiplier of the image's own pixel size (1 = as is)
+UiStrings.Vfx_SizeOverLife,大小随寿命,Size over life
+UiStrings.Vfx_CurveTop,上限,Top
+UiStrings.Vfx_CurveTopTip,曲线区域顶部的值（初始大小的几倍）,Value at the top of the curve area (how many times the start size)
+UiStrings.Vfx_CurvePresets,形状,Shapes
+UiStrings.Vfx_CurvePresetsTip,替换为常用曲线。,Replaces the curve with a common one.
+UiStrings.Vfx_CurveConstant,不变,Constant
+UiStrings.Vfx_CurveShrink,缩小,Shrink
+UiStrings.Vfx_CurveGrow,变大,Grow
+UiStrings.Vfx_CurvePop,弹出后消失,Pop and fade
+UiStrings.Vfx_CurvePulse,脉动,Pulse
+UiStrings.Vfx_CurveInfo,横轴 = 寿命（左侧出生 → 右侧消失），纵轴 = 乘以初始大小的值。拖动点，双击空白处添加点（最多 8 个），右键单击中间点删除。点之间以直线相连，并以相同曲线导出到引擎。,"Horizontal = lifetime (left born → right dies), vertical = multiplier of the start size. Drag points, double-click empty space to add one (up to 8), right-click a middle point to remove it. Points are joined by straight lines and exported to engines as the same curve."
+UiStrings.Vfx_GroupColor,颜色,Color
+UiStrings.Vfx_StartColor,初始颜色,Start color
+UiStrings.Vfx_StartColorInfo,粒子出生时从此渐变的随机位置取色（单色时两个点设为同色）。与白色图像相乘。,"When a particle is born it takes the color at a random point of this gradient (for a single color, give both stops the same color). It multiplies the white image."
+UiStrings.Vfx_ColorOverLife,颜色随寿命,Color over life
+UiStrings.Vfx_ColorOverLifeInfo,从左（出生）到右（消失）期间乘以初始颜色的颜色。将最后的透明度设为 0 即可渐隐。,Color multiplied with the start color from left (born) to right (dies). Set the last alpha to 0 to fade out.
+UiStrings.Vfx_GradientInfo,单击色带下方的标记选择该色标，左右拖动移动位置。双击色带添加色标（最多 8 个），右键删除。单击颜色框打开可选透明度的颜色编辑器。,"Click a marker below the bar to select that stop, drag it sideways to move it. Double-click the bar to add a stop (up to 8), right-click to remove. Click the color box to open the color editor, alpha included."
+UiStrings.Vfx_GradientRemoveTip,删除所选色标（至少保留 2 个）,Remove the selected stop (two always remain)
+UiStrings.Vfx_RangeMinTip,最小值（为单一值时最大值也随之改变）,"Minimum (when it's a single value, the maximum follows)"
+UiStrings.Vfx_RangeMaxTip,最大值（每个粒子在最小与最大之间随机取值）,Maximum (each particle picks a random value between min and max)
+UiStrings.Vfx_GroupTexture,贴图,Texture
+UiStrings.Vfx_Texture,图像,Image
+UiStrings.Vfx_TexturePickTip,单击后从内置图像和此 VFX 中添加的图像中选择（右键单击添加的图像可删除）。,Click to choose from the built-in images and the images added to this VFX (right-click an added image to remove it).
+UiStrings.Vfx_TexturesBuiltin,内置（白色，颜色来自初始颜色）,"Built-in (white; color comes from the start color)"
+UiStrings.Vfx_TexturesOwn,此 VFX 的图像,Images in this VFX
+UiStrings.Vfx_TexturesOwnEmpty,还没有。请用下方按钮从绘制文档或 PNG 添加。,None yet. Add one from the Draw document or a PNG with the buttons below.
+UiStrings.Vfx_TextureRemove,删除此图像,Remove this image
+UiStrings.Vfx_TextureFromLayer,当前图层,Current layer
+UiStrings.Vfx_TextureFromLayerTip,把绘制标签页文档当前图层、当前帧的图像（只裁剪绘制部分）加入此 VFX 并用于此发射器。用白色绘制粒子图像即可用初始颜色着色。,Adds the current layer at the current frame of the Draw tab's document (cropped to what's drawn) to this VFX and uses it for this emitter. Draw particle images in white so the start color can tint them.
+UiStrings.Vfx_TextureFromFrames,文档帧,Document frames
+UiStrings.Vfx_TextureFromFramesTip,把绘制标签页文档的所有帧（合并可见图层）作为动画帧加入（全部按同一区域裁剪，不会抖动）。帧播放方式在下方设置。,"Adds all frames of the Draw tab's document (visible layers merged) as animation frames, all cropped to the same area so they don't jitter. Set frame playback below."
+UiStrings.Vfx_TextureFromFile,从 PNG 添加图像,Add image from PNG
+UiStrings.Vfx_TextureFromFileTip,把一个 PNG 文件加入此 VFX 并用于此发射器。,Adds one PNG file to this VFX and uses it for this emitter.
+UiStrings.Vfx_TextureNoDocument,绘制标签页中没有打开的文档。,No document is open in the Draw tab.
+UiStrings.Vfx_TextureEmpty,没有已绘制的像素。,There are no drawn pixels.
+UiStrings.Vfx_TextureTooBig,图像表太大（宽高最多 {max}px）。请画小一些或减少帧数。,The image sheet is too large (up to {max}px wide and high). Draw smaller or use fewer frames.
+UiStrings.Vfx_TextureTooMany,一个 VFX 最多可包含 {max} 张图像。请删除不用的图像。,A VFX can hold up to {max} images. Remove unused ones.
+UiStrings.Vfx_TextureLoadError,无法读取图像：{reason},Couldn't read the image: {reason}
+UiStrings.Vfx_FrameCount,{count} 帧,{count} frames
+UiStrings.Vfx_FrameMode,帧播放,Frame playback
+UiStrings.Vfx_FrameModeTip,图像有多帧时的播放方式,How frames advance when the image has several
+UiStrings.Vfx_FrameOverLifetime,寿命内播放一次,Once over lifetime
+UiStrings.Vfx_FrameFps,按帧率循环,Loop at a frame rate
+UiStrings.Vfx_FrameRandom,随机一帧,One random frame
+UiStrings.Vfx_FrameRate,帧率,Frame rate
+UiStrings.Vfx_GroupTrail,拖尾,Trail
+UiStrings.Vfx_TrailOn,绘制拖尾,Draw a trail
+UiStrings.Vfx_TrailTip,在粒子后方用线画出经过的轨迹（流星、刀光）。颜色跟随粒子颜色。,"Draws a line along where each particle has been (shooting stars, blade arcs). It uses the particle's color."
+UiStrings.Vfx_TrailLifetime,长度,Length
+UiStrings.Vfx_TrailLifetimeTip,拖尾长度（秒：追溯到这么久之前的位置）,Trail length (seconds: back to where the particle was this long ago)
+UiStrings.Vfx_TrailWidth,宽度,Width
+UiStrings.Vfx_TrailWidthTip,拖尾宽度（头部 px，向末端逐渐变细）,"Trail width (px at the head; it tapers toward the end)"
+UiStrings.Vfx_GroupSub,子发射器,Sub-emitter
+UiStrings.Vfx_SubTarget,触发的发射器,Emitter to spawn
+UiStrings.Vfx_SubNone,无,None
+UiStrings.Vfx_SubInfo,此发射器的每个粒子都会触发另一个发射器的粒子（烟花炸成火花、雨滴溅起）。目标发射器不会自行发射，只从这里产生。只支持一层（目标不能再有自己的子发射器）。,"Each particle of this emitter spawns particles of another emitter (fireworks bursting into sparks, raindrops splashing). The target emitter doesn't emit on its own, only from here. Only one level is allowed (the target can't have its own sub-emitter)."
+UiStrings.Vfx_SubTrigger,时机,When
+UiStrings.Vfx_SubDeath,消失时,On death
+UiStrings.Vfx_SubBirth,出生时,On birth
+UiStrings.Vfx_SubCount,数量,Count
+UiStrings.Vfx_SubIsTargetNote,此发射器是其他发射器的目标，因此不能有子发射器。,"This emitter is another emitter's target, so it can't have a sub-emitter."
+UiStrings.Vfx_UnitSeconds,秒,s
+UiStrings.Vfx_UnitPerSecond,/秒,/s
+UiStrings.Vfx_UnitSpeed,px/s,px/s
+UiStrings.Vfx_UnitAccel,px/s²,px/s²
+UiStrings.Vfx_UnitDegPerSecond,°/s,°/s
+UiStrings.Vfx_UnitFps,fps,fps
+UiStrings.Vfx_ExportTitle,导出 VFX,Export VFX
+UiStrings.Vfx_ExportButton,导出,Export
+UiStrings.Vfx_ExportTarget,目标,Target
+UiStrings.Vfx_TargetUnity,Unity 预制体,Unity prefab
+UiStrings.Vfx_TargetUnityInfo,写入一个预制体（.prefab），每个发射器对应一个 Particle System 子对象，并写入材质和贴图（点过滤，无压缩）。重新导出时 GUID 不变，场景中放置的预制体链接会保留。文件夹必须位于 Unity 项目的 Assets 内。,"Writes a prefab (.prefab) with one Particle System child object per emitter, plus materials and textures (point filter, no compression). Re-exporting keeps the same GUIDs, so prefabs placed in scenes stay linked. The folder must be inside a Unity project's Assets."
+UiStrings.Vfx_TargetGodot,Godot 4 场景,Godot 4 scene
+UiStrings.Vfx_TargetGodotInfo,写入一个场景（.tscn），每个发射器对应一个 GPUParticles2D 节点（ParticleProcessMaterial），并写入 PNG 贴图。若文件夹位于 Godot 项目（含 project.godot 的文件夹）内，则用 res:// 路径引用。,"Writes a scene (.tscn) with one GPUParticles2D node (ParticleProcessMaterial) per emitter, plus PNG textures. If the folder is inside a Godot project (the folder with project.godot), references use res:// paths."
+UiStrings.Vfx_TargetSheet,精灵表,Sprite sheet
+UiStrings.Vfx_TargetSheetInfo,将特效烘焙为帧图像，写入一张精灵表 PNG 和一个 JSON（帧矩形、时长、轴心）。可在没有粒子系统的引擎或工具中作为动画使用。,"Bakes the effect into frame images and writes one sheet PNG plus a JSON (frame rectangles, durations, pivot). Use it as an animation in engines or tools without particle systems."
+UiStrings.Vfx_ExportLocation,位置,Location
+UiStrings.Vfx_ExportFolder,文件夹,Folder
+UiStrings.Vfx_ExportBrowse,选择文件夹,Choose folder
+UiStrings.Vfx_UnityProject,Unity 项目…,Unity project…
+UiStrings.Vfx_UnityProjectTip,选择 Unity Hub 中登记的项目，导出到其 Assets 文件夹（若其中有 VFX 文件夹则导出到那里）。,Pick a project registered in Unity Hub and export into its Assets folder (or its VFX folder if there is one).
+UiStrings.Vfx_GodotProject,Godot 项目,Godot project
+UiStrings.Vfx_GodotProjectTip,从 Godot 项目管理器的最近项目中选择，并导出到该文件夹。,Pick from the Godot project manager's recent projects and export into that folder.
+UiStrings.Vfx_GodotNoProjects,未找到最近的 Godot 项目,No recent Godot projects found
+UiStrings.Vfx_ExportName,文件名,File name
+UiStrings.Vfx_ExportFps,帧率,Frame rate
+UiStrings.Vfx_ExportFpsInfo,烘焙的每秒帧数。循环特效烘焙一个周期，单次特效烘焙到结束（最多 10 秒）。,"Frames per second to bake. Looping effects bake one cycle; one-shot effects bake until they end (up to 10 s)."
+UiStrings.Vfx_ExportFiles,将写入的文件,Files to write
+UiStrings.Vfx_ExportNoFolder,请选择要导出到的文件夹。,Choose a folder to export to.
+UiStrings.Vfx_ExportOverwrite,（覆盖）,(overwrite)
+UiStrings.Vfx_ExportNotUnity,此文件夹似乎不在 Unity 项目的 Assets 内。请导出到 Assets 内，Unity 才能读取文件。,This folder doesn't seem to be inside a Unity project's Assets. Export inside Assets so Unity picks up the files.
+UiStrings.Vfx_ExportNotGodot,此文件夹上层没有 project.godot，因此贴图以相对路径引用。导出到 Godot 项目内则使用 res:// 路径。,"There's no project.godot above this folder, so textures are linked with relative paths. Export inside a Godot project to use res:// paths."
+UiStrings.Vfx_ExportOpenFolder,导出后打开文件夹,Open the folder after exporting
+UiStrings.Vfx_ExportError,导出失败：{reason},Couldn't export: {reason}
+UiStrings.Vfx_ExportDone,已导出 {count} 个文件到 {folder},Exported {count} files to {folder}
+UiStrings.Vfx_AssetsFilter,VFX,VFX
+UiStrings.Vfx_AssetsKind,VFX,VFX
+UiStrings.Vfx_AssetsContents,VFX：{0} 个,VFX: {0}
+UiStrings.Vfx_AssetsEmitterCount,{0} 个发射器,{0} emitters
+UiStrings.Vfx_AssetsOpen,在 VFX 中打开,Open in VFX
+UiStrings.Vfx_AssetsOpenTip,在“功能制作”标签页的 VFX 页面中打开此效果,Open this effect on the VFX page of the Maker tab
+UiStrings.VfxAi_Title,VFX AI,VFX AI
+UiStrings.VfxAi_ButtonTip,打开或关闭右侧的 AI 面板。描述想要的特效，AI 会在此标签页中制作特效，并一边查看预览一边调整（与 AI 聊天使用相同的 Claude Code 或 Codex 登录）。,Opens or closes the AI panel on the right. Describe the effect you want and the AI builds it in this tab and refines it while looking at the preview (same Claude Code or Codex login as the AI chat).
+UiStrings.VfxAi_Intro,请描述想要的粒子特效（例如：适合 32px 角色的火焰爆炸、蓝色魔法击中、轻轻飘落的雪）。AI 会从预设或当前特效开始，设置发射器、颜色和纹理，并一边查看预览一边调整。每次修改都是一步撤销。导出到 Unity、Godot 或精灵表请使用导出按钮。,"Describe the particle effect you want (for example: a fiery explosion for a 32px character, a blue magic hit, gently falling snow). The AI starts from a preset or the current effect, sets emitters, colors and textures, and refines them while looking at the preview. Each change is one undo step. Exporting to Unity, Godot or a sprite sheet is done with the Export button."
+UiStrings.VfxAi_Watermark,例如：小型击中火花特效（Enter 发送，Shift+Enter 换行）,"For example: a small hit spark effect (Enter to send, Shift+Enter for a new line)"
+UiStrings.VfxAi_AttachPreviewTip,附加一帧特效预览。,Attach a frame of the effect preview.
+UiStrings.VfxAi_NoPreview,特效还没有可附加的画面。,The effect shows nothing to attach yet.
+UiStrings.Ai_Vfx_Closed,VFX 标签页未打开。请让用户打开 VFX 标签页。,The VFX tab isn't open. Ask the user to open the VFX tab.
+UiStrings.Ai_Scope_VfxOnly,{tool}：VFX AI 中不可用。它只能查看打开的图片并修改 VFX 标签页中的特效。,{tool}: not available in the VFX AI. It can only look at the open drawing and change the effect in the VFX tab.
+UiStrings.Ai_Vfx_Applied,已应用到 VFX 标签页：{name}（一步撤销）。,Applied to the VFX tab: {name} (one undo step).
+UiStrings.Ai_Vfx_Picture,预览条：{frames} 帧（{times} 秒），从左到右，每帧 {width}×{height}px，{zoom}。,"Preview strip: {frames} frames at {times} s, left to right, each {width}×{height} px, {zoom}."
+UiStrings.Ai_Vfx_Warnings,已调整：{list},Adjusted: {list}
+UiStrings.Ai_Vfx_NoEmitter,没有名为“{name}”的发射器。发射器：{names},"There is no emitter named ""{name}"". Emitters: {names}"
+UiStrings.Ai_Vfx_NoPreset,没有“{id}”预设。请查看 list_vfx_presets。,"There is no preset ""{id}"". See list_vfx_presets."
+UiStrings.Ai_Vfx_BadArgs,值错误：{detail},Wrong value: {detail}
+UiStrings.Ai_Vfx_TextureSet,已设置纹理“{id}”（{width}×{height}px，{frames} 帧），{zoom}。将发射器的 texture 设为此 id 即可使用。,"Texture ""{id}"" set ({width}×{height} px, {frames} frames), {zoom}. Set an emitter's texture to this id to use it."
+UiStrings.Vfx_GroupRibbon,飘带,Ribbon
+UiStrings.Vfx_Kind,类型,Kind
+UiStrings.Vfx_KindParticles,粒子,Particles
+UiStrings.Vfx_KindRibbon,飘带,Ribbon
+UiStrings.Vfx_KindTip,发射器类型：一群粒子，或把效果位置走过的路径画成带状的飘带（挥剑轨迹、移动轨迹）。,"Emitter kind: a swarm of particles, or a ribbon that draws the path the effect position travelled as a band (sword-swing trails, movement streaks)."
+UiStrings.Vfx_KindInfo,飘带只在效果移动时可见：在预览上方选择一种运动（挥砍、冲刺……）或在预览中拖动。在动画标签页中它跟随所附加的对象。导出为 Trail Renderer（Unity）或 Line2D（Godot）。,"A ribbon shows only while the effect moves: pick a motion (Swing, Dash …) above the preview or drag in the preview. In the Animation tab it follows the object it is attached to. Exported as a Trail Renderer (Unity) or a Line2D (Godot)."
+UiStrings.Vfx_RibbonLength,长度,Length
+UiStrings.Vfx_RibbonLengthTip,飘带长度（秒）：带子一直延伸到这么久之前效果所在的位置。,Ribbon length in seconds: the band reaches back to where the effect was this long ago.
+UiStrings.Vfx_RibbonWidth,宽度,Width
+UiStrings.Vfx_RibbonWidthTip,头部宽度（px），向尾部逐渐变细到 0。,"Width at the head (px), tapering to 0 at the tail."
+UiStrings.Vfx_RibbonOffsetTip,从效果位置到飘带经过的点（px，y 向上为 +）。随效果一起旋转——例如剑尖。,"From the effect position to the point the ribbon follows (px, +y up). Rotates with the effect — e.g. the blade tip."
+UiStrings.Vfx_RibbonWorldInfo,开启：走过的路径留在世界中形成拖尾（通常）。关闭：带子随效果一起移动。,On: the path stays in the world and forms a trail (usual). Off: the band moves along with the effect.
+UiStrings.Vfx_RibbonNote,颜色 = 初始颜色（第一个色标）× 随寿命变化的颜色（头 0 → 尾 1）。,Colour = start colour (its first key) × colour over life (head 0 → tail 1).
+UiStrings.Vfx_RateOverDistance,按距离发射,Rate over distance
+UiStrings.Vfx_RateOverDistanceTip,效果位置每移动 1px 发射的数量（与每秒发射相加）。,Particles emitted per pixel the effect position moves (added to the rate per second).
+UiStrings.Vfx_RateOverDistanceInfo,只在移动时发射——奔跑时的尘土、冲刺残影。即使移动很快也会沿路径均匀分布。Godot 没有此功能，只按时间发射。,"Emits only while moving — dust when running, dash afterimages. Particles are spread evenly along the path even at high speed. Godot has no equivalent and emits over time only."
+UiStrings.Vfx_UnitPerPixel,/px,/px
+UiStrings.Vfx_Pivot,轴心,Pivot
+UiStrings.Vfx_PivotCentre,居中,Centre
+UiStrings.Vfx_PivotCentreTip,开启：图片正中为轴心。,On: the centre of the picture is the pivot.
+UiStrings.Vfx_PivotTip,图片的轴心（从左上角起 px，y 向下为 +）：此点放在粒子位置上，图片绕它旋转。,"Pivot of the picture (px from the top-left, +y down): this point sits on the particle position and the picture rotates around it."
+UiStrings.Vfx_TextureActor,对象图像（残影）,Actor (afterimage)
+UiStrings.Vfx_TextureActorTip,每个粒子诞生时截取效果所附对象的当前图像——残影。在动画标签页中是对象的图像；在这里是参考图（没有时用替身角色）。,"Each particle captures the current picture of whatever the effect is attached to when it is born — afterimages. In the Animation tab that is the object's picture; here the reference image (or a stand-in character)."
+UiStrings.Vfx_TextureActorNote,引擎没有对应功能，因此导出到 Unity 和 Godot 时会略过此发射器。与按距离发射一起使用，移动时会留下残影。,"Engines have no equivalent, so this emitter is left out of Unity and Godot exports. Combine it with rate over distance to leave afterimages while moving."
+UiStrings.Vfx_MotionNone,无运动,No motion
+UiStrings.Vfx_MotionSwing,挥砍,Swing
+UiStrings.Vfx_MotionDash,冲刺,Dash
+UiStrings.Vfx_MotionCircle,绕圈,Circle
+UiStrings.Vfx_MotionWalk,行走,Walk
+UiStrings.Vfx_MotionTip,运动预览：让效果位置沿固定路径移动和旋转，无需拖动即可查看飘带、按距离发射和残影。参考图（没有时为替身角色）也一起移动。,"Motion preview: moves and turns the effect position along a set path so ribbons, rate over distance and afterimages show without dragging. The reference image (or a stand-in character) moves along."
+UiStrings.Vfx_ExportNotes,差异,Differences
+UiStrings.Vfx_ExportNote_ActorSkipped,发射器“{emitter}”使用对象图像（残影），引擎没有对应功能，因此不导出。,"Emitter '{emitter}' uses the actor picture (afterimage); engines have no equivalent, so it is not exported."
+UiStrings.Vfx_ExportNote_DistanceIgnored,“{emitter}”：Godot 没有按距离发射，只按时间发射。,"'{emitter}': Godot has no emission by distance; it emits over time only."
+UiStrings.Vfx_ExportNote_DistanceForcesWorld,“{emitter}”：Unity 只在世界空间中按距离发射，因此此发射器已改为世界空间。,"'{emitter}': Unity emits by distance only in world space, so this emitter was switched to world space."
+UiStrings.Vfx_ExportNote_RibbonScript,飘带“{emitter}”导出为带有记录路径小脚本的 Line2D。,Ribbon '{emitter}' is a Line2D with a small script inside the scene that records the path.
+UiStrings.Vfx_ExportNote_RibbonWorldOnly,飘带“{emitter}”：即使关闭世界空间，Unity 的 TrailRenderer 也总会把轨迹留在世界中。,"Ribbon '{emitter}': Unity's TrailRenderer always leaves its path in the world, even with world space off."
+UiStrings.Vfx_ExportNote_BirthSubEmitterApprox,“{emitter}”：Godot 没有诞生时子发射，已近似处理（子粒子不会聚在父粒子处）。,"'{emitter}': Godot has no on-birth sub-emitter, so it is approximated (children don't gather on their parent particle)."
+UiStrings.Vfx_ExportNote_TrailNeedsForward,“{emitter}”：粒子拖尾只在 Forward+ 或 Mobile 渲染器中显示，并用带子代替粒子图像。,'{emitter}': particle trails show only in the Forward+ or Mobile renderer and replace the particle sprite with a band.
+UiStrings.Vfx_ExportNote_AnimationPlayerStarts,发射由 AnimationPlayer 启动（自动播放）。在编辑器中请播放 AnimationPlayer 来预览。,"Emission is started by the AnimationPlayer (autoplay). In the editor, play the AnimationPlayer to preview."
+UiStrings.Vfx_ExportNote_SheetActor,“{emitter}”：精灵表在没有对象图像的情况下烘焙，因此该残影发射器不显示任何内容。,"'{emitter}': the sheet is baked without an actor picture, so this afterimage emitter shows nothing."
+UiStrings.Vfx_ExportNote_SheetStill,“{emitter}”：精灵表在原地烘焙效果，因此不会出现飘带和按距离发射（移动效果请在动画标签页中使用）。,"'{emitter}': the sheet bakes the effect standing still, so ribbons and rate over distance do not appear (use moving effects in the Animation tab)."
+UiStrings.AnimFx_Vfx,VFX,VFX
+UiStrings.AnimFx_VfxTileTip,拖到对象上：效果 · Alt+拖动或放到对象列表上：子对象,Drag onto an object: effect · Alt+drag or drop on the object list: child object
+UiStrings.AnimFx_VfxEmpty,还没有 VFX。用上方的“制作 VFX”按钮制作。,No VFX yet. Make one with the Make VFX button above.
+UiStrings.AnimFx_VfxOpenTab,制作 VFX,Make VFX
+UiStrings.AnimFx_VfxOpenTabTip,打开“功能制作”标签页的 VFX 页面来创建和编辑 VFX。保存的 VFX 会显示在这里。,Opens the VFX page in the Maker tab to make and edit VFX. Saved VFX appear here.
+UiStrings.AnimFx_VfxInfo,你的 VFX 和收到的 VFX。拖到时间轴的对象行（从放下的帧开始）或舞台上的对象（从当前帧开始），即可作为该对象的效果加入：它跟随对象，并在效果条的帧范围内播放。按住 Alt 放下，或放到对象列表的行上，则作为该对象下的子 VFX 对象加入：它是位于对象轴心处的独立对象，有自己的关键帧，用“可见”关键帧开始和停止发射。放到舞台空白处会在那里加入 VFX 对象。双击可加到选中的对象上。剑的轨迹（飘带发射器）、移动时的尘土（按距离发射）和残影（对象图像）两种方式都能用。,"Your VFX and received VFX. Drag one onto an object row in the timeline (starts at the frame you drop on) or onto an object on the stage (starts at the current frame) to add it as an effect of that object: it follows the object and plays over the frames of the effect bar. Hold Alt while dropping, or drop onto a row of the object list, to add it as a child VFX object under that object instead: a separate object at the object's pivot with its own keys, whose Visible keys start and stop emission. Drop on an empty spot of the stage to add a VFX object there. Double-click adds it to the selected object. Sword trails (Ribbon emitters), dust while moving (rate over distance) and afterimages (Actor texture) work either way."
+UiStrings.AnimVfx_Info,来自 VFX 资源的粒子（副本保存在动画文件中）。在帧范围内发射；最后一帧之后不再产生新粒子，剩下的逐渐消失（时间轴条上渐淡的尾巴）。飘带发射器画出剑的轨迹，按距离发射在对象移动时留下尘土，使用对象图像的发射器留下对象的残影。,"Particles from a VFX asset (a copy is saved in the animation file). Emission runs over the frame range; after the last frame no new particles appear and the rest fade out (the fading tail on the timeline bar). Ribbon emitters draw sword trails, rate over distance leaves dust while the object moves, and emitters using the Actor texture leave afterimages of the object."
+UiStrings.AnimVfx_ObjectGroup,VFX 对象,VFX object
+UiStrings.AnimVfx_ObjectInfo,VFX 对象在自身的位置和旋转处发射粒子，并跟随父对象。只在可见时发射：用“可见”关键帧开始和停止发射（已发出的粒子会自行消失）。舞台上无法点击粒子来选择它——请在对象列表或时间轴中选择。使用对象图像的发射器会留下父对象的残影。,A VFX object emits its particles at its own position and rotation and follows its parent. It emits only while it is visible: use Visible keys to start and stop emission (particles already out fade on their own). Its particles can't be clicked on the stage — select it in the object list or the timeline. Emitters using the Actor texture leave afterimages of the parent object.
+UiStrings.AnimVfx_Offset,附着点,Attach point
+UiStrings.AnimVfx_OffsetTip,VFX 相对于对象轴心的位置（图像像素，Y 向下）。也可以拖动舞台上的橙色手柄。,"Where the VFX sits, measured from the object's pivot in picture pixels (Y down). You can also drag the orange handle on the stage."
+UiStrings.AnimVfx_FollowRotation,跟随旋转,Follow rotation
+UiStrings.AnimVfx_FollowRotationTip,对象旋转时 VFX 一起旋转（方向、形状和局部粒子）,"Turns the VFX with the object (directions, shapes and local particles)"
+UiStrings.AnimVfx_FrontTip,将粒子画在对象图像前面（关闭：后面）,Draws the particles in front of the object's picture (off: behind)
+UiStrings.AnimVfx_Seed,种子,Seed
+UiStrings.AnimVfx_SeedTip,改变粒子的随机图案,Changes the random pattern of the particles
+UiStrings.AnimVfx_Edit,在 VFX 页面编辑,Edit on VFX page
+UiStrings.AnimVfx_EditTip,打开此 VFX 来源的资源。在那里保存后，请点“从资源更新”。,"Opens the VFX asset this came from. After saving it there, press Update from asset."
+UiStrings.AnimVfx_Update,从资源更新,Update from asset
+UiStrings.AnimVfx_UpdateTip,将 VFX 资源的当前内容再次复制到此动画,Copies the current version of the VFX asset into this animation again
+UiStrings.AnimVfx_NoAsset,来源 VFX 资源已不存在（此动画中的副本仍可使用）。,The source VFX asset is gone (the copy in this animation still works).
+UiStrings.AnimVfx_ToObject,转为子对象,Make child object
+UiStrings.AnimVfx_ToObjectTip,将此效果变为对象下的 VFX 对象（拥有自己的关键帧，帧范围变为“可见”关键帧）,"Turns this effect into a VFX object under the object (it gets its own keys; the frame range becomes Visible keys)"
+UiStrings.AnimVfx_ToEffect,转为父对象的效果,Make effect of parent
+UiStrings.AnimVfx_ToEffectTip,将此 VFX 对象变为其父对象的效果（“可见”关键帧变为帧范围）,Turns this VFX object into an effect of its parent object (the Visible keys become the frame range)
+UiStrings.Anim_AddVfxObject,添加 VFX 对象,Add VFX object
+UiStrings.AiPicker_Tip,选择 AI 和模型。在对话中途切换也会继续同一个对话。,Choose the AI and model. Switching mid-chat keeps the same conversation.
+UiStrings.AiPicker_Search,搜索所有 AI 和模型…,Search all AIs and models…
+UiStrings.AiPicker_NoMatch,没有匹配的模型。,No matching models.
+UiStrings.AiPicker_Login,登录,Sign in
+UiStrings.AiPicker_Install,安装说明,Install
+UiStrings.AiPicker_Connect,连接,Connect
+UiStrings.AiPicker_NeedLogin,登录 {name} 后即可选择此 AI 的模型。,Sign in to {name} to choose its models.
+UiStrings.AiPicker_NeedCli,未安装 {product}。,{product} isn't installed.
+UiStrings.AiPicker_NeedKey,添加 {name} API 密钥或连接到其服务器即可使用。,Add a {name} API key or connect to its server to use it.
+UiStrings.AiPicker_Effort,思考强度,Effort
+UiStrings.AiPicker_EffortTip,强度越高思考越久，回答可能更好，但速度更慢且用量更多。默认 = CLI 自身设置。,"Higher effort thinks longer and may answer better, but is slower and uses more of your quota. Default = the CLI's own setting."
+UiStrings.AiEffort_Default,默认,Default
+UiStrings.AiEffort_Low,低,Low
+UiStrings.AiEffort_Medium,中,Medium
+UiStrings.AiEffort_High,高,High
+UiStrings.AiEffort_XHigh,超高,Extra high
+UiStrings.AiEffort_Max,最大,Max
+UiStrings.Chat_EffortChanged,思考强度：{level} — 从下一条消息起生效。,Effort: {level} — applies from the next message.
+UiStrings.Chat_ProviderSwitched,已切换到 {name} · {model}。从下一条消息起，此 AI 将接续目前为止的对话。,"Switched to {name} · {model}. From the next message, this AI continues the conversation so far."
+UiStrings.Chat_History_Handoff,已打开过去的对话。{name} 还没有此对话的会话，因此下一条消息将附上目前为止对话的摘要。,"Opened a past chat. {name} has no session for this chat yet, so the next message includes a recap of the conversation so far."
+UiStrings.Chat_BackToChat,返回对话,Back to chat
+UiStrings.Usage_Context,上下文已用 {percent}%（{used} / {total} 个令牌）,Context {percent}% used ({used} / {total} tokens)
+UiStrings.Usage_ContextUnknown,收到此对话的第一条回复后会显示上下文用量。,Context usage appears after the first reply in this chat.
+UiStrings.Usage_Limit,{name}限额已用 {percent}%,{name} limit {percent}% used
+UiStrings.Usage_LimitReset,（{time} 重置）," — resets {time}"
+UiStrings.Usage_Hours,{hours} 小时,{hours}-hour
+UiStrings.Usage_Weekly,每周,Weekly
+UiStrings.Anim_VfxNote_HiddenWithOwner,“{name}”：若在效果仍显示时对象或父级被关闭，引擎会立即移除 VFX，包括粒子（Chickxel 只停止发射，剩余粒子逐渐消失）。,"'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
+UiStrings.Anim_VfxNote_UnityPlayMode,VFX 以嵌套预制件放在对象下，由动画片段开启并停止发射。粒子只在播放模式中运动（在 Animation 窗口拖动时间时为静止状态）。,VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+"UiStrings.Anim_VfxNote_UnityRuntime","VFX 以 ChickxelVfx 节点放在对象下，由动画剪辑决定开始与发射。在播放模式下与 Chickxel 完全一致；在 Animation 窗口向前拖动时间只是近似显示（向后拖动则从头开始）。项目使用线性颜色空间时，半透明边缘会混合得稍亮。","VFX go in as ChickxelVfx nodes under their objects; the animation clip starts them and controls emission. In Play mode they run exactly like Chickxel; scrubbing the Animation window forward shows an approximation (scrubbing back restarts). Translucent edges blend a little lighter when the project uses the linear color space."
+"UiStrings.Anim_VfxNote_ActorReadable","'{name}' / '{emitter}'：残影发射器需要在所属精灵的纹理上启用 Read/Write（Chickxel 写出的图集已启用）。","'{name}' / '{emitter}': afterimage emitters need Read/Write enabled on the owner's sprite texture (Chickxel enables it on the atlas it writes)."
+"UiStrings.Anim_VfxNote_GodotNoRuntime","Godot 还没有 Chickxel 运行时，VFX 会导出为像素帧（与 Chickxel 相同）。","Godot has no Chickxel runtime yet, so VFX are exported as pixel frames (same as Chickxel)."
+UiStrings.Anim_VfxNote_GodotMethodTracks,VFX 以场景实例放在对象下，由 AnimationPlayer 的方法轨道启动和停止。方法轨道只在动画播放时运行，在编辑器中拖动时间时不运行。,"VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
+UiStrings.Anim_VfxNote_DistanceAsTime,“{name}”/“{emitter}”：Godot 没有按距离发射，因此按此动画中的平均移动速度随时间发射。,"'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
+UiStrings.Vfx_ExportPixelTitle,像素版,Pixel version
+UiStrings.Vfx_ExportPixel,同时导出像素版（逐帧精灵）,Also export the pixel version (frame-by-frame sprites)
+UiStrings.Vfx_ExportPixelInfo,引擎中的粒子会平滑运动。像素版是像预览一样把效果烘焙成像素帧，写出切分好的精灵表、动画和可直接放置的对象（Unity 预制体 · Godot 场景），名称以 _pixelart 结尾。适合要求像素完美的游戏。按下方的帧率烘焙。,"Particles in the engine move smoothly. The pixel version is the effect baked into pixel frames just like the preview: a sliced sprite sheet, an animation and a ready-to-place object (Unity prefab · Godot scene), named with _pixelart at the end. Use it in pixel-perfect games. It is baked at the frame rate below."
+UiStrings.Vfx_PropNone,空手,Empty hands
+UiStrings.Vfx_PropShortSword,短剑,Short sword
+UiStrings.Vfx_PropSword,长剑,Long sword
+UiStrings.Vfx_PropKatana,武士刀,Katana
+UiStrings.Vfx_PropAxe,斧头,Axe
+UiStrings.Vfx_PropSpear,长矛,Spear
+UiStrings.Vfx_PropStaff,魔法杖,Magic staff
+UiStrings.Vfx_PropTip,挥动时小鸡手里拿的东西：效果位置就是握把，并随效果旋转而转动。默认长剑的剑尖离握把 13px，与剑痕预设的飘带偏移一致。仅用于预览，随效果一起保存。,"What the chick holds while swinging: the effect position is its grip and it turns with the effect rotation. The default long sword's tip is 13 px from the grip, matching the Sword Trail preset's ribbon offset. Only used for previews; saved with the effect."
+UiStrings.Vfx_MotionSpeedTip,运动速度（0.25～3 倍）：改变行走、挥动、冲刺和圆周的速度。小鸡的步子跟随走过的距离，脚步始终合拍。仅用于预览，随效果一起保存。,"Motion speed (0.25–3×): changes how fast the walk, swing, dash and circle go. The chick's steps follow the distance walked, so its feet stay in step. Only used for previews; saved with the effect."
+UiStrings.Anim_RecordOnTip,录制中：在舞台或检查器中更改的值会记录为当前帧的关键帧。点击停止录制，改为设置初始状态。,Recording: changes on the stage or in the inspector become keys at the current frame. Click to stop recording and set up the starting pose instead.
+UiStrings.Anim_RecordOffTip,未录制：更改的值不创建关键帧，而是成为初始状态（已有关键帧的值会让整段动画平移相同的量）。点击开始录制。,Not recording: changes set the starting pose without making keys (a value that already has keys moves its whole animation by the same amount). Click to record.
+UiStrings.VfxLook_ChickxelTip,Chickxel 外观：按制作时的样子显示特效。,Chickxel look: shows the effect as you made it.
+UiStrings.VfxLook_UnityTip,Unity 外观：按导出到 Unity 的特效在 Unity（URP，线性色彩空间）中的样子显示。,"Unity look: shows the effect as the Unity export looks in Unity (URP, linear color space)."
+UiStrings.VfxLook_GodotTip,Godot 外观：按导出到 Godot 的特效在 Godot 4 中的样子显示。,Godot look: shows the effect as the Godot export looks in Godot 4.
+UiStrings.VfxLook_Info,同一个特效在不同引擎里画出来会略有不同。Unity 和 Godot 外观会模仿导出的特效在该引擎中的样子：拖尾宽度的分布方式、会丢失的功能（残影、Godot 的按距离发射）、爆发出现的帧、方框形状的扩散，以及 Unity 的线性颜色混合（半透明更亮）等。各引擎的粒子随机数不同，所以只有风格、时机和形状一致，而不是每个粒子都一样。不影响导出和精灵表烘焙。,"Each engine draws the same effect a little differently. The Unity and Godot looks imitate how the exported effect shows in that engine: how ribbon width spreads, features that drop out (afterimages, distance emission in Godot), the frame a burst appears on, how box shapes spread, and Unity's linear color blending (translucent parts look lighter). Particles use different random numbers in each engine, so only the style, timing and shapes match, not each particle. Exports and sprite sheets are not affected."
+UiStrings.Pixelate_RunStop,停止,Stop
+UiStrings.Pixelate_RunStopTip,停止当前正在运行的整理和优化，包括剩余的预设。,"Stops the cleanup and optimizing that are running now, including the remaining presets."
+UiStrings.Anim_VfxModePixels,"像素帧（与 Chickxel 相同）","Pixel frames (same as Chickxel)"
+UiStrings.Anim_VfxModeParticles,"引擎粒子","Engine particles"
+"UiStrings.Anim_VfxModeRuntime","Chickxel 运行时（在引擎中运行，与 Chickxel 相同）","Chickxel runtime (runs in the engine, same as Chickxel)"
+"UiStrings.Anim_VfxModeInfo","Chickxel 运行时：把 Chickxel 的粒子模拟（ChickxelVfxRuntime.dll）和 ChickxelVfx 脚本放入 Unity 项目一次（Assets/Chickxel/VfxRuntime），并为每个 VFX 写出效果文件（.bytes）。游戏运行时按对象的实际运动绘制与 Chickxel 相同的像素，因此在 Chickxel 中移动和在 Unity 中移动看起来一样（世界空间的拖尾和飘带也留在原地）。Godot 还没有运行时，会导出为像素帧。像素帧：把 Chickxel 绘制的 VFX 按场景帧逐帧原样烘焙成一张张精灵，引擎中也显示相同的像素（在 Unity 的 Animation 窗口或 Godot 编辑器中拖动时间时也是）。这些画面固定于此动画，无法在引擎中编辑 VFX。引擎粒子：把 VFX 转换为引擎的粒子系统（Unity 的 Particle System、Trail Renderer，Godot 的 GPUParticles2D、Line2D）。可以在引擎中编辑且运动平滑，但外观与 Chickxel 不同，粒子只在游戏运行时运动。","Chickxel runtime: puts Chickxel's particle simulation (ChickxelVfxRuntime.dll) and the ChickxelVfx script into the Unity project once (Assets/Chickxel/VfxRuntime) and writes an effect file (.bytes) per VFX. While the game plays it draws the same pixels as Chickxel from the object's real motion, so moving in Chickxel and moving in Unity look the same (world-space trails and ribbons stay in place too). Godot has no runtime yet and gets pixel frames. Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+UiStrings.ShapePen_AllShapes,所有形状,All shapes
+UiStrings.ShapePen_AllShapesTip,使用集合中的所有形状（默认）。单击形状格只使用该形状，Ctrl+单击（Mac 上为 ⌘）可选择多个，不相邻的也可以；之后盖印会按设定的顺序在选中的形状中轮流使用。,"Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.Anim_OpenEngine,打开引擎文件,Open engine file
+UiStrings.Anim_OpenEngineTip,将 Unity 预制体或剪辑、Godot 场景中的动画作为新动画打开。原始文件不会被更改；保存后会生成 Chickxel 动画文件。,"Opens the animation of a Unity prefab or clip, or a Godot scene, as a new animation. The original files are not changed; saving makes a Chickxel animation file."
+UiStrings.Anim_OpenUnity,打开 Unity 动画…,Open Unity animation…
+UiStrings.Anim_OpenGodot,打开 Godot 场景…,Open Godot scene…
+UiStrings.Anim_UnityFilter,Unity 预制体、剪辑、Controller,"Unity prefab, clip, controller"
+UiStrings.Anim_GodotFilter,Godot 场景,Godot scene
+UiStrings.Anim_EngineFilter,引擎动画（Unity、Godot）,"Engine animation (Unity, Godot)"
+UiStrings.Anim_EngineOpening,正在打开 {0}…,Opening {0}…
+UiStrings.Anim_EngineScanned,已检查 {0} 个文件,{0} files checked
+UiStrings.Anim_EngineNotes,已打开，但以下内容未导入。,"Opened, but these were not imported."
+UiStrings.Anim_EngineNotesMore,…以及另外 {0} 项,… and {0} more
+UiStrings.Anim_EngineEvents,{0} 个动画事件未导入。,{0} animation events are not imported.
+UiStrings.FileBrowser_EngineBadge,游戏引擎动画（Unity、Godot）— 在动画选项卡中作为新动画打开,"Game engine animation (Unity, Godot) — opens in the Animation tab as a new animation"
+UiStrings.Aseprite_FileFilter,Aseprite 文档（ASEPRITE、ASE）,"Aseprite documents (ASEPRITE, ASE)"
+UiStrings.Aseprite_Opened,已导入 {name}：{layers} 个图层、{frames} 帧、{tags} 个标签，{width}×{height}。原始文件保持不变；保存时会写入新的 .chickxel 文件。,"Imported {name}: {layers} layers, {frames} frames, {tags} tags, {width}×{height}. The original is left as it is; saving writes a new .chickxel file."
+UiStrings.Aseprite_WarningsTitle,Aseprite 导入,Aseprite import
+UiStrings.Aseprite_Warnings,{name} 中的部分内容无法原样导入。,Some things in {name} could not be imported as they are.
+UiStrings.Blend_MenuGroup,混合、剪贴、蒙版,"Blending, Clipping, Mask"
+UiStrings.Blend_MenuSettings,混合与不透明度…,Blending and Opacity…
+UiStrings.Blend_MenuClip,剪贴到下方图层,Clip to Layer Below
+UiStrings.Blend_MenuMask,用作蒙版图层,Use as Mask Layer
+UiStrings.Blend_MenuAddMask,添加蒙版,Add Mask
+UiStrings.Blend_DialogTitle,图层混合与不透明度,Layer Blending and Opacity
+UiStrings.Blend_GroupBlend,混合,Blending
+UiStrings.Blend_ModeLabel,方式,Mode
+UiStrings.Blend_ModeInfo,此图层（如有子图层则连同子图层）与下方图像的混合方式。“正常”会盖住下方图像，“正片叠底”使其变暗，“滤色”使其变亮。如果父图层降低了不透明度或使用了“正常”以外的方式，其子图层只与该父图层内的图像混合。,"How this layer (with its children, if it has any) mixes with the picture below. Normal covers it, Multiply darkens and Screen lightens. When a parent layer has lowered opacity or a mode other than Normal, its children mix only with the picture inside that parent."
+UiStrings.Blend_GroupClipMask,剪贴与蒙版,Clipping and mask
+UiStrings.Blend_ClipInfo,此图层只在其下方最近的未剪贴图层（基底）有绘制内容的地方显示。连续剪贴的图层共用同一个基底，隐藏基底时它们也会一并隐藏。对于最下方的子图层，基底是父图层自身的图像。,"The layer shows only where the nearest non-clipped layer below it (the base) is drawn. Layers clipped in a row share the same base, and hiding the base hides them too. For the lowest child layer, the base is the parent layer's own picture."
+UiStrings.Blend_MaskCheck,用作蒙版图层,Use as a mask layer
+UiStrings.Blend_MaskInfo,蒙版图层本身不会被绘制。它让紧邻其下方的图层（连同其子图层）只在此图层有涂抹的地方显示。擦除的区域会隐藏该图层，涂抹的区域会显示该图层（与颜色无关）。不透明度即蒙版强度，关闭眼睛图标即关闭蒙版。蒙版没有图像的帧不会被遮挡。,"A mask layer is not drawn. It lets the layer right below it (with its children) show only where this layer is painted. Erased areas hide the layer and painted areas reveal it (the color doesn't matter). Opacity is the mask strength, and turning off the eye turns the mask off. Frames where the mask has no picture are not masked."
+UiStrings.Blend_MaskUnused,蒙版图层不使用混合模式和剪贴，其不透明度即蒙版强度。,"A mask layer doesn't use the blend mode or clipping, and its opacity is the mask strength."
+UiStrings.Blend_ClipNoBase,下方没有可剪贴到的图层，因此剪贴在这里不起作用。,"There is no layer below to clip to, so clipping has no effect here."
+UiStrings.Blend_MaskAdded,已在“{0}”上方添加蒙版图层。擦除的区域将被隐藏。,"Added a mask layer above ""{0}"". Erased areas will be hidden."
+UiStrings.Blend_Mode_Normal,正常,Normal
+UiStrings.Blend_Mode_Multiply,正片叠底,Multiply
+UiStrings.Blend_Mode_Screen,滤色,Screen
+UiStrings.Blend_Mode_Overlay,叠加,Overlay
+UiStrings.Blend_Mode_Darken,变暗,Darken
+UiStrings.Blend_Mode_Lighten,变亮,Lighten
+UiStrings.Blend_Mode_ColorDodge,颜色减淡,Color Dodge
+UiStrings.Blend_Mode_ColorBurn,颜色加深,Color Burn
+UiStrings.Blend_Mode_HardLight,强光,Hard Light
+UiStrings.Blend_Mode_SoftLight,柔光,Soft Light
+UiStrings.Blend_Mode_Difference,差值,Difference
+UiStrings.Blend_Mode_Exclusion,排除,Exclusion
+UiStrings.Blend_Mode_Addition,相加,Addition
+UiStrings.Blend_Mode_Subtract,减去,Subtract
+UiStrings.Blend_Mode_Divide,划分,Divide
+UiStrings.Blend_Mode_Hue,色相,Hue
+UiStrings.Blend_Mode_Saturation,饱和度,Saturation
+UiStrings.Blend_Mode_Color,颜色,Color
+UiStrings.Blend_Mode_Luminosity,明度,Luminosity
+UiStrings.DocPalette_Title,文档调色板,Document palette
+UiStrings.DocPalette_TitleIndexed,文档 · 索引,Document · Indexed
+UiStrings.DocPalette_TitleRgb,文档 · RGB,Document · RGB
+UiStrings.DocPalette_TitleTip,保存在此文档中的调色板。在索引颜色模式下，作品只用这些颜色存储，编辑某个色槽会给整个文档中用它绘制的所有像素重新上色。双击色槽可编辑其颜色；拖动可调整顺序。,"The palette saved in this document. In indexed color mode the artwork is stored only in these colors, and editing a slot recolors every pixel drawn with it across the document. Double-click a slot to edit its color; drag to reorder."
+UiStrings.DocPalette_MenuTip,文档调色板菜单,Document palette menu
+UiStrings.DocPalette_SnapNote,{name}：绘制为 {result},{name}: draws as {result}
+UiStrings.DocPalette_SnapTransparent,透明,transparent
+UiStrings.DocPalette_SnapSlot,{color}（色槽 {index}）,{color} (slot {index})
+UiStrings.DocPalette_SnapTip,在索引颜色模式下，只能使用文档调色板中的颜色绘制。不在调色板中的颜色在绘制时会变成最接近的调色板颜色，半透明颜色则以 50% 不透明度为界变成不透明或透明。若要原样使用所选颜色绘制，请通过文档调色板菜单中的“添加当前颜色”将其添加进去。,"In indexed color mode you can only draw with the document palette. A color that is not in the palette becomes the nearest palette color when drawn, and a semi-transparent color becomes opaque or transparent at 50% opacity. To draw with the picked color as is, add it with ""Add current color"" in the document palette menu."
+UiStrings.DocPalette_SwatchTipUsed,色槽 {index} · {color} · {count} px,Slot {index} · {color} · {count} px
+UiStrings.DocPalette_SwatchTip,色槽 {index} · {color},Slot {index} · {color}
+UiStrings.DocPalette_FromApp,从应用调色板复制,Copy from an app palette
+UiStrings.DocPalette_FromAppItem,{name}（{count} 种颜色）,{name} ({count} colors)
+UiStrings.DocPalette_EditColor,编辑主颜色所在色槽的颜色…,Edit the color of the primary color's slot…
+UiStrings.DocPalette_Cleanup,整理调色板…,Clean up palette…
+UiStrings.DocPalette_CopyToApp,复制到应用调色板,Copy to app palettes
+UiStrings.DocPalette_ToRgb,转换为 RGB 颜色模式,Convert to RGB color mode
+UiStrings.DocPalette_ToIndexed,转换为索引颜色模式…,Convert to indexed color mode…
+UiStrings.DocPalette_SortLabel,排序文档调色板,Sort document palette
+UiStrings.DocPalette_EditColorTitle,色槽 {index} 的颜色,Color of slot {index}
+UiStrings.DocPalette_MergeAsk,"{color} 已存在于色槽 {index} 中。要合并这两个色槽吗？
+正在编辑的色槽会被移除，用它绘制的像素将变为色槽 {index} 的颜色。","{color} is already in slot {index}. Merge the two slots?
+The slot you were editing is removed, and pixels drawn with it take the color of slot {index}."
+UiStrings.DocPalette_TooMany,调色板“{name}”有 {count} 种颜色，无法用作文档调色板（最多 {max} 种颜色）。,"Palette ""{name}"" has {count} colors and cannot be used as the document palette (up to {max} colors)."
+UiStrings.DocPalette_FromAppAsk,要用“{name}”（{count} 种颜色）替换文档调色板吗？颜色不在新调色板中的像素会变成最接近的颜色。,"Replace the document palette with ""{name}"" ({count} colors)? Pixels whose color is not in the new palette become the nearest color."
+UiStrings.DocPalette_CopiedToApp,已将文档调色板（{count} 种颜色）复制到应用调色板。,Copied the document palette ({count} colors) to the app palettes.
+UiStrings.DocPalette_NowRgb,已转换为 RGB 颜色模式。文档调色板保持不变。,Converted to RGB color mode. The document palette is kept.
+UiStrings.DocPalette_UseAppPalette,用作文档调色板,Use as document palette
+UiStrings.IndexedConvert_Title,转换为索引颜色模式,Convert to indexed color mode
+UiStrings.IndexedConvert_Ok,转换,Convert
+UiStrings.IndexedConvert_PaletteGroup,调色板,Palette
+UiStrings.IndexedConvert_Exact,原样使用作品中的颜色（{count} 种颜色）,Colors in the artwork as they are ({count} colors)
+UiStrings.IndexedConvert_ExactTooMany,原样使用作品中的颜色（不可用：{count} 种颜色，最多 {max} 种）,"Colors in the artwork as they are (unavailable: {count} colors, up to {max})"
+UiStrings.IndexedConvert_ExactNone,原样使用作品中的颜色（作品为空）,Colors in the artwork as they are (the artwork is empty)
+UiStrings.IndexedConvert_Reduce,减少颜色 — 颜色数,Reduce colors — color count
+UiStrings.IndexedConvert_Document,原样使用文档调色板（{count} 种颜色）,Document palette as it is ({count} colors)
+UiStrings.IndexedConvert_App,应用调色板,App palette
+UiStrings.IndexedConvert_Summary,作品中 {before} 种颜色 → {after} 种颜色的调色板,{before} colors in the artwork → palette of {after} colors
+UiStrings.IndexedConvert_Info,在索引颜色模式下，所有图层、帧和皮肤的作品都只用文档调色板中的颜色存储。不在调色板中的颜色会变成最接近的颜色（使用抖动时为双色图案），半透明像素则以 50% 不透明度为界变成不透明或透明。此后，编辑调色板色槽会给用它绘制的所有像素重新上色，你绘制的任何内容也都会匹配到调色板。瓦片地图图层的瓦片、图层效果和图层不透明度是在绘制时计算的，因此仍可能出现调色板之外的颜色。一次撤销即可还原此转换。,"In indexed color mode the artwork of every layer, frame and skin is stored only in the colors of the document palette. Colors that are not in the palette become the nearest color (a two-color pattern with dithering), and semi-transparent pixels become opaque or transparent at 50% opacity. From then on, editing a palette slot recolors every pixel drawn with it, and anything you draw is matched to the palette. Tiles of tilemap layers, layer effects and layer opacity are computed when drawn, so colors outside the palette can still appear. One undo step reverts the conversion."
+UiStrings.IndexedConvert_NoSource,没有可用作调色板的颜色。请先画点东西，或向应用调色板添加颜色，然后重试。,"There are no colors to use as a palette. Draw something or add colors to an app palette, then try again."
+UiStrings.IndexedConvert_Done,已转换为索引颜色模式（{count} 种颜色的调色板）。,Converted to indexed color mode (palette of {count} colors).
+UiStrings.PaletteCleanup_Title,整理调色板,Clean up palette
+UiStrings.PaletteCleanup_ColorsGroup,每种颜色使用的像素数,Pixels used per color
+UiStrings.PaletteCleanup_Summary,{count} 种颜色 · {unused} 种未使用,{count} colors · {unused} unused
+UiStrings.PaletteCleanup_SummaryOther,{count} 种颜色 · {unused} 种未使用 · {other} px 使用调色板之外的颜色,{count} colors · {unused} unused · {other} px in colors outside the palette
+UiStrings.PaletteCleanup_RowUsed,{count} px,{count} px
+UiStrings.PaletteCleanup_RowUnused,未使用,unused
+UiStrings.PaletteCleanup_CleanGroup,整理,Clean up
+UiStrings.PaletteCleanup_RemoveUnused,移除未使用的颜色（{count}）,Remove unused colors ({count})
+UiStrings.PaletteCleanup_RemoveUnusedTip,移除没有任何单元格使用的色槽。作品不会改变。,Removes slots that no cel uses. The artwork does not change.
+UiStrings.PaletteCleanup_MergeSimilar,合并相近颜色（{count}）,Merge similar colors ({count})
+UiStrings.PaletteCleanup_Threshold,阈值,Threshold
+UiStrings.PaletteCleanup_MergeTip,将颜色差异（OKLab 距离 × 100）不超过阈值的色槽合并到靠前的色槽中。在索引颜色模式下，用被合并色槽绘制的像素会变为保留下来的色槽的颜色。1–2 是几乎看不出的差异；数值越大，合并的颜色差别越大。按钮上的数字是当前阈值会移除的色槽数。,"Merges slots whose color difference (OKLab distance × 100) is at or below the threshold into an earlier slot. In indexed color mode, pixels drawn with a merged slot take the color of the slot that remains. 1–2 is a difference you can barely see; larger values merge colors that differ more. The number on the button is how many slots the current threshold removes."
+UiStrings.PaletteCleanup_Sort,按色相排序,Sort by hue
+UiStrings.PaletteCleanup_SortTip,按色相、再按亮度重新排列色槽（灰色排在最后）。作品不会改变，但色槽编号会改变。,"Reorders slots by hue, then brightness (grays last). The artwork does not change, but slot numbers do."
+UiStrings.PaletteCleanup_Removed,已移除 {count} 个未使用的色槽。,Removed {count} unused slots.
+UiStrings.PaletteCleanup_Merged,已合并 {count} 个色槽。,Merged {count} slots.
+UiStrings.PaletteCleanup_Sorted,已按色相排序。,Sorted by hue.
+UiStrings.PaletteCleanup_Undo,每个操作算作一步撤销。,Each action is one undo step.
+UiStrings.Export_IndexedPng,写入为索引（调色板）PNG,Write as indexed (palette) PNG
+UiStrings.Export_IndexedPngTip,将文档调色板写入为 PNG 调色板。色槽编号与文档调色板一致（透明色为最后一个色槽），位深度根据颜色数取 1、2、4 或 8。开启“导出为可染色”时，改为写入 RGBA PNG。,"Writes the document palette as the PNG palette. Slot numbers match the document palette (transparency is the last slot), and the bit depth is 1, 2, 4 or 8 to fit the color count. With ""Export for tinting"" on, an RGBA PNG is written instead."
+UiStrings.Export_IndexedPngSnapped,索引 PNG：有 {count} 个半透明或使用调色板之外颜色的像素被写入为最接近的调色板颜色（或透明）— 这些颜色由图层效果、不透明度或瓦片产生。,"Indexed PNG: {count} pixels that are semi-transparent or in colors outside the palette are written as the nearest palette color (or transparent) — colors made by layer effects, opacity or tiles."
+UiStrings.Export_IndexedPngNoRoom,索引 PNG：调色板有 256 种颜色，没有留给透明色的色槽。含透明像素的图像将写入为 RGBA PNG。,"Indexed PNG: the palette has 256 colors, leaving no slot for transparency. Images with transparent pixels are written as RGBA PNG."
+UiStrings.Export_GifDocumentPalette,索引颜色模式：文档调色板将用作 GIF 全局调色板。,Indexed color mode: the document palette is used as the GIF global palette.
+UiStrings.Export_PngGroup,PNG,PNG
+UiStrings.BatchExport_Menu,批量导出文件夹…,Batch export folder…
+UiStrings.BatchExport_Title,批量导出文件夹,Batch export folder
+UiStrings.BatchExport_Run,导出,Export
+UiStrings.BatchExport_GroupFolder,文件夹,Folder
+UiStrings.BatchExport_Browse,浏览文件夹,Browse for folder
+UiStrings.BatchExport_PickTitle,请选择包含要导出项目的文件夹。,Choose the folder that holds the projects to export.
+UiStrings.BatchExport_Recursive,包含子文件夹,Include subfolders
+UiStrings.BatchExport_GroupFiles,找到的文件,Files found
+UiStrings.BatchExport_SelectAll,全选,Select all
+UiStrings.BatchExport_SelectNone,取消全选,Select none
+UiStrings.BatchExport_Count,找到 {total} 个，已选 {chosen} 个,{chosen} selected of {total} found
+UiStrings.BatchExport_PickFolderHint,选择一个文件夹，以查找其中的项目（.chickxel）和动画文档（.chickxel-anim）。,Choose a folder to find the projects (.chickxel) and animation documents (.chickxel-anim) in it.
+UiStrings.BatchExport_NoFolder,没有这个文件夹。,There is no such folder.
+UiStrings.BatchExport_Scanning,正在搜索…,Searching…
+UiStrings.BatchExport_NoneFound,此文件夹中没有可导出的文件。,This folder has no files to export.
+UiStrings.BatchExport_Rows,{count} 个导出行，其中 {onSave} 个在保存时生成,"{count} export rows, {onSave} on save"
+UiStrings.BatchExport_NoRows,没有已保存的导出,No saved exports
+UiStrings.BatchExport_Unreadable,无法读取,Cannot be read
+UiStrings.BatchExport_GroupOptions,选项,Options
+UiStrings.BatchExport_OnSave,仅限设为保存时生成的行,Only rows set to be made when saving
+UiStrings.BatchExport_Info,"对于每个选中的文件，会按已保存的名称、位置和设置生成其已保存导出列表（导出窗口中的列表）的所有行。开启此项则只生成保存时生成的行。
+
+文件从磁盘读取，因此不包含已打开文档中尚未保存的更改。项目文件不会被更改，旧的结果文件也不会被清理。","For every chosen file, all rows of its saved export list (the list in the Export window) are made with their saved names, locations and settings. Turn this on to make only the rows that are made when saving.
+
+Files are read from disk, so unsaved changes in open documents are not included. Project files are not changed, and old result files are not cleaned up."
+UiStrings.BatchExport_Outside,也写入导出到项目文件夹之外的行,Also write rows that export outside the project's folder
+UiStrings.BatchExport_OutsideInfo,"关闭时，已保存位置指向该项目文件所在文件夹之外（上级文件夹、其他文件夹或其他驱动器）的行不会写入，而是被跳过。这样可防止别人发来的项目覆盖意想不到位置的文件。
+
+对于你自己那些导出到别处（例如 Unity 项目文件夹）的项目，请开启此项。","When off, rows whose saved location points outside the folder of that project file (a parent folder, another folder or another drive) are not written and are skipped. This keeps a project you received from overwriting files somewhere unexpected.
+
+Turn it on for your own projects that export elsewhere, such as into a Unity project folder."
+UiStrings.BatchExport_OutsideHint,因指向项目文件夹之外而被跳过的行，只要在“选项”下开启“也写入导出到项目文件夹之外的行”并重新导出，即可写入。,Rows skipped for pointing outside the project's folder are written if you turn on 'Also write rows that export outside the project's folder' under Options and export again.
+UiStrings.BatchExport_GroupProgress,进度,Progress
+UiStrings.BatchExport_Cancelling,正在取消…,Cancelling…
+UiStrings.BatchExport_Done,完成，{count} 个文件,"Done, {count} files"
+UiStrings.BatchExport_DoneSkipped,{count} 个文件，跳过 {skipped} 个,"{count} files, {skipped} skipped"
+UiStrings.BatchExport_Failed,失败,Failed
+UiStrings.BatchExport_Cancelled,已取消,Cancelled
+UiStrings.BatchExport_Nothing,没有可导出的内容,Nothing to export
+UiStrings.Cli_PresetFileTooLarge,预设文件太大（最大 {mb} MB）。,The preset file is too large (up to {mb} MB).
+UiStrings.Cli_PresetFileNotObject,这不是预设 JSON（必须是预设对象或步骤设置对象）。,This is not a preset JSON (it must be a preset object or a step settings object).
+UiStrings.Export_EngineTiled,Tiled（.tmj 地图 + .tsj 瓦片集）,Tiled (.tmj map + .tsj tilesets)
+UiStrings.Export_EngineTiledTip,同时将瓦片地图图层写入为 Tiled JSON 地图（.tmj）及瓦片集（.tsj + 瓦片表 PNG）。网格层变为瓦片图层，自由层变为对象图层上的瓦片对象；翻转、旋转、动画瓦片和大瓦片都会保留。可在 Tiled 1.10 或更高版本以及能读取 Tiled JSON 的引擎（Phaser 等）中打开。,"Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others)."
+UiStrings.Export_TilemapGroup,瓦片地图,Tilemap
+UiStrings.Export_Tilemap,同时导出瓦片地图,Also export tilemaps
+UiStrings.Export_TilemapUnityTip,同时将瓦片地图图层写入为 Unity Tilemap：带精灵（.meta）的瓦片表 PNG、每个瓦片集一个瓦片资源（.asset），以及一个包含 Grid 且每层一个 Tilemap 的预制体（图像表名称 + _tilemap.prefab）。,"Also writes the tilemap layers as a Unity Tilemap: tile sheet PNGs with sprites (.meta), a tile asset (.asset) per tileset, and a prefab (sheet name + _tilemap.prefab) with a Grid and one Tilemap per floor."
+UiStrings.Export_TilemapGodotTip,同时将瓦片地图图层写入为 Godot 瓦片地图：瓦片表 PNG、一个 TileSet 资源（图像表名称 + _tileset.tres），以及一个每层一个 TileMapLayer 的场景（图像表名称 + _tilemap.tscn）。需要 Godot 4.3 或更高版本。,"Also writes the tilemap layers as a Godot tilemap: tile sheet PNGs, a TileSet resource (sheet name + _tileset.tres) and a scene (sheet name + _tilemap.tscn) with one TileMapLayer per floor. Godot 4.3 or later."
+UiStrings.Export_TilemapNone,此文档没有瓦片地图图层。,This document has no tilemap layer.
+UiStrings.Export_TilePadding,瓦片内边距,Tile padding
+UiStrings.Export_TileExtrude,延伸边缘,Extrude edges
+UiStrings.Export_TileExtrudeTip,用每个瓦片的边缘像素填充内边距，而不是留为透明，这样引擎缩放地图或镜头移动时瓦片之间不会出现接缝。,"Fills the padding with the edge pixels of each tile instead of leaving it transparent, so no seams show between tiles when the engine scales the map or the camera moves."
+UiStrings.Export_TilePaddingInfo,瓦片表上每个瓦片四周保留的内边距（px）。如果引擎缩放或滚动地图时相邻瓦片的颜色渗过来，请设为 1–2 px 并开启“延伸边缘”。图像表的外边距等于此值，瓦片之间的间距为此值的两倍；两者都会写入瓦片集文件，供引擎读取。设为 0 时瓦片紧密相接。,"Padding (px) kept around each tile on the tile sheet. If colors bleed from neighboring tiles when the engine scales the map or scrolls, set 1–2 px and turn on ""Extrude edges"". The sheet margin equals this value and the spacing between tiles is twice this value; both are written to the tileset file so the engine reads them. 0 packs tiles edge to edge."
+UiStrings.Export_TilemapUnityNote,动画瓦片写入为 2D Tilemap Extras 包中的 AnimatedTile。如果 Unity 项目中没有该包，则写入为显示第一张图像的普通瓦片。,"Animated tiles are written as AnimatedTile from the 2D Tilemap Extras package. If the Unity project does not have that package, they are written as plain tiles showing the first image."
+UiStrings.Export_TilemapGodotNote,可在 Godot 4.3 或更高版本中打开。自动瓦片规则和碰撞形状不会导出（地图中包含的是结果瓦片）。,Opens in Godot 4.3 or later. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapTiledNote,图像表照常导出。自动瓦片规则和碰撞形状不会导出（地图中包含的是结果瓦片）。,The image sheet is exported as usual. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapMoreFiles,以及另外 {count} 个,and {count} more
+UiStrings.TilesetExport_Button,导出瓦片集…,Export tileset…
+UiStrings.TilesetExport_ButtonTip,仅将此瓦片集导出为 Tiled、Godot 或 Unity 瓦片集文件（含瓦片表 PNG）。若要同时导出地图，请在“文件 > 导出”中开启瓦片地图导出。,"Exports just this tileset as Tiled, Godot or Unity tileset files (with tile sheet PNGs). To export maps too, turn on tilemap export in File > Export."
+UiStrings.TilesetExport_Title,导出瓦片集,Export Tileset
+UiStrings.TilesetExport_Ok,导出,Export
+UiStrings.TilesetExport_Format,格式,Format
+UiStrings.TilesetExport_Tiled,Tiled 瓦片集（.tsj）,Tiled tileset (.tsj)
+UiStrings.TilesetExport_TiledTip,为每个瓦片表 PNG 写入一个 Tiled JSON 瓦片集（.tsj）。不同大小的瓦片会放到不同的表中。,Writes a Tiled JSON tileset (.tsj) for each tile sheet PNG. Tiles of different sizes go to separate sheets.
+UiStrings.TilesetExport_Godot,Godot TileSet（.tres）,Godot TileSet (.tres)
+UiStrings.TilesetExport_GodotTip,写入瓦片表 PNG 以及一个使用它们的 TileSet 资源（.tres）。需要 Godot 4.3 或更高版本。,Writes the tile sheet PNGs and one TileSet resource (.tres) that uses them. Godot 4.3 or later.
+UiStrings.TilesetExport_Unity,Unity 瓦片（.asset）,Unity tiles (.asset)
+UiStrings.TilesetExport_UnityTip,写入带精灵（.meta）的瓦片表 PNG，以及一个为每个瓦片保存一个 Tile 的瓦片资源（.asset）。请选择 Unity 项目 Assets 文件夹内的文件夹。,Writes the tile sheet PNGs with sprites (.meta) and a tile asset (.asset) holding a Tile for each tile. Choose a folder inside the Assets folder of a Unity project.
+UiStrings.TilesetExport_Sheet,瓦片表,Tile sheet
+UiStrings.TilesetExport_Folder,目标文件夹,Destination folder
+UiStrings.TilesetExport_Browse,选择文件夹…,Choose folder…
+UiStrings.TilesetExport_NoFolder,请选择文件夹。,Choose a folder.
+UiStrings.TilesetExport_Done,"已导出 {count} 个文件。
+{folder}","Exported {count} files.
+{folder}"
+UiStrings.Psd_FileFilter,Photoshop 文档,Photoshop documents
+UiStrings.Psd_Opened,已打开 {name}：{layers} 个图层，{width}×{height},"Opened {name}: {layers} layer(s), {width}×{height}"
+UiStrings.Psd_WarningsIntro,{name} 中的部分内容无法原样导入。,Some content of {name} could not be imported as is.
+UiStrings.Region_WindowTitle,区域,Regions
+UiStrings.Region_ListGroup,区域列表,Region list
+UiStrings.Region_PropsGroup,属性,Properties
+UiStrings.Region_FrameGroup,此帧（{0}）,This frame ({0})
+UiStrings.Region_KindBox,方框,Box
+UiStrings.Region_KindPoint,点,Point
+UiStrings.Region_AddBoxTip,添加方框区域：碰撞框之类的矩形。初始时在此帧上有一个关键帧。,Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,添加点区域：枪口或手部之类的动作点。初始时在此帧上有一个关键帧。,Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,删除区域,Delete region
+UiStrings.Region_DeleteTip,删除所选区域及其在所有帧上的关键帧。,Deletes the selected region with its keys on every frame.
+UiStrings.Region_MoveUp,上移,Move up
+UiStrings.Region_MoveDown,下移,Move down
+UiStrings.Region_MoveTip,更改列表顺序。导出的文件按此顺序列出区域。,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_Name,名称,Name
+UiStrings.Region_Kind,类型,Kind
+UiStrings.Region_Color,颜色,Color
+UiStrings.Region_ColorTip,在画布上绘制时使用的颜色。也会在 Aseprite 格式 JSON 中导出为 color，在 Godot 场景中导出为调试颜色。,The color drawn on the canvas. Also exported as color in Aseprite-format JSON and as the debug color in Godot scenes.
+UiStrings.Region_UserData,用户数据,User data
+UiStrings.Region_UserDataTip,供游戏代码读取的自由文本（例如 damage=3）。在 Aseprite 格式 JSON 中导出为 data。,Free text for your game code to read (for example damage=3). Exported as data in Aseprite-format JSON.
+UiStrings.Region_Position,位置,Position
+UiStrings.Region_Size,大小,Size
+UiStrings.Region_Center,9-slice 中心,9-slice center
+UiStrings.Region_CenterTip,方框用作 9-slice 时的拉伸中心。以距四边（L、R、T、B）的边框宽度来设置。在 Aseprite 格式 JSON 中导出为 center。,"The stretching center when the box is used as a 9-slice. Set it as borders measured from the four sides (L, R, T, B). Exported as center in Aseprite-format JSON."
+UiStrings.Region_Pivot,枢轴点,Pivot
+UiStrings.Region_PivotTip,从方框左上角量起的参考点。在 Aseprite 格式 JSON 中导出为 pivot。,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
+UiStrings.Region_AddKey,在此帧添加关键帧,Add key on this frame
+UiStrings.Region_AddKeyTip,在此帧添加关键帧。关键帧的形状会持续到下一个关键帧，因此添加后，编辑只会改变从此帧起的区域。,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_RemoveKey,移除关键帧,Remove key
+UiStrings.Region_RemoveKeyTip,移除此帧上的关键帧。从这里起将延续上一个关键帧的形状。,Removes the key on this frame. From here the previous key's shape continues.
+UiStrings.Region_EmptyKey,从此帧起无,None from this frame
+UiStrings.Region_EmptyKeyTip,在此帧添加“无”关键帧。在下一个关键帧之前该区域不存在（例如只在攻击帧存在的碰撞框）。,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_Keys,有关键帧的帧：{0},Frames with keys: {0}
+UiStrings.Region_KeysNone,没有关键帧，因此不会出现在任何帧上。,"No keys, so it appears on no frame."
+UiStrings.Region_Empty,还没有区域。用下方的按钮添加，或用区域工具在画布空白处拖动。,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
+UiStrings.Region_NoneSelected,未选择区域。单击画布上的区域，或在空白处拖动以新建一个。,"No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Close,关闭,Close
+UiStrings.Region_StatusNone,此帧上没有,Not on this frame
+UiStrings.Region_StatusPoint,"点（{0}, {1}）","Point ({0}, {1})"
+UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
+UiStrings.Region_StatusKeyed,{0} · 关键帧,{0} · key
+UiStrings.Region_OptionsTitle,区域,Region
+UiStrings.Region_OptionsInfo,"按帧放置碰撞框（方框）和动作点（点）。
+· 在空白处拖动可新建区域，拖动区域可移动，拖动所选方框的角或边可调整大小（吸附到像素网格）
+· 关键帧的形状会持续到下一个关键帧。若要在其他帧上改变形状，请先在那里添加关键帧。
+· 方向键将所选区域移动 1px（Shift 为 8px）。
+· 导出：Aseprite 格式 JSON 中的 meta.slices、Unity 预制体中的 BoxCollider2D 和空对象、Godot 场景中的 Area2D 和 Marker2D","Places hitboxes (boxes) and action points (points) per frame.
+· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
+· Arrow keys move the selected region by 1px (Shift 8px).
+· Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
+UiStrings.Region_NewKind,新建区域,New region
+UiStrings.Region_NewBoxTip,在空白处拖动会创建方框区域。,Dragging empty space makes a box region.
+UiStrings.Region_NewPointTip,在空白处单击会创建点区域。,Clicking empty space makes a point region.
+UiStrings.Region_OpenList,区域列表…,Region list…
+UiStrings.Region_OpenListTip,打开区域窗口：编辑名称、类型、颜色、用户数据和精确坐标。,"Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.UserData_LayerMenu,用户数据…,User data…
+UiStrings.UserData_LayerTitle,用户数据 — {0},User data — {0}
+UiStrings.UserData_Prompt,供游戏代码读取的自由文本。在 Aseprite 格式 JSON 中导出为 data；留空则将其移除。,"Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
+UiStrings.AnimEvent_Row,事件,Events
+UiStrings.AnimEvent_Group,事件标记,Event marker
+UiStrings.AnimEvent_Add,添加事件标记,Add event marker
+UiStrings.AnimEvent_AddSound,添加声音标记…,Add sound marker…
+UiStrings.AnimEvent_AddTip,在当前帧添加事件标记。导出到 Unity 或 Godot 后，动画播放到该帧时会把标记的名称和数值告知你的游戏代码。也可以双击时间轴顶部事件行的空白处，或右键单击该行来添加声音标记。,"Adds an event marker at the current frame. When exported to Unity or Godot, the animation tells your game code the marker's name and value as it passes that frame. You can also double-click an empty spot of the event row at the top of the timeline, or right-click the row to add a sound marker."
+UiStrings.AnimEvent_SoundPreviewTip,播放时播放声音标记的声音。关闭时，标记仍会亮起但不发声。能听到的格式取决于电脑（Windows 为 WAV，macOS 为 WAV 和 MP3，Linux 为 WAV 和 OGG）。,"Plays the sounds of sound markers during playback. When off, markers still light up but stay silent. The formats you can hear depend on the computer (WAV on Windows, WAV and MP3 on macOS, WAV and OGG on Linux)."
+UiStrings.AnimEvent_Kind,类型,Kind
+UiStrings.AnimEvent_KindEvent,事件,Event
+UiStrings.AnimEvent_KindSound,声音,Sound
+UiStrings.AnimEvent_Value,数值,Value
+UiStrings.AnimEvent_ValueNone,无,None
+UiStrings.AnimEvent_ValueText,文本,Text
+UiStrings.AnimEvent_ValueInt,整数,Integer
+UiStrings.AnimEvent_ValueFloat,小数,Decimal
+UiStrings.AnimEvent_Sound,声音文件,Sound file
+UiStrings.AnimEvent_PickSound,选择声音文件,Choose sound file
+UiStrings.AnimEvent_PickSoundTip,选择 WAV、OGG 或 MP3 文件。导出到 Unity 或 Godot 时，它会被复制到导出文件夹中。,"Choose a WAV, OGG or MP3 file. It is copied into the export folder when you export to Unity or Godot."
+UiStrings.AnimEvent_PlaySound,播放声音,Play the sound
+UiStrings.AnimEvent_Delete,删除标记,Delete markers
+UiStrings.AnimEvent_DeleteTip,删除所选标记（与 Delete 键相同）。,Deletes the selected markers (same as the Delete key).
+UiStrings.AnimEvent_SelectAll,全选标记,Select all markers
+UiStrings.AnimEvent_DeleteAll,删除所有标记,Delete all markers
+UiStrings.AnimEvent_NameInfo,"游戏引擎收到的名称。Unity：随同导出的接收脚本会得到一个以此命名的函数（字母、数字和下划线以外的字符会变成下划线；与 Unity 自身使用的名称相同时，如 Update，会在末尾加下划线），并通过 EventFired 和 onEvent 报告名称和数值。Godot：场景的根节点会以此名称和数值发出 anim_event(event_name, value) 信号。名称为空的声音标记只播放声音；有名称时还会作为事件报告。","The name the game engine receives. Unity: the receiver script exported alongside gets a function with this name (characters other than letters, digits and underscores become underscores; names Unity uses itself, like Update, get a trailing underscore) and reports the name and value through EventFired and onEvent. Godot: the scene's root node emits the anim_event(event_name, value) signal with this name and value. A sound marker with an empty name only plays its sound; with a name it is also reported as an event."
+UiStrings.AnimEvent_Unnamed,（未命名）,(unnamed)
+UiStrings.AnimEvent_NoSound,（无声音文件）,(no sound file)
+UiStrings.AnimEvent_NoSoundNote,请选择声音文件，否则此标记不会导出。,"Choose a sound file, or this marker is not exported."
+UiStrings.AnimEvent_SoundMissing,找不到声音文件。在重新选择之前，导出到 Unity 或 Godot 会失败。,The sound file can't be found. Exporting to Unity or Godot fails until you choose it again.
+UiStrings.AnimEvent_SoundFormat,这不是 Unity 和 Godot 都能读取的格式（WAV、OGG、MP3），因此无法导出。,"This is not a format both Unity and Godot read (WAV, OGG, MP3), so it can't be exported."
+UiStrings.AnimEvent_NoPreview,此格式无法在这台电脑上预听。仍会原样导出。,This format can't be previewed on this computer. It is still exported as is.
+UiStrings.AnimEvent_NameMissing,没有名称的事件不会导出。,An event without a name is not exported.
+UiStrings.Timelapse_Title,延时录制,Timelapse
+UiStrings.Timelapse_PrefsRecord,在新文档中录制延时过程,Record a timelapse in new documents
+UiStrings.Timelapse_PrefsInfo,在你新建或从图像文件打开的文档中录制绘制过程。文档每次发生变化时，会保留一张正在编辑的帧的画面，被撤销操作的画面会被移除。录制内容保存在项目文件（.chickxel）内 — 最多 {shots} 张、{megabytes} MB；超出后每隔一张丢弃一张 — 并且不会包含在上传到画廊的可编辑文件中。可通过“文件 > 导出延时录制…”导出为 GIF、APNG 或 MP4，在那里还可以为每个文档开启或关闭录制，或清除录制内容。已保存过的项目文件只有在那里开启后才会录制。,"Records the drawing process in documents you create or open from an image file. Each time the document changes, one shot of the frame being edited is kept, and shots of undone actions are removed. The recording is saved inside the project file (.chickxel) — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped — and is not included in the editable file uploaded to the gallery. Export it as GIF, APNG or MP4 from File > Export Timelapse…, where you can also turn recording on or off or clear it for each document. Project files you already saved record only after you turn it on there."
+UiStrings.Timelapse_ExportTitle,导出延时录制,Export Timelapse
+UiStrings.Timelapse_RecordGroup,录制,Recording
+UiStrings.Timelapse_RecordThis,录制此文档的绘制过程,Record this document's drawing process
+UiStrings.Timelapse_RecordInfo,开启后，文档每次发生变化（笔画、粘贴、变换、图层操作等）时，都会保留一张正在编辑的帧的画面。图像没有变化时不会保留，撤销某个操作会移除其画面（重做会恢复）。录制内容保存在项目文件内 — 最多 {shots} 张、{megabytes} MB；超出后每隔一张丢弃一张，之后的画面也会降低记录频率，使整个过程保持均匀覆盖。,"While this is on, one shot of the frame being edited is kept each time the document changes (strokes, pasting, transforms, layer operations and so on). Nothing is kept when the picture stays the same, and undoing an action removes its shots (redo brings them back). The recording is saved inside the project file — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped and later shots are taken less often so the whole process stays evenly covered."
+UiStrings.Timelapse_Shots,已录制 {count} 张画面 · {size},{count} shots recorded · {size}
+UiStrings.Timelapse_Clear,清除录制内容,Clear recording
+UiStrings.Timelapse_ClearTip,删除此文档的全部延时录制内容。此操作无法撤销。,Deletes this document's whole timelapse recording. This can't be undone.
+UiStrings.Timelapse_ClearAsk,要删除此文档的全部延时录制内容（{count} 张画面）吗？此操作无法撤销。,Delete this document's whole timelapse recording ({count} shots)? This can't be undone.
+UiStrings.Timelapse_SpeedGroup,速度,Speed
+UiStrings.Timelapse_SpeedTotal,总长度,Total length
+UiStrings.Timelapse_SpeedEach,每帧,Per frame
+UiStrings.Timelapse_SpeedInfo,总长度：将录制的画面均匀分布在该时间内（画面很多时只使用其中一部分；最后一帧的停留时间另外加算）。每帧：每张录制的画面都显示该时长。一帧不能短于 {min} ms。,"Total length: spreads the recorded shots evenly over that time (only some are used when there are many; the hold on the last frame is added separately). Per frame: shows every recorded shot for that long. A frame can't be shorter than {min} ms."
+UiStrings.Timelapse_Seconds,秒,s
+UiStrings.Timelapse_Scale,倍率,Scale
+UiStrings.Timelapse_ScaleTip,每个作品像素变成多少像素（按像素逐个放大）。结果的长边限制为 {max} px。,How many pixels each art pixel becomes (enlarged pixel for pixel). The longer side of the result is limited to {max} px.
+UiStrings.Timelapse_Hold,最后一帧停留,Hold last frame
+UiStrings.Timelapse_HoldTip,完成的图像在结尾多停留多久,How much longer the finished picture stays at the end
+UiStrings.Timelapse_Background,背景,Background
+UiStrings.Timelapse_BgTransparent,透明,Transparent
+UiStrings.Timelapse_BgColor,颜色,Color
+UiStrings.Timelapse_Mp4Info,MP4 使用 ffmpeg 生成（请在首选项的“视频”选项卡中设置其路径，或安装它）。视频没有透明度，因此会用背景色填充。,"MP4 is made with ffmpeg (set its path on the Video tab of Preferences, or install it). Video has no transparency, so the background color fills it."
+UiStrings.Timelapse_GifInfo,使用背景色时，GIF 每帧只存储发生变化的部分，因此文件小得多。使用透明背景时，每帧都会存储整幅图像。,"With a background color, a GIF stores only the part that changed in each frame, so the file is much smaller. A transparent background stores the whole picture in every frame."
+UiStrings.Timelapse_Summary,{frames} 帧（已录制 {shots} 张画面）· {width}×{height} px · {seconds} 秒,{frames} frames ({shots} shots recorded) · {width}×{height} px · {seconds} s
+UiStrings.Timelapse_Empty,尚未录制任何内容。开启录制并开始绘制即可积累画面。,Nothing is recorded yet. Turn recording on and draw to collect shots.
+UiStrings.Timelapse_Unreadable,{count} 张无法读取的画面已用前一帧替代。,{count} unreadable shots were replaced with the previous frame.
+UiStrings.Timelapse_Progress,正在写入延时录制…,Writing the timelapse…
+MainStrings.Menu_Edit_ColorMode,颜色模式,Color mode
+MainStrings.Menu_Edit_ColorMode_Rgb,RGB 颜色,RGB color
+MainStrings.Menu_Edit_ColorMode_Indexed,索引颜色…,Indexed color…
+MainStrings.Menu_Edit_ColorMode_Cleanup,整理调色板…,Clean up palette…
+MainStrings.Tool_Region_Name,区域,Region
+MainStrings.Tool_Region_Hint,碰撞框和动作点：在空白处拖动可创建方框或点，拖动区域可移动，拖动角可调整大小 · 右键单击：关键帧菜单,"Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,区域,Regions
+MainStrings.Bar_RegionsTip,显示区域：将此帧的碰撞框和动作点显示为带名称的彩色方框和点,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,显示区域,Show regions
+MainStrings.Menu_FrameLayer_Regions,区域（碰撞框、动作点）…,"Regions (hitboxes, action points)…"
+MainStrings.Timelapse_Menu,导出延时录制…,Export Timelapse…
+CoreStrings.Aseprite_InvalidFile,不是 Aseprite 文件，或其文件头已损坏。,"Not an Aseprite file, or its header is damaged."
+CoreStrings.Aseprite_Truncated,Aseprite 文件意外结束（未完整复制或已损坏）。,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
+CoreStrings.Aseprite_UnsupportedDepth,Aseprite 文件中的颜色深度未知：{depth} 位（只能打开 32、16 和 8 位）。,"Unknown color depth in the Aseprite file: {depth} bits (only 32, 16 and 8 bits can be opened)."
+CoreStrings.Aseprite_InvalidSize,无法打开 {width}×{height} 的 Aseprite 画布（每边 1 到 {max} px）。,An Aseprite canvas of {width}×{height} cannot be opened (each side 1 to {max} px).
+CoreStrings.Aseprite_NoFrames,Aseprite 文件没有帧。,The Aseprite file has no frames.
+CoreStrings.Aseprite_InvalidFrame,Aseprite 文件中第 {frame} 帧的头部已损坏。,The header of frame {frame} in the Aseprite file is damaged.
+CoreStrings.Aseprite_InvalidChunk,Aseprite 文件的第 {frame} 帧包含长度不匹配的数据。,Frame {frame} of the Aseprite file contains data whose length does not match.
+CoreStrings.Aseprite_PaletteTooLarge,Aseprite 调色板太大：{count} 种颜色（最多 {max} 种）。,The Aseprite palette is too large: {count} colors (up to {max}).
+CoreStrings.Aseprite_TooManyLayers,Aseprite 文件的图层太多（最多 {max} 个）。,The Aseprite file has too many layers (up to {max}).
+CoreStrings.Aseprite_TooDeep,Aseprite 文件中的组嵌套太深（最多 {max} 级）。,The groups in the Aseprite file are nested too deeply (up to {max} levels).
+CoreStrings.Aseprite_CelTooLarge,无法打开 Aseprite 文件中 {width}×{height} 的单元格或瓦片（每边最大 {max} px）。,A cel or tile of {width}×{height} in the Aseprite file cannot be opened (each side up to {max} px).
+CoreStrings.Aseprite_TooMuchData,Aseprite 文件中的图像数据太大（解压后超过 {limit} MB）。,The image data in the Aseprite file is too large (more than {limit} MB when unpacked).
+CoreStrings.Aseprite_BadImageData,无法解压 Aseprite 文件中第 {frame} 帧的图像数据（压缩数据已损坏或不完整）。,The image data of frame {frame} in the Aseprite file cannot be unpacked (the compressed data is damaged or incomplete).
+CoreStrings.Aseprite_DocumentTooLarge,此 Aseprite 文件太大，无法转成文档（画布 {width}×{height}，单元格图像合计超过 {limit} MB）。,"This Aseprite file is too large to turn into a document (canvas {width}×{height}, cel images total more than {limit} MB)."
+CoreStrings.Aseprite_Warn_Indexed,索引颜色文档已按 RGBA 颜色导入（其 {count} 色调色板仅保留在像素中）。,The indexed-color document was imported as RGBA colors (its {count}-color palette remains only in the pixels).
+CoreStrings.Aseprite_Warn_BlendModes,{count} 个带混合模式的图层已按“正常”模式导入：{names},{count} layer(s) with a blend mode were imported in Normal mode: {names}
+CoreStrings.Aseprite_Warn_Tilemaps,{count} 个瓦片地图图层已展开为普通图层像素（不保留与瓦片集的关联）。,{count} tilemap layer(s) were expanded into normal layer pixels (the tileset link is not kept).
+CoreStrings.Aseprite_Warn_MissingTilesets,因瓦片集图像不在文件内而留空的瓦片地图图层：{names},Tilemap layers left empty because the tileset image is not inside the file: {names}
+CoreStrings.Aseprite_Warn_ReferenceLayers,{count} 个参考图层未导入。,{count} reference layer(s) were not imported.
+CoreStrings.Aseprite_Warn_ZIndex,单元格 z-index（逐帧的绘制顺序变化）未导入。图层按图层顺序绘制。,Cel z-index (per-frame draw order changes) was not imported. Layers are drawn in layer order.
+CoreStrings.Aseprite_Warn_PingPongReverse,反向往返标签已按往返导入：{names},Ping-pong reverse tags were imported as ping-pong: {names}
+CoreStrings.Aseprite_Warn_Repeats,标签的重复次数未导入（设为不循环）：{names},Tag repeat counts were not imported (set to no loop): {names}
+CoreStrings.Aseprite_Warn_Slices,{count} 个切片未导入。,{count} slice(s) were not imported.
+CoreStrings.Aseprite_Warn_UserData,{count} 条用户数据文本未导入。,{count} user data text(s) were not imported.
+CoreStrings.Aseprite_Warn_BrokenLinks,{count} 个指向缺失单元格的链接单元格已留空。,{count} linked cel(s) pointing to a missing cel were left empty.
+CoreStrings.Aseprite_Warn_Unsupported,{count} 个使用此版本无法识别的格式的图层或单元格未导入。,{count} layer(s) or cel(s) in a format this version does not know were not imported.
+CoreStrings.Aseprite_Warn_PixelRatio,像素宽高比 {width}:{height} 未导入（像素按正方形显示）。,The pixel aspect ratio {width}:{height} was not imported (pixels are shown square).
+CoreStrings.Aseprite_Warn_ColorProfile,颜色配置文件（ICC 或伽马）未应用。颜色值按文件中的原值使用。,The color profile (ICC or gamma) was not applied. Color values are used as written in the file.
+CoreStrings.Psd_InvalidFile,这不是 PSD 文件。,This is not a PSD file.
+CoreStrings.Psd_UnsupportedVersion,不支持的 PSD 版本：{version},Unsupported PSD version: {version}
+CoreStrings.Psd_Truncated,PSD 数据意外结束。,The PSD data ends unexpectedly.
+CoreStrings.Psd_InvalidHeader,PSD 文件头无效。,The PSD header is invalid.
+CoreStrings.Psd_ImageTooLarge,图像太大：{width}x{height}（每边最大 {max}）,The image is too large: {width}x{height} (up to {max} per side)
+CoreStrings.Psd_UnsupportedColorMode,不支持的 PSD 颜色模式：{mode},Unsupported PSD color mode: {mode}
+CoreStrings.Psd_UnsupportedDepth,不支持的 PSD 位深度：{depth},Unsupported PSD bit depth: {depth}
+CoreStrings.Psd_TooManyLayers,图层太多：{count} 个（最多 {max} 个）,Too many layers: {count} (up to {max})
+CoreStrings.Psd_InvalidLayer,图层记录 {index} 无效。,Layer record {index} is invalid.
+CoreStrings.Psd_ChannelLength,图层“{name}”的通道长度与其图像大小不匹配。,The channel length of layer '{name}' does not match its image size.
+CoreStrings.Psd_BadCompression,不支持的 PSD 压缩方式：{value},Unsupported PSD compression method: {value}
+CoreStrings.Psd_BadRle,RLE 压缩的图像数据无效。,The RLE-compressed image data is invalid.
+CoreStrings.Psd_BadZip,ZIP 压缩的图像数据无效。,The ZIP-compressed image data is invalid.
+CoreStrings.Psd_TooManyPixels,图层图像太大：共 {pixels} 像素（最多 {max}）,The layer images are too large: {pixels} pixels in total (up to {max})
+CoreStrings.Psd_NoImage,PSD 中没有可读取的图像。,The PSD has no image to read.
+CoreStrings.Psd_WarnColorMode,{mode} 颜色已在没有颜色配置文件的情况下转换为 RGB。颜色和半透明混合可能与原图不同。,{mode} colors were converted to RGB without a color profile. Colors and translucent blending may differ from the original.
+CoreStrings.Psd_WarnDepth,{depth} 位通道已降为 8 位。,{depth}-bit channels were reduced to 8 bits.
+CoreStrings.Psd_WarnDepth32,32 位（HDR）颜色已降为 8 位。半透明混合可能与原图不同。,32-bit (HDR) colors were reduced to 8 bits. Translucent blending may differ from the original.
+CoreStrings.Psd_WarnClipping,{count} 个剪贴蒙版图层已导入，但未剪贴。,{count} clipping-mask layer(s) were imported without clipping.
+CoreStrings.Psd_WarnMasks,{count} 个图层蒙版未应用。,{count} layer mask(s) were not applied.
+CoreStrings.Psd_WarnVectorMasks,{count} 个矢量蒙版未应用。,{count} vector mask(s) were not applied.
+CoreStrings.Psd_WarnEffects,{count} 个带图层样式的图层已导入，但不含样式。,{count} layer(s) with layer styles were imported without the styles.
+CoreStrings.Psd_WarnAdjustments,{count} 个调整图层未导入。,{count} adjustment layer(s) were not imported.
+CoreStrings.Psd_WarnNoPixels,{count} 个没有像素的图层（填充、形状等）未导入。,"{count} layer(s) without pixels (fill, shape, etc.) were not imported."
+CoreStrings.Psd_WarnText,{count} 个文字图层已按像素导入（文字无法编辑）。,{count} text layer(s) were imported as pixels (the text cannot be edited).
+CoreStrings.Psd_WarnSmartObjects,{count} 个智能对象已按像素导入。,{count} smart object(s) were imported as pixels.
+CoreStrings.Psd_WarnCropped,{count} 个图层中远在画布之外的部分已被裁掉。,The far-outside parts of {count} layer(s) were cropped.
+CoreStrings.Psd_WarnExtraChannels,{count} 个 Alpha/专色通道未导入。,{count} alpha/spot channel(s) were not imported.
+CoreStrings.Psd_WarnTight,文档较大，因此所有图层都按带位置的图层（各自的区域大小）导入。,"The document is large, so every layer was imported as a positioned layer (its own area size)."
+CoreStrings.EngineImport_UnknownFile,不是引擎动画文件：{name},Not an engine animation file: {name}
+CoreStrings.EngineImport_FileMissing,找不到文件：{name},File not found: {name}
+CoreStrings.EngineImport_FileTooLarge,文件太大：{name},The file is too large: {name}
+CoreStrings.EngineImport_UnityNotText,无法读取 Unity 以二进制形式保存的文件：{name}。请在 Unity 中将 Project Settings > Editor > Asset Serialization 设为 Force Text，然后重新保存。,"Files that Unity saved in binary form can't be read: {name}. In Unity, set Project Settings > Editor > Asset Serialization to Force Text and save again."
+CoreStrings.EngineImport_NoObjects,没有对象：{name},There are no objects: {name}
+CoreStrings.EngineImport_NoClip,不是动画剪辑：{name},Not an animation clip: {name}
+CoreStrings.EngineImport_TooManyObjects,对象太多，或层级太深。,"There are too many objects, or the hierarchy is too deep."
+CoreStrings.EngineImport_TooManyAnimations,动画太多。,There are too many animations.
+CoreStrings.EngineImport_TooManyKeys,关键帧太多：{name},There are too many keys: {name}
+CoreStrings.EngineImport_TooManyPictures,图像太多，或图像太大。,"There are too many pictures, or they are too large."
+CoreStrings.EngineImport_TooLong,动画太长。,The animation is too long.
+CoreStrings.EngineImport_GodotSyntax,无法读取 Godot 场景（第 {line} 行）。,The Godot scene can't be read (line {line}).
+CoreStrings.EngineImport_GodotNotScene,不是 Godot 文本场景（.tscn）：{name},Not a Godot text scene (.tscn): {name}
+CoreStrings.EngineImport_GodotOldFormat,只能打开由 Godot 4 保存的场景：{name},Only scenes saved by Godot 4 can be opened: {name}
+CoreStrings.EngineImport_Warning_TextureMissing,找不到图像文件，已留空：{name},"Picture file not found, left empty: {name}"
+CoreStrings.EngineImport_Warning_TextureUnreadable,无法读取文件，已留空：{name},"The file can't be read, left empty: {name}"
+CoreStrings.EngineImport_Warning_SpriteMissing,找不到精灵，已留空：{guid},"Sprite not found, left empty: {guid}"
+CoreStrings.EngineImport_Warning_PixelsPerUnit,Pixels Per Unit 不同（{from}）的精灵已按场景的单位（{to}）调整大小。,Sprites with a different Pixels Per Unit ({from}) were resized to the scene's unit ({to}).
+CoreStrings.EngineImport_Warning_Tint,精灵颜色（着色）不会导入（仅导入不透明度）。,Sprite color (tint) is not imported (opacity only).
+CoreStrings.EngineImport_Warning_DrawMode,Sliced 和 Tiled 绘制模式按普通精灵导入。,Sliced and Tiled draw modes are imported as plain sprites.
+CoreStrings.EngineImport_Warning_NestedPrefab,嵌套的预制体和场景（VFX 等）已跳过：{name},Nested prefabs and scenes (VFX and so on) are skipped: {name}
+CoreStrings.EngineImport_Warning_Particles,粒子和拖尾已跳过。,Particles and trails are skipped.
+CoreStrings.EngineImport_Warning_Mesh,3D 网格已跳过。,3D meshes are skipped.
+CoreStrings.EngineImport_Warning_Skinning,骨骼蒙皮（Sprite Skin）已跳过。精灵按未变形状态导入。,Bone skinning (Sprite Skin) is skipped. Sprites are imported without deformation.
+CoreStrings.EngineImport_Warning_OtherAnimators,存在多个 Animator。只导入第一个：{name},There are several Animators. Only the first is imported: {name}
+CoreStrings.EngineImport_Warning_BlendTree,混合树按每个剪辑一个动画导入。,Blend trees are imported as one animation per clip.
+CoreStrings.EngineImport_Warning_Curve,未导入：{name},Not imported: {name}
+CoreStrings.EngineImport_Warning_Script,脚本属性上的曲线已跳过。,Curves on script properties are skipped.
+CoreStrings.EngineImport_Warning_Humanoid,Humanoid 动画已跳过。,Humanoid animation is skipped.
+CoreStrings.EngineImport_Warning_NoPrefab,未找到使用此剪辑的预制体，因此只创建了曲线中提到的对象（起始姿势和精灵来自曲线）。,"No prefab using this clip was found, so only the objects named in the curves were created (starting pose and sprites come from the curves)."
+CoreStrings.EngineImport_Warning_ClipMissing,无法读取剪辑，已跳过：{name},The clip can't be read and is skipped: {name}
+CoreStrings.EngineImport_Warning_ObjectMissing,曲线指向的对象不存在，已跳过：{path},"The object a curve points to doesn't exist, skipped: {path}"
+CoreStrings.EngineImport_Warning_NoAnimations,没有动画，因此只导入了对象。,"There is no animation, so only the objects were imported."
+CoreStrings.EngineImport_Warning_OutsideProject,不读取项目之外的文件：{path},Files outside the project are not read: {path}
+CoreStrings.EngineImport_Warning_Texture,未导入的纹理类型：{type},Texture type not imported: {type}
+CoreStrings.EngineImport_Warning_NodeType,无法绘制的节点按空对象导入：{type},Nodes that can't be drawn are imported as empty objects: {type}
+CoreStrings.EngineImport_Warning_ExternalAnimations,保存在场景之外文件中的动画不会导入。,Animations saved in files outside the scene are not imported.
+DomainStrings.Blend_Change,图层混合、剪贴和蒙版,"Layer blending, clipping and mask"
+DomainStrings.Blend_AddMask,添加蒙版,Add mask
+DomainStrings.Blend_MaskLayerName,{layer} 蒙版,{layer} mask
+DomainStrings.Blend_NoMaskInAutoLayout,无法在自动排列子图层的图层内添加蒙版。请先关闭自动布局。,You can't add a mask inside a layer that arranges its children automatically. Turn off auto layout first.
+DomainStrings.Indexed_ConvertToIndexed,转换为索引颜色,Convert to indexed color
+DomainStrings.Indexed_ConvertToRgba,转换为 RGB 颜色,Convert to RGB color
+DomainStrings.Indexed_ChangeColor,更改调色板颜色,Change palette color
+DomainStrings.Indexed_AddColor,添加调色板颜色,Add palette color
+DomainStrings.Indexed_RemoveColor,移除调色板颜色,Remove palette color
+DomainStrings.Indexed_MoveColor,调整调色板顺序,Reorder palette
+DomainStrings.Indexed_SetPalette,更改文档调色板,Change document palette
+DomainStrings.Indexed_MergeColors,合并调色板颜色,Merge palette colors
+DomainStrings.Indexed_RemoveUnused,移除未使用的调色板颜色,Remove unused palette colors
+DomainStrings.Indexed_PaletteFull,文档调色板最多容纳 {max} 种颜色。,The document palette holds up to {max} colors.
+DomainStrings.Indexed_DuplicateColor,该颜色已在文档调色板中。,That color is already in the document palette.
+DomainStrings.Indexed_NeedOneColor,在索引颜色模式下，文档调色板至少需要一种颜色。,The document palette needs at least one color in indexed color mode.
+DomainStrings.Indexed_PngNoRoom,{colors} 种颜色的调色板加上一个透明项超过了 256 项，因此无法写入为索引 PNG。,"A palette of {colors} colors plus a transparent entry exceeds 256 entries, so it cannot be written as an indexed PNG."
+DomainStrings.Cli_UnknownCommand,未知命令：{name},Unknown command: {name}
+DomainStrings.Cli_UnknownOption,未知选项：{option},Unknown option: {option}
+DomainStrings.Cli_MissingValue,{option} 需要一个值。,{option} needs a value.
+DomainStrings.Cli_NoValueExpected,{option} 不接受值。,{option} does not take a value.
+DomainStrings.Cli_BadFormat,“{value}”不是受支持的格式。格式：{formats},"""{value}"" is not a supported format. Formats: {formats}"
+DomainStrings.Cli_BadScale,倍率“{value}”无效（应为 1 到 {max} 的整数）。,"Scale ""{value}"" is not valid (a whole number from 1 to {max})."
+DomainStrings.Cli_BadFrames,帧范围“{value}”无效（例如 3-8；编号从 1 开始）。,"Frame range ""{value}"" is not valid (for example 3-8; numbers start at 1)."
+DomainStrings.Cli_NoInputs,请至少指定一个文件或文件夹。,Give at least one file or folder.
+DomainStrings.Cli_NeedsFormat,--scale、--tag 和 --frames 需要 --format（不指定格式时，将原样执行已保存的导出列表）。,"--scale, --tag and --frames need --format (without a format the saved export list runs as it is)."
+DomainStrings.Cli_OnSaveWithFormat,--on-save 不能与 --format 一起使用。,--on-save cannot be used with --format.
+DomainStrings.Cli_TagAndFrames,--tag 和 --frames 不能一起使用。,--tag and --frames cannot be used together.
+DomainStrings.Cli_NeedsPreset,请指定 --preset <name|file>（可用 --list-presets 查看名称）。,Give --preset <name|file> (see the names with --list-presets).
+DomainStrings.Cli_Error,错误：{message},Error: {message}
+DomainStrings.Cli_SeeHelp,用法：{command},Usage: {command}
+DomainStrings.Cli_LogFailed,无法创建日志文件“{path}”：{error},"Cannot create the log file ""{path}"": {error}"
+DomainStrings.Cli_NoFilesFound,未找到要处理的文件（使用 --recursive 可包含子文件夹）。,No files to process were found (use --recursive to include subfolders).
+DomainStrings.Cli_MissingInput,没有这个文件或文件夹：{path},No such file or folder: {path}
+DomainStrings.Cli_PresetOptimizes,（自动优化）,(auto-optimize)
+DomainStrings.Cli_PresetSaved,已写入预设：{path},Preset written: {path}
+DomainStrings.Cli_Error_NoPreset,未找到预设“{name}”（可用 --list-presets 查看名称）。,"Preset ""{name}"" was not found (see the names with --list-presets)."
+DomainStrings.Cli_Error_PresetUnreadable,无法读取预设“{name}”：{error},"Cannot read the preset ""{name}"": {error}"
+DomainStrings.Cli_Line_Output,-> {path},-> {path}
+DomainStrings.Cli_Line_Warning,提示：{message},Note: {message}
+DomainStrings.Cli_Line_Nothing,此文件中没有可导出的内容；已跳过（可用 --format 指定格式）。,"Nothing to export in this file; skipped (you can give a format with --format)."
+DomainStrings.Cli_Line_Skipped,已跳过：{path}（{reason}）,Skipped: {path} ({reason})
+DomainStrings.Cli_Line_Cancelled,已取消。,Cancelled.
+DomainStrings.Cli_Line_Failed,失败：{message},Failed: {message}
+DomainStrings.Cli_Summary,完成：成功 {ok} 个，失败 {failed} 个，无事可做 {nothing} 个，写入 {files} 个文件，跳过 {skipped} 个文件,"Done: {ok} ok, {failed} failed, {nothing} with nothing to do, {files} files written, {skipped} files skipped"
+DomainStrings.Cli_Summary_DryRun,试运行（未写入任何内容）：待处理 {ok} 个，失败 {failed} 个，无事可做 {nothing} 个，将写入 {files} 个文件，将跳过 {skipped} 个文件,"Dry run (nothing written): {ok} to process, {failed} failed, {nothing} with nothing to do, {files} files to write, {skipped} files to skip"
+DomainStrings.Cli_Error_NotExportable,不是可导出的文件（.chickxel 或 .chickxel-anim）。,Not an exportable file (.chickxel or .chickxel-anim).
+DomainStrings.Cli_Skip_NoTag,区间标签“{name}”已不存在,"range tag ""{name}"" no longer exists"
+DomainStrings.Cli_Skip_Outside,在基准文件夹之外,outside the base folder
+DomainStrings.Cli_Hint_AllowOutside,因指向基准文件夹之外而被跳过的结果，在传入 --allow-outside 时会写入。,Results skipped for pointing outside the base folder are written when you pass --allow-outside.
+DomainStrings.Cli_Error_Collision,本次运行中的另一个输入已生成此文件：{name},Another input in this run already makes this file: {name}
+DomainStrings.Cli_Error_NoTag,没有名为“{name}”的标签（动画）。可用：{names},"There is no tag (animation) named ""{name}"". Available: {names}"
+DomainStrings.Cli_Error_FrameRange,帧范围 {from}-{to} 超出了帧数（{count}）。,Frame range {from}-{to} is beyond the number of frames ({count}).
+DomainStrings.Cli_Error_Mp4NeedsAnimation,mp4 只能由动画文档（.chickxel-anim）生成。,mp4 is only made from animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_NothingToExport,没有可导出的内容。,There is nothing to export.
+DomainStrings.Cli_Error_FramesNotForAnimation,--frames 不能用于动画文档（.chickxel-anim）。,--frames cannot be used with animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_FormatNotForAnimation,动画文档（.chickxel-anim）无法导出为 {format}（可用 gif、apng、frames、mp4、unity、godot）。,"Animation documents (.chickxel-anim) cannot be exported as {format} (gif, apng, frames, mp4, unity, godot)."
+DomainStrings.Cli_Error_TagNotForEngine,游戏引擎格式总是导出所有动画，因此不能使用 --tag。,"Game engine formats always export every animation, so --tag cannot be used."
+DomainStrings.Cli_Error_NoFfmpeg,未找到 ffmpeg，因此无法生成 MP4（请将其加入 PATH，或在应用的“首选项 > 视频”中设置其位置）。,"ffmpeg was not found, so MP4 cannot be made (put it on PATH or set its location in the app under Preferences > Video)."
+DomainStrings.Cli_Warn_ActionSkipped,动画“{name}”没有可绘制的内容或太大；已跳过。,"Animation ""{name}"" has nothing to draw or is too large; skipped."
+DomainStrings.Cli_Warn_FramesTrimmed,帧太多；{total} 帧中只整理了前 {used} 帧。,"Too many frames; only the first {used} of {total} were cleaned up."
+DomainStrings.Cli_Error_UnreadableImage,无法读取图像。,The image could not be read.
+DomainStrings.Cli_Error_NoSprite,图像中没有找到可整理的内容（全部被当作背景移除了）。,Nothing to clean up was found in the image (everything was removed as background).
+DomainStrings.Cli_Pixelate_Empty,结果完全透明。,The result is fully transparent.
+DomainStrings.Cli_Pixelate_NearlyEmpty,结果只覆盖了源图像的一部分（格子大小检测有误）。,The result covers only part of the source image (the cell size was detected wrongly).
+DomainStrings.Cli_Pixelate_OneColor,结果只有一种颜色。,The result has only one color.
+DomainStrings.Cli_Pixelate_TooSmall,结果太小。,The result is too small.
+DomainStrings.Cli_Error_WouldOverwriteSource,结果会覆盖源文件。请用 --out 指定其他文件夹。,The result would overwrite the source file. Give another folder with --out.
+DomainStrings.TileExport_SheetTooLarge,瓦片集“{name}”的瓦片表太大（每边最大 {max}px）。,"The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
+DomainStrings.TileExport_ObjectLayer,{floor} · 对象,{floor} · objects
+DomainStrings.TileExport_GodotRange,图层“{layer}”上的瓦片超出了 Godot 瓦片地图的格子范围（-32768 到 32767）。,"Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
+DomainStrings.Region_Add,添加区域,Add region
+DomainStrings.Region_Edit,编辑区域,Edit region
+DomainStrings.Region_Delete,删除区域,Delete region
+DomainStrings.Region_Move,调整区域顺序,Reorder region
+DomainStrings.Region_SetKey,添加区域关键帧,Add region key
+DomainStrings.Region_RemoveKey,移除区域关键帧,Remove region key
+DomainStrings.Region_Shape,更改区域形状,Change region shape
+DomainStrings.Region_UserData,用户数据,User data
+DomainStrings.Region_EmptyName,区域名称为空。,Region name is empty.
+DomainStrings.Region_DuplicateName,已存在同名区域：{name},A region with this name already exists: {name}
+DomainStrings.Region_TooMany,一个文档最多可有 {max} 个区域。,A document can have up to {max} regions.
+DomainStrings.Region_BadFileEntries,已从文件中移除 {count} 个无法读取的区域条目。,Removed {count} unreadable region entries from the file.
+DomainStrings.AnimEvent_SoundMissing,找不到声音标记的声音文件：{path},Couldn't find the sound file of a sound marker: {path}
+DomainStrings.AnimEvent_SoundFormat,声音标记只能使用 wav、ogg 或 mp3 文件：{path},"Sound markers can only use wav, ogg or mp3 files: {path}"
+DomainStrings.Timelapse_IndexUnreadable,无法读取延时录制内容，因此打开文件时不含该内容（作品未改变）。,"Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."
+DomainStrings.Timelapse_ShotsSkipped,已跳过延时录制内容中 {count} 张无法读取的画面。,Skipped {count} unreadable shots in the timelapse recording.
+DomainStrings.Cli_Help_Main,"Chickxel {version} - 无窗口导出与转换
+
+用法：
+  {program} export <file|folder>... [options]
+      导出项目（.chickxel）和动画文档（.chickxel-anim）。
+  {program} pixelate <image|folder>... --preset <name|file> [options]
+      使用像素化预设转换图像。
+  {program} <command> --help   单个命令的帮助
+  {program} --version          版本
+  第一个参数不是命令时，照常打开窗口（[file]、--open <file>、--open-folder <folder>）。
+
+所有命令通用的选项：
+  -q, --quiet        不输出进度（被跳过和失败的项目仍会输出）。
+      --json         将结果作为一个 JSON 文档输出到标准输出（跳过和失败的文字输出到标准错误）。
+      --log <file>   同时把所有输出内容写入该文件（UTF-8，已有文件会被替换）。
+
+退出代码：
+  0   全部成功（包括因没有可导出内容而略过的文件）
+  1   有失败或被跳过的项目、指定的路径不存在，或未找到要处理的文件
+  2   用法错误（未执行任何操作）","Chickxel {version} - export and convert without a window
+
+Usage:
+  {program} export <file|folder>... [options]
+      Exports projects (.chickxel) and animation documents (.chickxel-anim).
+  {program} pixelate <image|folder>... --preset <name|file> [options]
+      Converts images with a Pixelate preset.
+  {program} <command> --help   Help for one command
+  {program} --version          Version
+  When the first argument is not a command, the window opens as usual ([file], --open <file>, --open-folder <folder>).
+
+Options for every command:
+  -q, --quiet        Do not print progress (skipped and failed items are still printed).
+      --json         Print the result as one JSON document on standard output (skip and failure text goes to standard error).
+      --log <file>   Also write everything printed to that file (UTF-8, an existing file is replaced).
+
+Exit codes:
+  0   Everything succeeded (including files passed over because they have nothing to export)
+  1   Something failed or was skipped, a given path does not exist, or no files to process were found
+  2   Wrong usage (nothing was done)"
+DomainStrings.Cli_Help_Platforms,"在各操作系统上运行：
+  Windows   Chickxel.exe 是窗口程序。它的文字会显示在启动它的终端中，但有些 shell
+            不会等待它结束。
+    批处理文件（.bat、.cmd）、cmd /c
+        直接运行即可：shell 会等待，%ERRORLEVEL% 中保存退出代码。
+    在 cmd 提示符下直接输入
+        cmd 不会等待：提示符会先返回，%ERRORLEVEL% 也不会改变。请用 start /wait 启动：
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        若要把文字输出到文件，请加上 /b（不加 /b 时，> 到不了文件，文字会显示在终端中）：
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        直接运行时，PowerShell 不会等待，$LASTEXITCODE 也不会改变。请用管道传递输出，或使用 Start-Process：
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        赋值给变量和写入文件时也请使用管道（$t = .\Chickxel.exe ... 和 > out.txt 不会等待，结果为空）：
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        直接运行即可：bash 会等待，$? 中保存退出代码。发送到管道或文件的文字为 UTF-8。
+    重定向输出
+        在 cmd 中，> file 和 | program 照常可用（文字使用控制台代码页）。在 cmd 提示符下，| 会让 cmd 等待，
+        但 %ERRORLEVEL% 是最后一个程序的值。PowerShell 的 Out-File 按 PowerShell 自己的编码写入
+        （5.1 为 UTF-16，7 为 UTF-8）。不通过终端启动时（快捷方式、任务计划程序），请使用 --log <file>
+        保留文字（UTF-8）。
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art","Running on each OS:
+  Windows   Chickxel.exe is a windowed program. Its text shows in the terminal it was started from, but some shells
+            do not wait for it to finish.
+    Batch files (.bat, .cmd), cmd /c
+        Run it as it is: the shell waits and %ERRORLEVEL% holds the exit code.
+    Typed directly at a cmd prompt
+        cmd does not wait: the prompt returns first and %ERRORLEVEL% does not change. Start it with start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        To send the text to a file, add /b (without /b, > does not reach the file and the text shows in the terminal):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Run directly, PowerShell does not wait and $LASTEXITCODE does not change. Pipe the output or use Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Use a pipe for variables and files too ($t = .\Chickxel.exe ... and > out.txt do not wait and stay empty):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Run it as it is: bash waits and $? holds the exit code. Text sent to a pipe or file is UTF-8.
+    Redirecting output
+        In cmd, > file and | program work as usual (text is in the console code page). At a cmd prompt | makes cmd wait,
+        but %ERRORLEVEL% is that of the last program. PowerShell's Out-File writes in PowerShell's own encoding
+        (UTF-16 in 5.1, UTF-8 in 7). When started without a terminal (shortcut, Task Scheduler), use --log <file>
+        to keep the text (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art"
+DomainStrings.Cli_Help_Export,"用法：{program} export <file|folder>... [options]
+
+无窗口导出项目（.chickxel）和动画文档（.chickxel-anim）。指定文件夹可导出其中的所有文件。
+文件只会被读取（不会保存，旧的结果文件也不会移到回收站）。
+
+不带 --format 时
+  原样生成文件中保存的导出列表：应用“导出”窗口列表中的每一行（图像表、GIF、APNG、
+  逐帧 PNG、Unity、Godot 和 JSON 文件），使用其已保存的名称、位置和设置。列表为空的文件会被略过。
+
+带 --format <format> 时
+  只写入该格式，以文件名命名，写到 --out 文件夹（省略时写在文件旁边）。布局、间距、皮肤等
+  其他图像表设置保持已保存的状态。
+    sheet             帧表单（已保存的图像格式）
+    png jpg tga bmp   该图像格式的帧表单
+    atlas             图层图集（<name>_parts）
+    frames            逐帧 PNG（<name>_001.png ...）
+    gif apng          动态图像（无限循环、透明背景、原始速度；apng 文件为 <name>.png）
+    json              帧表单 + JSON 数据（Aseprite 格式）
+    unity             图像表 + .meta（附带项目中已开启的图层图集、Sprite Library、预制体和动画）
+    godot             帧表单 + SpriteFrames（.tres）；godot-scene 还会写入 AnimatedSprite2D 场景（.tscn）
+    mp4               仅限动画文档（需要 ffmpeg）
+  动画文档（.chickxel-anim）可用 gif、apng、frames、mp4、unity 和 godot。
+
+选项：
+  -o, --out <folder>   结果文件夹。输入为文件夹时保留其子文件夹结构。不带 --format 时，已保存的相对路径和
+                       默认名称以此文件夹为基准解析。
+  -f, --format <format>  {formats}
+      --scale <N>      倍率（图像表 1-16，gif/apng/frames 1-10，mp4 1-32）。与 --format 一起使用。
+      --tag <name>     仅该标签的帧（对于动画文档，仅该名称的动画）。与 --format 一起使用。
+      --frames <a-b>   仅这些帧（时间轴编号：从 1 开始，包含末尾）。仅限项目，与 --format 一起使用。
+                       对于图像表格式，这等同于导出一个只保留这些帧的文档（格子编号按保留的帧排列）。
+  -r, --recursive      包含子文件夹
+      --on-save        仅已保存列表中标记为保存时生成的行（即应用在保存时生成的内容）
+      --allow-outside  已保存路径指向基准文件夹（文件所在文件夹或 --out 文件夹）之外时也写入。
+                       否则这些行不会写入；它们会被跳过并报告（退出代码 1）。
+      --dry-run        不写入任何内容；只显示将要生成的文件。
+
+一次运行中两个文件会生成同一个结果文件时，后一个不会写入，并报告为失败。
+
+示例：
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json","Usage: {program} export <file|folder>... [options]
+
+Exports projects (.chickxel) and animation documents (.chickxel-anim) without a window. Give a folder to export every file in it.
+Files are only read (they are not saved, and old result files are not moved to the trash).
+
+Without --format
+  The export list saved in the file is made as it is: every row in the list of the app's Export window (image sheets, GIF, APNG,
+  PNG per frame, Unity, Godot and JSON files) with its saved name, location and settings. Files with an empty list are passed over.
+
+With --format <format>
+  Only that format is written, named after the file, to the --out folder (next to the file when omitted). The other sheet settings
+  such as layout, spacing and skins stay as saved.
+    sheet             Frame sheet (saved image format)
+    png jpg tga bmp   Frame sheet in that image format
+    atlas             Layer atlas (<name>_parts)
+    frames            PNG per frame (<name>_001.png ...)
+    gif apng          Animated image (loops forever, transparent background, original speed; the apng file is <name>.png)
+    json              Frame sheet + JSON data (Aseprite format)
+    unity             Sheet + .meta (with the layer atlas, Sprite Library, prefab and animations turned on in the project)
+    godot             Frame sheet + SpriteFrames (.tres); godot-scene also writes the AnimatedSprite2D scene (.tscn)
+    mp4               Animation documents only (needs ffmpeg)
+  Animation documents (.chickxel-anim) accept gif, apng, frames, mp4, unity and godot.
+
+Options:
+  -o, --out <folder>   Result folder. Folder inputs keep their subfolder structure. Without --format, saved relative paths and
+                       default names are resolved against this folder.
+  -f, --format <format>  {formats}
+      --scale <N>      Scale (sheets 1-16, gif/apng/frames 1-10, mp4 1-32). With --format.
+      --tag <name>     Only the frames of that tag (for animation documents, only the animation with that name). With --format.
+      --frames <a-b>   Only those frames (timeline numbers: from 1, end included). Projects only, with --format.
+                       For sheet formats this equals exporting a document that keeps only those frames (cell numbers follow the kept frames).
+  -r, --recursive      Include subfolders
+      --on-save        Only the rows of the saved list marked to be made when saving (what the app makes on save)
+      --allow-outside  Also write when a saved path points outside the base folder (the file's folder, or the --out folder).
+                       Otherwise such rows are not written; they are skipped and reported (exit code 1).
+      --dry-run        Write nothing; only show the files that would be made.
+
+When two files in one run would make the same result file, the later one is not written and is reported as failed.
+
+Examples:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json"
+DomainStrings.Cli_Help_Pixelate,"用法：{program} pixelate <image|folder>... --preset <name|file> [options]
+      {program} pixelate --list-presets
+
+使用一个像素化预设转换图像文件（PNG、JPG、BMP、GIF、WebP 等）。效果等同于在像素化窗口中
+选择该预设并按“整理”（自动优化的预设会运行优化，并写入得分最高的结果）。
+动态图像会逐帧整理。源文件不会被更改。
+
+选项：
+  -p, --preset <name|file>     预设名称（保存在应用中，不区分大小写）或预设 JSON 文件
+      --list-presets           显示预设名称。[方括号]中的名称是内置预设的固定名称（在任何语言下都可用于 --preset）。
+      --export-preset <file>   将 --preset 选择的预设写入 JSON 文件（在另一台电脑上用 --preset <file> 使用）。
+  -o, --out <folder>           结果文件夹（省略时为源文件旁边的“{folder}”文件夹）。输入为文件夹时保留其子文件夹结构。
+  -f, --format <png|chickxel>  png（默认）：单帧为 <name>.png，多帧为 <name>_001.png ...
+                               chickxel：项目文件 <name>.chickxel（每个一帧）
+  -r, --recursive              包含子文件夹
+      --dry-run                不写入任何内容；只显示将要生成的文件（不会运行整理，因此 PNG 名称按单帧假定）。
+
+结果会覆盖其源文件时，该图像不会写入，并报告为失败。结果文件夹内的图像
+不会作为源读取。
+
+示例：
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel","Usage: {program} pixelate <image|folder>... --preset <name|file> [options]
+       {program} pixelate --list-presets
+
+Converts image files (PNG, JPG, BMP, GIF, WebP and so on) with one Pixelate preset. It is the same as choosing that preset in the
+Pixelate window and pressing Clean up (a preset that auto-optimizes runs the optimization and writes the highest-scoring result).
+Animated images are cleaned up frame by frame. Source files are not changed.
+
+Options:
+  -p, --preset <name|file>     Preset name (saved in the app, case-insensitive) or a preset JSON file
+      --list-presets           Show the preset names. Names in [brackets] are fixed names of built-in presets (usable with --preset in any language).
+      --export-preset <file>   Write the preset chosen with --preset to a JSON file (use it on another computer with --preset <file>).
+  -o, --out <folder>           Result folder (the ""{folder}"" folder next to the source when omitted). Folder inputs keep their subfolder structure.
+  -f, --format <png|chickxel>  png (default): <name>.png for one frame, <name>_001.png ... for several
+                               chickxel: project file <name>.chickxel (one frame each)
+  -r, --recursive              Include subfolders
+      --dry-run                Write nothing; only show the files that would be made (cleanup is not run, so PNG names assume one frame).
+
+When a result would overwrite its source file, that image is not written and is reported as failed. Images inside the result folder
+are not read as sources.
+
+Examples:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel"
+CoreStrings.Aseprite_Warn_IndexedAlpha,索引文档不能包含半透明像素，因此 {count} 个半透明像素已变为不透明（Alpha 128 及以上）或透明。,"Indexed documents cannot hold semi-transparent pixels, so {count} semi-transparent pixel(s) were made opaque (alpha 128 or more) or transparent."
+CoreStrings.Aseprite_Warn_PaletteDuplicates,文档调色板不能包含两个相同的颜色，因此已移除 {count} 个重复的调色板色槽（其后的色槽编号前移）。,"The document palette cannot hold the same color twice, so {count} duplicate palette entry(ies) were removed (later entries move up)."
+CoreStrings.Aseprite_Warn_GroupBlending,组内带混合模式的图层也会与组外的作品混合（Aseprite 只在组内混合）：{names},Blend-mode layers inside a group also blend with artwork outside the group (Aseprite blends them only within the group): {names}
+CoreStrings.Aseprite_Warn_UserDataColors,附加在文档、图层或单元格上的 {count} 个颜色（用户数据颜色）未导入。,"{count} color(s) attached to the document, layers or cels (user data colors) were not imported."
+CoreStrings.Aseprite_Warn_UserDataProperties,{count} 个用户数据属性表（扩展使用的值）未导入。,{count} user data properties table(s) (values used by extensions) were not imported.
+CoreStrings.Psd_WarnBlendSubstituted,{count} 个图层使用了 Chickxel 没有的混合模式，已按最接近的模式导入：{layers},{count} layer(s) use a blend mode that Chickxel doesn't have and were imported with the closest mode: {layers}
+CoreStrings.Psd_WarnGroupBlending,{count} 个组内的混合模式的混合效果可能与 Photoshop 不同：{layers},Blend modes inside {count} group(s) may mix differently than in Photoshop: {layers}
+CoreStrings.Psd_WarnVectorAsPixels,{count} 个矢量蒙版已按蒙版图层（像素）导入。,{count} vector mask(s) were imported as mask layers (pixels).
+CoreStrings.Psd_WarnMaskDensity,{count} 个与矢量蒙版一起使用的图层蒙版的浓度未应用。,The density of {count} layer mask(s) used together with a vector mask was not applied.
+CoreStrings.Psd_WarnMaskFeather,{count} 个蒙版的羽化（边缘模糊）未应用。,The feather (edge blur) of {count} mask(s) was not applied.
+CoreStrings.Psd_WarnMaskHidesAll,{count} 个被蒙版完全遮住的图层已按隐藏图层导入。,{count} layer(s) fully hidden by their mask were imported as hidden layers.
+CoreStrings.EngineImport_UnityUnreadable,无法读取 Unity 文件：{name},Could not read the Unity file: {name}
+CoreStrings.EngineImport_Warning_EventArguments,事件 {name} 的参数只保留文本、整数或小数中的一个（其余参数不会导入）。,"Only one text, integer or decimal argument of the event {name} is carried over (its other arguments are not imported)."
+DomainStrings.Cli_Help_PixelateRepeat,"需要每次得到相同结果时：
+  带时间限制的自动优化预设会写入在该时间内完成的尝试中最好的结果，因此同一张图像
+  每次运行的结果可能略有不同（取决于电脑的繁忙程度）。--list-presets 会显示这类预设的
+  时间限制。
+  若要结果完全一致，请使用不进行优化的预设，或没有时间限制的预设文件：用 --export-preset
+  写出预设，在该文件中将 ""Seconds"" 改为 0，再用 --preset <file> 传入。此后它只按尝试次数
+  （""Trials""）结束，因此同一张图像会得到相同的结果（尝试次数越少，结束越快）。","When you need the same result every time:
+  An auto-optimizing preset with a time limit writes the best of the trials it managed to run in that time, so the same image
+  can come out slightly different from run to run (depending on how busy the computer is). --list-presets shows the time
+  limit of such presets.
+  For identical results use a preset that does not optimize, or a preset file without a time limit: write the preset with
+  --export-preset, change ""Seconds"" to 0 in that file and pass it with --preset <file>. It then ends by the number of
+  trials (""Trials"") only, so the same image gives the same result (fewer trials finish sooner)."
+DomainStrings.Cli_PresetTimeLimit,（时间限制 {seconds} 秒 - 每次运行的结果可能不同）,({seconds} s time limit - results can differ between runs)
+CoreStrings.Psd_TooDeep,PSD 中的组嵌套太深（最多 {max} 级）。,The groups in the PSD are nested too deeply (up to {max} levels).
+CoreStrings.EngineImport_GodotUnreadable,无法读取 Godot 场景：{name},Could not read the Godot scene: {name}
+DomainStrings.TileExport_MapTooLarge,瓦片相距太远，Tiled 地图会过大（{width}×{height} 格，总共最多 {max} 格）。,"The tiles are too far apart, so the Tiled map would be too large ({width}×{height} cells; up to {max} cells in all)."
+DomainStrings.AnimEvent_SoundTooLarge,声音标记的声音文件过大（最大 {mb} MB）：{path},The sound file of a sound marker is too large (up to {mb} MB): {path}
+UiStrings.AnimFx_Slash,斩击轨迹,"Slash trail"
+UiStrings.AnimFx_Group,效果,Effect
+UiStrings.AnimFx_Color,颜色,Color
+UiStrings.AnimFx_Edge,边缘色,"Edge color"
+UiStrings.AnimFx_Trail,轨迹长度,"Trail length"
+UiStrings.AnimFx_Inner,带起点,"Band start"
+UiStrings.AnimFx_Dither,旧的部分间隔绘制,"Dither the old part"
+UiStrings.AnimFx_Pixel,按图像像素绘制,"Paint in picture pixels"

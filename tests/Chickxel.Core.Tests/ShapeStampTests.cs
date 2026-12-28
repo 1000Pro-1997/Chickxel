@@ -578,4 +578,29 @@ public class ShapeStampTests
         }
         Assert.Equal(6, Official("flowers").Create().Shapes.Count); // 세 색 × 좌우
     }
+
+    [Fact]
+    public void Picker_Pool_UsesOnlyThePickedShapes()
+    {
+        int[] pool = [1, 4, 6];
+        var picker = new StampPicker(7);
+        // 차례로: 고른 것만 세트 차례대로(끝 다음은 처음), 고른 것 밖의 번호에서는 그다음 고른 번호
+        Assert.Equal(1, picker.First(pool, StampOrder.Sequential));
+        Assert.Equal((4, 6, 1, 4), (picker.Next(1, pool, StampOrder.Sequential), picker.Next(4, pool, StampOrder.Sequential),
+            picker.Next(6, pool, StampOrder.Sequential), picker.Next(2, pool, StampOrder.Sequential)));
+        // 무작위: 고른 것 가운데서만, 같은 것이 잇달아 나오지 않음
+        int current = picker.First(pool, StampOrder.Random);
+        var seen = new HashSet<int>();
+        for (int i = 0; i < 200; i++)
+        {
+            int next = picker.Next(current, pool, StampOrder.Random);
+            Assert.Contains(next, pool);
+            Assert.NotEqual(current, next);
+            seen.Add(next);
+            current = next;
+        }
+        Assert.Equal(pool.Length, seen.Count);
+        // 하나만 고르면 늘 그것
+        Assert.Equal(4, picker.Next(4, [4], StampOrder.Random));
+    }
 }

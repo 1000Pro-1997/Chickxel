@@ -803,19 +803,30 @@ public sealed class ShortcutHelpDialog : DialogBase
 }
 
 /// <summary>
-/// 레이어 불투명도: 게이지(슬라이더)와 숫자 칸을 함께 쓰고, 단위를 퍼센트(0~100%)와 0~255 중에서 고른다(고른 단위는 앱을 끝낼 때까지 기억).
-/// 값은 늘 0~255로 담고, 퍼센트는 보일 때만 바꿔 쓴다.
+/// 레이어 블렌드·불투명도: 블렌드 모드, 불투명도(게이지 + 숫자 칸 — 단위는 퍼센트(0~100%)와 0~255 중에서 고르고, 고른 단위는 앱을 끝낼 때까지 기억),
+/// 아래 레이어에 클리핑, 마스크 레이어로 쓰기. 값이 바뀔 때마다 <c>changed</c>로 알려 캔버스에 바로 보이게 한다(확인·취소는 부른 쪽이 처리).
+/// 불투명도는 늘 0~255로 담고, 퍼센트는 보일 때만 바꿔 쓴다.
 /// </summary>
-public sealed class LayerOpacityDialog : DialogBase
+public sealed class LayerBlendDialog : DialogBase
 {
     private static bool s_percent = true;
     private readonly Slider _slider;
     private readonly NumericUpDown _number;
+    private readonly ComboBox _mode;
+    private readonly CheckBox _clip, _mask;
+    private readonly TextBlock _maskNote;
+    private readonly Action<LayerBlending> _changed;
     private bool _syncing;
 
-    public LayerOpacityDialog(byte opacity) : base(UiStrings.S_TimelinePanel_SetLayerOpacity_CF46646372)
+    public LayerBlendDialog(LayerBlending initial, Action<LayerBlending> changed) : base(UiStrings.Blend_DialogTitle)
     {
-        Opacity255 = opacity;
+        _changed = changed;
+        Opacity255 = initial.Opacity;
+        _mode = Ui.Combo(170, [.. LayerBlendUi.Modes.Select(LayerBlendUi.NameOf)]);
+        _mode.SelectedIndex = Array.IndexOf(LayerBlendUi.Modes, initial.Mode);
+        _mode.SelectionChanged += (_, _) => Notify();
+        Body.Children.Add(Ui.Group(UiStrings.Blend_GroupBlend, Ui.Row(Ui.Label(UiStrings.Blend_ModeLabel), _mode, Ui.InfoBadge(UiStrings.Blend_ModeInfo))));
+
         _slider = new Slider { Width = 220, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(3, 0), IsSnapToTickEnabled = true, TickFrequency = 1 };
         _number = Ui.Num(0, 255, 0, 72);
         var unit = new TabStrip(TabStripKind.Segmented, "%", "0~255") { Focusable = false, IsTabStop = false, Margin = new Thickness(3, 0) };
@@ -829,17 +840,47 @@ public sealed class LayerOpacityDialog : DialogBase
         };
         _slider.ValueChanged += (_, _) => FromShown(_slider.Value);
         _number.ValueChanged += (_, _) => FromShown((double)_number.NumValue());
-        Body.Children.Add(Ui.Row(Ui.Label(UiStrings.LayerOpacity_Label), _slider, _number, unit));
         var presets = Ui.Row();
         foreach (int percent in new[] { 100, 75, 50, 25 })
-            presets.Children.Add(Ui.Button($"{percent}%", (_, _) => { Opacity255 = (byte)Math.Round(percent * 255 / 100.0); ShowValue(); }));
-        Body.Children.Add(presets);
+            presets.Children.Add(Ui.Button($"{percent}%", (_, _) => { Opacity255 = (byte)Math.Round(percent * 255 / 100.0); ShowValue(); Notify(); }));
+        Body.Children.Add(Ui.Group(UiStrings.LayerOpacity_Label, Ui.Stack(Ui.Row(_slider, _number, unit), presets)));
+
+        _clip = Ui.Check(UiStrings.Blend_MenuClip, initial.Clip);
+        _mask = Ui.Check(UiStrings.Blend_MaskCheck, initial.Mask);
+        _maskNote = new TextBlock
+        {
+            Text = UiStrings.Blend_MaskUnused, Foreground = AppTheme.DimTextBrush, TextWrapping = TextWrapping.Wrap, MaxWidth = 380, Margin = new Thickness(3, 2),
+        };
+        _clip.IsCheckedChanged += (_, _) => Notify();
+        _mask.IsCheckedChanged += (_, _) =>
+        {
+            ShowMaskState();
+            Notify();
+        };
+        Body.Children.Add(Ui.Group(UiStrings.Blend_GroupClipMask, Ui.Stack(
+            Ui.Row(_clip, Ui.InfoBadge(UiStrings.Blend_ClipInfo)), Ui.Row(_mask, Ui.InfoBadge(UiStrings.Blend_MaskInfo)), _maskNote)));
+        ShowMaskState();
         ShowUnit();
         Opened += (_, _) => _slider.Focus();
     }
 
     /// <summary>고른 불투명도(0~255).</summary>
-    public byte Opacity255 { get; private set; }
+    private byte Opacity255 { get; set; }
+
+    /// <summary>지금 고른 값 한 벌.</summary>
+    public LayerBlending Chosen
+        => new(_mode.SelectedIndex >= 0 ? LayerBlendUi.Modes[_mode.SelectedIndex] : LayerBlendMode.Normal, _clip.On(), _mask.On(), Opacity255);
+
+    private void Notify() => _changed(Chosen);
+
+    /// <summary>마스크 레이어는 블렌드 모드·클리핑을 쓰지 않는다: 그 칸을 끄고 까닭을 보인다.</summary>
+    private void ShowMaskState()
+    {
+        bool mask = _mask.On();
+        _mode.IsEnabled = !mask;
+        _clip.IsEnabled = !mask;
+        _maskNote.IsVisible = mask;
+    }
 
     /// <summary>단위를 바꿈: 게이지·숫자 칸의 범위를 그 단위로.</summary>
     private void ShowUnit()
@@ -867,5 +908,6 @@ public sealed class LayerOpacityDialog : DialogBase
         if (_syncing) return;
         Opacity255 = (byte)Math.Clamp(Math.Round(s_percent ? shown * 255 / 100.0 : shown), 0, 255);
         ShowValue();
+        Notify();
     }
 }

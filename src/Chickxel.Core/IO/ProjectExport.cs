@@ -75,7 +75,11 @@ public sealed record ProjectExportResult(IReadOnlyList<ExportResult> Frames, IRe
 public sealed record ExportPlan(string ProjectPath, IReadOnlyList<string> FramePaths, IReadOnlyList<string> PartPaths,
     IReadOnlyList<string> LibraryPaths, IReadOnlyList<string> Record, IReadOnlyList<string> Stale,
     string? FramesBaseName = null, string? PartsBaseName = null, bool UnityFiles = true, IReadOnlyList<string>? UnityPaths = null,
-    IReadOnlyList<AnimationExport>? Animations = null, IReadOnlyList<SheetPlan>? Sheets = null, IReadOnlyList<string>? EnginePaths = null);
+    IReadOnlyList<AnimationExport>? Animations = null, IReadOnlyList<SheetPlan>? Sheets = null, IReadOnlyList<string>? EnginePaths = null)
+{
+    /// <summary>타일맵을 엔진·Tiled로 내보낸 파일(<see cref="ProjectExport.GetTilePaths"/> — 맵·타일셋 파일과 타일 시트, Unity는 <c>.meta</c>도).</summary>
+    public IReadOnlyList<string>? TilePaths { get; init; }
+}
 
 /// <summary>내보내기 목록의 시트 줄(<see cref="ExportSettings.Entries"/>의 <paramref name="Entry"/>번) 하나의 쓰기 계획(기록·정리는 바깥 계획에).</summary>
 public sealed record SheetPlan(int Entry, ExportPlan Plan);
@@ -773,7 +777,7 @@ public static partial class ProjectExport
 
     /// <summary>
     /// 레이어 아틀라스에 들 수 있는 레이어: 자리 있는 레이어(<see cref="LayerKind.Part"/> — 나무에 든 레이어와 맨 위 자리 있는 레이어, 맨 위 일반 레이어는 아님)
-    /// 중 뺀 레이어(자신 또는 조상)가 아닌 것, 타임라인 순서(위 → 아래, 부모 다음에 그 자식들). 셀 내용은 보지 않는다.
+    /// 중 뺀 레이어(자신 또는 조상)도 마스크 레이어(자신 또는 조상 — 그려지지 않는 레이어)도 아닌 것, 타임라인 순서(위 → 아래, 부모 다음에 그 자식들). 셀 내용은 보지 않는다.
     /// </summary>
     private static List<Layer> AtlasLayers(SpriteProject project)
     {
@@ -782,7 +786,7 @@ public static partial class ProjectExport
         for (int i = project.Layers.Count - 1; i >= 0; i--)
         {
             var layer = project.Layers[i];
-            if (layer.IsPart && !IsExcluded(project, excluded, layer)) layers.Add(layer);
+            if (layer.IsPart && !IsExcluded(project, excluded, layer) && !project.IsMaskShape(layer)) layers.Add(layer);
         }
         return layers;
     }
@@ -1131,7 +1135,7 @@ public static partial class ProjectExport
                 var paths = SheetOutputs(project, projectPath);
                 if (writeEntry(i))
                 {
-                    sheetPlans.Add(new SheetPlan(i, new ExportPlan(projectPath, paths.Frames, paths.Parts, paths.Libraries, [], [], UnityPaths: paths.Unity, EnginePaths: paths.Engine)));
+                    sheetPlans.Add(new SheetPlan(i, new ExportPlan(projectPath, paths.Frames, paths.Parts, paths.Libraries, [], [], UnityPaths: paths.Unity, EnginePaths: paths.Engine) { TilePaths = paths.Tiles }));
                     AddSheetRecord(project, paths, record);
                 }
                 else
@@ -1154,7 +1158,7 @@ public static partial class ProjectExport
             }
         }
         var images = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var path in main.All.Concat(sheetPlans.SelectMany(p => p.Plan.FramePaths.Concat(p.Plan.PartPaths).Concat(p.Plan.LibraryPaths).Concat(p.Plan.UnityPaths ?? []).Concat(p.Plan.EnginePaths ?? []))).Concat(writtenPaths))
+        foreach (var path in main.All.Concat(sheetPlans.SelectMany(p => p.Plan.FramePaths.Concat(p.Plan.PartPaths).Concat(p.Plan.LibraryPaths).Concat(p.Plan.UnityPaths ?? []).Concat(p.Plan.EnginePaths ?? []).Concat(p.Plan.TilePaths ?? []))).Concat(writtenPaths))
             if (!images.Add(path))
                 throw new InvalidOperationException(Chickxel.Core.Localization.DomainStrings.FormatExport_DuplicateFile(name: Path.GetFileName(path)));
 
@@ -1177,7 +1181,7 @@ public static partial class ProjectExport
             if (!keep.Contains(full))
                 foreach (var companion in DocumentIO.GetCompanionPaths(full)) Add(companion);
         }
-        return new ExportPlan(projectPath, main.Frames, main.Parts, main.Libraries, record, stale, UnityPaths: main.Unity, Animations: written, Sheets: sheetPlans, EnginePaths: main.Engine);
+        return new ExportPlan(projectPath, main.Frames, main.Parts, main.Libraries, record, stale, UnityPaths: main.Unity, Animations: written, Sheets: sheetPlans, EnginePaths: main.Engine) { TilePaths = main.Tiles };
     }
 
     /// <summary>시트 한 벌(지금 <see cref="Sheet"/>)이 만드는 결과 경로.</summary>
@@ -1185,14 +1189,16 @@ public static partial class ProjectExport
         IReadOnlyList<string> Engine)
     {
         public static readonly SheetPaths Empty = new([], [], [], [], []);
-        public IEnumerable<string> All => Frames.Concat(Parts).Concat(Libraries).Concat(Unity).Concat(Engine);
+        /// <summary>타일맵 내보내기 파일(<see cref="GetTilePaths"/>).</summary>
+        public IReadOnlyList<string> Tiles { get; init; } = [];
+        public IEnumerable<string> All => Frames.Concat(Parts).Concat(Libraries).Concat(Unity).Concat(Engine).Concat(Tiles);
     }
 
     private static SheetPaths SheetOutputs(SpriteProject project, string projectPath)
     {
         var (frames, parts) = GetOutputPaths(project, projectPath, assumePartContent: false);
         return new SheetPaths(frames, parts, GetLibraryPaths(project, projectPath, assumePartContent: false), GetUnityAssetPaths(project, projectPath, assumePartContent: false),
-            frames.Count > 0 ? GetEngineDataPaths(project, projectPath) : []);
+            frames.Count > 0 ? GetEngineDataPaths(project, projectPath) : []) { Tiles = GetTilePaths(project, projectPath) };
     }
 
     /// <summary>시트 결과의 기록: 이미지(+ 쓰거나 이미 있는 .meta), Sprite Library·Unity 파일(+ .meta).</summary>
@@ -1216,6 +1222,7 @@ public static partial class ProjectExport
             record.Add(UnityMeta.GetMetaPath(asset));
         }
         record.AddRange(paths.Engine);
+        record.AddRange(paths.Tiles);
     }
 
     /// <summary>
@@ -1307,6 +1314,7 @@ public static partial class ProjectExport
         }
         var engine = unityAssets ? WriteUnityAssets(project, plan, sprites, frameSprites) : [];
         engine.AddRange(WriteEngineData(project, plan, writtenSheets));
+        engine.AddRange(WriteTiles(project, plan));
         return new ProjectExportResult(frames, parts, libraries, plan.Stale, engine);
     }
 
@@ -1468,7 +1476,7 @@ public static partial class ProjectExport
         var dir = Path.GetDirectoryName(path);
         if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
         using (var write = stage?.Sub((long)doc.Image.Width * doc.Image.Height))
-            DocumentIO.Save(doc, path, writeMeta, Sheet(project).ImageFormat, Sheet(project).JpegQuality, write);
+            DocumentIO.Save(doc, path, writeMeta, Sheet(project).ImageFormat, Sheet(project).JpegQuality, write, IndexedPngPalette(project));
         return new ExportResult(path, writeMeta, Math.Max(1, doc.Slices.Count));
     }
 }

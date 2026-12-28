@@ -9,7 +9,10 @@ public enum MediaKind
     None,
     /// <summary><c>.chickxel</c>(예전 <c>.gpixel</c>) 프로젝트.</summary>
     Project,
-    /// <summary>그림(정지·움직이는 것 — PNG·JPG·BMP·GIF·WebP·APNG·ICO·WBMP, ffmpeg로 푸는 AVIF·HEIC).</summary>
+    /// <summary>
+    /// 그림(정지·움직이는 것 — PNG·JPG·BMP·GIF·WebP·APNG·ICO·WBMP, ffmpeg로 푸는 AVIF·HEIC, Photoshop 문서 PSD·PSB)과 다른 편집기 문서(Aseprite — 그림으로 쓸 때는
+    /// 프레임마다 합친 그림, 열 때는 레이어를 보존한 문서: <see cref="AsepriteImport"/>).
+    /// </summary>
     Image,
     /// <summary>영상(ffmpeg로 프레임을 뽑음).</summary>
     Video,
@@ -26,6 +29,9 @@ public static class MediaFormats
     /// <summary>SkiaSharp에 코덱이 없어 ffmpeg로 푸는 그림(AVIF·HEIF — 움직이는 AVIF는 영상처럼).</summary>
     public static readonly IReadOnlyList<string> FfmpegImageExtensions = [".avif", ".heic", ".heif"];
 
+    /// <summary>Photoshop 문서(PSD·큰 문서 PSB): 열면 레이어를 보존한 새 문서(<see cref="PsdImport"/>), 그 밖에는 문서 모습 그대로의 그림 한 장.</summary>
+    public static readonly IReadOnlyList<string> PsdExtensions = [".psd", ".psb"];
+
     /// <summary>움직일 수 있는 그림(열기 대화상자의 "애니메이션" 필터 — APNG는 보통 .png).</summary>
     public static readonly IReadOnlyList<string> AnimationExtensions = [".gif", ".webp", ".apng", ".png", ".avif"];
 
@@ -35,17 +41,21 @@ public static class MediaFormats
     /// <summary>3D 모델(FBX는 바이너리 7.x — 믹사모가 주는 형식).</summary>
     public static readonly IReadOnlyList<string> ModelExtensions = [".glb", ".gltf", ".fbx", ".obj"];
 
-    /// <summary>모든 그림 확장자.</summary>
-    public static IEnumerable<string> ImageExtensions => RasterExtensions.Concat(FfmpegImageExtensions);
+    /// <summary>Aseprite 문서(레이어·프레임·태그를 보존해 연다 — <see cref="AsepriteImport"/>).</summary>
+    public static readonly IReadOnlyList<string> AsepriteExtensions = [".aseprite", ".ase"];
 
-    /// <summary>열 수 있는 모든 확장자(프로젝트·그림·영상·3D 모델).</summary>
-    public static IEnumerable<string> AllExtensions => SpriteProject.FileExtensions.Concat(ImageExtensions).Concat(VideoExtensions).Concat(ModelExtensions);
+    /// <summary>모든 그림 확장자.</summary>
+    public static IEnumerable<string> ImageExtensions => RasterExtensions.Concat(FfmpegImageExtensions).Concat(PsdExtensions);
+
+    /// <summary>열 수 있는 모든 확장자(프로젝트·그림·Aseprite 문서·영상·3D 모델).</summary>
+    public static IEnumerable<string> AllExtensions
+        => SpriteProject.FileExtensions.Concat(ImageExtensions).Concat(AsepriteExtensions).Concat(VideoExtensions).Concat(ModelExtensions);
 
     public static MediaKind KindOf(string path)
     {
         if (SpriteProject.IsProjectFile(path)) return MediaKind.Project;
         var ext = Path.GetExtension(path).ToLowerInvariant();
-        if (RasterExtensions.Contains(ext) || FfmpegImageExtensions.Contains(ext)) return MediaKind.Image;
+        if (RasterExtensions.Contains(ext) || FfmpegImageExtensions.Contains(ext) || AsepriteExtensions.Contains(ext) || PsdExtensions.Contains(ext)) return MediaKind.Image;
         if (ModelExtensions.Contains(ext)) return MediaKind.Model;
         return VideoExtensions.Contains(ext) ? MediaKind.Video : MediaKind.None;
     }
@@ -56,6 +66,9 @@ public static class MediaFormats
         var ext = Path.GetExtension(path).ToLowerInvariant();
         return VideoExtensions.Contains(ext) || FfmpegImageExtensions.Contains(ext);
     }
+
+    /// <summary>Photoshop 문서(.psd·.psb)인지.</summary>
+    public static bool IsPsd(string path) => PsdExtensions.Contains(Path.GetExtension(path).ToLowerInvariant());
 
     /// <summary>SkiaSharp·순수 C# 읽기로 푸는 그림인지(ffmpeg 없이).</summary>
     public static bool IsRaster(string path) => RasterExtensions.Contains(Path.GetExtension(path).ToLowerInvariant());

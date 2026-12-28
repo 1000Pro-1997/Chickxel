@@ -51,8 +51,9 @@ public class RemoteCatalogTests
         public string Output => Path.Combine(Dir.Path, "docs-catalog");
         public string Cache => Path.Combine(Dir.Path, "cache");
 
+        /// <summary>새 client(막 받은 목록을 다시 쓰지 않게 — 시험마다 실제로 받는지 본다. 설정을 주면 그대로).</summary>
         public RemoteAssetClient Client(RemoteClientOptions? options = null)
-            => new(new HttpClient(Handler), IndexUrl, Cache, "Chickxel-test/1.0", (options ?? new RemoteClientOptions()) with
+            => new(new HttpClient(Handler), IndexUrl, Cache, "Chickxel-test/1.0", (options ?? new RemoteClientOptions { CatalogReuse = TimeSpan.Zero }) with
             {
                 Delay = (delay, token) =>
                 {
@@ -626,6 +627,113 @@ public class RemoteCatalogTests
         f.Handler.Serve(entries[0].Preview!.Url, new byte[one]);
         Assert.Null(await client.GetPreviewAsync(entries[0]));
         Assert.False(File.Exists(Path.Combine(client.PreviewDirectory, entries[0].Preview!.Sha256 + ".png")));
+    }
+
+    // ───────────── client: 쪽마다 받기 · 새로 올라온 데까지만 받기 ─────────────
+
+    private static RemoteCatalogEntry Listed(string id, string version = "1.0.0")
+        => Entry() with { Id = id, Version = version, Package = new RemoteFile($"packages/{id}-{version}.chickxel-asset", 10, new string('a', 64)), Preview = null };
+
+    /// <summary>목록(최근에 올린 차례)을 쪽마다 <paramref name="pageSize"/>개씩 가짜 사이트에 낸다(앞서 낸 쪽은 치움).</summary>
+    private static void ServeList(Fixture f, int pageSize, params RemoteCatalogEntry[] entries)
+    {
+        f.Handler.Routes.Clear();
+        int pages = Math.Max(1, (entries.Length + pageSize - 1) / pageSize);
+        for (int p = 1; p <= pages; p++)
+            f.Handler.Serve(Site + RemoteCatalogFormat.PageName(p), PageBytes(RemoteCatalogFormat.Write(new RemoteCatalogPage(p, pages, entries.Length,
+                p < pages ? RemoteCatalogFormat.PageName(p + 1) : null, entries.Skip((p - 1) * pageSize).Take(pageSize).ToList()))));
+    }
+
+    private static string[] Versions(RemoteCatalogSnapshot snapshot) => [.. snapshot.Packages.Select(p => $"{p.Id}@{p.Version}")];
+
+    [Fact]
+    public async Task FetchCatalog_WithACachedList_ReadsOnlyUntilAKnownVersion_AndPutsNewOnesInFront()
+    {
+        using var f = new Fixture();
+        ServeList(f, 2, Listed("a.one"), Listed("a.two"), Listed("a.three"));
+        var first = await f.Client().FetchCatalogAsync();
+        Assert.Equal(["a.one@1.0.0", "a.two@1.0.0", "a.three@1.0.0"], Versions(first));
+        Assert.Equal([Site + "index.json", Site + "index-2.json"], f.Handler.Calls); // 받아 둔 것이 없으면 모든 쪽
+
+        // 바뀐 것이 없으면 첫 쪽 하나만(맨 위가 이미 아는 버전)
+        f.Handler.Calls.Clear();
+        var same = await f.Client().FetchCatalogAsync();
+        Assert.Equal([Site + "index.json"], f.Handler.Calls);
+        Assert.Equal(Versions(first), Versions(same));
+        Assert.False(same.FromCache);
+
+        // 새 패키지와 새 버전은 목록 맨 위에 온다: 아는 버전을 만날 때까지만 받아 앞에 합친다
+        ServeList(f, 2, Listed("a.new"), Listed("a.three", "1.1.0"), Listed("a.one"), Listed("a.two"));
+        f.Handler.Calls.Clear();
+        var changed = await f.Client().FetchCatalogAsync();
+        Assert.Null(changed.Error);
+        Assert.Equal([Site + "index.json", Site + "index-2.json"], f.Handler.Calls);
+        Assert.Equal(["a.new@1.0.0", "a.three@1.1.0", "a.one@1.0.0", "a.two@1.0.0"], Versions(changed));
+        Assert.Equal(Versions(changed), Versions(f.Client().LoadCache()!));
+
+        // 지워진 패키지(a.two)는 새로 올라온 데까지만 받는 동안은 남고, 모든 쪽을 다시 받을 때(FullSyncEvery) 빠진다
+        ServeList(f, 2, Listed("a.new"), Listed("a.three", "1.1.0"), Listed("a.one"));
+        Assert.Contains("a.two@1.0.0", Versions(await f.Client().FetchCatalogAsync()));
+        var full = await f.Client(new RemoteClientOptions { CatalogReuse = TimeSpan.Zero, FullSyncEvery = TimeSpan.Zero }).FetchCatalogAsync();
+        Assert.Equal(["a.new@1.0.0", "a.three@1.1.0", "a.one@1.0.0"], Versions(full));
+    }
+
+    [Fact]
+    public async Task FetchCatalog_ReusesAFreshList_SharesOneRequest_AndOnlyTheCallersCancelThrows()
+    {
+        using var f = new Fixture();
+        ServeList(f, 2, Listed("a.one"));
+        var client = f.Client(new RemoteClientOptions { CatalogReuse = TimeSpan.FromMinutes(5) });
+        var both = await Task.WhenAll(client.FetchCatalogAsync(), client.FetchCatalogAsync());
+        Assert.Same(both[0], both[1]);
+        Assert.Same(both[0], await client.FetchCatalogAsync());
+        Assert.Equal([Site + "index.json"], f.Handler.Calls); // 여러 화면이 잇달아 불러도 요청 한 번
+
+        using var cancel = new CancellationTokenSource();
+        cancel.Cancel();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => f.Client().FetchCatalogAsync(cancel.Token));
+
+        // 받지 못한 결과는 기억하지 않는다(다음에 다시 받는다)
+        var offline = f.Client(new RemoteClientOptions { CatalogReuse = TimeSpan.FromMinutes(5) });
+        f.Handler.Routes.Clear();
+        Assert.NotNull((await offline.FetchCatalogAsync()).Error);
+        ServeList(f, 2, Listed("a.two"), Listed("a.one"));
+        Assert.Equal(["a.two@1.0.0", "a.one@1.0.0"], Versions(await offline.FetchCatalogAsync()));
+    }
+
+    [Fact]
+    public async Task FetchPage_AsksOnePageWithTheQuery_ResolvesUrls_AndReadsTheKindsTags()
+    {
+        using var f = new Fixture();
+        var query = new RemoteCatalogQuery { Kinds = [AssetKinds.Brush, AssetKinds.BrushTip], Search = "  soft ink ", Tag = "ink" };
+        Assert.Equal("?kind=brush%2Cbrush-tip&q=soft%20ink&tag=ink", query.ToQueryString());
+        Assert.Equal("", RemoteCatalogQuery.All.ToQueryString());
+        Assert.Equal("?q=" + new string('x', RemoteCatalogQuery.MaxSearchLength), new RemoteCatalogQuery { Search = new string('x', 300) }.ToQueryString());
+
+        string second = Site + "index-2.json" + query.ToQueryString();
+        var page = new RemoteCatalogPage(2, 3, 120, "index-3.json" + query.ToQueryString(), [Listed("a.one")]) { Tags = ["ink", "soft"] };
+        f.Handler.Serve(second, PageBytes(RemoteCatalogFormat.Write(page)));
+        var read = await f.Client().FetchPageAsync(query, 2);
+        Assert.Equal((2, 3, 120), (read.Page, read.PageCount, read.TotalCount));
+        Assert.Equal(Site + "index-3.json" + query.ToQueryString(), read.Next);
+        Assert.Equal(["ink", "soft"], read.Tags);
+        Assert.Equal(Site + "packages/a.one-1.0.0.chickxel-asset", Assert.Single(read.Packages).Package.Url);
+        Assert.Equal([second], f.Handler.Calls);                 // 그 쪽 하나만 받는다
+        Assert.False(File.Exists(f.Client().CachePath));         // 받아 둔 목록(cache)은 건드리지 않는다
+
+        // 물은 쪽과 다른 쪽이 오면 틀린 목록, 끝을 넘은 쪽은 404
+        f.Handler.Serve(Site + "index-3.json", PageBytes(RemoteCatalogFormat.Write(page)));
+        Assert.Equal(RemoteIssueCode.InvalidIndex, (await Assert.ThrowsAsync<RemoteAssetException>(() => f.Client().FetchPageAsync(RemoteCatalogQuery.All, 3))).Code);
+        Assert.Equal(RemoteIssueCode.HttpStatus, (await Assert.ThrowsAsync<RemoteAssetException>(() => f.Client().FetchPageAsync(RemoteCatalogQuery.All, 4))).Code);
+
+        // 패키지 하나를 ID로: 있으면 그 줄, 목록에 없거나 틀린 ID면 null(틀린 ID는 묻지도 않음)
+        f.Handler.Serve(Site + "index.json?ids=a.one", PageBytes(OnePage(Listed("a.one"))));
+        f.Handler.Serve(Site + "index.json?ids=a.gone", PageBytes(OnePage()));
+        Assert.Equal("a.one", (await f.Client().FindPackageAsync("a.one"))!.Id);
+        Assert.Null(await f.Client().FindPackageAsync("a.gone"));
+        int calls = f.Handler.Calls.Count;
+        Assert.Null(await f.Client().FindPackageAsync("Not A Package Id"));
+        Assert.Equal(calls, f.Handler.Calls.Count);
     }
 
     /// <summary>바로 부르는 IProgress(Progress&lt;T&gt;는 동기화 문맥으로 미뤄 순서를 볼 수 없음).</summary>

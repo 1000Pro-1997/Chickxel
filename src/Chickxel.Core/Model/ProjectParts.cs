@@ -22,7 +22,9 @@ public enum ProjectChange
     Settings = 32,
     /// <summary>파일 경로(다른 이름으로 저장 등).</summary>
     Path = 64,
-    All = Pixels | Layers | Frames | Tags | Canvas | Settings | Path,
+    /// <summary>영역 목록(히트박스·액션 포인트)과 그 키.</summary>
+    Regions = 128,
+    All = Pixels | Layers | Frames | Tags | Canvas | Settings | Path | Regions,
 }
 
 public sealed class ProjectChangedEventArgs(ProjectChange change) : EventArgs
@@ -60,6 +62,22 @@ public sealed class Layer
     public bool Locked { get; set; }
     /// <summary>불투명도 0~255. 자식이 있으면 자손까지 합친 그림에 한 번 입힌다.</summary>
     public byte Opacity { get; set; } = 255;
+    /// <summary>블렌드 모드: 이 레이어(자식이 있으면 자손까지 합친 그림)가 그 아래 합성 결과와 섞이는 식. 마스크 레이어에서는 쓰이지 않는다.</summary>
+    public LayerBlendMode BlendMode { get; set; }
+    /// <summary>
+    /// 아래 레이어에 클리핑: 같은 부모 아래에서 바로 밑의 클리핑하지 않은 형제(맨 아래 자식이면 부모 자신의 그림)가 그려진 자리(알파) 안에서만 보인다.
+    /// 연달아 클리핑한 레이어들은 같은 바탕을 쓰고, 바탕을 숨기면 함께 숨는다. 밑에 바탕이 될 레이어가 없으면(최상위 맨 아래) 그대로 그린다. 마스크 레이어에서는 쓰이지 않는다.
+    /// </summary>
+    public bool ClipToBelow { get; set; }
+    /// <summary>
+    /// 마스크 레이어: 자신은 그려지지 않고, 같은 부모 아래 바로 밑의 마스크가 아닌 형제(와 그 자손 — 맨 아래 자식이면 부모 자신의 그림)의 알파에 이 레이어 그림의 알파를 곱한다.
+    /// <see cref="Opacity"/>는 마스크 세기(낮출수록 덜 가림), 숨기면 가리지 않는다. 그 프레임에 그림이 없는(모두 투명한) 마스크도 가리지 않는다.
+    /// </summary>
+    public bool IsMask { get; set; }
+    /// <summary>블렌드 모드·클리핑·마스크 중 하나라도 쓰는지(기본값이 아님).</summary>
+    public bool HasBlending => BlendMode != LayerBlendMode.Normal || ClipToBelow || IsMask;
+    /// <summary>블렌드 모드·클리핑·마스크 설정이 <paramref name="other"/>와 같은지.</summary>
+    public bool SameBlending(Layer other) => BlendMode == other.BlendMode && ClipToBelow == other.ClipToBelow && IsMask == other.IsMask;
 
     public LayerKind Kind { get; internal set; }
     /// <summary>나무의 부모(자리 있는 레이어 <see cref="LayerKind.Part"/>). 최상위면 null.</summary>
@@ -106,6 +124,8 @@ public sealed class Layer
     public SpriteBorder PartBorder { get; internal set; }
     /// <summary>자리 있는 레이어: 가져온 시트에서의 원래 칸(왼쪽 위 원점). "원래 위치 유지" 내보내기에 쓴다. 없으면 null.</summary>
     public Rectangle? PartSourceRect { get; internal set; }
+    /// <summary>사용자 데이터(게임 코드가 읽을 자유로운 글, 없으면 빈 글). 바꿀 때는 <see cref="SpriteProject.SetLayerUserData"/>로.</summary>
+    public string UserData { get; internal set; } = "";
 
     /// <summary>
     /// 레이어 효과(앞에서부터 차례로 적용, 비파괴 — 셀 픽셀은 그대로). 효과마다 적용 대상이 있다(<see cref="LayerEffect.IncludeChildren"/>):
@@ -262,6 +282,9 @@ public sealed class Frame
 
     /// <summary>내보낼 때 쓸 칸 이름. null이면 이름 규칙(<c>{태그}_{번호}</c> / <c>{파일}_{프레임}</c>).</summary>
     public string? Name { get; set; }
+
+    /// <summary>편집 하나가 끝날 때까지만: 이 프레임이 사본이면 그 원본(영역 키가 프레임을 따라가는 데 씀 — <see cref="SpriteProject"/>가 편집 끝에 비움).</summary>
+    internal Frame? CopiedFrom { get; set; }
 }
 
 /// <summary>태그 재생 방향.</summary>
@@ -294,6 +317,8 @@ public sealed class AnimationTag
     public bool Loop { get; set; } = true;
     /// <summary>타임라인 띠 색.</summary>
     public Color32 Color { get; set; } = DefaultColors[0];
+    /// <summary>사용자 데이터(게임 코드가 읽을 자유로운 글, 없으면 빈 글). 바꿀 때는 <see cref="SpriteProject.SetTagUserData"/>로.</summary>
+    public string UserData { get; set; } = "";
 
     public int Count => To - From + 1;
 
@@ -321,7 +346,7 @@ public sealed class AnimationTag
         return order;
     }
 
-    public AnimationTag Clone() => new(Name, From, To) { Direction = Direction, Loop = Loop, Color = Color };
+    public AnimationTag Clone() => new(Name, From, To) { Direction = Direction, Loop = Loop, Color = Color, UserData = UserData };
 
     public override string ToString() => $"{Name} [{From}..{To}]";
 
@@ -663,6 +688,11 @@ public sealed class AnimationExport
     /// <summary>저장할 때도 이 내보내기를 다시 만든다.</summary>
     public bool OnSave { get; set; }
 
+    /// <summary>
+    /// 프레임마다 PNG를 인덱스 PNG로 쓴다(기본 켜짐). 문서가 인덱스 색 모드일 때만 쓰인다 — <see cref="IO.ProjectExport.IndexedPngPalette(SpriteProject, AnimationExport)"/>.
+    /// </summary>
+    public bool IndexedPng { get; set; } = true;
+
     public AnimationExport Clone() => (AnimationExport)MemberwiseClone();
 }
 
@@ -709,6 +739,11 @@ public enum ExportEngine
     Godot,
     /// <summary>JSON 데이터(Aseprite 형식 — Phaser·PixiJS 등): 프레임 시트 파일마다 칸·태그를 적은 <c>.json</c>.</summary>
     Json,
+    /// <summary>
+    /// Tiled: 타일맵 레이어를 Tiled JSON 맵(<c>.tmj</c>)과 타일셋(<c>.tsj</c> + 타일 시트 PNG)으로. 프로젝트 파일에는 예전 버전이 읽을 수 있게 따로 적는다
+    /// (<see cref="IO.ProjectIO"/>의 타일 내보내기 항목).
+    /// </summary>
+    Tiled,
 }
 
 /// <summary>
@@ -754,6 +789,12 @@ public sealed class ExportSettings
     /// </summary>
     public bool TintBase { get; set; }
 
+    /// <summary>
+    /// PNG 시트를 인덱스 PNG(팔레트 + 칸 번호)로 쓴다(기본 켜짐). 문서가 인덱스 색 모드이고 PNG이며 <see cref="TintBase"/>가 꺼져 있을 때만 쓰인다 —
+    /// <see cref="IO.ProjectExport.IndexedPngPalette(SpriteProject, ExportSettings)"/>.
+    /// </summary>
+    public bool IndexedPng { get; set; } = true;
+
     /// <summary>두 결과가 같이 쓰는 시트 설정.</summary>
     public SheetOptions Common { get; private set; } = new();
 
@@ -778,6 +819,26 @@ public sealed class ExportSettings
 
     /// <summary>Godot: SpriteFrames(<c>{시트}.tres</c>)와 함께 그것을 쓰는 AnimatedSprite2D 씬(<c>{시트}.tscn</c>)도 쓴다.</summary>
     public bool GodotScene { get; set; }
+
+    /// <summary>
+    /// Unity·Godot: 타일맵 레이어를 엔진의 타일맵으로도 내보낸다(Unity = 타일 시트 스프라이트·Tile 에셋·Grid/Tilemap 프리팹, Godot = TileSet <c>.tres</c>·TileMapLayer 씬).
+    /// Tiled(<see cref="ExportEngine.Tiled"/>)는 이 값과 상관없이 타일맵을 내보낸다 — <see cref="WritesTilemap"/>.
+    /// </summary>
+    public bool ExportTilemap { get; set; }
+
+    private int _tilePadding;
+
+    /// <summary>타일 시트의 칸 둘레 여백(px, 0~<see cref="Tiles.TileSheetOptions.MaxPadding"/>).</summary>
+    public int TilePadding { get => _tilePadding; set => _tilePadding = Math.Clamp(value, 0, Tiles.TileSheetOptions.MaxPadding); }
+
+    /// <summary>타일 시트의 칸 둘레 여백을 칸 가장자리 픽셀로 채운다(<see cref="TilePadding"/>이 1 이상일 때).</summary>
+    public bool TileExtrude { get; set; }
+
+    /// <summary>타일맵을 엔진·Tiled 파일로 내보내는 설정인지(타일맵 레이어가 있어야 실제로 나감).</summary>
+    public bool WritesTilemap => Engine == ExportEngine.Tiled || ExportTilemap && Engine is ExportEngine.Unity or ExportEngine.Godot;
+
+    /// <summary>타일 시트 여백 설정.</summary>
+    public Tiles.TileSheetOptions TileSheet => new() { Padding = TilePadding, Extrude = TileExtrude };
 
     /// <summary>
     /// 원래 위치 유지(부위 아틀라스 자동 배치): 가져온 칸 안에 아직 들어가는 부위는 원래 위치(왼쪽 위)에 두고, 새로 생겼거나 커진 것만 빈 곳에 배치.
@@ -842,11 +903,15 @@ public sealed class ExportSettings
         ImageFormat = other.ImageFormat;
         JpegQuality = other.JpegQuality;
         TintBase = other.TintBase;
+        IndexedPng = other.IndexedPng;
         Common.CopyFrom(other.Common);
         PartsOverride = other.PartsOverride?.Clone();
         SingleFrameIndex = other.SingleFrameIndex;
         Engine = other.Engine;
         GodotScene = other.GodotScene;
+        ExportTilemap = other.ExportTilemap;
+        TilePadding = other.TilePadding;
+        TileExtrude = other.TileExtrude;
         KeepImportedRects = other.KeepImportedRects;
         WriteSpriteLibrary = other.WriteSpriteLibrary;
         WritePrefab = other.WritePrefab;

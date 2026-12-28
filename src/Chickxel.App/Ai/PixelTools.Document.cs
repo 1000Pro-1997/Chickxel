@@ -28,6 +28,8 @@ public sealed partial class PixelTools
             if (p.Path is null) doc["tempTitle"] = p.TempTitle;
             doc["width"] = p.Width;
             doc["height"] = p.Height;
+            doc["colorMode"] = p.IsIndexed ? "indexed" : "rgb";
+            if (p.Palette.Count > 0) doc["documentPalette"] = Strings(p.Palette.Select(c => c.ToHex()).ToArray());
             var frames = new JsonArray();
             for (int i = 0; i < p.Frames.Count; i++)
             {
@@ -44,6 +46,7 @@ public sealed partial class PixelTools
                     ["index"] = i, ["name"] = l.Name, ["kind"] = KindName(l.Kind),
                     ["visible"] = l.Visible, ["locked"] = p.IsLayerLocked(i), ["opacity"] = (int)l.Opacity,
                 };
+                AddBlending(o, l);
                 if (l.Parent is { } parent) o["parent"] = p.IndexOf(parent);
                 if (p.HasChildren(l))
                 {
@@ -258,16 +261,18 @@ public sealed partial class PixelTools
         int? opacity = OptInt(a, "opacity", 0, 255);
         if (string.IsNullOrWhiteSpace(name)) name = null;
         var pivotArgs = ReadPivotArgs(a, p.Frames.Count);
-        if (name is null && visible is null && opacity is null && pivotArgs is null)
+        var blend = ParseBlend(a);
+        bool? clip = OptBool(a, "clip"), mask = OptBool(a, "mask");
+        if (name is null && visible is null && opacity is null && blend is null && clip is null && mask is null && pivotArgs is null)
             throw new ToolError(UiStrings.S_PixelTools_SetLayer_F617978E39);
         var layer = p.Layers[index];
         var pivotEdit = pivotArgs is { } pa ? LayerPivotEdit(p, index, pa) : null;
         int frame = pivotArgs?.From ?? Ctx.CurrentFrame;
-        if (!_editor.SetLayer(tool, p, index, name, visible, opacity, pivotEdit, pivotArgs?.From))
+        if (!_editor.SetLayer(tool, p, index, name, visible, opacity, pivotEdit, pivotArgs?.From, blend, clip, mask))
             return TextResult(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_SetLayer_A108A37060,tool,index,layer.Name)
                               + (pivotArgs is null ? "" : "; " + LayerPivotText(p, layer, frame)));
         return TextResult(string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelTools_SetLayer_6917D3B1D2,tool,index,layer.Name,(layer.Visible ? UiStrings.S_PixelTools_SetLayer_E13C63FCCD : UiStrings.S_PixelTools_SetLayer_2CB582875D),layer.Opacity)
-                          + (pivotArgs is null ? "" : "; " + LayerPivotText(p, layer, frame)));
+                          + BlendingText(layer) + (pivotArgs is null ? "" : "; " + LayerPivotText(p, layer, frame)));
     }
 
     private JsonObject SetCurrent(string tool, JsonObject? a)

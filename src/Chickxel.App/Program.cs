@@ -7,6 +7,7 @@ namespace Chickxel.App;
 /// 명령줄 인수: <c>--open-folder &lt;폴더&gt;</c>, <c>--open &lt;파일&gt;</c>(.chickxel/.png). 경로만 주면 --open과 같다.
 /// <c>chickxel://asset/…</c> 주소나 <c>.chickxel-asset</c> 파일, <c>.chickxel</c> 파일은 <see cref="Activation"/>으로 받는다.
 /// <c>--mcp</c> 하나만 주면 창을 띄우지 않고 외부 AI 연결 다리(<see cref="Ai.McpBridge"/>)로 돈다.
+/// 첫 인자가 <c>export</c>·<c>pixelate</c>·<c>--help</c>·<c>--version</c>이면 창 없이 그 명령을 돌린다(<see cref="CommandLine"/>).
 /// </summary>
 public sealed record StartupArgs(string? OpenFolder, string? OpenFile, Activation? Activation = null)
 {
@@ -165,6 +166,8 @@ static class Program
     [STAThread]
     static int Main(string[] args)
     {
+        // 창 없이 도는 명령(export·pixelate·--help·--version): 켜져 있는 창에 넘기지 않고 여기서 끝낸다.
+        if (CommandLine.IsCommand(args)) return CommandLine.Run(args);
         // 다른 AI 앱이 띄우는 외부 AI 연결 다리: 창·폴더 정리 없이 화면 언어만 맞추고 stdio를 켜져 있는 Chickxel로 넘긴다.
         if (args is ["--mcp"])
         {

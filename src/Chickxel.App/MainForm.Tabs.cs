@@ -140,6 +140,7 @@ public sealed partial class MainForm
             return;
         }
         doc.Project.DirtyChanged += OnDocumentDirtyChanged;
+        StartTimelapse(doc);
         _tabs.Add(new DocumentTab(doc), _tabs.Focused);
         ShowActiveTab();
     }
@@ -418,6 +419,7 @@ public sealed partial class MainForm
         // 저장한 적 없는 문서를 새 인스턴스로 바꿔도(프레임 나누기 등) 임시 제목은 그대로
         if (project.Path is null && old.Path is null) project.TempTitle ??= old.TempTitle;
         doc.Project = project;
+        StartTimelapse(doc);
         project.DirtyChanged += OnDocumentDirtyChanged;
         if (ReferenceEquals(_ctx.Project, old))
         {
@@ -528,11 +530,15 @@ public sealed partial class MainForm
         }
     }
 
-    /// <summary>마지막 탭을 닫은 문서: 저장한 그대로면 실행취소 기록을 남기고 수정됨 알림을 끊고, 문서 주인(<see cref="OpenDocument.Closed"/>)에게 알린다.</summary>
+    /// <summary>
+    /// 마지막 탭을 닫은 문서: 저장한 그대로면 실행취소 기록을 남기고 수정됨 알림을 끊고, 복구 사본을 정리하고(<see cref="ForgetRecovery"/>),
+    /// 문서 주인(<see cref="OpenDocument.Closed"/>)에게 알린다.
+    /// </summary>
     private void ForgetDocument(OpenDocument doc)
     {
         doc.Project.DirtyChanged -= OnDocumentDirtyChanged;
         _history.Leaving(doc.Project);
+        ForgetRecovery(doc);
         doc.Closed?.Invoke();
     }
 
@@ -666,6 +672,7 @@ public sealed partial class MainForm
                 var doc = LoadDocument(full, interactive: false, out _, out _, out _);
                 if (doc is null) { missing++; continue; }
                 doc.Project.DirtyChanged += OnDocumentDirtyChanged;
+                StartTimelapse(doc);
                 if (doc.Project.ConvertedFromVersion is not null) converted++;
                 var tab = new DocumentTab(doc);
                 _tabs.Add(tab, group, index: group < _tabs.GroupCount ? _tabs.Tabs(group).Count : 0);

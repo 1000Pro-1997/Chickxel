@@ -44,7 +44,7 @@ internal sealed partial class AnimationEditor
     /// <summary>마지막 복사가 키인지(Ctrl+V가 키를 붙임 — 아니면 오브젝트).</summary>
     private static bool _keysCopiedLast;
 
-    internal bool CanPasteKeys => _copiedKeys is { Count: > 0 };
+    internal bool CanPasteKeys => _copiedKeys is { Count: > 0 } || _copiedEvents is { Count: > 0 };
 
     /// <summary>타임라인에서 고른 키를 모두 놓는다.</summary>
     internal void ClearKeySelection()
@@ -54,23 +54,23 @@ internal sealed partial class AnimationEditor
         _timeline.InvalidateVisual();
     }
 
-    /// <summary>Ctrl+C: 타임라인에서 고른 키가 있으면 그 키, 없으면 고른 오브젝트.</summary>
+    /// <summary>Ctrl+C: 타임라인에서 고른 키·이벤트 마커가 있으면 그것, 없으면 고른 오브젝트.</summary>
     internal void Copy()
     {
-        if (SelectedKeys.Count > 0) CopyKeys();
+        if (SelectedKeys.Count > 0 || SelectedEvents.Count > 0) CopyKeys();
         else CopySelected();
     }
 
     /// <summary>Ctrl+X: 고른 키가 있으면 키를 복사하고 지움, 없으면 오브젝트.</summary>
     internal void Cut()
     {
-        if (SelectedKeys.Count == 0)
+        if (SelectedKeys.Count == 0 && SelectedEvents.Count == 0)
         {
             CutSelected();
             return;
         }
         CopyKeys();
-        DeleteSelectedKeys();
+        DeleteSelectedKeysAndEvents();
     }
 
     /// <summary>Ctrl+V: 마지막에 복사한 것(키 — 지금 프레임에, 아니면 오브젝트)을 붙인다.</summary>
@@ -80,16 +80,18 @@ internal sealed partial class AnimationEditor
         else PasteObjects();
     }
 
-    /// <summary>고른 키를 복사한다(값·모양·그림 재생 그대로, 프레임 사이 거리 그대로).</summary>
+    /// <summary>고른 키와 이벤트 마커를 복사한다(값·모양·그림 재생 그대로, 프레임 사이 거리 그대로).</summary>
     internal void CopyKeys()
     {
         var list = new List<(string, string, AnimProperty, AnimKey)>();
         foreach (var k in SelectedKeys)
             if (_scene.Find(k.ObjectId) is { } o && o.TrackOf(k.Property)?.At(k.Frame) is { } key)
                 list.Add((o.Id, o.Name, k.Property, key));
-        if (list.Count == 0) return;
-        int first = list.Min(x => x.Item4.Frame);
+        var events = SelectedEventList();
+        if (list.Count == 0 && events.Count == 0) return;
+        int first = list.Select(x => x.Item4.Frame).Concat(events.Select(e => e.Frame)).Min();
         _copiedKeys = [.. list.Select(x => (x.Item1, x.Item2, x.Item3, x.Item4 with { Frame = x.Item4.Frame - first }))];
+        _copiedEvents = [.. events.Select(e => e.Copy(e.Frame - first))];
         _keysCopiedLast = true;
     }
 
@@ -99,13 +101,15 @@ internal sealed partial class AnimationEditor
     /// </summary>
     internal void PasteKeys()
     {
-        if (_copiedKeys is not { Count: > 0 } copied) return;
+        var copied = _copiedKeys ?? [];
+        // 마커는 지금 애니메이션에(새 id로 — 여러 번 붙여도 따로)
+        var events = (_copiedEvents ?? []).Where(e => e.Frame + Frame <= MaxFrame).Select(e => e.Copy(e.Frame + Frame)).ToList();
         bool oneObject = copied.Select(x => x.ObjectId).Distinct().Count() == 1;
         AnimObject? Target((string ObjectId, string ObjectName, AnimProperty, AnimKey) x)
             => oneObject && Selected is { } chosen ? chosen
                 : _scene.Find(x.ObjectId) ?? _scene.Objects.FirstOrDefault(o => o.Name == x.ObjectName);
         var placed = copied.Select(x => (Object: Target(x), x.Property, Key: x.Key with { Frame = x.Key.Frame + Frame })).Where(x => x.Object is not null).ToList();
-        if (placed.Count == 0) return;
+        if (placed.Count == 0 && events.Count == 0) return;
         Change(null, () =>
         {
             foreach (var (o, p, key) in placed)
@@ -113,7 +117,11 @@ internal sealed partial class AnimationEditor
                 if (!o!.Tracks.TryGetValue(p, out var track)) track = o.Tracks[p] = new AnimTrack();
                 track.Set(key);
             }
+            foreach (var e in events) _scene.Action.AddEvent(e);
         });
+        SelectedEvents.Clear();
+        SelectedEvents.UnionWith(events.Select(e => e.Id));
+        RefreshInspector();
         SelectedKeys.Clear();
         foreach (var (o, p, key) in placed)
             if (o!.Id == _selectedId) SelectedKeys.Add(new KeyRef(o.Id, p, key.Frame));

@@ -75,8 +75,46 @@ public sealed record RemoteCatalogEntry
     }
 }
 
-/// <summary>원격 index 한 쪽: 쪽 번호(1부터), 전체 쪽 수, 전체 패키지 수, 다음 쪽 주소(마지막 쪽이면 null), 이 쪽의 패키지.</summary>
-public sealed record RemoteCatalogPage(int Page, int PageCount, int TotalCount, string? Next, IReadOnlyList<RemoteCatalogEntry> Packages);
+/// <summary>
+/// 원격 index 한 쪽: 쪽 번호(1부터), 전체 쪽 수, 전체 패키지 수, 다음 쪽 주소(마지막 쪽이면 null), 이 쪽의 패키지.
+/// <see cref="Tags"/>는 종류로 거른 목록의 첫 쪽에만 온다(그 종류 패키지들이 쓴 태그, 많이 쓴 차례 — 상점의 태그 거르기).
+/// </summary>
+public sealed record RemoteCatalogPage(int Page, int PageCount, int TotalCount, string? Next, IReadOnlyList<RemoteCatalogEntry> Packages)
+{
+    public IReadOnlyList<string> Tags { get; init; } = [];
+}
+
+/// <summary>
+/// 온라인 목록에서 받을 것: 에셋 종류(비면 모든 종류 — 그 종류가 하나라도 든 패키지), 찾을 글(이름·설명·태그·ID·작성자), 태그 하나, 패키지 ID들(있으면 그 패키지만).
+/// 서버가 거르고 최근에 올린(업데이트한) 차례로 쪽마다 <see cref="RemoteCatalogFormat.PageSize"/>개씩 낸다 — 화면은 처음 한 쪽을 받고 목록을 내릴 때 다음 쪽을 받는다
+/// (<see cref="RemoteAssetClient.FetchPageAsync"/>).
+/// </summary>
+public sealed record RemoteCatalogQuery
+{
+    /// <summary>찾을 글의 최대 길이(서버 한도 — 넘는 부분은 보내지 않는다).</summary>
+    public const int MaxSearchLength = 100;
+    /// <summary>한 번에 물을 수 있는 패키지 ID 수(서버 한도).</summary>
+    public const int MaxIds = 50;
+
+    /// <summary>거르지 않은 전체 목록.</summary>
+    public static RemoteCatalogQuery All { get; } = new();
+
+    public IReadOnlyList<string> Kinds { get; init; } = [];
+    public string? Search { get; init; }
+    public string? Tag { get; init; }
+    public IReadOnlyList<string> Ids { get; init; } = [];
+
+    /// <summary>index 쪽 주소 뒤에 붙는 질의(<c>?kind=…&amp;q=…&amp;tag=…&amp;ids=…</c> — 거를 것이 없으면 빈 글).</summary>
+    public string ToQueryString()
+    {
+        var parts = new List<string>(4);
+        if (Kinds.Count > 0) parts.Add("kind=" + Uri.EscapeDataString(string.Join(',', Kinds)));
+        if (Search?.Trim() is { Length: > 0 } search) parts.Add("q=" + Uri.EscapeDataString(search.Length > MaxSearchLength ? search[..MaxSearchLength] : search));
+        if (Tag is { Length: > 0 } tag) parts.Add("tag=" + Uri.EscapeDataString(tag));
+        if (Ids.Count > 0) parts.Add("ids=" + Uri.EscapeDataString(string.Join(',', Ids)));
+        return parts.Count == 0 ? "" : "?" + string.Join('&', parts);
+    }
+}
 
 /// <summary>
 /// 정적 원격 카탈로그 index 형식(계획 9). 첫 쪽은 <c>catalog/index.json</c>, 다음 쪽은 <c>index-2.json</c> …이고 쪽마다 같은 모양이다:
@@ -89,6 +127,8 @@ public sealed record RemoteCatalogPage(int Page, int PageCount, int TotalCount, 
 ///     "preview": { "url": "previews/chickxel.basic-gradients-1.0.0.png", "size": 321, "sha256": "…" },
 ///     "published": "2026-10-28", "updated": "2026-10-28", "review": "official" } ] }</code>
 /// 주소는 그 쪽 주소 기준 상대 주소(앱은 HTTPS·같은 사이트인지 보고 절대 주소로 바꾼다). 미래 schema는 읽지 않는다.
+/// 서버가 내는 목록은 쪽 주소에 질의(<see cref="RemoteCatalogQuery"/>)를 붙여 거른 쪽을 받을 수 있고(<c>next</c>도 같은 질의), 종류로 거른 첫 쪽에는
+/// <c>"tags": ["glow", …]</c>(그 종류의 태그)가 더 온다.
 /// </summary>
 public static class RemoteCatalogFormat
 {
@@ -99,6 +139,8 @@ public static class RemoteCatalogFormat
     public const int MaxPages = 200;
     /// <summary>index 쪽 하나의 최대 바이트.</summary>
     public const int MaxPageBytes = 1 << 20;
+    /// <summary>쪽 하나가 알려 주는 태그 수 한도(<see cref="RemoteCatalogPage.Tags"/>).</summary>
+    public const int MaxPageTags = 500;
     public const int MaxSummaryLength = 200, MaxTags = 8, MaxTagLength = 32;
 
     private static readonly Regex TagPattern = new(@"^[a-z0-9]+(?:-[a-z0-9]+)*$", RegexOptions.CultureInvariant);
@@ -134,7 +176,18 @@ public static class RemoteCatalogFormat
         if (o["packages"] is not JsonArray list || list.Count > PageSize) throw Bad("packages");
         var entries = new List<RemoteCatalogEntry>(list.Count);
         for (int i = 0; i < list.Count; i++) entries.Add(ReadEntry(list[i], $"packages[{i}]"));
-        return new RemoteCatalogPage(page, pageCount, total, next, entries);
+        var tags = new List<string>();
+        if (o["tags"] is { } tagNode)
+        {
+            if (tagNode is not JsonArray tagList || tagList.Count > MaxPageTags) throw Bad("tags");
+            foreach (var item in tagList)
+            {
+                string? tag = AssetJson.String(item);
+                if (!IsValidTag(tag)) throw Bad("tags");
+                tags.Add(tag!);
+            }
+        }
+        return new RemoteCatalogPage(page, pageCount, total, next, entries) { Tags = tags };
     }
 
     /// <summary>항목 하나를 읽고 검사한다(index 쪽과 앱의 cache 파일이 같이 쓴다). 틀리면 <see cref="RemoteIssueCode.InvalidIndex"/>.</summary>
@@ -220,16 +273,21 @@ public static class RemoteCatalogFormat
 
     private static RemoteAssetException Bad(string field) => new(RemoteIssueCode.InvalidIndex, field);
 
-    /// <summary>index 쪽 JSON(필드 순서 고정, 지금 schema로만 쓴다).</summary>
-    public static JsonObject Write(RemoteCatalogPage page) => new()
+    /// <summary>index 쪽 JSON(필드 순서 고정, 지금 schema로만 쓴다 — <c>tags</c>는 있을 때만 맨 뒤에).</summary>
+    public static JsonObject Write(RemoteCatalogPage page)
     {
-        ["schemaVersion"] = SchemaVersion,
-        ["page"] = page.Page,
-        ["pageCount"] = page.PageCount,
-        ["totalCount"] = page.TotalCount,
-        ["next"] = page.Next,
-        ["packages"] = new JsonArray(page.Packages.Select(entry => (JsonNode)WriteEntry(entry)).ToArray()),
-    };
+        var json = new JsonObject
+        {
+            ["schemaVersion"] = SchemaVersion,
+            ["page"] = page.Page,
+            ["pageCount"] = page.PageCount,
+            ["totalCount"] = page.TotalCount,
+            ["next"] = page.Next,
+            ["packages"] = new JsonArray(page.Packages.Select(entry => (JsonNode)WriteEntry(entry)).ToArray()),
+        };
+        if (page.Tags.Count > 0) json["tags"] = new JsonArray(page.Tags.Select(tag => (JsonNode)JsonValue.Create(tag)!).ToArray());
+        return json;
+    }
 
     public static JsonObject WriteEntry(RemoteCatalogEntry entry)
     {

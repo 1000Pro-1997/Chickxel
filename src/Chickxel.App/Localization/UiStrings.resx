@@ -321,10 +321,6 @@ echo __LOGIN_FAILED__
     <value>정지됨</value>
     <comment>src/Chickxel.App\Ai\ChatWindow.cs:1109 · EndTurn · "정지됨"</comment>
   </data>
-  <data name="S_ChatWindow_FillModels_B806D71CEE" xml:space="preserve">
-    <value>{0} 모델(기본 = {1} 설정값). 바꾸면 다음 메시지부터 적용</value>
-    <comment>src/Chickxel.App\Ai\ChatWindow.cs:995 · FillModels · $"{Provider.Name} 모델(기본 = {Provider.ProductName} 설정값). 바꾸면 다음 메시지부터 적용"</comment>
-  </data>
   <data name="S_ChatWindow_HookSession_365CF8E859" xml:space="preserve">
     <value>알 수 없는 오류</value>
     <comment>src/Chickxel.App\Ai\ChatWindow.cs:953 · HookSession · "알 수 없는 오류"</comment>
@@ -4095,7 +4091,7 @@ echo __LOGIN_FAILED__
     <comment>src/Chickxel.App\Ai\PixelTools.cs:885 · SetLayer · "보임"</comment>
   </data>
   <data name="S_PixelTools_SetLayer_F617978E39" xml:space="preserve">
-    <value>바꿀 값(name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) 중 하나 이상이 필요합니다</value>
+    <value>바꿀 값(name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) 중 하나 이상이 필요합니다</value>
     <comment>src/Chickxel.App\Ai\PixelTools.cs:875 · SetLayer · "바꿀 값(name, visible, opacity) 중 하나 이상이 필요합니다"</comment>
   </data>
   <data name="S_PixelTools_SetPalette_72B3137A75" xml:space="preserve">
@@ -7640,7 +7636,6 @@ Chickxel.app을 응용 프로그램 폴더 등으로 옮긴 뒤 다시 실행하
   <data name="Chat_History_ImagesMarker" xml:space="preserve"><value>(이미지 {count}장)</value><comment>지난 대화를 다시 그릴 때 미리보기를 남기지 못한 첨부 그림 수.</comment></data>
   <data name="Chat_History_SaveFailed" xml:space="preserve"><value>대화를 저장하지 못했습니다: {message}</value></data>
   <data name="Chat_History_Opened" xml:space="preserve"><value>지난 대화를 열었습니다. 이어서 보내면 같은 대화로 이어 갑니다(그때의 되돌리기 단추는 다시 만들지 않음).</value></data>
-  <data name="Chat_History_NoSession" xml:space="preserve"><value>지난 대화를 열었지만 이어 갈 세션 정보가 없어, 다음 메시지는 새 대화로 시작합니다.</value></data>
   <data name="Chat_Help_Tip" xml:space="preserve"><value>AI가 할 수 있는 일·예시·요령</value></data>
   <data name="Chat_Help_Title" xml:space="preserve"><value>도움말</value></data>
   <data name="Chat_Help_Close" xml:space="preserve"><value>도움말 닫기</value></data>
@@ -7704,7 +7699,6 @@ Chickxel.app을 응용 프로그램 폴더 등으로 옮긴 뒤 다시 실행하
   <data name="Chat_Turn_UndoAsk_Undo" xml:space="preserve"><value>되돌리기</value></data>
   <data name="Chat_Turn_UndoAsk_Keep" xml:space="preserve"><value>그림은 두기</value></data>
   <data name="Chat_Turn_Removed" xml:space="preserve"><value>마지막 메시지를 지웠습니다. 다음 메시지는 새 세션으로 보내며, 남은 대화 내용을 함께 알려 줍니다.</value></data>
-  <data name="Chat_History_Recap" xml:space="preserve"><value>지난 대화를 열었습니다. 마지막 메시지를 지운 대화라 다음 메시지는 새 세션으로 보내며, 남은 대화 내용을 함께 알려 줍니다.</value></data>
   <data name="Chat_Help_Tip7" xml:space="preserve"><value>마지막 메시지 아래의 연필(수정)·휴지통(삭제) 단추로 그 메시지와 답을 지우거나 고쳐 다시 보낼 수 있습니다. 여러 번 누르면 한 단계씩 거슬러 올라갑니다.</value></data>
   <data name="Chat_Help_GroupReferences" xml:space="preserve"><value>참고 자료</value></data>
   <data name="Chat_Help_GroupReferences_Text" xml:space="preserve"><value>참고 자료 폴더의 그림·메모·그림 규칙과 사용 가이드를 찾아보고, 지금 그림을 참고 자료로 넣거나 자료에 설명을 붙입니다.</value></data>
@@ -8577,17 +8571,9 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Assets_MigrationError" xml:space="preserve"><value>예전 프리셋을 개인 에셋으로 옮기지 못했습니다. 예전 파일은 그대로 있고 다음 실행에 다시 시도합니다: {0}</value></data>
   <data name="Assets_SaveAsPersonal" xml:space="preserve"><value>내 에셋으로 저장</value></data>
   <data name="Assets_ReceivedGradientNote" xml:space="preserve"><value>받은 그라데이션입니다({0}). 고쳐서 저장하면 원본은 그대로 두고 내 에셋으로 복사합니다.</value></data>
-  <data name="Assets_RemoteLoading" xml:space="preserve"><value>온라인 목록을 불러오는 중…</value></data>
-  <data name="Assets_RemoteStatus" xml:space="preserve"><value>에셋 {0}개 · {1}에 받은 목록</value></data>
-  <data name="Assets_RemoteOffline" xml:space="preserve"><value>온라인 목록에 연결하지 못해 {0}에 받은 목록을 보여 줍니다. 설치한 에셋은 그대로 쓸 수 있습니다. ({1})</value></data>
-  <data name="Assets_RemoteOfflineEmpty" xml:space="preserve"><value>온라인 목록에 연결하지 못했습니다. 설치한 에셋은 그대로 쓸 수 있습니다. ({0})</value></data>
   <data name="Assets_Refresh" xml:space="preserve"><value>새로 고침</value></data>
   <data name="Assets_AllTags" xml:space="preserve"><value>모든 태그</value></data>
-  <data name="Assets_BrowseNoMatch" xml:space="preserve"><value>조건에 맞는 패키지가 없습니다.</value></data>
-  <data name="Assets_BrowseNothing" xml:space="preserve"><value>보일 패키지가 없습니다.</value></data>
-  <data name="Assets_CannotInstall" xml:space="preserve"><value>이 버전에 설치할 수 없음</value></data>
   <data name="Assets_UpdateAvailable" xml:space="preserve"><value>새 버전 {0}</value></data>
-  <data name="Assets_InstalledVersion" xml:space="preserve"><value>설치됨 {0}</value></data>
   <data name="Assets_InstalledColumn" xml:space="preserve"><value>설치한 버전</value></data>
   <data name="Assets_Size" xml:space="preserve"><value>크기</value></data>
   <data name="Assets_SizeBytes" xml:space="preserve"><value>{0}바이트</value></data>
@@ -8603,11 +8589,9 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Assets_Install" xml:space="preserve"><value>설치</value></data>
   <data name="Assets_UpdateTo" xml:space="preserve"><value>{0}(으)로 업데이트</value></data>
   <data name="Assets_ShowInstalled" xml:space="preserve"><value>설치됨 탭에서 보기</value></data>
-  <data name="Assets_TabUpdatesCount" xml:space="preserve"><value>업데이트 ({0})</value></data>
   <data name="Assets_NoUpdates" xml:space="preserve"><value>받은 에셋이 모두 최신입니다.</value></data>
   <data name="Assets_UpdateRow" xml:space="preserve"><value>설치됨 {0} → 새 버전 {1}</value></data>
   <data name="Assets_CheckUpdates" xml:space="preserve"><value>업데이트 확인</value></data>
-  <data name="Assets_UpdatesNote" xml:space="preserve"><value>새 버전은 직접 누를 때만 설치합니다. 이미 프로젝트에 넣은 효과와 그라데이션은 바뀌지 않고, 내가 고친 에셋은 바꾸기 전에 묻습니다.</value></data>
   <data name="Assets_CancelDownload" xml:space="preserve"><value>취소</value></data>
   <data name="Assets_Downloading" xml:space="preserve"><value>내려받는 중 {0}%</value></data>
   <data name="Assets_InstallRemoteError" xml:space="preserve"><value>내려받은 패키지를 설치하지 못했습니다: {0}</value></data>
@@ -8910,6 +8894,9 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Gallery_ShareProject" xml:space="preserve"><value>편집 가능한 .chickxel 파일도 공유</value></data>
   <data name="Gallery_ShareProjectTip" xml:space="preserve"><value>그림과 함께 이 프로젝트의 .chickxel 파일을 올립니다. 그림 쪽에서 누구나 받아 Chickxel에서 열고 고칠 수 있습니다. 내보내기 폴더처럼 이 컴퓨터의 폴더 경로는 빼고 올립니다. 스크립트 효과가 있으면 그 원문(코드)도 들어가며, 받은 사람이 파일을 열 때 실행할지 먼저 묻습니다.</value></data>
   <data name="Gallery_ShareProjectScripts" xml:space="preserve"><value>스크립트 효과 원문(코드)도 같이 올라갑니다.</value></data>
+  <data name="Gallery_ShareAnimation" xml:space="preserve"><value>편집 가능한 애니메이션 파일(.chickxel-anim)도 공유</value></data>
+  <data name="Gallery_ShareAnimationTip" xml:space="preserve"><value>그림과 함께 이 애니메이션 파일(.chickxel-anim — 모든 애니메이션 포함)을 올립니다. 그림 쪽에서 누구나 받아 Chickxel의 애니메이션 탭에서 열고 고칠 수 있습니다. 내보내기 폴더처럼 이 컴퓨터의 폴더 경로는 빼고 올립니다.</value></data>
+  <data name="Gallery_AnimationTooLarge" xml:space="preserve"><value>애니메이션 파일(.chickxel-anim)이 {0:0.##}MB로 {1}MB 한도를 넘습니다. 파일 공유를 끄고 그림만 올리세요.</value><comment>0 = 파일 크기(MB), 1 = 한도(MB).</comment></data>
   <data name="Gallery_AllowDownload" xml:space="preserve"><value>그림 받기 허용 (PNG·GIF)</value></data>
   <data name="Gallery_AllowDownloadTip" xml:space="preserve"><value>그림 쪽에 PNG·GIF 받기 버튼을 보입니다. 끄면 올린 사람과 관리자에게만 보이고, 그림은 그대로 공개됩니다. 나중에 그림 쪽의 고치기에서 바꿀 수 있습니다.</value></data>
   <data name="GifTiming_Label" xml:space="preserve"><value>속도</value><comment>GIF 재생 속도(GIF 내보내기·갤러리에 올리기).</comment></data>
@@ -8973,6 +8960,26 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Prefs_Usage_Title" xml:space="preserve"><value>사용 통계</value></data>
   <data name="Prefs_Usage_Send" xml:space="preserve"><value>익명 사용 통계 보내기</value></data>
   <data name="Prefs_Usage_Info" xml:space="preserve"><value>켜 두면 앱이 몇 분마다 chickxel.com에 처음 켤 때 만든 무작위 설치 ID, 앱 버전, OS 종류, 화면 언어, 앱을 실제로 쓴 시간(분)을 보냅니다. 몇 명이 얼마나 쓰는지 알아 앱을 다듬는 데 씁니다. 로그인한 상태면 그 설치를 Chickxel 계정과 잇습니다. 그림·파일 이름·문서 내용은 보내지 않습니다. 끄면 더 보내지 않습니다.</value></data>
+  <data name="Recovery_Menu" xml:space="preserve"><value>복구 저장 문서 보기…</value><comment>파일 메뉴: 복구 저장한 문서(저장한 적 없는 문서의 사본) 목록 창을 연다.</comment></data>
+  <data name="Recovery_Title" xml:space="preserve"><value>복구 저장 문서</value><comment>복구 저장 문서 창의 제목.</comment></data>
+  <data name="Recovery_CrashedIntro" xml:space="preserve"><value>앱이 갑자기 꺼졌습니다. 그때 열려 있던 저장 안 한 문서를 되살릴 수 있습니다.</value><comment>갑자기 꺼진 뒤 켰을 때 저절로 뜨는 복구 저장 문서 창의 첫 줄.</comment></data>
+  <data name="Recovery_GroupCrashed" xml:space="preserve"><value>갑자기 꺼졌을 때 열려 있던 문서</value><comment>복구 저장 문서 창의 묶음 제목.</comment></data>
+  <data name="Recovery_GroupClosed" xml:space="preserve"><value>저장하지 않고 닫은 문서</value><comment>복구 저장 문서 창의 묶음 제목.</comment></data>
+  <data name="Recovery_Empty" xml:space="preserve"><value>복구 저장한 문서가 없습니다.</value></data>
+  <data name="Recovery_RowInfo" xml:space="preserve"><value>{width}×{height} · 프레임 {frames}개 · {time}</value><comment>width·height = 캔버스 크기(px), frames = 프레임 수, time = 복구 저장한 날짜와 시각.</comment></data>
+  <data name="Recovery_RowOriginal" xml:space="preserve"><value>원래 파일: {path}</value><comment>path = 그 문서가 가리키던 파일(가져온 그림·영상, 비상 저장한 프로젝트 파일)의 전체 경로.</comment></data>
+  <data name="Recovery_KeepNote" xml:space="preserve"><value>되살린 문서는 저장한 적 없는 새 문서로 열립니다. 되살리지 않은 문서는 {days}일 동안 여기에 남습니다(환경 설정 &gt; 일반 &gt; 복구 저장).</value><comment>days = 보관 기간(일).</comment></data>
+  <data name="Recovery_KeepNoteForever" xml:space="preserve"><value>되살린 문서는 저장한 적 없는 새 문서로 열립니다. 되살리지 않은 문서는 지울 때까지 여기에 남습니다(환경 설정 &gt; 일반 &gt; 복구 저장).</value><comment>보관 기간이 0(제한 없음)일 때.</comment></data>
+  <data name="Recovery_Delete" xml:space="preserve"><value>삭제</value><comment>복구 저장 문서 창의 기호 단추 이름(풍선 맨 위 줄).</comment></data>
+  <data name="Recovery_DeleteTip" xml:space="preserve"><value>체크한 문서의 복구 저장을 지웁니다. 되돌릴 수 없습니다.</value></data>
+  <data name="Recovery_DeleteAsk" xml:space="preserve"><value>복구 저장 문서 {count}개를 지울까요? 되돌릴 수 없습니다.</value></data>
+  <data name="Recovery_Restored" xml:space="preserve"><value>복구 저장 문서 {count}개를 새 문서로 되살렸습니다</value><comment>상태 표시줄. count = 되살린 문서 수.</comment></data>
+  <data name="Recovery_Gone" xml:space="preserve"><value>{name}: 다른 창에서 이미 되살렸거나 지운 문서입니다.</value></data>
+  <data name="Recovery_RestoreFailed" xml:space="preserve"><value>{name}: 되살리지 못했습니다 — {error}</value></data>
+  <data name="Recovery_WriteFailed" xml:space="preserve"><value>복구 저장 실패: {error}</value><comment>상태 표시줄(실행마다 한 번).</comment></data>
+  <data name="Recovery_Prefs_Title" xml:space="preserve"><value>복구 저장</value><comment>환경 설정 일반 탭의 묶음 제목.</comment></data>
+  <data name="Recovery_Prefs_Enable" xml:space="preserve"><value>저장한 적 없는 문서 복구 저장</value></data>
+  <data name="Recovery_Prefs_Info" xml:space="preserve"><value>저장한 적 없는 새 문서와, 가져온 뒤 아직 .chickxel로 저장하지 않은 그림을 편집이 잠깐 멈출 때마다 앱 설정 폴더에 따로 저장합니다(자동 저장은 이미 저장한 파일만 맡습니다). 앱이 갑자기 꺼지면 다음에 켤 때 되살릴지 묻습니다. 저장하지 않고 닫은 문서도 보관 기간 동안 파일 &gt; 복구 저장 문서 보기…에서 되살릴 수 있고, 보관 기간이 0이면 지울 때까지 둡니다. 되살린 문서는 저장한 적 없는 새 문서로 열립니다.</value></data>
   <data name="EffectMaker_Menu" xml:space="preserve"><value>효과 만들기…</value></data>
   <data name="EffectMaker_Title" xml:space="preserve"><value>효과 만들기</value></data>
   <data name="EffectMaker_TitleWith" xml:space="preserve"><value>효과 만들기 - {0}</value><comment>0 = 고치는 효과 이름(저장하지 않았으면 끝에 *).</comment></data>
@@ -9135,6 +9142,7 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Chat_Help_GroupEffectMaker" xml:space="preserve"><value>효과 만들기</value></data>
   <data name="Chat_Help_GroupEffectMaker_Text" xml:space="preserve"><value>설치된 효과(공식 효과와 내 패키지)로 안 되는 모습은 스크립트 효과(JavaScript)로 직접 짜서 넣고, 병아리에 입힌 미리보기로 확인합니다. 다 만든 스크립트는 개인 스크립트 효과로 저장해 효과 만들기 창에서 엽니다(올리기는 직접). 효과 만들기 창이 열려 있으면 그 편집기의 원문을 읽고 고치고 검증합니다.</value></data>
   <data name="Chat_Help_ExampleEffectMaker" xml:space="preserve"><value>맞으면 빨갛게 번쩍이면서 조각으로 흩어지는 효과를 스크립트로 만들어서 내 효과로 저장해 줘.</value></data>
+  <data name="Chat_Help_ExampleSkinSet" xml:space="preserve"><value>순무·감자·당근·밀·호박의 4단계 성장 스프라이트를 만들어 줘. 성장 단계는 프레임으로, 작물마다 스킨으로.</value></data>
   <data name="EffectMaker_Rules" xml:space="preserve"><value>규칙</value></data>
   <data name="EffectMaker_RulesTip" xml:space="preserve"><value>효과를 만들 때 지킬 규칙과 쓸 수 있는 API를 봅니다. 복사해 다른 AI(예: 웹의 ChatGPT)에 붙여 넣고 효과를 부탁할 수 있습니다.</value></data>
   <data name="EffectRules_Title" xml:space="preserve"><value>효과 만들기 규칙</value></data>
@@ -9208,34 +9216,21 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_ExportResult" xml:space="preserve"><value>내보냈습니다: {0}</value></data>
   <data name="Anim_ImportAnimations" xml:space="preserve"><value>애니메이션</value></data>
   <data name="Anim_ImportAnimationsTip" xml:space="preserve"><value>애니메이션 파일(.chickxel-anim)만 봅니다. 두 번 누르면 여기서 엽니다.</value></data>
+  <data name="Anim_ImportRecent" xml:space="preserve"><value>최근 사용</value></data>
+  <data name="Anim_ImportRecentTip" xml:space="preserve"><value>최근에 쓴 파일을 봅니다(여기서 넣거나 연 파일, 그다음 그리기 화면에서 연 파일). 두 번 누르면 열고, 무대로 끌어 놓거나 '넣기'로 오브젝트로 넣습니다.</value></data>
+  <data name="Anim_RecentEmpty" xml:space="preserve"><value>최근에 쓴 파일이 없습니다.</value></data>
   <data name="Anim_AllKeysRow" xml:space="preserve"><value>전체</value></data>
   <data name="Anim_Untitled" xml:space="preserve"><value>새 애니메이션</value></data>
   <data name="Anim_NewTab" xml:space="preserve"><value>새 애니메이션(새 탭)</value></data>
   <data name="AnimFx_PaneTip" xml:space="preserve"><value>애니메이션 효과(끌어서 타임라인이나 무대의 오브젝트에 넣기)</value></data>
   <data name="AnimFx_Title" xml:space="preserve"><value>애니메이션 효과</value></data>
   <data name="AnimFx_Info" xml:space="preserve"><value>움직임에서 나오는 효과입니다. 목록에서 효과를 끌어 타임라인의 오브젝트 줄(놓은 프레임부터)이나 무대의 오브젝트(지금 프레임부터)에 놓으세요. 두 번 누르면 고른 오브젝트의 지금 프레임에 넣습니다. 타임라인의 효과 띠를 끌어 옮기고, 끝을 끌어 늘입니다. 효과는 애니메이션마다 따로 남습니다.</value></data>
-  <data name="AnimFx_Slash" xml:space="preserve"><value>베기 궤적</value></data>
-  <data name="AnimFx_SlashTip" xml:space="preserve"><value>무기가 지나간 자리를 초승달 띠로 남깁니다</value></data>
-  <data name="AnimFx_SlashInfo" xml:space="preserve"><value>오브젝트 그림에서 피벗과 가장 먼 픽셀을 무기 끝으로 보고, 끝과 안쪽 점이 지나간 자리를 그림 픽셀 칸에 칠합니다. 가장 새로 지나간 쪽은 가장자리 색, 오래된 쪽은 가늘어지며 사라집니다. 칼처럼 손잡이 쪽에 피벗을 둔 오브젝트에 넣으세요.</value></data>
-  <data name="AnimFx_Group" xml:space="preserve"><value>효과</value></data>
   <data name="AnimFx_Enabled" xml:space="preserve"><value>켜기</value></data>
   <data name="AnimFx_Frames" xml:space="preserve"><value>프레임</value></data>
-  <data name="AnimFx_Color" xml:space="preserve"><value>색</value></data>
-  <data name="AnimFx_Edge" xml:space="preserve"><value>가장자리 색</value></data>
-  <data name="AnimFx_Trail" xml:space="preserve"><value>궤적 길이</value></data>
-  <data name="AnimFx_TrailTip" xml:space="preserve"><value>궤적이 남는 길이(프레임)</value></data>
-  <data name="AnimFx_Inner" xml:space="preserve"><value>띠 시작</value></data>
-  <data name="AnimFx_InnerTip" xml:space="preserve"><value>피벗에서 무기 끝 사이에서 띠가 시작하는 자리(%) — 크면 끝 쪽만 가늘게</value></data>
-  <data name="AnimFx_Dither" xml:space="preserve"><value>오래된 쪽 성기게</value></data>
-  <data name="AnimFx_DitherTip" xml:space="preserve"><value>궤적의 오래된 쪽을 바둑판으로 한 칸씩 건너 찍어 사라지는 느낌을 줍니다</value></data>
   <data name="AnimFx_Front" xml:space="preserve"><value>오브젝트 앞에</value></data>
-  <data name="AnimFx_FrontTip" xml:space="preserve"><value>켜면 궤적을 오브젝트 그림 앞에 그립니다(끄면 칼날 뒤)</value></data>
   <data name="AnimFx_Remove" xml:space="preserve"><value>효과 지우기</value></data>
   <data name="AnimFx_Hint" xml:space="preserve"><value>타임라인·무대의 오브젝트로 끌어 넣기</value></data>
   <data name="AnimFx_NoMatch" xml:space="preserve"><value>찾는 효과가 없습니다.</value></data>
-  <data name="AnimFx_Pixel" xml:space="preserve"><value>그림 픽셀로 칠하기</value></data>
-  <data name="AnimFx_PixelTip" xml:space="preserve"><value>켜면 궤적을 그림 픽셀 칸에 맞춰 칠합니다(픽셀 아트). 끄면 화면 해상도로 매끈하게 그리고 색이 이어지며 옅어집니다.</value></data>
-  <data name="AnimFx_GradientInfo" xml:space="preserve"><value>그리기 효과의 색처럼 일반색이나 그라데이션을 고릅니다. 그라데이션은 궤적 머리(지금 칼이 지나는 쪽)에서 꼬리(오래된 쪽)로 칠합니다. 그라데이션 모양을 시간에 따라 바뀌는 한 색으로 두면, 효과가 켜진 처음부터 사라질 때까지 색이 바뀝니다. 가장자리 색은 그 위 밝은 테에 따로 씁니다.</value></data>
   <data name="Ai_Animation_NoAction" xml:space="preserve"><value>애니메이션 "{name}"을(를) 찾을 수 없습니다. 있는 애니메이션: {animations}</value></data>
   <data name="Ai_Animation_ActionExists" xml:space="preserve"><value>애니메이션 "{name}"이(가) 이미 있습니다. 그것을 고르거나 다른 이름을 쓰세요.</value></data>
   <data name="Anim_PreviewCurrent" xml:space="preserve"><value>지금 애니메이션</value></data>
@@ -9368,6 +9363,19 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Anim_SaveAs" xml:space="preserve"><value>다른 이름으로…</value></data>
   <data name="Anim_FileFilter" xml:space="preserve"><value>Chickxel 애니메이션</value></data>
   <data name="Anim_OpenFailed" xml:space="preserve"><value>애니메이션을 열지 못했습니다: {0}</value><comment>0 = 까닭</comment></data>
+  <data name="Anim_OpenEngine" xml:space="preserve"><value>엔진 파일 열기</value></data>
+  <data name="Anim_OpenEngineTip" xml:space="preserve"><value>Unity 프리팹·클립이나 Godot 씬의 애니메이션을 새 애니메이션으로 엽니다. 원본 파일은 바꾸지 않으며, 저장하면 Chickxel 애니메이션 파일이 됩니다.</value></data>
+  <data name="Anim_OpenUnity" xml:space="preserve"><value>Unity 애니메이션 열기…</value></data>
+  <data name="Anim_OpenGodot" xml:space="preserve"><value>Godot 씬 열기…</value></data>
+  <data name="Anim_UnityFilter" xml:space="preserve"><value>Unity 프리팹·클립·Controller</value></data>
+  <data name="Anim_GodotFilter" xml:space="preserve"><value>Godot 씬</value></data>
+  <data name="Anim_EngineFilter" xml:space="preserve"><value>엔진 애니메이션(Unity·Godot)</value></data>
+  <data name="Anim_EngineOpening" xml:space="preserve"><value>{0} 여는 중…</value><comment>0 = 파일 이름</comment></data>
+  <data name="Anim_EngineScanned" xml:space="preserve"><value>파일 {0}개 확인</value><comment>0 = 스프라이트를 찾으며 훑은 파일 수</comment></data>
+  <data name="Anim_EngineNotes" xml:space="preserve"><value>열었지만 다음은 가져오지 못했습니다.</value></data>
+  <data name="Anim_EngineNotesMore" xml:space="preserve"><value>… 외 {0}개</value><comment>0 = 줄인 알림 수</comment></data>
+  <data name="Anim_EngineEvents" xml:space="preserve"><value>애니메이션 이벤트 {0}개는 가져오지 않습니다.</value><comment>0 = 이벤트 수</comment></data>
+  <data name="FileBrowser_EngineBadge" xml:space="preserve"><value>게임 엔진 애니메이션(Unity·Godot) — 누르면 애니메이션 탭에서 새 애니메이션으로 엽니다</value></data>
   <data name="Anim_SaveFailed" xml:space="preserve"><value>애니메이션을 저장하지 못했습니다: {0}</value><comment>0 = 까닭</comment></data>
   <data name="Anim_UnsavedQuestion" xml:space="preserve"><value>애니메이션에 저장하지 않은 변경이 있습니다. 저장할까요?</value></data>
   <data name="Anim_StageEmpty" xml:space="preserve"><value>왼쪽 '그림 넣기'나 그림 파일을 끌어 놓아 오브젝트를 넣으세요.</value></data>
@@ -9756,7 +9764,7 @@ CIEDE2000: 눈에 보이는 색차 ΔE00으로 잽니다(100% ≈ ΔE 120). 더 
   <data name="ShapePen_UndoLabel" xml:space="preserve"><value>모양 펜</value><comment>실행취소 이름</comment></data>
   <data name="ShapePen_EmptySet" xml:space="preserve"><value>고른 세트에 모양이 없습니다 — 도구 설정에서 모양을 더하세요</value></data>
   <data name="ShapePen_Group" xml:space="preserve"><value>모양 펜</value><comment>도구 설정 묶음 제목</comment></data>
-  <data name="ShapePen_Info" xml:space="preserve"><value>고른 세트의 모양을 누른 곳 가운데에 찍습니다(모양의 색과 불투명도 그대로 — 투명한 칸은 아래를 덮지 않고 반투명한 칸은 섞임). 끌면 간격(px)마다 찍고(1이면 이어진 자국), 최적화 간격을 켜면 다음 모양이 앞 도장과 겹치지 않고 붙는 자리마다 찍습니다. 세트에 모양이 여럿이면 순서(무작위·차례로·선택된 것)대로 바뀝니다. 대칭(뒤집혀 찍힘)·타일 모드·선택 영역·캔버스 밖 그리기는 연필과 같고 한 획이 실행취소 한 단계입니다. 커서 아래에 다음 모양이 반투명하게 보입니다. 모양 칸을 눌러 다음 모양을 고르고, 선택 영역·지금 셀·PNG에서 모양을 더합니다(투명한 둘레는 잘라 냄). 세트는 앱 설정 폴더에 저장됩니다.</value></data>
+  <data name="ShapePen_Info" xml:space="preserve"><value>고른 세트의 모양을 누른 곳 가운데에 찍습니다(모양의 색과 불투명도 그대로 — 투명한 칸은 아래를 덮지 않고 반투명한 칸은 섞임). 끌면 간격(px)마다 찍고(1이면 이어진 자국), 최적화 간격을 켜면 다음 모양이 앞 도장과 겹치지 않고 붙는 자리마다 찍습니다. 세트에 모양이 여럿이면 고른 모양(기본은 전부 — 맨 앞 섞기 칸) 가운데서 정한 순서(무작위·차례로)대로 다음 모양을 찍습니다. 대칭(뒤집혀 찍힘)·타일 모드·선택 영역·캔버스 밖 그리기는 연필과 같고 한 획이 실행취소 한 단계입니다. 커서 아래에 다음 모양이 반투명하게 보입니다. 모양 칸을 눌러 그 모양만 쓰거나 Ctrl(⌘)을 누른 채 눌러 여러 개를 고르고, 선택 영역·지금 셀·PNG에서 모양을 더합니다(투명한 둘레는 잘라 냄). 세트는 앱 설정 폴더에 저장됩니다.</value></data>
   <data name="ShapePen_Set" xml:space="preserve"><value>세트</value><comment>모양 펜 세트 고르기 줄 이름</comment></data>
   <data name="ShapePen_SetTip" xml:space="preserve"><value>찍을 모양 세트를 고릅니다(앞 그림 = 세트의 첫 모양)</value></data>
   <data name="ShapePen_NewSetTip" xml:space="preserve"><value>새 세트</value><comment>단추 풍선이자 이름 묻는 창 제목</comment></data>
@@ -9773,14 +9781,14 @@ CIEDE2000: 눈에 보이는 색차 ΔE00으로 잽니다(100% ≈ ΔE 120). 더 
   <data name="ShapePen_AddFromSelection" xml:space="preserve"><value>선택 영역에서</value></data>
   <data name="ShapePen_AddFromCel" xml:space="preserve"><value>지금 셀에서</value></data>
   <data name="ShapePen_AddFromPng" xml:space="preserve"><value>PNG 파일에서…</value></data>
-  <data name="ShapePen_ShapeTip" xml:space="preserve"><value>누르면 다음에 이 모양을 찍습니다 · 우클릭: 지우기</value><comment>모양 칸 풍선(앞에 크기가 붙음)</comment></data>
+  <data name="ShapePen_ShapeTip" xml:space="preserve"><value>누르면 이 모양만 씁니다 · Ctrl(⌘)+누르기: 고른 모양에 더하기·빼기 · 우클릭: 지우기</value><comment>모양 칸 풍선(앞에 크기가 붙음)</comment></data>
   <data name="ShapePen_DeleteShape" xml:space="preserve"><value>모양 지우기</value></data>
   <data name="ShapePen_DeleteShapeTip" xml:space="preserve"><value>고른 모양(다음에 찍을 모양)을 세트에서 지웁니다</value></data>
   <data name="ShapePen_Order" xml:space="preserve"><value>순서</value><comment>모양 펜 순서 줄 이름</comment></data>
   <data name="ShapePen_OrderRandom" xml:space="preserve"><value>무작위</value></data>
-  <data name="ShapePen_OrderRandomTip" xml:space="preserve"><value>찍을 때마다 세트에서 아무 모양이나 고릅니다(같은 모양이 잇달아 나오지 않음). 세트마다 따로 기억합니다.</value></data>
+  <data name="ShapePen_OrderRandomTip" xml:space="preserve"><value>찍을 때마다 고른 모양 가운데 아무거나 고릅니다(같은 모양이 잇달아 나오지 않음).</value></data>
   <data name="ShapePen_OrderSequential" xml:space="preserve"><value>차례로</value></data>
-  <data name="ShapePen_OrderSequentialTip" xml:space="preserve"><value>찍을 때마다 세트의 다음 모양을 찍습니다(끝 다음은 처음). 세트마다 따로 기억합니다.</value></data>
+  <data name="ShapePen_OrderSequentialTip" xml:space="preserve"><value>찍을 때마다 고른 모양을 세트 차례대로 찍습니다(끝 다음은 처음).</value></data>
   <data name="ShapePen_Spacing" xml:space="preserve"><value>간격</value><comment>모양 펜 끌기 간격 줄 이름</comment></data>
   <data name="ShapePen_SpacingTip" xml:space="preserve"><value>끌 때 도장 사이 거리(px, 1 이상). 1이면 지나간 모든 픽셀에 찍어 이어진 자국이 됩니다. 최적화 간격을 켜면 쓰지 않습니다.</value></data>
   <data name="ShapePen_Tint" xml:space="preserve"><value>지금 색으로 물들이기</value></data>
@@ -11491,6 +11499,8 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Brush_Manage" xml:space="preserve"><value>브러시 관리…</value></data>
   <data name="Brush_ManageTip" xml:space="preserve"><value>에셋 관리자의 설치됨 › 브러시를 열어 고른 브러시를 보입니다. 내 브러시와 받은 브러시를 보고, 쓰기·이름 바꾸기·복제·내보내기·가져오기·홈페이지에 올리기·지우기를 합니다.</value></data>
   <data name="Assets_RestoreBrushes" xml:space="preserve"><value>기본 브러시 되돌리기</value></data>
+  <data name="Assets_RestoreVfx" xml:space="preserve"><value>기본 VFX 되돌리기</value></data>
+  <data name="Assets_RestoreVfxTip" xml:space="preserve"><value>기본 VFX 되돌리기(지운 기본 VFX를 다시 넣고 예전 버전을 앱의 버전으로 업데이트)</value></data>
   <data name="Assets_SourceMyBrushes" xml:space="preserve"><value>내 브러시(브러시 도구)</value></data>
   <data name="Assets_UseBrush" xml:space="preserve"><value>이 브러시로 그리기</value></data>
   <data name="Assets_UseBrushTip" xml:space="preserve"><value>브러시 도구로 바꾸고 이 브러시를 고른 뒤 창을 닫습니다.</value></data>
@@ -11711,4 +11721,704 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Prefs_Perf_DiskClear" xml:space="preserve"><value>디스크 캐시 비우기</value></data>
   <data name="Prefs_Perf_DiskClearTip" xml:space="preserve"><value>임시 폴더에 둔 프레임을 모두 지웁니다. 필요할 때 다시 계산합니다.</value></data>
   <data name="Prefs_Perf_DiskInfo" xml:space="preserve"><value>계산한 프레임이 메모리 예산(램의 1/4, 최대 2GB)을 넘어 밀려나면 버리지 않고 임시 폴더에 두었다가, 다시 볼 때 계산하는 대신 읽어 옵니다. 무거운 효과 프레임은 다시 계산하면 수백 ms가 걸리지만 읽기는 약 1ms입니다. 용량을 넘으면 오래된 것부터 지우고, 앱을 끄면 모두 지웁니다. 결과 그림은 같습니다.</value></data>
+  <data name="Workspace_Vfx" xml:space="preserve"><value>VFX</value></data>
+  <data name="Workspace_VfxTip" xml:space="preserve"><value>게임 엔진용 파티클 효과(불꽃·폭발·마법)를 만들고 Unity·Godot·스프라이트 시트로 내보냅니다</value></data>
+  <data name="Vfx_Title" xml:space="preserve"><value>VFX</value></data>
+  <data name="Vfx_DefaultName" xml:space="preserve"><value>새 VFX</value></data>
+  <data name="Vfx_NewName" xml:space="preserve"><value>VFX {number}</value></data>
+  <data name="Vfx_CopyName" xml:space="preserve"><value>{name} 사본</value></data>
+  <data name="Vfx_DefaultEmitter" xml:space="preserve"><value>불꽃</value></data>
+  <data name="Vfx_EmitterName" xml:space="preserve"><value>방출기</value></data>
+  <data name="Vfx_ListTitle" xml:space="preserve"><value>VFX 목록</value></data>
+  <data name="Vfx_ListInfo" xml:space="preserve"><value>내 VFX와 받은 VFX입니다. 고친 것은 잠시 뒤 저절로 저장됩니다. 받은 VFX는 처음 고칠 때 원본은 그대로 두고 "이름 사본"인 내 VFX로 복사해 고칩니다. 줄을 오른쪽 버튼으로 누르면 즐겨찾기·이름 바꾸기·에셋 관리자에서 보기 등이 있습니다.</value></data>
+  <data name="Vfx_New" xml:space="preserve"><value>새 VFX</value></data>
+  <data name="Vfx_NewTip" xml:space="preserve"><value>불꽃 방출기 하나가 든 새 VFX를 만들어 내 에셋에 저장합니다.</value></data>
+  <data name="Vfx_Duplicate" xml:space="preserve"><value>복제</value></data>
+  <data name="Vfx_DuplicateTip" xml:space="preserve"><value>지금 VFX를 "이름 사본"인 새 내 VFX로 저장하고 그것을 고칩니다.</value></data>
+  <data name="Vfx_Duplicated" xml:space="preserve"><value>사본을 만들었습니다. 이제 사본을 고칩니다.</value></data>
+  <data name="Vfx_Rename" xml:space="preserve"><value>이름 바꾸기</value></data>
+  <data name="Vfx_RenameTip" xml:space="preserve"><value>지금 VFX의 이름을 바꿉니다(내보낼 때 기본 파일 이름이 됨).</value></data>
+  <data name="Vfx_Import" xml:space="preserve"><value>가져오기</value></data>
+  <data name="Vfx_ImportTip" xml:space="preserve"><value>VFX JSON 파일(.json)이나 에셋 패키지(.chickxel-asset)를 가져와 엽니다.</value></data>
+  <data name="Vfx_ImportTitle" xml:space="preserve"><value>VFX 가져오기</value></data>
+  <data name="Vfx_ImportFilter" xml:space="preserve"><value>VFX 파일</value></data>
+  <data name="Vfx_ImportNoVfx" xml:space="preserve"><value>패키지를 설치했지만 그 안에 VFX가 없습니다.</value></data>
+  <data name="Vfx_ImportError" xml:space="preserve"><value>VFX를 가져오지 못했습니다: {reason}</value></data>
+  <data name="Vfx_ImportWarnings" xml:space="preserve"><value>값 {count}개를 허용 범위로 고쳐 가져왔습니다.</value></data>
+  <data name="Vfx_Publish" xml:space="preserve"><value>온라인에 올리기</value></data>
+  <data name="Vfx_PublishTip" xml:space="preserve"><value>지금 VFX를 저장하고 에셋 올리기 창을 엽니다(홈페이지 상점에 올려 다른 사람과 나눔).</value></data>
+  <data name="Vfx_Delete" xml:space="preserve"><value>삭제</value></data>
+  <data name="Vfx_DeleteTip" xml:space="preserve"><value>지금 VFX 에셋을 묻고 지웁니다.</value></data>
+  <data name="Vfx_Open" xml:space="preserve"><value>열기</value></data>
+  <data name="Vfx_ReceivedNote" xml:space="preserve"><value>받은 VFX입니다. 고치면 원본은 그대로 두고 내 VFX로 복사해 고칩니다.</value></data>
+  <data name="Vfx_CopiedNote" xml:space="preserve"><value>받은 VFX를 내 VFX로 복사했습니다. 원본은 그대로입니다.</value></data>
+  <data name="Vfx_Saved" xml:space="preserve"><value>"{name}"을(를) 저장했습니다.</value></data>
+  <data name="Vfx_EmitterCount" xml:space="preserve"><value>방출기 {count}개</value></data>
+  <data name="Vfx_EmittersTitle" xml:space="preserve"><value>방출기</value></data>
+  <data name="Vfx_EmittersInfo" xml:space="preserve"><value>방출기 하나가 파티클 무리 하나입니다(Unity 자식 Particle System · Godot GPUParticles2D 노드 하나로 내보냄). 위에서 아래 차례로 겹쳐 그리고(그리기 차례 값이 먼저), 눈 단추로 켜고 끕니다. 두 번 누르면 이름 바꾸기.</value></data>
+  <data name="Vfx_EmitterAdd" xml:space="preserve"><value>방출기 더하기</value></data>
+  <data name="Vfx_EmitterAddTip" xml:space="preserve"><value>기본 방출기를 고른 방출기 뒤에 더합니다(최대 16개).</value></data>
+  <data name="Vfx_EmitterDuplicate" xml:space="preserve"><value>방출기 복제</value></data>
+  <data name="Vfx_EmitterDuplicateTip" xml:space="preserve"><value>고른 방출기를 같은 설정으로 하나 더 만듭니다.</value></data>
+  <data name="Vfx_EmitterRename" xml:space="preserve"><value>방출기 이름 바꾸기</value></data>
+  <data name="Vfx_EmitterRenameTip" xml:space="preserve"><value>고른 방출기의 이름을 바꿉니다(엔진에서 자식 오브젝트·노드 이름이 됨).</value></data>
+  <data name="Vfx_EmitterUp" xml:space="preserve"><value>위로</value></data>
+  <data name="Vfx_EmitterUpTip" xml:space="preserve"><value>고른 방출기를 목록에서 한 칸 위로 옮깁니다.</value></data>
+  <data name="Vfx_EmitterDown" xml:space="preserve"><value>아래로</value></data>
+  <data name="Vfx_EmitterDownTip" xml:space="preserve"><value>고른 방출기를 목록에서 한 칸 아래로 옮깁니다.</value></data>
+  <data name="Vfx_EmitterDelete" xml:space="preserve"><value>방출기 삭제</value></data>
+  <data name="Vfx_EmitterDeleteTip" xml:space="preserve"><value>고른 방출기를 뺍니다(Ctrl+Z로 되돌림).</value></data>
+  <data name="Vfx_EmitterEnabledTip" xml:space="preserve"><value>이 방출기를 켜고 끕니다(끈 방출기는 미리보기·내보내기에서 빠짐).</value></data>
+  <data name="Vfx_SubTargetTag" xml:space="preserve"><value>하위</value></data>
+  <data name="Vfx_NoEmitter" xml:space="preserve"><value>방출기가 없습니다. 왼쪽 아래 더하기 단추로 방출기를 더하세요.</value></data>
+  <data name="Vfx_PlayTip" xml:space="preserve"><value>재생 (Space)</value></data>
+  <data name="Vfx_PauseTip" xml:space="preserve"><value>멈춤 (Space)</value></data>
+  <data name="Vfx_RestartTip" xml:space="preserve"><value>처음부터 다시 재생</value></data>
+  <data name="Vfx_LoopViewTip" xml:space="preserve"><value>되풀이해 보기: 한 번 하는 효과(반복 끔)도 끝나면 잠깐 쉬고 다시 재생합니다.</value></data>
+  <data name="Vfx_ZoomTip" xml:space="preserve"><value>미리보기 배율(휠로도 바꿈)</value></data>
+  <data name="Vfx_BackDark" xml:space="preserve"><value>어두움</value></data>
+  <data name="Vfx_BackLight" xml:space="preserve"><value>밝음</value></data>
+  <data name="Vfx_BackChecker" xml:space="preserve"><value>체커</value></data>
+  <data name="Vfx_BackgroundTip" xml:space="preserve"><value>미리보기 바탕(더하기 섞기 불꽃은 어두운 바탕에서 잘 보임)</value></data>
+  <data name="Vfx_GridTip" xml:space="preserve"><value>격자: 픽셀/유닛 간격(엔진의 1유닛)마다 선, 파란 선이 원점</value></data>
+  <data name="Vfx_ResetPositionTip" xml:space="preserve"><value>효과와 화면을 원점으로 되돌립니다(끌어 옮긴 것 되돌리기).</value></data>
+  <data name="Vfx_ReferenceTip" xml:space="preserve"><value>참고 그림: 그리기 탭 문서의 지금 프레임(보이는 레이어를 합친 것)을 효과 자리에 놓습니다(캐릭터에 붙인 효과를 볼 때).</value></data>
+  <data name="Vfx_ReferenceXTip" xml:space="preserve"><value>참고 그림 가운데를 효과 자리에서 옮긴 가로 거리(px)</value></data>
+  <data name="Vfx_ReferenceYTip" xml:space="preserve"><value>참고 그림 가운데를 효과 자리에서 옮긴 세로 거리(px, 위가 +)</value></data>
+  <data name="Vfx_PreviewInfo" xml:space="preserve"><value>미리보기는 1 월드 px를 1 픽셀로 그려 정수 배율로 키웁니다. 왼쪽 끌기 = 효과 옮기기(월드 공간 방출기는 꼬리처럼 남음), 가운데·오른쪽 끌기 = 화면 옮기기, 휠 = 배율. 엔진에서도 시간·방향·색·크기가 같게 보이도록 내보냅니다(움직임은 거의 같음).</value></data>
+  <data name="Vfx_Readout" xml:space="preserve"><value>파티클 {count}개 · {time}초</value></data>
+  <data name="Vfx_Export" xml:space="preserve"><value>내보내기…</value></data>
+  <data name="Vfx_ExportTip" xml:space="preserve"><value>Unity 프리팹·Godot 씬·스프라이트 시트로 내보냅니다.</value></data>
+  <data name="Vfx_GroupEffect" xml:space="preserve"><value>효과</value></data>
+  <data name="Vfx_Name" xml:space="preserve"><value>이름</value></data>
+  <data name="Vfx_Duration" xml:space="preserve"><value>길이</value></data>
+  <data name="Vfx_DurationTip" xml:space="preserve"><value>한 바퀴 길이(초): 초당 방출이 이어지는 시간이자 순간 방출 시각의 기준</value></data>
+  <data name="Vfx_Loop" xml:space="preserve"><value>반복</value></data>
+  <data name="Vfx_LoopTip" xml:space="preserve"><value>켜면 되풀이(불·오라·날씨), 끄면 한 번(폭발·베기·피격)</value></data>
+  <data name="Vfx_Ppu" xml:space="preserve"><value>픽셀/유닛</value></data>
+  <data name="Vfx_PpuTip" xml:space="preserve"><value>엔진의 1유닛이 몇 픽셀인지(Unity 스프라이트의 Pixels Per Unit과 같게)</value></data>
+  <data name="Vfx_PpuInfo" xml:space="preserve"><value>모든 값은 픽셀(px) 단위이고 위가 +y입니다. Unity로 내보낼 때 이 값으로 유닛으로 바꾸고, Godot은 픽셀 그대로 씁니다. 미리보기 격자 간격도 이 값입니다.</value></data>
+  <data name="Vfx_GroupEmitter" xml:space="preserve"><value>방출기</value></data>
+  <data name="Vfx_Enabled" xml:space="preserve"><value>켜기</value></data>
+  <data name="Vfx_Blend" xml:space="preserve"><value>섞기</value></data>
+  <data name="Vfx_BlendAlpha" xml:space="preserve"><value>보통</value></data>
+  <data name="Vfx_BlendAdditive" xml:space="preserve"><value>더하기(빛)</value></data>
+  <data name="Vfx_BlendTip" xml:space="preserve"><value>보통 = 알파로 덮음, 더하기 = 밝게 더해 빛나는 불꽃·번쩍임</value></data>
+  <data name="Vfx_Order" xml:space="preserve"><value>그리기 차례</value></data>
+  <data name="Vfx_OrderTip" xml:space="preserve"><value>클수록 위에 그립니다(Unity Order in Layer · Godot z_index).</value></data>
+  <data name="Vfx_SubTargetNote" xml:space="preserve"><value>다른 방출기의 하위 방출 대상이라 스스로 방출하지 않고, 부모 파티클이 터뜨릴 때만 나옵니다.</value></data>
+  <data name="Vfx_GroupEmission" xml:space="preserve"><value>방출</value></data>
+  <data name="Vfx_Rate" xml:space="preserve"><value>초당 방출</value></data>
+  <data name="Vfx_RateTip" xml:space="preserve"><value>효과 길이 동안 초마다 내보내는 파티클 수(0 = 순간 방출만)</value></data>
+  <data name="Vfx_Bursts" xml:space="preserve"><value>순간 방출</value></data>
+  <data name="Vfx_BurstTimeTip" xml:space="preserve"><value>한 바퀴 안에서 터지는 시각(초)</value></data>
+  <data name="Vfx_BurstCountTip" xml:space="preserve"><value>한꺼번에 내보낼 수</value></data>
+  <data name="Vfx_BurstRemoveTip" xml:space="preserve"><value>이 순간 방출 빼기</value></data>
+  <data name="Vfx_BurstAdd" xml:space="preserve"><value>순간 방출 더하기</value></data>
+  <data name="Vfx_BurstAddTip" xml:space="preserve"><value>정한 시각에 여러 개를 한꺼번에 내보내는 순간 방출을 더합니다(최대 16개).</value></data>
+  <data name="Vfx_Max" xml:space="preserve"><value>최대 수</value></data>
+  <data name="Vfx_MaxTip" xml:space="preserve"><value>한꺼번에 살아 있을 수 있는 최대 파티클 수</value></data>
+  <data name="Vfx_Delay" xml:space="preserve"><value>시작 지연</value></data>
+  <data name="Vfx_DelayTip" xml:space="preserve"><value>효과가 시작되고 이 방출기가 시작할 때까지(초, 반복해도 처음 한 번만)</value></data>
+  <data name="Vfx_GroupLifetime" xml:space="preserve"><value>수명과 공간</value></data>
+  <data name="Vfx_Lifetime" xml:space="preserve"><value>수명</value></data>
+  <data name="Vfx_LifetimeTip" xml:space="preserve"><value>파티클 하나가 살아 있는 시간(초, 범위면 파티클마다 그 사이 무작위)</value></data>
+  <data name="Vfx_WorldSpace" xml:space="preserve"><value>월드 공간(꼬리처럼 남음)</value></data>
+  <data name="Vfx_WorldSpaceInfo" xml:space="preserve"><value>켜면 파티클이 태어난 자리에 남아 효과를 옮기면 뒤에 꼬리처럼 남습니다(발자국 먼지·미사일 연기). 끄면 효과를 따라 함께 움직입니다(오라·몸에 붙은 불). 미리보기에서 효과를 끌어 보세요.</value></data>
+  <data name="Vfx_GroupShape" xml:space="preserve"><value>모양</value></data>
+  <data name="Vfx_ShapeKind" xml:space="preserve"><value>나는 자리</value></data>
+  <data name="Vfx_ShapePoint" xml:space="preserve"><value>점</value></data>
+  <data name="Vfx_ShapeCircle" xml:space="preserve"><value>원</value></data>
+  <data name="Vfx_ShapeRing" xml:space="preserve"><value>고리</value></data>
+  <data name="Vfx_ShapeBox" xml:space="preserve"><value>상자</value></data>
+  <data name="Vfx_ShapeLine" xml:space="preserve"><value>선</value></data>
+  <data name="Vfx_Radius" xml:space="preserve"><value>반지름</value></data>
+  <data name="Vfx_Thickness" xml:space="preserve"><value>띠 두께</value></data>
+  <data name="Vfx_ThicknessTip" xml:space="preserve"><value>반지름에 대한 띠 두께(0% = 둘레 선만, 100% = 원 안 전체)</value></data>
+  <data name="Vfx_Arc" xml:space="preserve"><value>호</value></data>
+  <data name="Vfx_ArcTip" xml:space="preserve"><value>원·고리의 호(360° = 한 바퀴, 오른쪽에서 반시계로 — 시작은 각도)</value></data>
+  <data name="Vfx_BoxSize" xml:space="preserve"><value>크기</value></data>
+  <data name="Vfx_LineLength" xml:space="preserve"><value>길이</value></data>
+  <data name="Vfx_ShapeAngle" xml:space="preserve"><value>각도</value></data>
+  <data name="Vfx_ShapeAngleTip" xml:space="preserve"><value>모양을 돌린 각도(°, 반시계 +) — 상자·선은 돌림, 원·고리는 호의 시작</value></data>
+  <data name="Vfx_Offset" xml:space="preserve"><value>옮김</value></data>
+  <data name="Vfx_OffsetTip" xml:space="preserve"><value>모양 가운데를 효과 원점에서 옮긴 거리(px, 위가 +y)</value></data>
+  <data name="Vfx_GroupVelocity" xml:space="preserve"><value>속도</value></data>
+  <data name="Vfx_Direction" xml:space="preserve"><value>방향</value></data>
+  <data name="Vfx_DialTip" xml:space="preserve"><value>누르거나 끌어 방향을 정합니다(0° = 오른쪽, 90° = 위, Shift = 15° 단위). 옅은 부채꼴이 퍼짐입니다.</value></data>
+  <data name="Vfx_Spread" xml:space="preserve"><value>퍼짐</value></data>
+  <data name="Vfx_SpreadTip" xml:space="preserve"><value>방향에서 양쪽으로 퍼지는 각(180° = 모든 방향)</value></data>
+  <data name="Vfx_Speed" xml:space="preserve"><value>속력</value></data>
+  <data name="Vfx_SpeedTip" xml:space="preserve"><value>처음 속력(방향 쪽으로)</value></data>
+  <data name="Vfx_RadialSpeed" xml:space="preserve"><value>바깥 속력</value></data>
+  <data name="Vfx_RadialSpeedTip" xml:space="preserve"><value>모양 가운데에서 바깥으로의 처음 속력(음수 = 안쪽 — 폭발은 바깥, 빨아들이기는 안쪽)</value></data>
+  <data name="Vfx_GroupForces" xml:space="preserve"><value>힘</value></data>
+  <data name="Vfx_Gravity" xml:space="preserve"><value>중력</value></data>
+  <data name="Vfx_GravityTip" xml:space="preserve"><value>늘 주는 가속(px/s²)</value></data>
+  <data name="Vfx_GravityInfo" xml:space="preserve"><value>위가 +y라 떨어지게 하려면 y를 음수로 둡니다(예: −200). 연기·불은 y를 양수로 두면 떠오릅니다.</value></data>
+  <data name="Vfx_RadialAccel" xml:space="preserve"><value>바깥 가속</value></data>
+  <data name="Vfx_RadialAccelTip" xml:space="preserve"><value>중심에서 바깥으로의 가속(음수 = 끌어당김)</value></data>
+  <data name="Vfx_TangentialAccel" xml:space="preserve"><value>도는 가속</value></data>
+  <data name="Vfx_TangentialAccelTip" xml:space="preserve"><value>중심을 도는 방향의 가속(+ = 반시계 — 소용돌이·회오리)</value></data>
+  <data name="Vfx_Drag" xml:space="preserve"><value>공기 저항</value></data>
+  <data name="Vfx_DragTip" xml:space="preserve"><value>매초 속도가 e^(−값)배로 줄어듭니다(0 = 없음, 2~4면 금방 멈춤).</value></data>
+  <data name="Vfx_Noise" xml:space="preserve"><value>흔들림</value></data>
+  <data name="Vfx_NoiseTip" xml:space="preserve"><value>흔들림 세기(px/s, 0 = 끔 — 반딧불·먼지·불씨)</value></data>
+  <data name="Vfx_NoiseFrequency" xml:space="preserve"><value>빈도</value></data>
+  <data name="Vfx_NoiseFrequencyTip" xml:space="preserve"><value>흔들림 빈도(1/s, 클수록 잘게 떨림)</value></data>
+  <data name="Vfx_GroupRotationSize" xml:space="preserve"><value>회전과 크기</value></data>
+  <data name="Vfx_StartRotation" xml:space="preserve"><value>처음 회전</value></data>
+  <data name="Vfx_Spin" xml:space="preserve"><value>회전 속도</value></data>
+  <data name="Vfx_SpinTip" xml:space="preserve"><value>회전 속도(°/s, + = 반시계)</value></data>
+  <data name="Vfx_Align" xml:space="preserve"><value>나아가는 방향으로 돌리기</value></data>
+  <data name="Vfx_AlignTip" xml:space="preserve"><value>켜면 그림이 나아가는 방향을 봅니다(불똥·빗줄기·화살 — 처음 회전·회전 속도 대신). 그림의 오른쪽이 앞입니다.</value></data>
+  <data name="Vfx_StartSize" xml:space="preserve"><value>처음 크기</value></data>
+  <data name="Vfx_StartSizeTip" xml:space="preserve"><value>그림 원래 픽셀 크기에 곱하는 배율(1 = 그대로)</value></data>
+  <data name="Vfx_SizeOverLife" xml:space="preserve"><value>수명에 따른 크기</value></data>
+  <data name="Vfx_CurveTop" xml:space="preserve"><value>위 값</value></data>
+  <data name="Vfx_CurveTopTip" xml:space="preserve"><value>곡선 칸 맨 위의 값(처음 크기의 몇 배까지)</value></data>
+  <data name="Vfx_CurvePresets" xml:space="preserve"><value>모양</value></data>
+  <data name="Vfx_CurvePresetsTip" xml:space="preserve"><value>자주 쓰는 곡선으로 바꿉니다.</value></data>
+  <data name="Vfx_CurveConstant" xml:space="preserve"><value>그대로</value></data>
+  <data name="Vfx_CurveShrink" xml:space="preserve"><value>줄어들기</value></data>
+  <data name="Vfx_CurveGrow" xml:space="preserve"><value>커지기</value></data>
+  <data name="Vfx_CurvePop" xml:space="preserve"><value>톡 튀어나와 사라지기</value></data>
+  <data name="Vfx_CurvePulse" xml:space="preserve"><value>두근두근</value></data>
+  <data name="Vfx_CurveInfo" xml:space="preserve"><value>가로 = 수명(왼쪽 태어남 → 오른쪽 사라짐), 세로 = 처음 크기에 곱하는 값. 점 끌기, 빈 곳 두 번 눌러 점 더하기(최대 8개), 가운데 점 오른쪽 버튼 = 빼기. 점 사이는 곧게 잇고 엔진에도 같은 곡선으로 내보냅니다.</value></data>
+  <data name="Vfx_GroupColor" xml:space="preserve"><value>색</value></data>
+  <data name="Vfx_StartColor" xml:space="preserve"><value>처음 색</value></data>
+  <data name="Vfx_StartColorInfo" xml:space="preserve"><value>파티클이 태어날 때 이 그라데이션에서 무작위 한 자리의 색을 고릅니다(한 색이면 두 점을 같은 색으로). 흰 그림에 곱해집니다.</value></data>
+  <data name="Vfx_ColorOverLife" xml:space="preserve"><value>수명에 따른 색</value></data>
+  <data name="Vfx_ColorOverLifeInfo" xml:space="preserve"><value>왼쪽(태어남) → 오른쪽(사라짐) 동안 처음 색에 곱하는 색입니다. 끝 알파를 0으로 두면 서서히 사라집니다.</value></data>
+  <data name="Vfx_GradientInfo" xml:space="preserve"><value>띠 아래 칸을 누르면 그 정지점을 고르고 좌우로 끌면 자리를 옮깁니다. 띠를 두 번 누르면 정지점 더하기(최대 8개), 오른쪽 버튼 = 빼기. 색 칸을 누르면 알파까지 고르는 색 편집기가 열립니다.</value></data>
+  <data name="Vfx_GradientRemoveTip" xml:space="preserve"><value>고른 정지점 빼기(2개는 남김)</value></data>
+  <data name="Vfx_RangeMinTip" xml:space="preserve"><value>최솟값(한 값일 때 고치면 최댓값도 따라감)</value></data>
+  <data name="Vfx_RangeMaxTip" xml:space="preserve"><value>최댓값(파티클마다 최소~최대 사이 무작위)</value></data>
+  <data name="Vfx_GroupTexture" xml:space="preserve"><value>그림</value></data>
+  <data name="Vfx_Texture" xml:space="preserve"><value>그림</value></data>
+  <data name="Vfx_TexturePickTip" xml:space="preserve"><value>누르면 기본 그림과 이 VFX에 넣은 그림 중에서 고릅니다(넣은 그림은 오른쪽 버튼으로 빼기).</value></data>
+  <data name="Vfx_TexturesBuiltin" xml:space="preserve"><value>기본 그림(흰색 — 색은 처음 색으로)</value></data>
+  <data name="Vfx_TexturesOwn" xml:space="preserve"><value>이 VFX의 그림</value></data>
+  <data name="Vfx_TexturesOwnEmpty" xml:space="preserve"><value>아직 없습니다. 아래 단추로 그리기 문서나 PNG에서 넣으세요.</value></data>
+  <data name="Vfx_TextureRemove" xml:space="preserve"><value>이 그림 빼기</value></data>
+  <data name="Vfx_TextureFromLayer" xml:space="preserve"><value>지금 레이어</value></data>
+  <data name="Vfx_TextureFromLayerTip" xml:space="preserve"><value>그리기 탭 문서의 지금 레이어·지금 프레임 그림(그린 부분만 잘라)을 이 VFX에 넣고 이 방출기에 씁니다. 파티클 그림은 흰색으로 그리면 처음 색으로 물들일 수 있습니다.</value></data>
+  <data name="Vfx_TextureFromFrames" xml:space="preserve"><value>문서 프레임</value></data>
+  <data name="Vfx_TextureFromFramesTip" xml:space="preserve"><value>그리기 탭 문서의 모든 프레임(보이는 레이어를 합친 것)을 애니메이션 프레임으로 넣습니다(모든 프레임을 같은 자리로 잘라 흔들리지 않음). 프레임 넘기기는 아래 프레임 칸에서.</value></data>
+  <data name="Vfx_TextureFromFile" xml:space="preserve"><value>PNG에서 그림 넣기</value></data>
+  <data name="Vfx_TextureFromFileTip" xml:space="preserve"><value>PNG 파일 한 장을 이 VFX에 넣고 이 방출기에 씁니다.</value></data>
+  <data name="Vfx_TextureNoDocument" xml:space="preserve"><value>그리기 탭에 열린 문서가 없습니다.</value></data>
+  <data name="Vfx_TextureEmpty" xml:space="preserve"><value>그린 픽셀이 없습니다.</value></data>
+  <data name="Vfx_TextureTooBig" xml:space="preserve"><value>그림 시트가 너무 큽니다(가로·세로 {max}px까지). 더 작게 그리거나 프레임 수를 줄이세요.</value></data>
+  <data name="Vfx_TextureTooMany" xml:space="preserve"><value>한 VFX에 그림은 {max}장까지 넣을 수 있습니다. 쓰지 않는 그림을 빼세요.</value></data>
+  <data name="Vfx_TextureLoadError" xml:space="preserve"><value>그림을 읽지 못했습니다: {reason}</value></data>
+  <data name="Vfx_FrameCount" xml:space="preserve"><value>{count}프레임</value></data>
+  <data name="Vfx_FrameMode" xml:space="preserve"><value>프레임 넘기기</value></data>
+  <data name="Vfx_FrameModeTip" xml:space="preserve"><value>그림에 프레임이 여럿일 때 넘기는 방식</value></data>
+  <data name="Vfx_FrameOverLifetime" xml:space="preserve"><value>수명 동안 한 번</value></data>
+  <data name="Vfx_FrameFps" xml:space="preserve"><value>초당 프레임으로 되풀이</value></data>
+  <data name="Vfx_FrameRandom" xml:space="preserve"><value>무작위 한 프레임</value></data>
+  <data name="Vfx_FrameRate" xml:space="preserve"><value>초당 프레임</value></data>
+  <data name="Vfx_GroupTrail" xml:space="preserve"><value>꼬리</value></data>
+  <data name="Vfx_TrailOn" xml:space="preserve"><value>꼬리 그리기</value></data>
+  <data name="Vfx_TrailTip" xml:space="preserve"><value>파티클 뒤에 지나온 자리를 선으로 그립니다(별똥별·칼 궤적). 색은 파티클 색을 따릅니다.</value></data>
+  <data name="Vfx_TrailLifetime" xml:space="preserve"><value>길이</value></data>
+  <data name="Vfx_TrailLifetimeTip" xml:space="preserve"><value>꼬리 길이(초 — 이만큼 전 자리까지)</value></data>
+  <data name="Vfx_TrailWidth" xml:space="preserve"><value>굵기</value></data>
+  <data name="Vfx_TrailWidthTip" xml:space="preserve"><value>꼬리 굵기(px, 앞쪽 — 끝으로 가며 가늘어짐)</value></data>
+  <data name="Vfx_GroupSub" xml:space="preserve"><value>하위 방출</value></data>
+  <data name="Vfx_SubTarget" xml:space="preserve"><value>터뜨릴 방출기</value></data>
+  <data name="Vfx_SubNone" xml:space="preserve"><value>없음</value></data>
+  <data name="Vfx_SubInfo" xml:space="preserve"><value>이 방출기의 파티클마다 다른 방출기의 파티클을 터뜨립니다(폭죽이 터지며 불꽃, 빗방울이 튀기). 대상 방출기는 스스로 방출하지 않고 여기서만 나옵니다. 한 단계만 됩니다(대상은 자기 하위 방출이 없어야 함).</value></data>
+  <data name="Vfx_SubTrigger" xml:space="preserve"><value>때</value></data>
+  <data name="Vfx_SubDeath" xml:space="preserve"><value>사라질 때</value></data>
+  <data name="Vfx_SubBirth" xml:space="preserve"><value>태어날 때</value></data>
+  <data name="Vfx_SubCount" xml:space="preserve"><value>개수</value></data>
+  <data name="Vfx_SubIsTargetNote" xml:space="preserve"><value>이 방출기는 다른 방출기의 대상이라 하위 방출을 둘 수 없습니다.</value></data>
+  <data name="Vfx_UnitSeconds" xml:space="preserve"><value>초</value></data>
+  <data name="Vfx_UnitPerSecond" xml:space="preserve"><value>/초</value></data>
+  <data name="Vfx_UnitSpeed" xml:space="preserve"><value>px/s</value></data>
+  <data name="Vfx_UnitAccel" xml:space="preserve"><value>px/s²</value></data>
+  <data name="Vfx_UnitDegPerSecond" xml:space="preserve"><value>°/s</value></data>
+  <data name="Vfx_UnitFps" xml:space="preserve"><value>fps</value></data>
+  <data name="Vfx_ExportTitle" xml:space="preserve"><value>VFX 내보내기</value></data>
+  <data name="Vfx_ExportButton" xml:space="preserve"><value>내보내기</value></data>
+  <data name="Vfx_ExportTarget" xml:space="preserve"><value>대상</value></data>
+  <data name="Vfx_TargetUnity" xml:space="preserve"><value>Unity 프리팹</value></data>
+  <data name="Vfx_TargetUnityInfo" xml:space="preserve"><value>방출기마다 Particle System 자식 오브젝트를 둔 프리팹(.prefab)과 머티리얼·그림(점 필터, 압축 없음)을 씁니다. 다시 내보내도 GUID가 같아 씬에 놓은 프리팹 연결이 유지됩니다. 폴더는 Unity 프로젝트의 Assets 안이어야 합니다.</value></data>
+  <data name="Vfx_TargetGodot" xml:space="preserve"><value>Godot 4 씬</value></data>
+  <data name="Vfx_TargetGodotInfo" xml:space="preserve"><value>방출기마다 GPUParticles2D 노드(ParticleProcessMaterial)를 둔 씬(.tscn)과 그림 PNG를 씁니다. 폴더가 Godot 프로젝트(project.godot이 있는 폴더) 안이면 res:// 경로로 잇습니다.</value></data>
+  <data name="Vfx_TargetSheet" xml:space="preserve"><value>스프라이트 시트</value></data>
+  <data name="Vfx_TargetSheetInfo" xml:space="preserve"><value>효과를 프레임 그림으로 구워 시트 PNG 한 장과 JSON(프레임 자리·길이·피벗)으로 씁니다. 파티클 시스템이 없는 엔진·도구에서 애니메이션으로 씁니다.</value></data>
+  <data name="Vfx_ExportLocation" xml:space="preserve"><value>위치</value></data>
+  <data name="Vfx_ExportFolder" xml:space="preserve"><value>폴더</value></data>
+  <data name="Vfx_ExportBrowse" xml:space="preserve"><value>폴더 고르기</value></data>
+  <data name="Vfx_UnityProject" xml:space="preserve"><value>Unity 프로젝트…</value></data>
+  <data name="Vfx_UnityProjectTip" xml:space="preserve"><value>Unity Hub에 등록된 프로젝트를 골라 그 Assets 폴더(안에 VFX 폴더가 있으면 그 안)로 내보냅니다.</value></data>
+  <data name="Vfx_GodotProject" xml:space="preserve"><value>Godot 프로젝트</value></data>
+  <data name="Vfx_GodotProjectTip" xml:space="preserve"><value>Godot 프로젝트 관리자의 최근 프로젝트에서 골라 그 폴더로 내보냅니다.</value></data>
+  <data name="Vfx_GodotNoProjects" xml:space="preserve"><value>최근 Godot 프로젝트를 찾지 못했습니다</value></data>
+  <data name="Vfx_ExportName" xml:space="preserve"><value>파일 이름</value></data>
+  <data name="Vfx_ExportFps" xml:space="preserve"><value>초당 프레임</value></data>
+  <data name="Vfx_ExportFpsInfo" xml:space="preserve"><value>구울 초당 프레임 수입니다. 반복하는 효과는 한 바퀴, 한 번 하는 효과는 끝날 때까지(최대 10초) 굽습니다.</value></data>
+  <data name="Vfx_ExportFiles" xml:space="preserve"><value>만들 파일</value></data>
+  <data name="Vfx_ExportNoFolder" xml:space="preserve"><value>내보낼 폴더를 고르세요.</value></data>
+  <data name="Vfx_ExportOverwrite" xml:space="preserve"><value>(덮어씀)</value></data>
+  <data name="Vfx_ExportNotUnity" xml:space="preserve"><value>이 폴더는 Unity 프로젝트의 Assets 안이 아닌 것 같습니다. Unity가 파일을 읽으려면 Assets 안에 내보내세요.</value></data>
+  <data name="Vfx_ExportNotGodot" xml:space="preserve"><value>이 폴더 위로 project.godot이 없어 그림을 상대 경로로 잇습니다. Godot 프로젝트 안에 내보내면 res:// 경로로 잇습니다.</value></data>
+  <data name="Vfx_ExportOpenFolder" xml:space="preserve"><value>내보낸 뒤 폴더 열기</value></data>
+  <data name="Vfx_ExportError" xml:space="preserve"><value>내보내지 못했습니다: {reason}</value></data>
+  <data name="Vfx_ExportDone" xml:space="preserve"><value>파일 {count}개를 내보냈습니다: {folder}</value></data>
+  <data name="Vfx_AssetsFilter" xml:space="preserve"><value>VFX</value></data>
+  <data name="Vfx_AssetsKind" xml:space="preserve"><value>VFX</value></data>
+  <data name="Vfx_AssetsContents" xml:space="preserve"><value>VFX {0}개</value></data>
+  <data name="Vfx_AssetsEmitterCount" xml:space="preserve"><value>방출기 {0}개</value></data>
+  <data name="Vfx_AssetsOpen" xml:space="preserve"><value>VFX에서 열기</value></data>
+  <data name="Vfx_AssetsOpenTip" xml:space="preserve"><value>이 효과를 기능 제작의 VFX 쪽에서 엽니다</value></data>
+  <data name="VfxAi_Title" xml:space="preserve"><value>VFX AI</value></data>
+  <data name="VfxAi_ButtonTip" xml:space="preserve"><value>오른쪽 AI 칸을 열고 닫습니다. 원하는 효과를 말하면 AI가 이 탭에 효과를 만들고 미리보기를 보며 다듬습니다(AI 채팅과 같은 Claude Code·Codex 로그인).</value></data>
+  <data name="VfxAi_Intro" xml:space="preserve"><value>원하는 파티클 효과를 말해 주세요(예: 32px 캐릭터용 불꽃 폭발, 파란 마법 타격, 잔잔히 내리는 눈). AI가 프리셋이나 지금 효과에서 시작해 방출기·색·그림을 정하고 미리보기를 보며 다듬습니다. 바꿀 때마다 실행 취소 한 단계입니다. Unity·Godot·스프라이트 시트로 내보내기는 내보내기 단추로 합니다.</value></data>
+  <data name="VfxAi_Watermark" xml:space="preserve"><value>예: 작은 타격 불꽃 효과 (Enter 보내기, Shift+Enter 줄바꿈)</value></data>
+  <data name="VfxAi_AttachPreviewTip" xml:space="preserve"><value>효과 미리보기 한 장을 첨부합니다.</value></data>
+  <data name="VfxAi_NoPreview" xml:space="preserve"><value>아직 첨부할 효과 그림이 없습니다.</value></data>
+  <data name="Ai_Vfx_Closed" xml:space="preserve"><value>VFX 탭이 열려 있지 않습니다. 사용자에게 VFX 탭을 열어 달라고 하세요.</value></data>
+  <data name="Ai_Scope_VfxOnly" xml:space="preserve"><value>{tool}: VFX AI에서는 쓸 수 없습니다. 열린 그림을 보고 VFX 탭의 효과만 바꿀 수 있습니다.</value></data>
+  <data name="Ai_Vfx_Applied" xml:space="preserve"><value>VFX 탭에 적용했습니다: {name}(실행 취소 한 단계).</value></data>
+  <data name="Ai_Vfx_Picture" xml:space="preserve"><value>미리보기 띠: {frames}장({times}초), 왼쪽에서 오른쪽, 한 장 {width}×{height}px, {zoom}.</value></data>
+  <data name="Ai_Vfx_Warnings" xml:space="preserve"><value>고친 값: {list}</value></data>
+  <data name="Ai_Vfx_NoEmitter" xml:space="preserve"><value>"{name}" 방출기가 없습니다. 방출기: {names}</value></data>
+  <data name="Ai_Vfx_NoPreset" xml:space="preserve"><value>"{id}" 프리셋이 없습니다. list_vfx_presets를 보세요.</value></data>
+  <data name="Ai_Vfx_BadArgs" xml:space="preserve"><value>값이 틀렸습니다: {detail}</value></data>
+  <data name="Ai_Vfx_TextureSet" xml:space="preserve"><value>그림 "{id}"을 넣었습니다({width}×{height}px, {frames}프레임), {zoom}. 방출기의 texture를 이 id로 정하면 씁니다.</value></data>
+  <data name="Vfx_GroupRibbon" xml:space="preserve"><value>리본</value></data>
+  <data name="Vfx_Kind" xml:space="preserve"><value>종류</value></data>
+  <data name="Vfx_KindParticles" xml:space="preserve"><value>파티클</value></data>
+  <data name="Vfx_KindRibbon" xml:space="preserve"><value>리본</value></data>
+  <data name="Vfx_KindTip" xml:space="preserve"><value>방출기 종류: 파티클 무리, 또는 효과 자리가 지나온 길을 띠로 그리는 리본(칼 휘두른 자국·이동 궤적).</value></data>
+  <data name="Vfx_KindInfo" xml:space="preserve"><value>리본은 효과가 움직일 때만 보입니다. 미리보기 위 움직임(휘두르기·대시 등)을 고르거나 미리보기를 끌어 보세요. 애니메이션 탭에서는 붙은 오브젝트를 따라 움직입니다. Unity는 Trail Renderer, Godot은 Line2D로 내보냅니다.</value></data>
+  <data name="Vfx_RibbonLength" xml:space="preserve"><value>길이</value></data>
+  <data name="Vfx_RibbonLengthTip" xml:space="preserve"><value>리본 길이(초): 이만큼 전에 지나온 자리까지 띠가 이어집니다.</value></data>
+  <data name="Vfx_RibbonWidth" xml:space="preserve"><value>굵기</value></data>
+  <data name="Vfx_RibbonWidthTip" xml:space="preserve"><value>앞쪽 굵기(px). 끝으로 가며 0으로 가늘어집니다.</value></data>
+  <data name="Vfx_RibbonOffsetTip" xml:space="preserve"><value>효과 자리에서 리본이 지나는 점까지(px, y 위 +). 효과와 함께 돕니다 — 칼끝 자리 등.</value></data>
+  <data name="Vfx_RibbonWorldInfo" xml:space="preserve"><value>켜면 지나온 자리가 월드에 남아 꼬리가 됩니다(보통). 끄면 띠가 효과와 함께 움직입니다.</value></data>
+  <data name="Vfx_RibbonNote" xml:space="preserve"><value>색 = 처음 색(첫 색) × 수명에 따른 색(앞 0 → 끝 1).</value></data>
+  <data name="Vfx_RateOverDistance" xml:space="preserve"><value>거리당 방출</value></data>
+  <data name="Vfx_RateOverDistanceTip" xml:space="preserve"><value>효과 자리가 1px 움직일 때마다 방출할 수(초당 방출과 더해짐).</value></data>
+  <data name="Vfx_RateOverDistanceInfo" xml:space="preserve"><value>움직일 때만 방출합니다 — 달릴 때 먼지, 대시 잔상. 빠르게 움직여도 지나온 길에 고르게 놓입니다. Godot은 이 기능이 없어 시간으로만 방출합니다.</value></data>
+  <data name="Vfx_UnitPerPixel" xml:space="preserve"><value>/px</value></data>
+  <data name="Vfx_Pivot" xml:space="preserve"><value>중심점</value></data>
+  <data name="Vfx_PivotCentre" xml:space="preserve"><value>가운데</value></data>
+  <data name="Vfx_PivotCentreTip" xml:space="preserve"><value>켜면 그림 한가운데가 중심점입니다.</value></data>
+  <data name="Vfx_PivotTip" xml:space="preserve"><value>그림의 중심점(px, 왼쪽 위에서, 아래로 +): 파티클 자리에 이 점이 놓이고 이 점을 축으로 돕니다.</value></data>
+  <data name="Vfx_TextureActor" xml:space="preserve"><value>대상 그림(잔상)</value></data>
+  <data name="Vfx_TextureActorTip" xml:space="preserve"><value>효과가 붙은 대상의 지금 그림을 파티클이 태어날 때 떠서 씁니다 — 잔상. 애니메이션 탭에서는 오브젝트 그림, 여기서는 참고 그림(없으면 기본 인물).</value></data>
+  <data name="Vfx_TextureActorNote" xml:space="preserve"><value>대상 그림은 엔진에 같은 기능이 없어 Unity·Godot으로 내보낼 때 이 방출기는 빠집니다. 거리당 방출과 함께 쓰면 움직일 때 잔상이 남습니다.</value></data>
+  <data name="Vfx_MotionNone" xml:space="preserve"><value>움직임 없음</value></data>
+  <data name="Vfx_MotionSwing" xml:space="preserve"><value>휘두르기</value></data>
+  <data name="Vfx_MotionDash" xml:space="preserve"><value>대시</value></data>
+  <data name="Vfx_MotionCircle" xml:space="preserve"><value>원</value></data>
+  <data name="Vfx_MotionWalk" xml:space="preserve"><value>걷기</value></data>
+  <data name="Vfx_MotionTip" xml:space="preserve"><value>움직임 미리보기: 효과 자리를 정해진 길대로 움직이고 돌려 리본·거리당 방출·잔상을 끌지 않고 봅니다. 참고 그림(없으면 기본 인물)도 함께 움직입니다.</value></data>
+  <data name="Vfx_ExportNotes" xml:space="preserve"><value>달라지는 점</value></data>
+  <data name="Vfx_ExportNote_ActorSkipped" xml:space="preserve"><value>'{emitter}' 방출기는 대상 그림(잔상)을 써서 엔진으로 내보내지 않았습니다.</value></data>
+  <data name="Vfx_ExportNote_DistanceIgnored" xml:space="preserve"><value>'{emitter}': Godot에는 움직인 거리로 방출이 없어 시간으로만 방출합니다.</value></data>
+  <data name="Vfx_ExportNote_DistanceForcesWorld" xml:space="preserve"><value>'{emitter}': Unity는 월드 공간에서만 거리로 방출해 이 방출기를 월드 공간으로 바꿨습니다.</value></data>
+  <data name="Vfx_ExportNote_RibbonScript" xml:space="preserve"><value>리본 '{emitter}'은 지나온 자리를 적는 짧은 스크립트가 든 Line2D로 내보냈습니다.</value></data>
+  <data name="Vfx_ExportNote_RibbonWorldOnly" xml:space="preserve"><value>리본 '{emitter}': Unity TrailRenderer는 월드 공간을 꺼도 자국을 월드에 남깁니다.</value></data>
+  <data name="Vfx_ExportNote_BirthSubEmitterApprox" xml:space="preserve"><value>'{emitter}': Godot에는 태어날 때 하위 방출이 없어 근사했습니다(부모 파티클 자리에 모이지 않음).</value></data>
+  <data name="Vfx_ExportNote_TrailNeedsForward" xml:space="preserve"><value>'{emitter}': 파티클 꼬리는 Forward+·Mobile 렌더러에서만 보이고 파티클 그림 대신 띠를 그립니다.</value></data>
+  <data name="Vfx_ExportNote_AnimationPlayerStarts" xml:space="preserve"><value>방출은 AnimationPlayer가 켭니다(자동 재생). 편집기에서는 AnimationPlayer를 재생해 미리 보세요.</value></data>
+  <data name="Vfx_ExportNote_SheetActor" xml:space="preserve"><value>'{emitter}': 시트는 대상 그림 없이 구워 이 잔상 방출기는 비어 보입니다.</value></data>
+  <data name="Vfx_ExportNote_SheetStill" xml:space="preserve"><value>'{emitter}': 시트는 효과를 제자리에서 구워 리본·거리당 방출은 나타나지 않습니다(움직이는 효과는 애니메이션 탭에서 쓰세요).</value></data>
+  <data name="AnimFx_Vfx" xml:space="preserve"><value>VFX</value></data>
+  <data name="AnimFx_VfxTileTip" xml:space="preserve"><value>오브젝트에 끌어 놓기: 효과 · Alt+끌기나 오브젝트 목록에 놓기: 자식 오브젝트</value></data>
+  <data name="AnimFx_VfxEmpty" xml:space="preserve"><value>아직 VFX가 없습니다. 위 VFX 만들기 단추로 만드세요.</value></data>
+  <data name="AnimFx_VfxOpenTab" xml:space="preserve"><value>VFX 만들기</value></data>
+  <data name="AnimFx_VfxOpenTabTip" xml:space="preserve"><value>기능 제작 탭의 VFX 쪽을 열어 VFX를 만들고 고칩니다. 저장한 VFX가 여기에 나옵니다.</value></data>
+  <data name="AnimFx_VfxInfo" xml:space="preserve"><value>내 VFX와 받은 VFX입니다. 타임라인의 오브젝트 줄(놓은 프레임부터)이나 무대의 오브젝트(지금 프레임부터)에 끌어 놓으면 그 오브젝트의 효과로 들어갑니다. 오브젝트를 따라가며 효과 띠의 프레임 동안 나옵니다. Alt를 누른 채 놓거나 오브젝트 목록의 줄에 놓으면 그 오브젝트 아래 자식 VFX 오브젝트로 들어갑니다. 오브젝트 피벗 자리에 놓인 따로 된 오브젝트로, 키를 따로 받고 보이기 키로 방출을 켜고 끕니다. 무대 빈 곳에 놓으면 그 자리에 VFX 오브젝트가 생깁니다. 두 번 누르면 고른 오브젝트에 넣습니다. 칼 궤적(리본 방출기), 움직일 때 먼지(거리당 방출), 잔상(대상 그림)은 어느 쪽으로 넣어도 됩니다.</value></data>
+  <data name="AnimVfx_Info" xml:space="preserve"><value>VFX 에셋의 입자입니다(사본이 애니메이션 파일에 저장됨). 프레임 범위 동안 방출하고, 마지막 프레임 뒤에는 새 입자 없이 남은 입자가 사라집니다(타임라인 띠의 옅어지는 꼬리). 리본 방출기는 칼 궤적을, 거리당 방출은 오브젝트가 움직일 때 먼지를, 대상 그림을 쓰는 방출기는 오브젝트의 잔상을 남깁니다.</value></data>
+  <data name="AnimVfx_ObjectGroup" xml:space="preserve"><value>VFX 오브젝트</value></data>
+  <data name="AnimVfx_ObjectInfo" xml:space="preserve"><value>VFX 오브젝트는 자기 위치·회전에서 입자를 내고 부모를 따라갑니다. 보이는 동안만 방출하므로 보이기 키로 방출을 켜고 끕니다(이미 나온 입자는 알아서 사라짐). 무대에서 입자를 눌러 고를 수 없으니 오브젝트 목록이나 타임라인에서 고릅니다. 대상 그림을 쓰는 방출기는 부모 오브젝트의 잔상을 남깁니다.</value></data>
+  <data name="AnimVfx_Offset" xml:space="preserve"><value>붙는 자리</value></data>
+  <data name="AnimVfx_OffsetTip" xml:space="preserve"><value>오브젝트 피벗에서 VFX가 놓이는 자리(그림 픽셀, Y는 아래로). 무대의 주황 손잡이를 끌어도 됩니다.</value></data>
+  <data name="AnimVfx_FollowRotation" xml:space="preserve"><value>회전 따르기</value></data>
+  <data name="AnimVfx_FollowRotationTip" xml:space="preserve"><value>오브젝트가 돌면 VFX도 같이 돕니다(방향·모양·로컬 입자)</value></data>
+  <data name="AnimVfx_FrontTip" xml:space="preserve"><value>입자를 오브젝트 그림 앞에 그립니다(끄면 뒤)</value></data>
+  <data name="AnimVfx_Seed" xml:space="preserve"><value>시드</value></data>
+  <data name="AnimVfx_SeedTip" xml:space="preserve"><value>입자의 무작위 모양을 바꿉니다</value></data>
+  <data name="AnimVfx_Edit" xml:space="preserve"><value>VFX 쪽에서 편집</value></data>
+  <data name="AnimVfx_EditTip" xml:space="preserve"><value>이 VFX를 가져온 에셋을 엽니다. 거기서 저장한 뒤 '에셋에서 업데이트'를 누르세요.</value></data>
+  <data name="AnimVfx_Update" xml:space="preserve"><value>에셋에서 업데이트</value></data>
+  <data name="AnimVfx_UpdateTip" xml:space="preserve"><value>VFX 에셋의 지금 내용을 이 애니메이션에 다시 복사합니다</value></data>
+  <data name="AnimVfx_NoAsset" xml:space="preserve"><value>가져온 VFX 에셋이 없습니다(이 애니메이션에 담긴 사본은 그대로 쓰입니다).</value></data>
+  <data name="AnimVfx_ToObject" xml:space="preserve"><value>자식 오브젝트로</value></data>
+  <data name="AnimVfx_ToObjectTip" xml:space="preserve"><value>이 효과를 오브젝트 아래 VFX 오브젝트로 바꿉니다(키를 따로 받고, 프레임 범위는 보이기 키가 됨)</value></data>
+  <data name="AnimVfx_ToEffect" xml:space="preserve"><value>부모의 효과로</value></data>
+  <data name="AnimVfx_ToEffectTip" xml:space="preserve"><value>이 VFX 오브젝트를 부모 오브젝트의 효과로 바꿉니다(보이기 키가 프레임 범위가 됨)</value></data>
+  <data name="Anim_AddVfxObject" xml:space="preserve"><value>VFX 오브젝트 넣기</value></data>
+  <data name="AiPicker_Tip" xml:space="preserve"><value>AI와 모델을 고릅니다. 대화 중에 바꿔도 같은 대화가 이어집니다.</value></data>
+  <data name="AiPicker_Search" xml:space="preserve"><value>모든 AI·모델 검색…</value></data>
+  <data name="AiPicker_NoMatch" xml:space="preserve"><value>맞는 모델이 없습니다.</value></data>
+  <data name="AiPicker_Login" xml:space="preserve"><value>로그인</value></data>
+  <data name="AiPicker_Install" xml:space="preserve"><value>설치 안내</value></data>
+  <data name="AiPicker_Connect" xml:space="preserve"><value>연결하기</value></data>
+  <data name="AiPicker_NeedLogin" xml:space="preserve"><value>{name}에 로그인하면 이 AI의 모델을 고를 수 있습니다.</value></data>
+  <data name="AiPicker_NeedCli" xml:space="preserve"><value>{product}이(가) 설치되어 있지 않습니다.</value></data>
+  <data name="AiPicker_NeedKey" xml:space="preserve"><value>{name} API 키를 넣거나 서버에 연결하면 쓸 수 있습니다.</value></data>
+  <data name="AiPicker_Effort" xml:space="preserve"><value>생각 정도</value></data>
+  <data name="AiPicker_EffortTip" xml:space="preserve"><value>높을수록 더 오래 생각해 답이 좋아질 수 있지만 느려지고 사용량이 늘어납니다. 기본 = CLI 설정값.</value></data>
+  <data name="AiEffort_Default" xml:space="preserve"><value>기본</value></data>
+  <data name="AiEffort_Low" xml:space="preserve"><value>낮음</value></data>
+  <data name="AiEffort_Medium" xml:space="preserve"><value>보통</value></data>
+  <data name="AiEffort_High" xml:space="preserve"><value>높음</value></data>
+  <data name="AiEffort_XHigh" xml:space="preserve"><value>매우 높음</value></data>
+  <data name="AiEffort_Max" xml:space="preserve"><value>최대</value></data>
+  <data name="Chat_EffortChanged" xml:space="preserve"><value>생각 정도: {level} — 다음 메시지부터 적용됩니다.</value></data>
+  <data name="Chat_ProviderSwitched" xml:space="preserve"><value>{name} · {model}(으)로 바꿨습니다. 다음 메시지부터 이 AI가 지금까지의 대화를 이어 받습니다.</value></data>
+  <data name="Chat_History_Handoff" xml:space="preserve"><value>지난 대화를 열었습니다. {name}은(는) 이 대화를 이어 갈 세션이 없어, 다음 메시지에 지금까지의 대화 정리를 함께 보냅니다.</value></data>
+  <data name="Chat_BackToChat" xml:space="preserve"><value>대화로 돌아가기</value></data>
+  <data name="Usage_Context" xml:space="preserve"><value>문맥 {percent}% 사용 ({used} / {total} 토큰)</value></data>
+  <data name="Usage_ContextUnknown" xml:space="preserve"><value>문맥 사용량은 이 대화에서 첫 답을 받은 뒤 보입니다.</value></data>
+  <data name="Usage_Limit" xml:space="preserve"><value>{name} 한도 {percent}% 사용</value></data>
+  <data name="Usage_LimitReset" xml:space="preserve"><value> — {time}에 다시 참</value></data>
+  <data name="Usage_Hours" xml:space="preserve"><value>{hours}시간</value></data>
+  <data name="Usage_Weekly" xml:space="preserve"><value>주간</value></data>
+  <data name="Anim_VfxNote_HiddenWithOwner" xml:space="preserve"><value>'{name}': 효과가 남아 있는 동안 오브젝트나 부모가 꺼지면 엔진에서는 파티클까지 바로 사라집니다(Chickxel은 방출만 멈추고 남은 파티클이 사라짐).</value></data>
+  <data name="Anim_VfxNote_UnityPlayMode" xml:space="preserve"><value>VFX는 오브젝트 아래 중첩 프리팹으로 들어가고, 애니메이션 클립이 켜고 방출을 멈춥니다. 파티클은 플레이 모드에서만 움직입니다(Animation 창에서 시간을 옮기면 멈춘 모습).</value></data>
+  <data name="Anim_VfxNote_GodotMethodTracks" xml:space="preserve"><value>VFX는 오브젝트 아래 씬 인스턴스로 들어가고, AnimationPlayer의 메서드 트랙이 켜고 끕니다. 메서드 트랙은 애니메이션을 재생할 때만 동작합니다(편집기에서 시간을 옮길 때는 아님).</value></data>
+  <data name="Anim_VfxNote_DistanceAsTime" xml:space="preserve"><value>'{name}' / '{emitter}': Godot에는 거리로 방출이 없어, 이 애니메이션에서 움직인 평균 빠르기만큼 시간으로 방출합니다.</value></data>
+  <data name="Vfx_ExportPixelTitle" xml:space="preserve"><value>픽셀 버전</value></data>
+  <data name="Vfx_ExportPixel" xml:space="preserve"><value>픽셀 버전도 내보내기(프레임마다 그린 스프라이트)</value></data>
+  <data name="Vfx_ExportPixelInfo" xml:space="preserve"><value>엔진의 파티클은 부드럽게 움직입니다. 픽셀 버전은 미리보기처럼 효과를 픽셀 프레임으로 구운 것으로, 나눈 스프라이트 시트와 애니메이션, 바로 놓을 수 있는 오브젝트(Unity 프리팹 · Godot 씬)를 이름 끝 _pixelart로 씁니다. 픽셀이 딱 맞아야 하는 게임에 쓰세요. 아래 초당 프레임으로 굽습니다.</value></data>
+  <data name="Vfx_PropNone" xml:space="preserve"><value>빈손</value></data>
+  <data name="Vfx_PropShortSword" xml:space="preserve"><value>단검</value></data>
+  <data name="Vfx_PropSword" xml:space="preserve"><value>롱소드</value></data>
+  <data name="Vfx_PropKatana" xml:space="preserve"><value>카타나</value></data>
+  <data name="Vfx_PropAxe" xml:space="preserve"><value>도끼</value></data>
+  <data name="Vfx_PropSpear" xml:space="preserve"><value>창</value></data>
+  <data name="Vfx_PropStaff" xml:space="preserve"><value>마법 지팡이</value></data>
+  <data name="Vfx_PropTip" xml:space="preserve"><value>휘두르기 때 병아리가 손에 드는 것: 효과 자리가 손잡이이고 효과 회전대로 돕니다. 기본 롱소드의 칼끝은 손잡이에서 13px로, 칼 궤적 프리셋의 리본 옮김과 같습니다. 미리보기에만 쓰고 효과와 함께 저장됩니다.</value></data>
+  <data name="Vfx_MotionSpeedTip" xml:space="preserve"><value>움직임 빠르기(0.25~3배): 걷기·휘두르기·대시·원의 빠르기를 바꿉니다. 병아리의 걸음은 걸은 거리를 따라가 발이 맞습니다. 미리보기에만 쓰고 효과와 함께 저장됩니다.</value></data>
+  <data name="Anim_RecordOnTip" xml:space="preserve"><value>녹화 중: 무대·인스펙터에서 바꾼 값이 지금 프레임의 키로 기록됩니다. 누르면 녹화를 끄고 처음 상태를 정합니다.</value></data>
+  <data name="Anim_RecordOffTip" xml:space="preserve"><value>녹화 꺼짐: 바꾼 값이 키 없이 처음 상태가 됩니다(키가 있는 값은 움직임 전체가 그만큼 옮겨집니다). 누르면 녹화합니다.</value></data>
+  <data name="VfxLook_ChickxelTip" xml:space="preserve"><value>Chickxel 모습: 효과를 만든 그대로 봅니다.</value></data>
+  <data name="VfxLook_UnityTip" xml:space="preserve"><value>Unity 모습: Unity로 내보낸 효과가 Unity(URP, 선형 색 공간)에서 보이는 대로 봅니다.</value></data>
+  <data name="VfxLook_GodotTip" xml:space="preserve"><value>Godot 모습: Godot로 내보낸 효과가 Godot 4에서 보이는 대로 봅니다.</value></data>
+  <data name="VfxLook_Info" xml:space="preserve"><value>엔진마다 같은 효과가 조금 다르게 그려집니다. Unity·Godot 모습은 내보낸 효과가 그 엔진에서 보이는 대로 흉내 냅니다: 리본 굵기가 퍼지는 방식, 빠지는 기능(잔상, Godot의 거리 방출), 순간 방출이 나오는 프레임, 상자 모양의 퍼짐, Unity의 선형 색 섞기(반투명이 더 밝음) 등. 파티클의 무작위 수는 엔진마다 달라 파티클 하나하나가 아니라 모양새·때·모양만 같습니다. 내보내기와 시트 굽기에는 영향이 없습니다.</value></data>
+  <data name="Pixelate_RunStop" xml:space="preserve"><value>멈추기</value></data>
+  <data name="Pixelate_RunStopTip" xml:space="preserve"><value>지금 도는 정리·최적화를 남은 프리셋까지 모두 멈춥니다.</value></data>
+  <data name="Anim_VfxModePixels" xml:space="preserve"><value>픽셀 프레임(치킥셀과 같게)</value></data>
+  <data name="Anim_VfxModeRuntime" xml:space="preserve"><value>치킥셀 런타임(엔진에서 치킥셀과 같게 돌림)</value></data>
+  <data name="Anim_VfxModeParticles" xml:space="preserve"><value>엔진 파티클</value></data>
+  <data name="Anim_VfxNote_UnityRuntime" xml:space="preserve"><value>VFX는 오브젝트 아래 ChickxelVfx 노드로 들어가고, 애니메이션 클립이 시작과 방출을 정합니다. 플레이 모드에서 치킥셀과 같게 돌고, Animation 창에서 시간을 앞으로 옮기면 대강 보입니다(뒤로 옮기면 처음부터). 반투명 가장자리는 프로젝트가 선형 색 공간이면 조금 밝게 섞입니다.</value></data>
+  <data name="Anim_VfxNote_ActorReadable" xml:space="preserve"><value>'{name}' / '{emitter}': 잔상 방출기는 주인 스프라이트 텍스처의 Read/Write를 켜야 보입니다(치킥셀이 쓴 아틀라스는 켜 둠).</value></data>
+  <data name="Anim_VfxNote_GodotNoRuntime" xml:space="preserve"><value>Godot에는 아직 치킥셀 런타임이 없어 픽셀 프레임(치킥셀과 같게)으로 내보냅니다.</value></data>
+  <data name="Anim_VfxModeInfo" xml:space="preserve"><value>치킥셀 런타임: 치킥셀의 파티클 시뮬레이션(ChickxelVfxRuntime.dll)과 ChickxelVfx 스크립트를 Unity 프로젝트(Assets/Chickxel/VfxRuntime)에 한 벌 넣고 VFX마다 효과 파일(.bytes)을 씁니다. 게임이 돌 때 오브젝트의 실제 움직임으로 치킥셀과 같은 픽셀을 그리므로, 치킥셀에서 움직일 때와 Unity에서 움직일 때가 같습니다(세계 공간 꼬리·리본도 제자리에 남음). Godot에는 아직 없어 픽셀 프레임으로 내보냅니다. 픽셀 프레임: 치킥셀이 그리는 VFX를 장면 프레임마다 스프라이트 한 장으로 그대로 구워 넣어, 엔진에서도 같은 픽셀로 보입니다(Unity Animation 창·Godot 편집기에서 시간을 옮겨 봐도). 이 애니메이션에 묶인 그림이라 엔진에서 VFX를 고칠 수는 없습니다. 엔진 파티클: VFX를 엔진의 파티클 시스템(Unity Particle System·Trail Renderer, Godot GPUParticles2D·Line2D)으로 옮깁니다. 엔진에서 고칠 수 있고 매끄럽게 움직이지만 치킥셀과 모습이 다르고, 파티클은 게임이 돌 때만 움직입니다.</value></data>
+  <data name="Assets_BrowseStore" xml:space="preserve"><value>상점 둘러보기</value></data>
+  <data name="Assets_CheckUpdatesTip" xml:space="preserve"><value>상점에 새 버전이 있는지 지금 확인합니다. 누르지 않아도 앱이 하루에 한 번까지만 저절로 확인합니다.</value></data>
+  <data name="Assets_LastChecked" xml:space="preserve"><value>{0}에 확인</value></data>
+  <data name="Assets_AutoUpdate" xml:space="preserve"><value>자동 업데이트</value></data>
+  <data name="Assets_AutoUpdateTip" xml:space="preserve"><value>하루 한 번 확인한 뒤, 고치지 않은 에셋의 새 버전을 저절로 설치하고 무엇을 업데이트했는지 알립니다. 내가 고친 에셋은 저절로 바꾸지 않습니다.</value></data>
+  <data name="Assets_UpdateSkipsModified" xml:space="preserve"><value>고친 에셋 {0}개는 건너뜁니다(하나씩 업데이트하세요).</value></data>
+  <data name="Assets_UpdateReplacesChanges" xml:space="preserve"><value>받은 뒤 고친 에셋입니다. 업데이트하면 고친 내용이 새 버전으로 바뀝니다.</value></data>
+  <data name="Assets_AutoUpdated" xml:space="preserve"><value>에셋을 자동으로 업데이트했습니다: {0}</value></data>
+  <data name="ShapePen_AllShapes" xml:space="preserve"><value>모든 모양</value></data>
+  <data name="ShapePen_AllShapesTip" xml:space="preserve"><value>세트의 모든 모양을 씁니다(기본). 모양 칸을 누르면 그 모양만, Ctrl(⌘)을 누른 채 누르면 떨어져 있는 것도 여러 개 고를 수 있고, 고른 모양 가운데서 정한 순서대로 찍습니다.</value></data>
+  <data name="Aseprite_FileFilter" xml:space="preserve"><value>Aseprite 문서(ASEPRITE·ASE)</value></data>
+  <data name="Aseprite_Opened" xml:space="preserve"><value>{name}을(를) 가져왔습니다: 레이어 {layers}개, 프레임 {frames}개, 태그 {tags}개, {width}×{height}. 원본은 그대로 두고, 저장하면 새 .chickxel 파일로 저장합니다.</value><comment>name = 연 Aseprite 파일 이름, layers·frames·tags = 가져온 레이어·프레임·태그 수, width·height = 캔버스 픽셀 크기.</comment></data>
+  <data name="Aseprite_WarningsTitle" xml:space="preserve"><value>Aseprite 가져오기</value></data>
+  <data name="Aseprite_Warnings" xml:space="preserve"><value>{name}에서 그대로 가져오지 못한 것이 있습니다.</value><comment>name = 연 Aseprite 파일 이름. 이 줄 아래에 항목이 줄마다 이어진다.</comment></data>
+  <data name="Blend_MenuGroup" xml:space="preserve"><value>블렌드·클리핑·마스크</value><comment>프레임·레이어 메뉴의 하위 메뉴 이름</comment></data>
+  <data name="Blend_MenuSettings" xml:space="preserve"><value>블렌드·불투명도…</value><comment>레이어 메뉴: 블렌드 모드·불투명도·클리핑·마스크 창 열기</comment></data>
+  <data name="Blend_MenuClip" xml:space="preserve"><value>아래 레이어에 클리핑</value><comment>레이어 메뉴·창의 체크 항목</comment></data>
+  <data name="Blend_MenuMask" xml:space="preserve"><value>마스크 레이어로</value><comment>레이어 메뉴의 체크 항목: 이 레이어를 마스크 레이어로 쓰기</comment></data>
+  <data name="Blend_MenuAddMask" xml:space="preserve"><value>마스크 더하기</value><comment>레이어 메뉴: 고른 레이어 위에 다 불투명한 마스크 레이어 만들기</comment></data>
+  <data name="Blend_DialogTitle" xml:space="preserve"><value>레이어 블렌드·불투명도</value><comment>창 제목</comment></data>
+  <data name="Blend_GroupBlend" xml:space="preserve"><value>블렌드</value><comment>묶음 상자 제목</comment></data>
+  <data name="Blend_ModeLabel" xml:space="preserve"><value>모드</value><comment>블렌드 모드 고르기 칸 이름</comment></data>
+  <data name="Blend_ModeInfo" xml:space="preserve"><value>이 레이어(자식이 있으면 자식까지 합친 그림)가 아래 그림과 섞이는 방식입니다. 보통은 그대로 덮고, 곱하기는 어둡게, 스크린은 밝게 섞습니다. 부모 레이어의 불투명도를 낮췄거나 부모가 보통이 아닌 모드면 자식은 그 부모 안의 그림과만 섞입니다.</value><comment>블렌드 모드 정보박스</comment></data>
+  <data name="Blend_GroupClipMask" xml:space="preserve"><value>클리핑·마스크</value><comment>묶음 상자 제목</comment></data>
+  <data name="Blend_ClipInfo" xml:space="preserve"><value>바로 아래의 클리핑하지 않은 레이어(바탕)가 그려진 자리 안에서만 보입니다. 이어서 클리핑한 레이어들은 같은 바탕을 쓰고, 바탕을 숨기면 함께 숨습니다. 맨 아래 자식 레이어는 부모 레이어 자신의 그림이 바탕입니다.</value><comment>아래 레이어에 클리핑 정보박스</comment></data>
+  <data name="Blend_MaskCheck" xml:space="preserve"><value>마스크 레이어로 쓰기</value><comment>창의 체크 상자</comment></data>
+  <data name="Blend_MaskInfo" xml:space="preserve"><value>마스크 레이어는 그려지지 않고, 바로 아래 레이어(자식 포함)를 이 레이어에 칠한 자리에서만 보이게 합니다. 지우개로 지운 자리는 가려지고 펜으로 칠한 자리는 드러납니다(색은 상관없음). 불투명도는 마스크 세기이고, 눈을 끄면 가리지 않습니다. 그림이 없는 프레임에서도 가리지 않습니다.</value><comment>마스크 레이어 정보박스</comment></data>
+  <data name="Blend_MaskUnused" xml:space="preserve"><value>마스크 레이어에서는 블렌드 모드와 클리핑을 쓰지 않고, 불투명도가 마스크 세기입니다.</value><comment>마스크 레이어일 때 블렌드·클리핑 칸이 꺼진 까닭</comment></data>
+  <data name="Blend_ClipNoBase" xml:space="preserve"><value>이 레이어 아래에 바탕이 될 레이어가 없어 클리핑이 걸리지 않습니다.</value><comment>상태 표시줄</comment></data>
+  <data name="Blend_MaskAdded" xml:space="preserve"><value>"{0}" 위에 마스크 레이어를 더했습니다. 지우개로 지운 자리가 가려집니다.</value><comment>0 = 가릴 레이어 이름</comment></data>
+  <data name="Blend_Mode_Normal" xml:space="preserve"><value>보통</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Multiply" xml:space="preserve"><value>곱하기</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Screen" xml:space="preserve"><value>스크린</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Overlay" xml:space="preserve"><value>오버레이</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Darken" xml:space="preserve"><value>어둡게</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Lighten" xml:space="preserve"><value>밝게</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_ColorDodge" xml:space="preserve"><value>색상 닷지</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_ColorBurn" xml:space="preserve"><value>색상 번</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_HardLight" xml:space="preserve"><value>하드 라이트</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_SoftLight" xml:space="preserve"><value>소프트 라이트</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Difference" xml:space="preserve"><value>차이</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Exclusion" xml:space="preserve"><value>제외</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Addition" xml:space="preserve"><value>더하기</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Subtract" xml:space="preserve"><value>빼기</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Divide" xml:space="preserve"><value>나누기</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Hue" xml:space="preserve"><value>색조</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Saturation" xml:space="preserve"><value>채도</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Color" xml:space="preserve"><value>색상</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="Blend_Mode_Luminosity" xml:space="preserve"><value>광도</value><comment>레이어 블렌드 모드 이름(레이어 블렌드·불투명도 창의 모드 목록, 레이어 줄 풍선)</comment></data>
+  <data name="DocPalette_Title" xml:space="preserve"><value>문서 팔레트</value></data>
+  <data name="DocPalette_TitleIndexed" xml:space="preserve"><value>문서 팔레트 · 인덱스</value></data>
+  <data name="DocPalette_TitleRgb" xml:space="preserve"><value>문서 팔레트 · RGB</value></data>
+  <data name="DocPalette_TitleTip" xml:space="preserve"><value>이 문서에 저장되는 팔레트입니다. 인덱스 색 모드에서는 그림이 이 색들로만 저장되고, 칸의 색을 고치면 그 색으로 그린 곳이 문서 전체에서 따라 바뀝니다. 칸을 두 번 누르면 색을 고치고, 끌면 순서를 바꿉니다.</value></data>
+  <data name="DocPalette_MenuTip" xml:space="preserve"><value>문서 팔레트 메뉴</value></data>
+  <data name="DocPalette_SnapNote" xml:space="preserve"><value>{name}: 그릴 때 {result}</value></data>
+  <data name="DocPalette_SnapTransparent" xml:space="preserve"><value>투명</value></data>
+  <data name="DocPalette_SnapSlot" xml:space="preserve"><value>{color}({index}번 칸)</value></data>
+  <data name="DocPalette_SnapTip" xml:space="preserve"><value>인덱스 색 모드에서는 문서 팔레트의 색으로만 그려집니다. 팔레트에 없는 색으로 그리면 가장 가까운 팔레트 색으로 바뀌고, 반투명 색은 불투명도 50%를 기준으로 불투명하거나 투명해집니다. 고른 색 그대로 그리려면 문서 팔레트 메뉴의 "현재 색 추가"로 팔레트에 넣으세요.</value></data>
+  <data name="DocPalette_SwatchTipUsed" xml:space="preserve"><value>{index}번 칸 · {color} · {count}픽셀</value></data>
+  <data name="DocPalette_SwatchTip" xml:space="preserve"><value>{index}번 칸 · {color}</value></data>
+  <data name="DocPalette_FromApp" xml:space="preserve"><value>앱 팔레트에서 가져오기</value></data>
+  <data name="DocPalette_FromAppItem" xml:space="preserve"><value>{name} ({count}색)</value></data>
+  <data name="DocPalette_EditColor" xml:space="preserve"><value>기본색 칸의 색 고치기…</value></data>
+  <data name="DocPalette_Cleanup" xml:space="preserve"><value>팔레트 정리…</value></data>
+  <data name="DocPalette_CopyToApp" xml:space="preserve"><value>앱 팔레트로 복사</value></data>
+  <data name="DocPalette_ToRgb" xml:space="preserve"><value>RGB 색 모드로 바꾸기</value></data>
+  <data name="DocPalette_ToIndexed" xml:space="preserve"><value>인덱스 색 모드로 바꾸기…</value></data>
+  <data name="DocPalette_SortLabel" xml:space="preserve"><value>문서 팔레트 정렬</value></data>
+  <data name="DocPalette_EditColorTitle" xml:space="preserve"><value>{index}번 칸의 색</value></data>
+  <data name="DocPalette_MergeAsk" xml:space="preserve"><value>{color}은(는) 이미 {index}번 칸에 있습니다. 두 칸을 하나로 합칠까요?
+고치던 칸은 없어지고, 그 색으로 그린 곳은 {index}번 칸의 색이 됩니다.</value></data>
+  <data name="DocPalette_TooMany" xml:space="preserve"><value>팔레트 "{name}"에는 {count}색이 있어 문서 팔레트({max}색까지)로 쓸 수 없습니다.</value></data>
+  <data name="DocPalette_FromAppAsk" xml:space="preserve"><value>문서 팔레트를 "{name}"({count}색)(으)로 바꿉니다. 새 팔레트에 없는 색으로 그린 곳은 가장 가까운 색으로 바뀝니다. 계속할까요?</value></data>
+  <data name="DocPalette_CopiedToApp" xml:space="preserve"><value>문서 팔레트 {count}색을 앱 팔레트로 복사했습니다.</value></data>
+  <data name="DocPalette_NowRgb" xml:space="preserve"><value>RGB 색 모드로 바꿨습니다. 문서 팔레트는 그대로 남습니다.</value></data>
+  <data name="DocPalette_UseAppPalette" xml:space="preserve"><value>문서 팔레트로 쓰기</value></data>
+  <data name="IndexedConvert_Title" xml:space="preserve"><value>인덱스 색 모드로 바꾸기</value></data>
+  <data name="IndexedConvert_Ok" xml:space="preserve"><value>바꾸기</value></data>
+  <data name="IndexedConvert_PaletteGroup" xml:space="preserve"><value>팔레트</value></data>
+  <data name="IndexedConvert_Exact" xml:space="preserve"><value>그림의 색 그대로 ({count}색)</value></data>
+  <data name="IndexedConvert_ExactTooMany" xml:space="preserve"><value>그림의 색 그대로 (색이 {count}개라 쓸 수 없음 — {max}색까지)</value></data>
+  <data name="IndexedConvert_ExactNone" xml:space="preserve"><value>그림의 색 그대로 (그림이 비어 있음)</value></data>
+  <data name="IndexedConvert_Reduce" xml:space="preserve"><value>색 줄이기 — 색 수</value></data>
+  <data name="IndexedConvert_Document" xml:space="preserve"><value>문서 팔레트 그대로 ({count}색)</value></data>
+  <data name="IndexedConvert_App" xml:space="preserve"><value>앱 팔레트</value></data>
+  <data name="IndexedConvert_Summary" xml:space="preserve"><value>그림의 색 {before}개 → 팔레트 {after}색</value></data>
+  <data name="IndexedConvert_Info" xml:space="preserve"><value>인덱스 색 모드에서는 모든 레이어·프레임·스킨의 그림이 문서 팔레트의 색으로만 저장됩니다. 팔레트에 없는 색은 가장 가까운 색으로(디더링을 켜면 두 색의 무늬로), 반투명 픽셀은 불투명도 50%를 기준으로 불투명하거나 투명하게 바뀝니다. 그 뒤로는 팔레트 칸의 색을 고치면 그 색으로 그린 곳이 모두 따라 바뀌고, 무엇을 그리든 팔레트 색으로 맞춰집니다. 타일맵 레이어의 타일과 레이어 효과·불투명도는 그릴 때 계산하므로 팔레트 밖 색이 보일 수 있습니다. 실행취소 한 번으로 되돌릴 수 있습니다.</value></data>
+  <data name="IndexedConvert_NoSource" xml:space="preserve"><value>팔레트로 쓸 색이 없습니다. 그림을 그리거나 앱 팔레트에 색을 넣은 뒤 다시 하세요.</value></data>
+  <data name="IndexedConvert_Done" xml:space="preserve"><value>인덱스 색 모드로 바꿨습니다(팔레트 {count}색).</value></data>
+  <data name="PaletteCleanup_Title" xml:space="preserve"><value>팔레트 정리</value></data>
+  <data name="PaletteCleanup_ColorsGroup" xml:space="preserve"><value>색마다 쓰인 픽셀 수</value></data>
+  <data name="PaletteCleanup_Summary" xml:space="preserve"><value>{count}색 · 안 쓰는 색 {unused}개</value></data>
+  <data name="PaletteCleanup_SummaryOther" xml:space="preserve"><value>{count}색 · 안 쓰는 색 {unused}개 · 팔레트에 없는 색 픽셀 {other}개</value></data>
+  <data name="PaletteCleanup_RowUsed" xml:space="preserve"><value>{count}픽셀</value></data>
+  <data name="PaletteCleanup_RowUnused" xml:space="preserve"><value>안 쓰임</value></data>
+  <data name="PaletteCleanup_CleanGroup" xml:space="preserve"><value>정리</value></data>
+  <data name="PaletteCleanup_RemoveUnused" xml:space="preserve"><value>안 쓰는 색 지우기 ({count})</value></data>
+  <data name="PaletteCleanup_RemoveUnusedTip" xml:space="preserve"><value>어느 셀에도 쓰이지 않은 칸을 지웁니다. 그림은 바뀌지 않습니다.</value></data>
+  <data name="PaletteCleanup_MergeSimilar" xml:space="preserve"><value>비슷한 색 합치기 ({count})</value></data>
+  <data name="PaletteCleanup_Threshold" xml:space="preserve"><value>문턱</value></data>
+  <data name="PaletteCleanup_MergeTip" xml:space="preserve"><value>색 차이(OKLab 거리 × 100)가 문턱 이하인 칸을 앞쪽 칸에 합칩니다. 인덱스 색 모드면 합친 칸의 색으로 그린 곳이 남은 칸의 색으로 바뀝니다. 1~2는 눈으로 거의 구분되지 않는 차이이고, 클수록 더 다른 색까지 합칩니다. 단추의 숫자는 지금 문턱으로 없어질 칸 수입니다.</value></data>
+  <data name="PaletteCleanup_Sort" xml:space="preserve"><value>색상 순으로 정렬</value></data>
+  <data name="PaletteCleanup_SortTip" xml:space="preserve"><value>칸을 색상 → 밝기 순으로 다시 늘어놓습니다(무채색은 뒤로). 그림은 바뀌지 않지만 칸 번호가 바뀝니다.</value></data>
+  <data name="PaletteCleanup_Removed" xml:space="preserve"><value>안 쓰는 색 {count}칸을 지웠습니다.</value></data>
+  <data name="PaletteCleanup_Merged" xml:space="preserve"><value>{count}칸을 합쳤습니다.</value></data>
+  <data name="PaletteCleanup_Sorted" xml:space="preserve"><value>색상 순으로 정렬했습니다.</value></data>
+  <data name="PaletteCleanup_Undo" xml:space="preserve"><value>한 일마다 실행취소 한 단계로 남습니다.</value></data>
+  <data name="Export_IndexedPng" xml:space="preserve"><value>인덱스 PNG(팔레트 PNG)로 쓰기</value></data>
+  <data name="Export_IndexedPngTip" xml:space="preserve"><value>문서 팔레트를 PNG의 팔레트로 씁니다. 칸 번호는 문서 팔레트의 칸 번호와 같고(투명은 마지막 칸), 색 수에 맞춰 1·2·4·8비트로 씁니다. 색 바꾸기용(흰색 명암)을 켜면 RGBA PNG로 씁니다.</value></data>
+  <data name="Export_IndexedPngSnapped" xml:space="preserve"><value>인덱스 PNG: 팔레트에 없는 색·반투명 픽셀 {count}개는 가장 가까운 팔레트 색(또는 투명)으로 바뀌어 쓰입니다(레이어 효과·불투명도·타일이 만든 색).</value></data>
+  <data name="Export_IndexedPngNoRoom" xml:space="preserve"><value>인덱스 PNG: 팔레트가 256색이라 투명 칸을 넣을 자리가 없습니다. 투명 픽셀이 있는 그림은 RGBA PNG로 쓰입니다.</value></data>
+  <data name="Export_GifDocumentPalette" xml:space="preserve"><value>인덱스 색 모드: 문서 팔레트를 GIF의 전역 팔레트로 씁니다.</value></data>
+  <data name="Export_PngGroup" xml:space="preserve"><value>PNG</value></data>
+  <data name="BatchExport_Menu" xml:space="preserve"><value>폴더 일괄 내보내기…</value><comment>파일 메뉴</comment></data>
+  <data name="BatchExport_Title" xml:space="preserve"><value>폴더 일괄 내보내기</value><comment>창 제목</comment></data>
+  <data name="BatchExport_Run" xml:space="preserve"><value>내보내기</value><comment>폴더 일괄 내보내기 창의 실행 단추</comment></data>
+  <data name="BatchExport_GroupFolder" xml:space="preserve"><value>폴더</value><comment>묶음 상자 제목</comment></data>
+  <data name="BatchExport_Browse" xml:space="preserve"><value>폴더 찾기</value><comment>폴더 고르기 단추 이름(풍선)</comment></data>
+  <data name="BatchExport_PickTitle" xml:space="preserve"><value>내보낼 프로젝트가 든 폴더를 고릅니다.</value></data>
+  <data name="BatchExport_Recursive" xml:space="preserve"><value>하위 폴더 포함</value></data>
+  <data name="BatchExport_GroupFiles" xml:space="preserve"><value>찾은 파일</value><comment>묶음 상자 제목</comment></data>
+  <data name="BatchExport_SelectAll" xml:space="preserve"><value>모두 고르기</value></data>
+  <data name="BatchExport_SelectNone" xml:space="preserve"><value>모두 해제</value></data>
+  <data name="BatchExport_Count" xml:space="preserve"><value>{chosen}개 고름 · 찾은 파일 {total}개</value><comment>chosen = 고른 수, total = 찾은 수</comment></data>
+  <data name="BatchExport_PickFolderHint" xml:space="preserve"><value>폴더를 고르면 그 안의 프로젝트(.chickxel)와 애니메이션 문서(.chickxel-anim)를 찾습니다.</value></data>
+  <data name="BatchExport_NoFolder" xml:space="preserve"><value>그런 폴더가 없습니다.</value></data>
+  <data name="BatchExport_Scanning" xml:space="preserve"><value>찾는 중…</value></data>
+  <data name="BatchExport_NoneFound" xml:space="preserve"><value>이 폴더에는 내보낼 파일이 없습니다.</value></data>
+  <data name="BatchExport_Rows" xml:space="preserve"><value>내보내기 {count}줄 · 저장할 때 {onSave}줄</value><comment>count = 내보내기 목록의 줄 수, onSave = 그중 저장할 때 만드는 줄 수</comment></data>
+  <data name="BatchExport_NoRows" xml:space="preserve"><value>저장된 내보내기 없음</value></data>
+  <data name="BatchExport_Unreadable" xml:space="preserve"><value>읽을 수 없음</value></data>
+  <data name="BatchExport_GroupOptions" xml:space="preserve"><value>설정</value><comment>묶음 상자 제목</comment></data>
+  <data name="BatchExport_OnSave" xml:space="preserve"><value>'저장할 때 같이 만들기'를 켠 줄만</value></data>
+  <data name="BatchExport_Info" xml:space="preserve"><value>고른 파일마다 저장된 내보내기 목록(내보내기 창의 목록)의 모든 줄을 저장된 이름·위치·설정으로 만듭니다. 이 설정을 켜면 저장할 때 만드는 줄만 만듭니다.
+
+디스크에 저장된 파일을 읽으므로 열어 둔 문서의 저장하지 않은 변경은 들어가지 않습니다. 프로젝트 파일은 고치지 않고, 예전 결과 파일을 정리하지도 않습니다.</value></data>
+  <data name="BatchExport_Outside" xml:space="preserve"><value>프로젝트 폴더 밖으로 내보내는 줄도 쓰기</value></data>
+  <data name="BatchExport_OutsideInfo" xml:space="preserve"><value>끄면 저장된 위치가 그 프로젝트 파일의 폴더 밖(상위 폴더·다른 폴더·다른 드라이브)을 가리키는 줄은 쓰지 않고 건너뜁니다. 남에게 받은 프로젝트가 엉뚱한 곳의 파일을 덮어쓰지 않게 하려는 것입니다.
+
+Unity 프로젝트 폴더처럼 다른 곳으로 내보내는 내 프로젝트를 내보낼 때 켭니다.</value></data>
+  <data name="BatchExport_OutsideHint" xml:space="preserve"><value>프로젝트 폴더 밖을 가리켜 건너뛴 줄은 설정의 '프로젝트 폴더 밖으로 내보내는 줄도 쓰기'를 켜고 다시 내보내면 씁니다.</value></data>
+  <data name="BatchExport_GroupProgress" xml:space="preserve"><value>진행</value><comment>묶음 상자 제목</comment></data>
+  <data name="BatchExport_Cancelling" xml:space="preserve"><value>취소하는 중…</value></data>
+  <data name="BatchExport_Done" xml:space="preserve"><value>완료 · 파일 {count}개</value><comment>count = 쓴 파일 수</comment></data>
+  <data name="BatchExport_DoneSkipped" xml:space="preserve"><value>파일 {count}개 · 건너뜀 {skipped}개</value><comment>count = 쓴 파일 수, skipped = 건너뛴 결과 수</comment></data>
+  <data name="BatchExport_Failed" xml:space="preserve"><value>실패</value></data>
+  <data name="BatchExport_Cancelled" xml:space="preserve"><value>취소됨</value></data>
+  <data name="BatchExport_Nothing" xml:space="preserve"><value>내보낼 것 없음</value></data>
+  <data name="Cli_PresetFileTooLarge" xml:space="preserve"><value>프리셋 파일이 너무 큽니다({mb}MB까지).</value><comment>mb = 한도(MB)</comment></data>
+  <data name="Cli_PresetFileNotObject" xml:space="preserve"><value>프리셋 JSON이 아닙니다(프리셋 객체나 단계 설정 객체여야 합니다).</value></data>
+  <data name="Export_EngineTiled" xml:space="preserve"><value>Tiled(.tmj 맵 + .tsj 타일셋)</value></data>
+  <data name="Export_EngineTiledTip" xml:space="preserve"><value>타일맵 레이어를 Tiled JSON 맵(.tmj)과 타일셋(.tsj + 타일 시트 PNG)으로 함께 씁니다. 격자 층은 타일 레이어, 자유 층은 오브젝트 레이어의 타일 오브젝트가 되고, 뒤집기·회전·움직이는 타일·큰 타일이 그대로 옮겨집니다. Tiled 1.10 이상과 Tiled JSON을 읽는 엔진(Phaser 등)에서 엽니다.</value></data>
+  <data name="Export_TilemapGroup" xml:space="preserve"><value>타일맵</value></data>
+  <data name="Export_Tilemap" xml:space="preserve"><value>타일맵도 내보내기</value></data>
+  <data name="Export_TilemapUnityTip" xml:space="preserve"><value>타일맵 레이어를 Unity 타일맵으로도 씁니다: 타일 시트 PNG와 스프라이트(.meta), 타일셋마다 타일 에셋(.asset), Grid와 층마다 Tilemap이 든 프리팹(시트 이름_tilemap.prefab).</value></data>
+  <data name="Export_TilemapGodotTip" xml:space="preserve"><value>타일맵 레이어를 Godot 타일맵으로도 씁니다: 타일 시트 PNG, TileSet 리소스(시트 이름_tileset.tres), 층마다 TileMapLayer가 든 씬(시트 이름_tilemap.tscn). Godot 4.3 이상.</value></data>
+  <data name="Export_TilemapNone" xml:space="preserve"><value>이 문서에는 타일맵 레이어가 없습니다.</value></data>
+  <data name="Export_TilePadding" xml:space="preserve"><value>타일 사이 여백</value></data>
+  <data name="Export_TileExtrude" xml:space="preserve"><value>가장자리 늘이기</value></data>
+  <data name="Export_TileExtrudeTip" xml:space="preserve"><value>여백을 투명하게 두지 않고 타일 가장자리 픽셀로 채웁니다. 엔진에서 확대하거나 카메라가 움직일 때 타일 사이에 줄이 생기지 않습니다.</value></data>
+  <data name="Export_TilePaddingInfo" xml:space="preserve"><value>타일 시트에서 타일 둘레에 두는 여백(px)입니다. 엔진이 타일을 확대하거나 화면을 옮길 때 옆 타일의 색이 번지면 1~2px로 두고 "가장자리 늘이기"를 켜세요. 시트의 바깥 여백은 이 값, 타일 사이 간격은 이 값의 두 배가 되고, 타일셋 파일에 함께 적혀 엔진이 알아서 읽습니다. 0이면 타일을 붙여 놓습니다.</value></data>
+  <data name="Export_TilemapUnityNote" xml:space="preserve"><value>움직이는 타일은 2D Tilemap Extras 패키지의 AnimatedTile로 나갑니다. Unity 프로젝트에 그 패키지가 없으면 첫 그림만 쓰는 보통 타일로 나갑니다.</value></data>
+  <data name="Export_TilemapGodotNote" xml:space="preserve"><value>Godot 4.3 이상에서 엽니다. 자동 타일 규칙과 충돌 모양은 내보내지 않습니다(맵은 규칙이 적용된 결과 타일).</value></data>
+  <data name="Export_TilemapTiledNote" xml:space="preserve"><value>이미지 시트는 평소대로 함께 나갑니다. 자동 타일 규칙과 충돌 모양은 내보내지 않습니다(맵은 규칙이 적용된 결과 타일).</value></data>
+  <data name="Export_TilemapMoreFiles" xml:space="preserve"><value>외 {count}개</value><comment>count = 더 있는 파일 수</comment></data>
+  <data name="TilesetExport_Button" xml:space="preserve"><value>타일셋 내보내기…</value></data>
+  <data name="TilesetExport_ButtonTip" xml:space="preserve"><value>이 타일셋만 Tiled·Godot·Unity의 타일셋 파일(타일 시트 PNG 포함)로 내보냅니다. 맵까지 내보내려면 파일 &gt; 내보내기에서 타일맵 내보내기를 켜세요.</value></data>
+  <data name="TilesetExport_Title" xml:space="preserve"><value>타일셋 내보내기</value></data>
+  <data name="TilesetExport_Ok" xml:space="preserve"><value>내보내기</value></data>
+  <data name="TilesetExport_Format" xml:space="preserve"><value>형식</value></data>
+  <data name="TilesetExport_Tiled" xml:space="preserve"><value>Tiled 타일셋(.tsj)</value></data>
+  <data name="TilesetExport_TiledTip" xml:space="preserve"><value>타일 시트 PNG마다 Tiled JSON 타일셋(.tsj)을 씁니다. 크기가 다른 타일은 크기별 시트로 나뉩니다.</value></data>
+  <data name="TilesetExport_Godot" xml:space="preserve"><value>Godot TileSet(.tres)</value></data>
+  <data name="TilesetExport_GodotTip" xml:space="preserve"><value>타일 시트 PNG와 그것을 쓰는 TileSet 리소스(.tres) 하나를 씁니다. Godot 4.3 이상.</value></data>
+  <data name="TilesetExport_Unity" xml:space="preserve"><value>Unity 타일(.asset)</value></data>
+  <data name="TilesetExport_UnityTip" xml:space="preserve"><value>타일 시트 PNG와 스프라이트(.meta), 타일마다 Tile이 든 타일 에셋(.asset)을 씁니다. Unity 프로젝트의 Assets 폴더 안을 고르세요.</value></data>
+  <data name="TilesetExport_Sheet" xml:space="preserve"><value>타일 시트</value></data>
+  <data name="TilesetExport_Folder" xml:space="preserve"><value>저장할 폴더</value></data>
+  <data name="TilesetExport_Browse" xml:space="preserve"><value>폴더 고르기…</value></data>
+  <data name="TilesetExport_NoFolder" xml:space="preserve"><value>폴더를 고르세요.</value></data>
+  <data name="TilesetExport_Done" xml:space="preserve"><value>파일 {count}개를 내보냈습니다.
+{folder}</value><comment>count = 파일 수, folder = 폴더 경로</comment></data>
+  <data name="Psd_FileFilter" xml:space="preserve"><value>Photoshop 문서</value><comment>파일 &gt; 열기 창의 파일 종류 필터(.psd·.psb).</comment></data>
+  <data name="Psd_Opened" xml:space="preserve"><value>{name} 열림: 레이어 {layers}개, {width}×{height}</value><comment>Photoshop 문서를 연 뒤 상태 표시줄 알림. name = 파일 이름, layers = 레이어 수(그룹 포함), width·height = 캔버스 크기.</comment></data>
+  <data name="Psd_WarningsIntro" xml:space="preserve"><value>{name}의 일부 내용은 그대로 가져오지 못했습니다.</value><comment>Photoshop 문서를 연 뒤 한 번 띄우는 알림 창의 첫 줄(아래에 항목이 한 줄씩 이어짐). name = 파일 이름.</comment></data>
+  <data name="Region_WindowTitle" xml:space="preserve"><value>영역</value></data>
+  <data name="Region_ListGroup" xml:space="preserve"><value>영역 목록</value></data>
+  <data name="Region_PropsGroup" xml:space="preserve"><value>속성</value></data>
+  <data name="Region_FrameGroup" xml:space="preserve"><value>지금 프레임({0})</value><comment>0 = 지금 프레임 번호(1부터).</comment></data>
+  <data name="Region_KindBox" xml:space="preserve"><value>상자</value></data>
+  <data name="Region_KindPoint" xml:space="preserve"><value>점</value></data>
+  <data name="Region_AddBoxTip" xml:space="preserve"><value>상자 영역 더하기: 히트박스처럼 쓰는 사각형입니다. 지금 프레임에 키 하나로 만들어집니다.</value></data>
+  <data name="Region_AddPointTip" xml:space="preserve"><value>점 영역 더하기: 총구·손 자리 같은 액션 포인트입니다. 지금 프레임에 키 하나로 만들어집니다.</value></data>
+  <data name="Region_Delete" xml:space="preserve"><value>영역 삭제</value></data>
+  <data name="Region_DeleteTip" xml:space="preserve"><value>고른 영역을 모든 프레임의 키와 함께 지웁니다.</value></data>
+  <data name="Region_MoveUp" xml:space="preserve"><value>위로</value></data>
+  <data name="Region_MoveDown" xml:space="preserve"><value>아래로</value></data>
+  <data name="Region_MoveTip" xml:space="preserve"><value>목록 순서를 바꿉니다. 내보낸 파일에도 이 순서로 들어갑니다.</value></data>
+  <data name="Region_Name" xml:space="preserve"><value>이름</value></data>
+  <data name="Region_Kind" xml:space="preserve"><value>종류</value></data>
+  <data name="Region_Color" xml:space="preserve"><value>색</value></data>
+  <data name="Region_ColorTip" xml:space="preserve"><value>캔버스에 그리는 색입니다. Aseprite 형식 JSON의 color, Godot 씬의 디버그 색으로도 내보냅니다.</value></data>
+  <data name="Region_UserData" xml:space="preserve"><value>사용자 데이터</value></data>
+  <data name="Region_UserDataTip" xml:space="preserve"><value>게임 코드가 읽을 자유로운 글입니다(예: damage=3). Aseprite 형식 JSON의 data로 내보냅니다.</value></data>
+  <data name="Region_Position" xml:space="preserve"><value>위치</value></data>
+  <data name="Region_Size" xml:space="preserve"><value>크기</value></data>
+  <data name="Region_Center" xml:space="preserve"><value>9-slice 가운데 칸</value></data>
+  <data name="Region_CenterTip" xml:space="preserve"><value>상자를 9-slice로 쓸 때 늘어나는 가운데 칸입니다. 네 변에서 잰 테두리(L·R·T·B)로 정하고, Aseprite 형식 JSON의 center로 내보냅니다.</value></data>
+  <data name="Region_Pivot" xml:space="preserve"><value>피벗</value></data>
+  <data name="Region_PivotTip" xml:space="preserve"><value>상자 왼쪽 위에서 잰 기준점입니다. Aseprite 형식 JSON의 pivot으로 내보냅니다.</value></data>
+  <data name="Region_AddKey" xml:space="preserve"><value>이 프레임에 키 넣기</value></data>
+  <data name="Region_AddKeyTip" xml:space="preserve"><value>지금 프레임에 키를 넣습니다. 키가 있는 프레임부터 다음 키 전까지 그 모양이 이어지므로, 키를 넣은 뒤 고치면 이 프레임부터만 바뀝니다.</value></data>
+  <data name="Region_RemoveKey" xml:space="preserve"><value>키 빼기</value></data>
+  <data name="Region_RemoveKeyTip" xml:space="preserve"><value>지금 프레임의 키를 뺍니다. 이 프레임부터는 앞 키의 모양이 이어집니다.</value></data>
+  <data name="Region_EmptyKey" xml:space="preserve"><value>이 프레임부터 없음</value></data>
+  <data name="Region_EmptyKeyTip" xml:space="preserve"><value>지금 프레임에 '없음' 키를 넣습니다. 다음 키가 나올 때까지 영역이 없습니다(공격 프레임에만 있는 히트박스 등).</value></data>
+  <data name="Region_Keys" xml:space="preserve"><value>키가 있는 프레임: {0}</value><comment>0 = 프레임 번호 목록(쉼표로 나눔).</comment></data>
+  <data name="Region_KeysNone" xml:space="preserve"><value>키가 없어 어느 프레임에도 나타나지 않습니다.</value></data>
+  <data name="Region_Empty" xml:space="preserve"><value>영역이 없습니다. 아래 단추로 더하거나 영역 도구로 캔버스의 빈 곳을 끌어 만듭니다.</value></data>
+  <data name="Region_NoneSelected" xml:space="preserve"><value>고른 영역이 없습니다. 캔버스에서 영역을 누르거나 빈 곳을 끌어 새로 만듭니다.</value></data>
+  <data name="Region_Close" xml:space="preserve"><value>닫기</value></data>
+  <data name="Region_StatusNone" xml:space="preserve"><value>이 프레임에는 없음</value></data>
+  <data name="Region_StatusPoint" xml:space="preserve"><value>점 ({0}, {1})</value><comment>0, 1 = 점의 X, Y(px).</comment></data>
+  <data name="Region_StatusBox" xml:space="preserve"><value>({0}, {1}) {2}×{3}</value><comment>0, 1 = 상자 왼쪽 위 X, Y; 2, 3 = 가로, 세로(px).</comment></data>
+  <data name="Region_StatusKeyed" xml:space="preserve"><value>{0} · 키</value><comment>0 = 이 프레임의 모양(Region_StatusBox 등).</comment></data>
+  <data name="Region_OptionsTitle" xml:space="preserve"><value>영역</value></data>
+  <data name="Region_OptionsInfo" xml:space="preserve"><value>히트박스(상자)·액션 포인트(점)를 프레임마다 둡니다.
+· 빈 곳을 끌면 새 영역, 영역을 끌면 옮기기, 고른 상자의 모서리·변을 끌면 크기 바꾸기(픽셀 격자에 붙음)
+· 키가 있는 프레임부터 다음 키 전까지 그 모양이 이어집니다. 다른 프레임에서 모양을 바꾸려면 먼저 키를 넣습니다.
+· 방향키로 고른 영역을 1px(Shift 8px) 옮깁니다.
+· 내보내기: Aseprite 형식 JSON의 meta.slices, Unity 프리팹의 BoxCollider2D·빈 오브젝트, Godot 씬의 Area2D·Marker2D</value></data>
+  <data name="Region_NewKind" xml:space="preserve"><value>새로 만들기</value></data>
+  <data name="Region_NewBoxTip" xml:space="preserve"><value>빈 곳을 끌면 상자 영역을 만듭니다.</value></data>
+  <data name="Region_NewPointTip" xml:space="preserve"><value>빈 곳을 누르면 점 영역을 만듭니다.</value></data>
+  <data name="Region_OpenList" xml:space="preserve"><value>영역 목록…</value></data>
+  <data name="Region_OpenListTip" xml:space="preserve"><value>영역 창을 엽니다: 이름·종류·색·사용자 데이터와 좌표를 숫자로 고칩니다.</value></data>
+  <data name="UserData_LayerMenu" xml:space="preserve"><value>사용자 데이터…</value></data>
+  <data name="UserData_LayerTitle" xml:space="preserve"><value>사용자 데이터 — {0}</value><comment>0 = 레이어 이름.</comment></data>
+  <data name="UserData_Prompt" xml:space="preserve"><value>게임 코드가 읽을 자유로운 글을 적습니다. Aseprite 형식 JSON의 data로 내보내며, 비우면 없앱니다.</value></data>
+  <data name="AnimEvent_Row" xml:space="preserve"><value>이벤트</value></data>
+  <data name="AnimEvent_Group" xml:space="preserve"><value>이벤트 마커</value></data>
+  <data name="AnimEvent_Add" xml:space="preserve"><value>이벤트 마커 더하기</value></data>
+  <data name="AnimEvent_AddSound" xml:space="preserve"><value>소리 마커 더하기…</value></data>
+  <data name="AnimEvent_AddTip" xml:space="preserve"><value>지금 프레임에 이벤트 마커를 더합니다. Unity·Godot로 내보내면 애니메이션이 그 프레임을 지날 때 마커의 이름과 값을 게임 코드에 알립니다. 타임라인 맨 위 이벤트 줄의 빈 곳을 두 번 눌러도 더해지고, 그 줄을 우클릭하면 소리 마커도 더할 수 있습니다.</value></data>
+  <data name="AnimEvent_SoundPreviewTip" xml:space="preserve"><value>재생할 때 소리 마커의 소리를 들려줍니다. 끄면 마커만 밝아지고 소리는 나지 않습니다. 들을 수 있는 형식은 컴퓨터마다 다릅니다(Windows는 WAV, macOS는 WAV·MP3, Linux는 WAV·OGG).</value></data>
+  <data name="AnimEvent_Kind" xml:space="preserve"><value>종류</value></data>
+  <data name="AnimEvent_KindEvent" xml:space="preserve"><value>이벤트</value></data>
+  <data name="AnimEvent_KindSound" xml:space="preserve"><value>소리</value></data>
+  <data name="AnimEvent_Value" xml:space="preserve"><value>값</value></data>
+  <data name="AnimEvent_ValueNone" xml:space="preserve"><value>없음</value></data>
+  <data name="AnimEvent_ValueText" xml:space="preserve"><value>글</value></data>
+  <data name="AnimEvent_ValueInt" xml:space="preserve"><value>정수</value></data>
+  <data name="AnimEvent_ValueFloat" xml:space="preserve"><value>실수</value></data>
+  <data name="AnimEvent_Sound" xml:space="preserve"><value>소리 파일</value></data>
+  <data name="AnimEvent_PickSound" xml:space="preserve"><value>소리 파일 고르기</value></data>
+  <data name="AnimEvent_PickSoundTip" xml:space="preserve"><value>WAV·OGG·MP3 파일을 고릅니다. Unity·Godot로 내보낼 때 내보내기 폴더에 함께 복사됩니다.</value></data>
+  <data name="AnimEvent_PlaySound" xml:space="preserve"><value>소리 들어 보기</value></data>
+  <data name="AnimEvent_Delete" xml:space="preserve"><value>마커 지우기</value></data>
+  <data name="AnimEvent_DeleteTip" xml:space="preserve"><value>고른 마커를 지웁니다(Delete 키와 같음).</value></data>
+  <data name="AnimEvent_SelectAll" xml:space="preserve"><value>마커 모두 고르기</value></data>
+  <data name="AnimEvent_DeleteAll" xml:space="preserve"><value>마커 모두 지우기</value></data>
+  <data name="AnimEvent_NameInfo" xml:space="preserve"><value>게임 엔진이 받는 이름입니다. Unity: 함께 내보내는 받는 스크립트에 이 이름의 함수가 생기고(글자·숫자·밑줄이 아닌 글자는 밑줄로 바뀜, Update처럼 Unity가 쓰는 이름은 뒤에 밑줄), EventFired·onEvent로 이 이름과 값을 알립니다. Godot: 씬 맨 위 노드의 anim_event(event_name, value) 시그널로 이 이름과 값을 보냅니다. 소리 마커는 이름을 비워 두면 소리만 틀고, 이름이 있으면 이벤트로도 알립니다.</value></data>
+  <data name="AnimEvent_Unnamed" xml:space="preserve"><value>(이름 없음)</value></data>
+  <data name="AnimEvent_NoSound" xml:space="preserve"><value>(소리 파일 없음)</value></data>
+  <data name="AnimEvent_NoSoundNote" xml:space="preserve"><value>소리 파일을 골라야 내보내집니다.</value></data>
+  <data name="AnimEvent_SoundMissing" xml:space="preserve"><value>소리 파일을 찾을 수 없습니다. 다시 고르기 전에는 Unity·Godot로 내보낼 수 없습니다.</value></data>
+  <data name="AnimEvent_SoundFormat" xml:space="preserve"><value>Unity·Godot가 함께 읽는 형식(WAV·OGG·MP3)이 아니라 내보낼 수 없습니다.</value></data>
+  <data name="AnimEvent_NoPreview" xml:space="preserve"><value>이 컴퓨터에서는 이 형식을 미리 들을 수 없습니다. 내보내기에는 그대로 들어갑니다.</value></data>
+  <data name="AnimEvent_NameMissing" xml:space="preserve"><value>이름이 없는 이벤트는 내보내지 않습니다.</value></data>
+  <data name="Timelapse_Title" xml:space="preserve"><value>타임랩스</value></data>
+  <data name="Timelapse_PrefsRecord" xml:space="preserve"><value>새 문서에서 타임랩스 기록</value></data>
+  <data name="Timelapse_PrefsInfo" xml:space="preserve"><value>새로 만들거나 그림 파일에서 연 문서에서 그리는 과정을 기록합니다. 문서가 바뀔 때마다 편집 중인 프레임의 그림을 한 장 남기고, 실행취소한 동작의 장은 빠집니다. 기록은 프로젝트 파일(.chickxel)에 함께 저장되며(최대 {shots}장·{megabytes}MB — 넘으면 한 장 걸러 솎음) 갤러리에 올리는 편집용 파일에는 들어가지 않습니다. 파일 &gt; 타임랩스 내보내기…에서 GIF·APNG·MP4로 내보내고, 문서마다 켜고 끄거나 지울 수 있습니다. 이미 저장해 둔 프로젝트 파일은 그 창에서 켜야 기록합니다.</value><comment>shots = 장 수 한도; megabytes = 용량 한도(MB).</comment></data>
+  <data name="Timelapse_ExportTitle" xml:space="preserve"><value>타임랩스 내보내기</value></data>
+  <data name="Timelapse_RecordGroup" xml:space="preserve"><value>기록</value></data>
+  <data name="Timelapse_RecordThis" xml:space="preserve"><value>이 문서의 그리는 과정 기록</value></data>
+  <data name="Timelapse_RecordInfo" xml:space="preserve"><value>켜 두면 문서가 바뀔 때마다(획·붙여넣기·변형·레이어 조작 등) 편집 중인 프레임의 그림을 한 장 남깁니다. 그림이 그대로면 남기지 않고, 실행취소하면 그 동작의 장이 빠집니다(다시 실행하면 돌아옴). 기록은 프로젝트 파일에 함께 저장됩니다(최대 {shots}장·{megabytes}MB — 넘으면 한 장 걸러 솎고 그 뒤로는 더 드물게 찍어 전체가 고르게 남음).</value><comment>shots = 장 수 한도; megabytes = 용량 한도(MB).</comment></data>
+  <data name="Timelapse_Shots" xml:space="preserve"><value>기록한 장 {count}개 · {size}</value><comment>count = 장 수; size = 용량(예: 1.2 MB).</comment></data>
+  <data name="Timelapse_Clear" xml:space="preserve"><value>기록 지우기</value></data>
+  <data name="Timelapse_ClearTip" xml:space="preserve"><value>이 문서의 타임랩스 기록을 모두 지웁니다. 되돌릴 수 없습니다.</value></data>
+  <data name="Timelapse_ClearAsk" xml:space="preserve"><value>이 문서의 타임랩스 기록(장 {count}개)을 모두 지울까요? 되돌릴 수 없습니다.</value><comment>count = 장 수.</comment></data>
+  <data name="Timelapse_SpeedGroup" xml:space="preserve"><value>속도</value></data>
+  <data name="Timelapse_SpeedTotal" xml:space="preserve"><value>전체 길이</value></data>
+  <data name="Timelapse_SpeedEach" xml:space="preserve"><value>장면마다</value></data>
+  <data name="Timelapse_SpeedInfo" xml:space="preserve"><value>전체 길이: 기록한 장을 그 시간에 맞춰 고르게 보입니다(장이 많으면 일부만 골라 씀, 마지막 장면 멈춤은 따로 더함). 장면마다: 기록한 장을 모두 그 시간씩 보입니다. 장면 하나는 {min}ms보다 짧을 수 없습니다.</value><comment>min = 장면의 가장 짧은 시간(ms).</comment></data>
+  <data name="Timelapse_Seconds" xml:space="preserve"><value>초</value></data>
+  <data name="Timelapse_Scale" xml:space="preserve"><value>배율</value></data>
+  <data name="Timelapse_ScaleTip" xml:space="preserve"><value>그림 픽셀 하나를 몇 픽셀로 키울지(픽셀 그대로 키움). 결과의 긴 변은 {max}px까지입니다.</value><comment>max = 결과 크기 한도(px).</comment></data>
+  <data name="Timelapse_Hold" xml:space="preserve"><value>마지막 장면 멈춤</value></data>
+  <data name="Timelapse_HoldTip" xml:space="preserve"><value>다 그린 그림을 끝에서 더 보여 주는 시간</value></data>
+  <data name="Timelapse_Background" xml:space="preserve"><value>배경</value></data>
+  <data name="Timelapse_BgTransparent" xml:space="preserve"><value>투명</value></data>
+  <data name="Timelapse_BgColor" xml:space="preserve"><value>색</value></data>
+  <data name="Timelapse_Mp4Info" xml:space="preserve"><value>MP4는 ffmpeg로 만듭니다(환경 설정의 영상 탭에서 경로를 정하거나 설치하세요). 영상에는 투명이 없어 배경색으로 채웁니다.</value></data>
+  <data name="Timelapse_GifInfo" xml:space="preserve"><value>GIF는 배경색을 주면 장면마다 달라진 부분만 담아 파일이 훨씬 작습니다. 투명 배경은 장면마다 그림 전체를 담습니다.</value></data>
+  <data name="Timelapse_Summary" xml:space="preserve"><value>장면 {frames}개(기록 {shots}장) · {width}×{height}px · {seconds}초</value><comment>frames = 내보낼 장면 수; shots = 기록한 장 수; width, height = 결과 크기; seconds = 전체 길이(초).</comment></data>
+  <data name="Timelapse_Empty" xml:space="preserve"><value>기록한 장이 없습니다. 기록을 켜고 그리면 장이 쌓입니다.</value></data>
+  <data name="Timelapse_Unreadable" xml:space="preserve"><value>읽지 못한 장 {count}개는 앞 장면으로 대신했습니다.</value><comment>count = 읽지 못한 장 수.</comment></data>
+  <data name="Timelapse_Progress" xml:space="preserve"><value>타임랩스를 쓰는 중…</value></data>
+  <data name="AnimFx_Slash" xml:space="preserve"><value>베기 궤적</value></data>
+  <data name="AnimFx_Group" xml:space="preserve"><value>효과</value></data>
+  <data name="AnimFx_Color" xml:space="preserve"><value>색</value></data>
+  <data name="AnimFx_Edge" xml:space="preserve"><value>가장자리 색</value></data>
+  <data name="AnimFx_Trail" xml:space="preserve"><value>궤적 길이</value></data>
+  <data name="AnimFx_Inner" xml:space="preserve"><value>띠 시작</value></data>
+  <data name="AnimFx_Dither" xml:space="preserve"><value>오래된 쪽 성기게</value></data>
+  <data name="AnimFx_Pixel" xml:space="preserve"><value>그림 픽셀로 칠하기</value></data>
 </root>

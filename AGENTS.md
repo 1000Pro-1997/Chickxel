@@ -20,8 +20,18 @@
 
 - 새로 뜨는 창(대화상자·설정 창·묻는 상자)에서 Enter를 확인·적용·올리기·저장·닫기 같은 동작에 연결하지 않습니다. 사용자가 그 창에 따로 시킨 경우만 예외입니다.
   - `DialogBase`의 단추는 기본 단추(`IsDefault`)가 없고, 창을 열 때 결과 단추에 초점을 두지 않습니다. 동작은 단추를 눌러야만 일어나고 Esc는 취소입니다.
-  - 확인 단추 하나뿐인 알림 상자(`Ui.Info`·`Ui.Error` 등)만 Enter·Esc로 닫힙니다.
+  - 메시지 상자(`Ui.Ask`·`Ui.Info`·`Ui.Error` 등 — 예/아니요·확인/취소를 묻는 상자 포함)는 예외로, 확인(예)에 초점을 둬 **Enter = 확인(예), Esc = 취소(아니요)**입니다(사용자 요청).
   - 입력 칸 안의 Enter(숫자·이름 확정, 검색, 채팅 보내기)와 캔버스 모드의 Enter(변형 적용 등)는 이 규칙과 상관없습니다.
+
+## 한/영 입력
+
+- 글 입력란이 있는 화면을 새로 만들거나 고칠 때마다 그 칸에서 **한/영 전환과 한글 조합이 되는지** 확인합니다. 여러 번 되풀이된 문제입니다(VFX 탭 AI 칸 등).
+  - 확인: `dotnet build src/Chickxel.App -c Release` 뒤 `dotnet run --project tools/ImeCheck -- <탭 이름>`(실제 키보드·마우스를 보내므로 사용자가 작업 중이면 먼저 묻고 돌림). 못 돌리면 그 사실을 알립니다.
+- 안 되는 까닭(Windows, Avalonia 11.3)과 피하는 법:
+  - 입력란 포커스를 받은 뒤 그 창에 입력기 문맥이 없음 → `ImeRefresh`가 포커스를 다시 줘 되살림. 이 일과 Avalonia의 입력기 연결은 낮은 우선순위로 미뤄 도므로, **입력보다 높은 우선순위(`Render`·`Normal`·`Send`)로 계속 도는 타이머·반복 `Post`를 두지 않습니다**. 미리보기 재생 같은 상시 타이머는 기본 우선순위(`new DispatcherTimer()` = Background)로 둡니다.
+  - 포커스를 바깥 컨트롤(AutoCompleteBox 등)에 먼저 주면 입력기가 바깥 상자에 붙음 → 안쪽 `TextBox`에 바로 포커스를 줍니다(`InputDialog` 참고).
+  - 입력란(`TextBox`)에는 `InputMethod.SetIsInputMethodEnabled(…, false)`를 쓰지 않습니다(캔버스처럼 입력란이 아닌 컨트롤만 끄고, 글을 받을 때 켬).
+  - 루트 키 처리기(`AddRootHandler(KeyDownEvent, …)` 등)는 포커스가 `TextBox`면 키를 건드리지 않고 돌려보냅니다(`e.Handled`를 세우지 않음).
 
 ## 설정 항목은 묶음 상자로
 

@@ -589,6 +589,8 @@ UiStrings.Brush_Export,Dosyaya aktar…,Export to file…
 UiStrings.Brush_Manage,Fırçaları yönet…,Manage brushes…
 UiStrings.Brush_ManageTip,"Varlık Yöneticisi › Yüklü › Fırçalar'ı seçili fırçayla açar. Kendi ve alınan fırçalarınızı görün; kullanın, yeniden adlandırın, çoğaltın, dışa/içe aktarın, çevrimiçi yayınlayın veya silin.","Opens Asset Manager › Installed › Brushes with the selected brush. See your brushes and received brushes; use, rename, duplicate, export, import, publish online or delete them."
 UiStrings.Assets_RestoreBrushes,Varsayılan fırçaları geri yükle,Restore default brushes
+UiStrings.Assets_RestoreVfx,Varsayılan VFX'leri geri yükle,Restore default VFX
+UiStrings.Assets_RestoreVfxTip,Varsayılan VFX'leri geri yükle (silinen varsayılan VFX'leri yeniden yükler ve eski sürümleri uygulamanınkine günceller),Restore default VFX (reinstalls deleted default VFX and updates old versions to the app's)
 UiStrings.Assets_SourceMyBrushes,Fırçalarım (Fırça aracı),My brushes (Brush tool)
 UiStrings.Assets_UseBrush,Bu fırçayla boya,Paint with this brush
 UiStrings.Assets_UseBrushTip,Bu fırçayla Fırça aracına geçer ve pencereyi kapatır.,Switches to the Brush tool with this brush and closes the window.
@@ -774,34 +776,21 @@ UiStrings.Anim_ExportActionCount,"{0} animasyon","{0} animation(s)"
 UiStrings.Anim_ExportResult,"Dışa aktarıldı: {0}","Exported: {0}"
 UiStrings.Anim_ImportAnimations,Animasyonlar,Animations
 UiStrings.Anim_ImportAnimationsTip,"Yalnızca animasyon dosyalarını (.chickxel-anim) gösterir. Burada açmak için çift tıkla.","Show only animation files (.chickxel-anim). Double-click one to open it here."
+UiStrings.Anim_ImportRecent,Son kullanılanlar,Recent
+UiStrings.Anim_ImportRecentTip,"Son kullanılan dosyalar: burada eklenen veya açılanlar, ardından Çizim ekranında açılanlar. Açmak için çift tıkla; nesne olarak eklemek için sahneye sürükle veya 'Ekle'ye bas.","Recently used files: ones added or opened here, then ones opened in the Draw screen. Double-click to open; drag onto the stage or press 'Add' to add as an object."
+UiStrings.Anim_RecentEmpty,Son kullanılan dosya yok.,No recent files.
 UiStrings.Anim_AllKeysRow,Tümü,All
 UiStrings.Anim_Untitled,"Yeni animasyon","New animation"
 UiStrings.Anim_NewTab,"Yeni animasyon (yeni sekme)","New animation (new tab)"
 UiStrings.AnimFx_PaneTip,"Animasyon efektleri (zaman çizelgesindeki veya sahnedeki bir nesneye sürükleyin)","Animation effects (drag onto an object in the timeline or on the stage)"
 UiStrings.AnimFx_Title,"Animasyon efektleri","Animation effects"
 UiStrings.AnimFx_Info,"Hareketten doğan efektler. Listeden bir efekti zaman çizelgesindeki bir nesne satırına (bıraktığınız kareden başlar) veya sahnedeki bir nesneye (geçerli kareden başlar) sürükleyin. Çift tıklama onu seçili nesneye geçerli karede ekler. Taşımak için zaman çizelgesindeki efekt çubuğunu, uzatmak için uçlarını sürükleyin. Her animasyon kendi efektlerini tutar.","Effects that come from movement. Drag an effect from the list onto an object row in the timeline (it starts at the frame you drop on) or onto an object on the stage (it starts at the current frame). Double-click adds it to the selected object at the current frame. Drag the effect bar in the timeline to move it, or drag its ends to lengthen it. Each animation keeps its own effects."
-UiStrings.AnimFx_Slash,"Kesme izi","Slash trail"
-UiStrings.AnimFx_SlashTip,"Silahın geçtiği yerde hilal biçiminde bir şerit bırakır","Leaves a crescent band where the weapon swept"
-UiStrings.AnimFx_SlashInfo,"Pivottan en uzak pikseli silah ucu sayar ve ucun ile iç bir noktanın geçtiği yeri resim piksel ızgarasında boyar. En yeni kısım kenar rengini alır; eski kısımlar incelip kaybolur. Kılıç gibi pivotu sapta olan bir nesneye ekleyin.","Takes the pixel farthest from the pivot as the weapon tip and paints where the tip and an inner point swept, on the picture-pixel grid. The newest part gets the edge color; older parts thin out and fade. Put it on an object whose pivot is at the handle, like a sword."
-UiStrings.AnimFx_Group,Efekt,Effect
 UiStrings.AnimFx_Enabled,Açık,On
 UiStrings.AnimFx_Frames,Kareler,Frames
-UiStrings.AnimFx_Color,Renk,Color
-UiStrings.AnimFx_Edge,"Kenar rengi","Edge color"
-UiStrings.AnimFx_Trail,"İz uzunluğu","Trail length"
-UiStrings.AnimFx_TrailTip,"İzin ne kadar kaldığı (kare)","How long the trail stays (frames)"
-UiStrings.AnimFx_Inner,"Şerit başlangıcı","Band start"
-UiStrings.AnimFx_InnerTip,"Şeridin pivot ile silah ucu arasında nereden başladığı (%) — yüksek değer yalnızca uca yakın ince bir şerit çizer","Where the band starts between the pivot and the weapon tip (%) — higher draws only a thin band near the tip"
-UiStrings.AnimFx_Dither,"Eski kısmı seyrekleştir","Dither the old part"
-UiStrings.AnimFx_DitherTip,"İzin eski kısmını bir piksel atlayarak çizer, böylece kaybolur","Draws the older part of the trail on every other pixel so it fades out"
 UiStrings.AnimFx_Front,"Nesnenin önünde","In front of the object"
-UiStrings.AnimFx_FrontTip,"İzi nesnenin resminin önüne çizer (kapalı: bıçağın arkasına)","Draws the trail in front of the object's picture (off: behind the blade)"
 UiStrings.AnimFx_Remove,"Efekti sil","Delete effect"
 UiStrings.AnimFx_Hint,"Zaman çizelgesindeki veya sahnedeki bir nesneye sürükleyin","Drag onto an object in the timeline or on the stage"
 UiStrings.AnimFx_NoMatch,"Eşleşen efekt yok.","No effect matches."
-UiStrings.AnimFx_Pixel,"Resim pikselleriyle boya","Paint in picture pixels"
-UiStrings.AnimFx_PixelTip,"Açık: izi resim piksel ızgarasında boyar (piksel sanatı). Kapalı: ekran çözünürlüğünde yumuşak çizer, renkler geçişli ve solarak.","On: paints the trail on the picture-pixel grid (pixel art). Off: draws it smoothly at screen resolution, with colors blending and fading out."
-UiStrings.AnimFx_GradientInfo,"Çizim efektlerinin renkleri gibi düz renk veya degrade seçin. Degrade, izin başından (bıçağın şu an olduğu yer) kuyruğuna (eski kısım) gider. Degradeyi zamanla değişen tek renk yaparsanız renk, efekt başladığından kaybolana kadar değişir. Kenar rengi yine üstteki parlak kenarda kullanılır.","Pick a solid color or a gradient, like the colors of Draw effects. A gradient runs from the head of the trail (where the blade is now) to the tail (the older part). Set the gradient to one color that changes over time to change the color from when the effect starts until it fades. The edge color is still used for the bright rim on top."
 UiStrings.Ai_Animation_NoAction,"""{name}"" animasyonu bulunamadı. Animasyonlar: {animations}","Animation ""{name}"" was not found. Animations: {animations}"
 UiStrings.Ai_Animation_ActionExists,"""{name}"" adlı bir animasyon zaten var. Onu seçin veya başka bir ad kullanın.","An animation named ""{name}"" already exists. Select it or use another name."
 UiStrings.Anim_PreviewCurrent,"Geçerli animasyon","Current animation"
@@ -878,12 +867,14 @@ UiStrings.Assets_ActionError,Varlık işlemi tamamlanamadı: {0},Couldn't comple
 UiStrings.Assets_AddedAt,Eklenme,Added
 UiStrings.Assets_AllTags,Tüm etiketler,All tags
 UiStrings.Assets_Author,Yazar,Author
-UiStrings.Assets_BrowseNoMatch,Eşleşen paket yok.,No packages match.
-UiStrings.Assets_BrowseNothing,Gösterilecek paket yok.,No packages to show.
+UiStrings.Assets_AutoUpdate,Otomatik güncelle,Auto-update
+UiStrings.Assets_AutoUpdateTip,Günlük denetimden sonra değiştirmediğiniz varlıkların yeni sürümlerini kendiliğinden kurar ve neyin güncellendiğini bildirir. Değiştirdiğiniz varlıklar asla kendiliğinden değiştirilmez.,"After the daily check, installs new versions of assets you haven't changed and tells you what was updated. Assets you changed are never replaced automatically."
+UiStrings.Assets_AutoUpdated,Varlıklar otomatik güncellendi: {0},Assets updated automatically: {0}
+UiStrings.Assets_BrowseStore,Mağazaya göz at,Browse store
 UiStrings.Assets_BundledError,Uygulamayla gelen resmi varlıklar yüklenemedi (bir sonraki başlatmada yeniden denenecek): {0},Couldn't install the official assets that come with the app (retried on the next start): {0}
 UiStrings.Assets_CancelDownload,İptal,Cancel
-UiStrings.Assets_CannotInstall,Bu sürüme yüklenemez,Can't be installed on this version
 UiStrings.Assets_CheckUpdates,Güncellemeleri denetle,Check for updates
+UiStrings.Assets_CheckUpdatesTip,Mağazada yeni sürüm olup olmadığını şimdi denetler. Basmasanız da uygulama günde en fazla bir kez kendiliğinden denetler.,Checks the store for new versions now. Otherwise the app checks by itself at most once a day.
 UiStrings.Assets_Contents,İçerik,Contents
 UiStrings.Assets_ContentsGradients,Gradyanlar: {0},Gradients: {0}
 UiStrings.Assets_ContentsOther,{0}: {1},{0}: {1}
@@ -934,12 +925,12 @@ UiStrings.Assets_Incompatible,Yüklenemiyor: {0},Can't install: {0}
 UiStrings.Assets_Install,Yükle,Install
 UiStrings.Assets_InstallRemoteError,İndirilen paket yüklenemedi: {0},Couldn't install the downloaded package: {0}
 UiStrings.Assets_InstalledColumn,Yüklü sürüm,Installed version
-UiStrings.Assets_InstalledVersion,Yüklü: {0},Installed {0}
 UiStrings.Assets_Kind,Tür,Kind
 UiStrings.Assets_KindEffect,Efekt hazır ayarı,Effect preset
 UiStrings.Assets_KindGradient,Gradyan,Gradient
 UiStrings.Assets_KindScript,Betik efekti,Script effect
 UiStrings.Assets_KindShapeSet,Şekil kalemi seti,Shape pen set
+UiStrings.Assets_LastChecked,{0} denetlendi,checked {0}
 UiStrings.Assets_License,Lisans,License
 UiStrings.Assets_LinkLoading,Web sitesinden açılan '{0}' paketi yükleniyor…,Loading the package '{0}' opened from the website…
 UiStrings.Assets_LinkNotFound,Web sitesinden açılan '{0}' paketi çevrimiçi listede yok. Gizlenmiş veya kaldırılmış olabilir. Web sitesinden indirdiyseniz İçe Aktar ile yükleyin.,"The package '{0}' opened from the website isn't in the online list. It may have been hidden or removed. If you downloaded it from the website, install it with Import."
@@ -966,10 +957,6 @@ UiStrings.Assets_Published,Yayımlanma,Published
 UiStrings.Assets_PublishedVersion,Yayımlanan: {0},Published {0}
 UiStrings.Assets_ReceivedGradientNote,Alınan bir gradyan ({0}). Düzenlemeleri kaydetmek orijinali olduğu gibi bırakır ve bir kopyayı Varlıklarım'a kaydeder.,A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,Yenile,Refresh
-UiStrings.Assets_RemoteLoading,Çevrimiçi liste yükleniyor…,Loading the online list…
-UiStrings.Assets_RemoteOffline,"Çevrimiçi listeye ulaşılamadı; bu, {0} tarihli liste. Yüklü varlıklar çalışmaya devam eder. ({1})","Couldn't reach the online list, so this is the list from {0}. Installed assets keep working. ({1})"
-UiStrings.Assets_RemoteOfflineEmpty,Çevrimiçi listeye ulaşılamadı. Yüklü varlıklar çalışmaya devam eder. ({0}),Couldn't reach the online list. Installed assets keep working. ({0})
-UiStrings.Assets_RemoteStatus,{0} varlık · liste tarihi: {1},{0} assets · list from {1}
 UiStrings.Assets_Rename,Yeniden Adlandır…,Rename…
 UiStrings.Assets_RestoreDefaultsDone,"{0} varsayılan varlık yeniden yüklendi, {1} tanesi güncellendi.",Reinstalled {0} default assets and updated {1}.
 UiStrings.Assets_RestoreDefaultsError,Varsayılan varlıklar geri yüklenemedi: {0},Couldn't restore the default assets: {0}
@@ -1009,14 +996,14 @@ UiStrings.Assets_StoreId,Mağaza kimliği,Store ID
 UiStrings.Assets_TabInstalled,Yüklü,Installed
 UiStrings.Assets_TabStore,Mağaza,Store
 UiStrings.Assets_TabUpdates,Güncellemeler,Updates
-UiStrings.Assets_TabUpdatesCount,Güncellemeler ({0}),Updates ({0})
 UiStrings.Assets_Tags,Etiketler,Tags
 UiStrings.Assets_Title,Varlık Yöneticisi,Asset Manager
 UiStrings.Assets_UpdateAvailable,Yeni sürüm {0},New version {0}
+UiStrings.Assets_UpdateReplacesChanges,Bu varlığı aldıktan sonra değiştirdiniz. Güncellemek değişikliklerinizi yeni sürümle değiştirir.,You changed this asset after getting it. Updating replaces your changes with the new version.
 UiStrings.Assets_UpdateRow,Yüklü {0} → yeni sürüm {1},Installed {0} → new version {1}
+UiStrings.Assets_UpdateSkipsModified,Değiştirilmiş {0} varlık atlandı — bunları tek tek güncelleyin.,{0} changed asset(s) are skipped — update them one by one.
 UiStrings.Assets_UpdateTo,{0} sürümüne güncelle,Update to {0}
 UiStrings.Assets_Updated,Güncellenme,Updated
-UiStrings.Assets_UpdatesNote,"Yeni sürümler yalnızca siz tıkladığınızda yüklenir. Projelerinizdeki efektler ve gradyanlar değişmez; değiştirdiğiniz bir varlık değiştirilmeden önce size sorulur.","New versions are installed only when you click. Effects and gradients already in your projects don't change, and you're asked before an asset you changed is replaced."
 UiStrings.Assets_Version,Sürüm,Version
 UiStrings.Assets_ViewLicense,Lisansı Görüntüle,View License
 UiStrings.Assets_WebPage,Web Sayfasını Aç,Open Web Page
@@ -1151,6 +1138,7 @@ UiStrings.Chat_Help_Example7,Işık sol üstten geliyormuş gibi iki seviye göl
 UiStrings.Chat_Help_Example8,Tuvali 32×32'ye büyüt ve karakteri ortaya taşı.,Enlarge the canvas to 32×32 and move the character to the center.
 UiStrings.Chat_Help_Example9,Karaktere 1 px siyah dış çizgi ve 3–4. karelere beyaz vuruş parlaması ekle.,Add a 1 px black outline to the character and a white hit flash on frames 3–4.
 UiStrings.Chat_Help_ExampleEffectMaker,Vurulduğunda kırmızı parlayıp parçalara dağılan bir betik efekti yap ve efektlerime kaydet.,"Make a script effect that flashes red and scatters into pieces when hit, and save it to my effects."
+UiStrings.Chat_Help_ExampleSkinSet,"Şalgam, patates, havuç, buğday ve balkabağı için 4 aşamalı büyüme sprite'ları yap: büyüme aşamaları kare olarak, her ürün için bir skin.","Make 4-stage growth sprites for turnip, potato, carrot, wheat and pumpkin: growth stages as frames, one skin per crop."
 UiStrings.Chat_Help_ExampleTip,Mesaj kutusuna koy,Put in the message box
 UiStrings.Chat_Help_ExamplesIntro,"Mesaj kutusuna koymak için birine tıklayın, sonra düzenleyip gönderin.","Click one to put it in the message box, then edit and send it."
 UiStrings.Chat_Help_ExamplesTitle,Örnek istekler,Example requests
@@ -1209,10 +1197,8 @@ UiStrings.Chat_History_Favorite,"Favori (en üste sabitlenir, asla otomatik sili
 UiStrings.Chat_History_ImageTitle,(görüntü),(image)
 UiStrings.Chat_History_ImagesMarker,({count} görüntü),({count} images)
 UiStrings.Chat_History_Meta,{date} · {model},{date} · {model}
-UiStrings.Chat_History_NoSession,"Geçmiş bir sohbet açıldı, ancak devam ettirilecek oturumu yok; bu nedenle sonraki mesaj yeni bir konuşma başlatır.","Opened a past chat, but it has no session to continue, so the next message starts a new conversation."
 UiStrings.Chat_History_Open,Bu sohbeti aç (gönderdiğiniz mesajlar aynı konuşmayı sürdürür),Open this chat (messages you send continue the same conversation)
 UiStrings.Chat_History_Opened,Geçmiş bir sohbet açıldı. Gönderdiğiniz mesajlar aynı konuşmayı sürdürür (o zamanki geri alma düğmeleri geri yüklenmez).,Opened a past chat. Messages you send continue the same conversation (undo buttons from back then aren't restored).
-UiStrings.Chat_History_Recap,Geçmiş bir sohbet açıldı. Son mesajı kaldırıldığı için sonraki mesaj yeni bir oturum başlatır ve kalan konuşmanın bir özetini içerir.,"Opened a past chat. Its last message was removed, so the next message starts a new session and includes a recap of the remaining conversation."
 UiStrings.Chat_History_SaveFailed,Sohbet kaydedilemedi: {message},Couldn't save the chat: {message}
 UiStrings.Chat_History_StartHint,Yeni bir sohbet başlatmak için aşağıya bir mesaj yazın veya devam etmek için geçmiş bir sohbete tıklayın.,"Type a message below to start a new chat, or click a past chat to continue it."
 UiStrings.Chat_History_Title,Geçmiş sohbetler,Past chats
@@ -1960,6 +1946,9 @@ UiStrings.Gallery_Remove,Listeden kaldır,Remove from the list
 UiStrings.Gallery_Scale,Ölçek,Scale
 UiStrings.Gallery_ShareProject,Düzenlenebilir .chickxel dosyasını da paylaş,Also share the editable .chickxel file
 UiStrings.Gallery_ShareProjectScripts,Betik efektlerinin kaynak kodu da yüklenir.,The source code of script effects is uploaded too.
+UiStrings.Gallery_ShareAnimation,Düzenlenebilir animasyon dosyasını (.chickxel-anim) da paylaş,Also share the editable animation file (.chickxel-anim)
+UiStrings.Gallery_ShareAnimationTip,"Bu animasyon dosyasını (.chickxel-anim, tüm animasyonlarıyla) resimle birlikte yükler. Herkes bunu resmin sayfasından indirip Chickxel'in Animasyon sekmesinde açabilir ve düzenleyebilir. Dışa aktarma klasörü gibi bu bilgisayardaki klasör yolları kaldırılır.","Uploads this animation file (.chickxel-anim, with all its animations) with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel's Animation tab. Folder paths on this computer, such as the export folder, are removed."
+UiStrings.Gallery_AnimationTooLarge,Animasyon dosyası (.chickxel-anim) {0:0.##} MB ve {1} MB sınırını aşıyor. Yalnızca resmi yüklemek için dosya paylaşımını kapatın.,"The animation file (.chickxel-anim) is {0:0.##} MB, over the {1} MB limit. Turn off sharing the file to upload only the picture."
 UiStrings.Gallery_ShareProjectTip,Bu projenin .chickxel dosyasını resimle birlikte yükler. Herkes bunu resmin sayfasından indirip Chickxel'de açabilir ve düzenleyebilir. Dışa aktarma klasörü gibi bu bilgisayardaki klasör yolları kaldırılır. Projede betik efektleri varsa kaynak kodları dahil edilir ve dosyayı açan kişilere kod çalışmadan önce sorulur.,"Uploads this project's .chickxel file with the picture. Anyone can download it from the picture's page and open and edit it in Chickxel. Folder paths on this computer, such as the export folder, are removed. If the project has script effects, their source code is included, and people are asked before it runs when they open the file."
 UiStrings.Gallery_SignInLater,Oturum açılmadı. Yükleme sırasında oturum açacaksınız.,Not signed in. You'll sign in when you upload.
 UiStrings.Gallery_SignedInUnknown,Oturum açıldı. Hesap yükleme sırasında kontrol edilir.,Signed in. The account is checked when you upload.
@@ -3179,6 +3168,26 @@ UiStrings.RecipeParams_Settings,Bağlı ayarlar,Linked settings
 UiStrings.RecipeParams_SettingsHint,Bu değerin birlikte değiştirdiği efekt ayarlarını seçin. Bir parametre yalnızca aynı türdeki ayarları bağlayabilir.,Pick the effect settings this value changes together. One parameter can only link settings of the same kind.
 UiStrings.RecipeParams_Title,Hazır ayar parametreleri - {0},Preset parameters - {0}
 UiStrings.RecipeParams_UsedBy,Bağlı: {0},Linked to {0}
+UiStrings.Recovery_Menu,Kurtarma kopyalarını görüntüle…,View recovery copies…
+UiStrings.Recovery_Title,Kurtarma kopyaları,Recovery copies
+UiStrings.Recovery_CrashedIntro,Chickxel beklenmedik şekilde kapandı. O sırada açık olan kaydedilmemiş belgeler geri yüklenebilir.,Chickxel closed unexpectedly. The unsaved documents that were open can be restored.
+UiStrings.Recovery_GroupCrashed,Uygulama beklenmedik şekilde kapandığında açık olanlar,Open when the app closed unexpectedly
+UiStrings.Recovery_GroupClosed,Kaydedilmeden kapatılanlar,Closed without saving
+UiStrings.Recovery_Empty,Kurtarma kopyası yok.,There are no recovery copies.
+UiStrings.Recovery_RowInfo,{width}×{height} · {frames} kare · {time},{width}×{height} · {frames} frames · {time}
+UiStrings.Recovery_RowOriginal,Özgün dosya: {path},Original file: {path}
+UiStrings.Recovery_KeepNote,"Geri yüklenen belgeler, hiç kaydedilmemiş yeni belgeler olarak açılır. Geri yüklemediğiniz kopyalar {days} gün boyunca burada kalır (Tercihler > Genel > Kurtarma).","Restored documents open as new, never-saved documents. Copies you don't restore stay here for {days} days (Preferences > General > Recovery)."
+UiStrings.Recovery_KeepNoteForever,"Geri yüklenen belgeler, hiç kaydedilmemiş yeni belgeler olarak açılır. Geri yüklemediğiniz kopyalar siz silene kadar burada kalır (Tercihler > Genel > Kurtarma).","Restored documents open as new, never-saved documents. Copies you don't restore stay here until you delete them (Preferences > General > Recovery)."
+UiStrings.Recovery_Delete,Sil,Delete
+UiStrings.Recovery_DeleteTip,İşaretli belgelerin kurtarma kopyalarını siler. Bu işlem geri alınamaz.,Deletes the recovery copies of the checked documents. This cannot be undone.
+UiStrings.Recovery_DeleteAsk,{count} kurtarma kopyası silinsin mi? Bu işlem geri alınamaz.,Delete {count} recovery copies? This cannot be undone.
+UiStrings.Recovery_Restored,{count} kurtarma kopyası yeni belge olarak geri yüklendi,Restored {count} recovery copies as new documents
+UiStrings.Recovery_Gone,{name}: başka bir pencerede zaten geri yüklenmiş veya silinmiş.,"{name}: already restored in another window, or deleted."
+UiStrings.Recovery_RestoreFailed,{name}: geri yüklenemedi — {error},{name}: could not be restored — {error}
+UiStrings.Recovery_WriteFailed,Kurtarma kopyası kaydedilemedi: {error},Recovery save failed: {error}
+UiStrings.Recovery_Prefs_Title,Kurtarma,Recovery
+UiStrings.Recovery_Prefs_Enable,Hiç kaydedilmemiş belgelerin kurtarma kopyalarını sakla,Keep recovery copies of never-saved documents
+UiStrings.Recovery_Prefs_Info,"Hiç kaydedilmemiş yeni belgeler ve henüz .chickxel olarak kaydedilmemiş içe aktarılan görseller, düzenleme her duraksadığında uygulamanın ayarlar klasörüne ayrıca kaydedilir (otomatik kaydetme yalnızca daha önce kaydedilmiş dosyaları kapsar). Uygulama beklenmedik şekilde kapanırsa, bir sonraki açılışta bunları geri yüklemeyi önerir. Kaydedilmeden kapatılan belgeler de saklama süresi boyunca Dosya > Kurtarma kopyalarını görüntüle… üzerinden geri yüklenebilir; saklama süresi 0 ise siz silene kadar saklanır. Geri yüklenen belgeler, hiç kaydedilmemiş yeni belgeler olarak açılır.","Never-saved new documents, and imported images not yet saved as .chickxel, are saved separately to the app settings folder whenever editing pauses (autosave only covers files that were already saved). If the app closes unexpectedly, it offers to restore them the next time it starts. Documents closed without saving can also be restored from File > View recovery copies… during the retention period; with a retention period of 0 they are kept until you delete them. Restored documents open as new, never-saved documents."
 UiStrings.Refs_AddCanvas,Geçerli tuvali ekle,Add current canvas
 UiStrings.Refs_AddCanvas_Tip,Açık belgeyi (görünür katmanlar) referans olarak ekler. Birden çok kare varsa animasyon korunur.,Adds the open document (visible layers) as a reference. With several frames the animation is kept.
 UiStrings.Refs_AddFiles,Dosya ekle…,Add files…
@@ -3396,7 +3405,6 @@ UiStrings.S_ChatWindow_CheckAsync_F75B2590E0,Denetleniyor…,Checking…
 UiStrings.S_ChatWindow_CommandBox_05C2558491,Kopyala,Copy
 UiStrings.S_ChatWindow_EndTurn_7EEAC40074,sn,s
 UiStrings.S_ChatWindow_EndTurn_D19A601695,Durduruldu,Stopped
-UiStrings.S_ChatWindow_FillModels_B806D71CEE,{0} modeli (varsayılan = {1} ayarı). Değişiklikler sonraki mesajdan itibaren geçerli olur,{0} model (default = {1} setting). Changes apply from the next message
 UiStrings.S_ChatWindow_HookSession_365CF8E859,Bilinmeyen hata,Unknown error
 UiStrings.S_ChatWindow_HookSession_5674519D81,{0} işlemi sonlandı (kod {1}).,{0} process exited (code {1}).
 UiStrings.S_ChatWindow_HookSession_E1F3DD4697,Hata: {0},Error: {0}
@@ -4381,7 +4389,7 @@ UiStrings.S_PixelTools_SetLayer_2CB582875D,gizli,hidden
 UiStrings.S_PixelTools_SetLayer_6917D3B1D2,"{0}: katman {1} ""{2}"" — {3}, opaklık {4}","{0}: layer {1} ""{2}"" — {3}, opacity {4}"
 UiStrings.S_PixelTools_SetLayer_A108A37060,"{0}: katman {1} ""{2}"" — değişiklik yok","{0}: layer {1} ""{2}"" — nothing changed"
 UiStrings.S_PixelTools_SetLayer_E13C63FCCD,görünür,visible
-UiStrings.S_PixelTools_SetLayer_F617978E39,"Değiştirilecek en az bir değer (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) gerekli","At least one value to change (name, visible, opacity, pivot_x, pivot_y, clear_frame_pivots) is required"
+UiStrings.S_PixelTools_SetLayer_F617978E39,"Değiştirilecek en az bir değer (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) gerekli","At least one value to change (name, visible, opacity, blend, clip, mask, pivot_x, pivot_y, clear_frame_pivots) is required"
 UiStrings.S_PixelTools_SetPalette_72B3137A75,{0}: palet {1} renge ayarlandı,{0}: palette set to {1} colors
 UiStrings.S_PixelTools_SetPalette_A5313A3F06,colors: 1~256 öğe içermeli (alınan: {0}),colors: must have 1~256 entries (got: {0})
 UiStrings.S_PixelTools_SetPalette_FD99906145,colors[{0}]: renk dizesi gerekli,colors[{0}]: color string required
@@ -5500,7 +5508,7 @@ UiStrings.ShapePen_Group,Şekil kalemi,Shape pen
 UiStrings.ShapePen_ImportFailed,Bu dosyalar şekil kalemi seti olarak okunamadı: {names},These files couldn't be read as shape pen sets: {names}
 UiStrings.ShapePen_ImportSet,Setleri içe aktar…,Import sets…
 UiStrings.ShapePen_Imported,'{name}' seti içe aktarıldı ({count} şekil),Imported the set '{name}' ({count} shapes)
-UiStrings.ShapePen_Info,"Seçili setin şeklini tıkladığınız yere ortalanmış olarak damgalar (şeklin kendi renkleri ve opaklığı — saydam pikseller alttakini bırakır, yarı saydam olanlar karışır). Sürüklemek her aralıkta yeniden damgalar (1 = kesintisiz iz); Optimize aralık ile her damga, sonraki şeklin öncekine üst üste binmeden değdiği yere düşer. Sette birden fazla şekil varsa sıra bunları seçer (rastgele, sırayla veya seçili olan). Simetri (damgalar çevrilir), karo modu, seçim ve tuval dışına çizim kalemdeki gibi çalışır; bir darbe tek geri alma adımıdır. Sonraki şekil imlecin altında görünür. Sonraki şekli seçmek için bir şekil karosuna tıklayın; seçimden, geçerli hücreden veya PNG dosyalarından şekil ekleyin (saydam kenar kırpılır). Setler uygulama ayarları klasörüne kaydedilir.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, the order picks them (random, in order, or the selected one). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to choose the next shape; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
+UiStrings.ShapePen_Info,"Seçili setin şeklini tıkladığınız yere ortalanmış olarak damgalar (şeklin kendi renkleri ve opaklığı — saydam pikseller alttakini bırakır, yarı saydam olanlar karışır). Sürüklemek her aralıkta yeniden damgalar (1 = kesintisiz iz); Optimize aralık ile her damga, sonraki şeklin öncekine üst üste binmeden değdiği yere düşer. Sette birden fazla şekil varsa her damga, seçili şekillerden (varsayılan olarak hepsi — en öndeki karıştırma karosu) sonrakini belirlenen sırayla alır (rastgele veya sırayla). Simetri (damgalar çevrilir), karo modu, seçim ve tuval dışına çizim kalemdeki gibi çalışır; bir darbe tek geri alma adımıdır. Sonraki şekil imlecin altında görünür. Yalnızca o şekli kullanmak için bir şekil karosuna tıklayın ya da birkaç tane seçmek için Ctrl+tıklayın (⌘); seçimden, geçerli hücreden veya PNG dosyalarından şekil ekleyin (saydam kenar kırpılır). Setler uygulama ayarları klasörüne kaydedilir.","Stamps the selected set's shape centered where you click (the shape's own colors and opacity — transparent pixels leave what is below, semi-transparent ones blend). Dragging stamps again every spacing (1 = a continuous trail); with Optimized spacing each stamp lands where the next shape touches the previous one without overlapping. When the set has several shapes, each stamp takes the next one from the picked shapes (all of them by default — the shuffle tile at the front) in the chosen order (random or in order). Symmetry (stamps flipped), tile mode, the selection and drawing outside the canvas work like the pencil, and one stroke is one undo step. The next shape shows under the cursor. Click a shape tile to use only that shape, or Ctrl+click (⌘) to pick several; add shapes from the selection, the current cel or PNG files (the transparent border is trimmed). Sets are saved in the app settings folder."
 UiStrings.ShapePen_ManageSets,Setleri yönet…,Manage sets…
 UiStrings.ShapePen_ManageSetsTip,"Setleri yönet…: Varlık Yöneticisi › Yüklü › Şekil kalemi bölümünü seçili setle açar. Setlerinizi ve aldığınız setleri görün; mağazada yayımlayın, dışa aktarın, içe aktarın, setlerime kopyalayın, tuvalde düzenleyin veya tuvalden yeni set oluşturun.","Manage sets…: opens Asset Manager › Installed › Shape pen with the selected set. See your sets and received sets; publish to the store, export, import, copy to my sets, edit on canvas or make a new set from the canvas."
 UiStrings.ShapePen_NewSetHint,Yeni set oluşturuldu — Şekil ekle ile şekil ekleyin,Created a new set — add shapes with Add shape
@@ -5510,11 +5518,11 @@ UiStrings.ShapePen_OptimizedSpacing,Optimize aralık,Optimized spacing
 UiStrings.ShapePen_OptimizedSpacingTip,"Sürüklerken, sonraki şeklin önceki damgayla artık örtüşmediği yerde damgalar; böylece damgalar sürükleme boyunca üst üste binmeden birbirine değer. Şekillerin opak pikselleri üzerinden (saydam kenarlar sayılmaz), gerçek sonraki şekil kullanılarak ölçülür. Açıkken aralık kutusu kullanılmaz.","While dragging, stamps where the next shape no longer overlaps the previous stamp, so stamps touch along the drag without overlapping. Measured on the shapes' opaque pixels (transparent borders don't count), using the actual next shape. While on, the spacing box is not used."
 UiStrings.ShapePen_Order,Sıra,Order
 UiStrings.ShapePen_OrderRandom,Rastgele,Random
-UiStrings.ShapePen_OrderRandomTip,Her damga setten herhangi bir şekli seçer (asla art arda aynısını değil). Set başına hatırlanır.,Each stamp picks any shape from the set (never the same one twice in a row). Remembered per set.
+UiStrings.ShapePen_OrderRandomTip,Her damga seçili şekillerden herhangi birini alır (asla art arda aynısını değil).,Each stamp picks any of the picked shapes (never the same one twice in a row).
 UiStrings.ShapePen_OrderSelected,Seçili,Selected
 UiStrings.ShapePen_OrderSelectedTip,Her zaman seçili (vurgulanan) şekil karosunu basar. Her set için hatırlanır.,Always stamps the selected (highlighted) shape tile. Remembered per set.
 UiStrings.ShapePen_OrderSequential,Sırayla,In order
-UiStrings.ShapePen_OrderSequentialTip,Her basış setin sonraki şeklini kullanır (sonuncudan sonra ilkine döner). Her set için hatırlanır.,Each stamp uses the set's next shape (after the last comes the first). Remembered per set.
+UiStrings.ShapePen_OrderSequentialTip,"Her basış, set sırasına göre sonraki seçili şekli kullanır (sonuncudan sonra ilkine döner).",Each stamp uses the next picked shape in set order (after the last comes the first).
 UiStrings.ShapePen_PngFailed,{name}: PNG okunamadı — {error},{name}: couldn't read the PNG — {error}
 UiStrings.ShapePen_PngFilter,PNG görüntüleri,PNG images
 UiStrings.ShapePen_PngTitle,Şekil olarak eklenecek PNG dosyaları,PNG files to add as shapes
@@ -5528,7 +5536,7 @@ UiStrings.ShapePen_Set,Set,Set
 UiStrings.ShapePen_SetFileType,Şekil kalemi seti,Shape pen set
 UiStrings.ShapePen_SetNamePrompt,Set adı:,Set name:
 UiStrings.ShapePen_SetTip,"Basılacak şekil setini seçin (resim, setin ilk şeklidir)",Pick the shape set to stamp (the picture is the set's first shape)
-UiStrings.ShapePen_ShapeTip,Sonraki basışta bu şekli kullanmak için tıklayın · Sağ tık: sil,Click to stamp this shape next · Right-click: delete
+UiStrings.ShapePen_ShapeTip,Yalnızca bu şekli kullanmak için tıklayın · Ctrl+tıklama (Mac'te ⌘): seçili şekillere ekle veya onlardan çıkar · Sağ tık: sil,Click to use only this shape · Ctrl+click (⌘ on Mac): add to or remove from the picked shapes · Right-click: delete
 UiStrings.ShapePen_Spacing,Aralık,Spacing
 UiStrings.ShapePen_SpacingTip,"Sürüklerken basışlar arasındaki mesafe (px, 1 veya daha fazla). 1, geçilen her piksele basarak kesintisiz bir iz bırakır. Optimize aralık açıkken kullanılmaz.","Distance between stamps while dragging (px, 1 or more). 1 stamps on every pixel passed, leaving a continuous trail. Not used while Optimized spacing is on."
 UiStrings.ShapePen_Tint,Geçerli renkle boya,Tint with current color
@@ -8154,3 +8162,1165 @@ UiStrings.Prefs_Perf_DiskUsage,Şu an {size} kullanılıyor,Using {size} now
 UiStrings.Prefs_Perf_DiskClear,Disk önbelleğini temizle,Clear disk cache
 UiStrings.Prefs_Perf_DiskClearTip,Geçici klasörde tutulan tüm kareleri siler. Gerektiğinde yeniden hesaplanır.,Deletes all frames kept in the temporary folder. They are computed again when needed.
 UiStrings.Prefs_Perf_DiskInfo,"Hesaplanan kareler bellek bütçesinin (RAM'in dörtte biri, en fazla 2 GB) dışına itildiğinde atılmak yerine geçici klasörde tutulur ve yeniden görüntülendiğinde yeniden hesaplanmak yerine okunur. Ağır efektli bir kareyi yeniden hesaplamak yüzlerce ms sürer; okumak yaklaşık 1 ms. Sınır aşılırsa önce en eskiler silinir, uygulama kapanınca hepsi silinir. Sonuç görüntüler aynıdır.","When computed frames are pushed out of the memory budget (a quarter of RAM, up to 2 GB), they are kept in the temporary folder instead of being discarded and read back instead of recomputed when you see them again. Recomputing a frame with heavy effects takes hundreds of ms; reading it takes about 1 ms. Over the size limit the oldest are deleted first, and everything is deleted when the app closes. The resulting images are the same."
+UiStrings.Workspace_Vfx,VFX,VFX
+UiStrings.Workspace_VfxTip,"Oyun motorları için parçacık efektleri (kıvılcım, patlama, büyü) yapın ve Unity, Godot ya da sprite sayfası olarak dışa aktarın","Make particle effects (sparks, explosions, magic) for game engines and export them to Unity, Godot or a sprite sheet"
+UiStrings.Vfx_Title,VFX,VFX
+UiStrings.Vfx_DefaultName,Yeni VFX,New VFX
+UiStrings.Vfx_NewName,VFX {number},VFX {number}
+UiStrings.Vfx_CopyName,{name} kopya,{name} copy
+UiStrings.Vfx_DefaultEmitter,Kıvılcımlar,Sparks
+UiStrings.Vfx_EmitterName,Yayıcı,Emitter
+UiStrings.Vfx_ListTitle,VFX listesi,VFX list
+UiStrings.Vfx_ListInfo,"Kendi VFX'leriniz ve aldığınız VFX'ler. Düzenlemeler kısa süre sonra kendiliğinden kaydedilir. Alınan bir VFX'i ilk düzenlediğinizde orijinal olduğu gibi kalır ve ""ad kopya"" adlı kendi kopyanızı düzenlersiniz. Favori, yeniden adlandırma, varlık yöneticisinde gösterme ve fazlası için satıra sağ tıklayın.","Your VFX and received VFX. Edits are saved automatically after a moment. When you first edit a received VFX, the original stays as it is and you edit a copy of yours named ""name copy"". Right-click a row for favorite, rename, show in asset manager and more."
+UiStrings.Vfx_New,Yeni VFX,New VFX
+UiStrings.Vfx_NewTip,Bir kıvılcım yayıcısı olan yeni bir VFX oluşturur ve varlıklarınıza kaydeder.,Creates a new VFX with one spark emitter and saves it to your assets.
+UiStrings.Vfx_Duplicate,Çoğalt,Duplicate
+UiStrings.Vfx_DuplicateTip,"Geçerli VFX'i ""ad kopya"" adlı yeni bir VFX olarak kaydeder ve onu düzenler.","Saves the current VFX as a new VFX of yours named ""name copy"" and edits it."
+UiStrings.Vfx_Duplicated,Kopya oluşturuldu. Artık kopyayı düzenliyorsunuz.,Made a copy. You are now editing the copy.
+UiStrings.Vfx_Rename,Yeniden adlandır,Rename
+UiStrings.Vfx_RenameTip,Geçerli VFX'i yeniden adlandırır (dışa aktarırken varsayılan dosya adı olur).,Renames the current VFX (it becomes the default file name when exporting).
+UiStrings.Vfx_Import,İçe aktar,Import
+UiStrings.Vfx_ImportTip,Bir VFX JSON dosyası (.json) veya varlık paketi (.chickxel-asset) içe aktarır ve açar.,Imports a VFX JSON file (.json) or an asset package (.chickxel-asset) and opens it.
+UiStrings.Vfx_ImportTitle,VFX içe aktar,Import VFX
+UiStrings.Vfx_ImportFilter,VFX dosyaları,VFX files
+UiStrings.Vfx_ImportNoVfx,Paket yüklendi ama içinde VFX yok.,"The package was installed, but it contains no VFX."
+UiStrings.Vfx_ImportError,VFX içe aktarılamadı: {reason},Couldn't import the VFX: {reason}
+UiStrings.Vfx_ImportWarnings,{count} değer izin verilen aralığa ayarlanarak içe aktarıldı.,Imported with {count} values adjusted to the allowed range.
+UiStrings.Vfx_Publish,Çevrimiçi yayınla,Publish online
+UiStrings.Vfx_PublishTip,Geçerli VFX'i kaydeder ve varlık yayınlama penceresini açar (web sitesi mağazasında paylaşın).,Saves the current VFX and opens the asset publish window (share it on the website store).
+UiStrings.Vfx_Delete,Sil,Delete
+UiStrings.Vfx_DeleteTip,Sorar ve geçerli VFX varlığını siler.,"Asks, then deletes the current VFX asset."
+UiStrings.Vfx_Open,Aç,Open
+UiStrings.Vfx_ReceivedNote,Bu alınmış bir VFX. Düzenlemek orijinali korur ve kendi kopyanızı düzenler.,This is a received VFX. Editing it keeps the original and edits a copy of yours.
+UiStrings.Vfx_CopiedNote,Alınan VFX kendi VFX'lerinize kopyalandı. Orijinal değişmedi.,Copied the received VFX to your VFX. The original is unchanged.
+UiStrings.Vfx_Saved,'{name}' kaydedildi.,Saved '{name}'.
+UiStrings.Vfx_EmitterCount,{count} yayıcı,{count} emitters
+UiStrings.Vfx_EmittersTitle,Yayıcılar,Emitters
+UiStrings.Vfx_EmittersInfo,"Her yayıcı bir parçacık grubudur (Unity'de bir alt Particle System, Godot'ta bir GPUParticles2D düğümü olarak aktarılır). Yukarıdan aşağıya üst üste çizilir (önce çizim sırası değeri geçerlidir); göz düğmesi açar ya da kapatır. Yeniden adlandırmak için çift tıklayın.","Each emitter is one group of particles (exported as one child Particle System in Unity, one GPUParticles2D node in Godot). They are layered top to bottom (the draw order value comes first); the eye button turns one on or off. Double-click to rename."
+UiStrings.Vfx_EmitterAdd,Yayıcı ekle,Add emitter
+UiStrings.Vfx_EmitterAddTip,Seçilenin arkasına varsayılan bir yayıcı ekler (en fazla 16).,Adds a default emitter after the selected one (up to 16).
+UiStrings.Vfx_EmitterDuplicate,Yayıcıyı çoğalt,Duplicate emitter
+UiStrings.Vfx_EmitterDuplicateTip,Seçilenle aynı ayarlara sahip bir yayıcı daha oluşturur.,Makes another emitter with the same settings as the selected one.
+UiStrings.Vfx_EmitterRename,Yayıcıyı yeniden adlandır,Rename emitter
+UiStrings.Vfx_EmitterRenameTip,Seçili yayıcıyı yeniden adlandırır (motorda alt nesne veya düğüm adı olur).,Renames the selected emitter (it becomes the child object or node name in the engine).
+UiStrings.Vfx_EmitterUp,Yukarı taşı,Move up
+UiStrings.Vfx_EmitterUpTip,Seçili yayıcıyı listede bir sıra yukarı taşır.,Moves the selected emitter one place up in the list.
+UiStrings.Vfx_EmitterDown,Aşağı taşı,Move down
+UiStrings.Vfx_EmitterDownTip,Seçili yayıcıyı listede bir sıra aşağı taşır.,Moves the selected emitter one place down in the list.
+UiStrings.Vfx_EmitterDelete,Yayıcıyı sil,Delete emitter
+UiStrings.Vfx_EmitterDeleteTip,Seçili yayıcıyı kaldırır (Ctrl+Z ile geri alınır).,Removes the selected emitter (undo with Ctrl+Z).
+UiStrings.Vfx_EmitterEnabledTip,Bu yayıcıyı açar ya da kapatır (kapalı yayıcı önizlemede ve dışa aktarmada yer almaz).,Turns this emitter on or off (a disabled emitter is left out of the preview and exports).
+UiStrings.Vfx_SubTargetTag,alt,sub
+UiStrings.Vfx_NoEmitter,Yayıcı yok. Sol alttaki artı düğmesiyle ekleyin.,No emitters. Add one with the plus button at the bottom left.
+UiStrings.Vfx_PlayTip,Oynat (Boşluk),Play (Space)
+UiStrings.Vfx_PauseTip,Duraklat (Boşluk),Pause (Space)
+UiStrings.Vfx_RestartTip,Baştan başlat,Restart from the beginning
+UiStrings.Vfx_LoopViewTip,Döngülü izle: tek seferlik efektler (döngü kapalı) da bitince kısa bir aradan sonra yeniden oynar.,Loop view: one-shot effects (loop off) also replay after a short pause when they end.
+UiStrings.Vfx_ZoomTip,Önizleme yakınlaştırması (fare tekerleğiyle de),Preview zoom (also with the mouse wheel)
+UiStrings.Vfx_BackDark,Koyu,Dark
+UiStrings.Vfx_BackLight,Açık,Light
+UiStrings.Vfx_BackChecker,Dama,Checker
+UiStrings.Vfx_BackgroundTip,Önizleme arka planı (toplamalı kıvılcımlar koyu zeminde iyi görünür),Preview background (additive sparks show best on dark)
+UiStrings.Vfx_GridTip,"Izgara: her birim başına piksel aralığında (motorun bir birimi) bir çizgi; mavi çizgiler orijindir","Grid: a line every pixels-per-unit (one engine unit); the blue lines are the origin"
+UiStrings.Vfx_ResetPositionTip,Efekti ve görünümü orijine geri getirir (sürüklemeyi geri alır).,Moves the effect and the view back to the origin (undoes dragging).
+UiStrings.Vfx_ReferenceTip,Referans görsel: Çizim sekmesindeki belgenin geçerli karesini (görünür katmanlar birleşik) efekt konumuna koyar (efekti bir karakter üzerinde görmek için).,Reference image: places the current frame of the Draw tab's document (visible layers merged) at the effect position (to see an effect on a character).
+UiStrings.Vfx_ReferenceXTip,Referans görsel merkezinin efekt konumundan yatay kayması (px),Horizontal offset of the reference image center from the effect position (px)
+UiStrings.Vfx_ReferenceYTip,"Referans görsel merkezinin efekt konumundan dikey kayması (px, yukarı +)","Vertical offset of the reference image center from the effect position (px, up is +)"
+UiStrings.Vfx_PreviewInfo,"Önizleme 1 dünya px'ini 1 piksel çizer ve tam sayı katıyla büyütür. Sol sürükleme efekti taşır (dünya uzayı yayıcıları iz bırakır), orta ya da sağ sürükleme görünümü kaydırır, tekerlek yakınlaştırır. Dışa aktarım motorda aynı görünmeyi hedefler: aynı zamanlama, yön, renk ve boyut, neredeyse aynı hareket.","The preview draws 1 world px as 1 pixel and scales it by a whole number. Left-drag moves the effect (world-space emitters leave a trail), middle- or right-drag pans the view, the wheel zooms. Exports aim to look the same in the engine: same timing, directions, colors and sizes, and nearly the same motion."
+UiStrings.Vfx_Readout,{count} parçacık · {time} sn,{count} particles · {time} s
+UiStrings.Vfx_Export,Dışa aktar…,Export…
+UiStrings.Vfx_ExportTip,"Unity prefab'ı, Godot sahnesi ya da sprite sayfası olarak dışa aktarır.","Exports to a Unity prefab, a Godot scene or a sprite sheet."
+UiStrings.Vfx_GroupEffect,Efekt,Effect
+UiStrings.Vfx_Name,Ad,Name
+UiStrings.Vfx_Duration,Süre,Duration
+UiStrings.Vfx_DurationTip,Bir döngünün süresi (saniye): saniye başına yayımın süresi ve patlama zamanlarının temeli,"Length of one cycle (seconds): how long rate emission runs, and the base for burst times"
+UiStrings.Vfx_Loop,Döngü,Loop
+UiStrings.Vfx_LoopTip,"Açıkken tekrarlar (ateş, aura, hava), kapalıyken bir kez oynar (patlama, kesik, darbe)","On repeats (fire, aura, weather); off plays once (explosion, slash, hit)"
+UiStrings.Vfx_Ppu,Birim başına piksel,Pixels per unit
+UiStrings.Vfx_PpuTip,Motorun bir birimi kaç piksel (Unity sprite'larınızın Pixels Per Unit değeriyle aynı),How many pixels one engine unit is (match your Unity sprites' Pixels Per Unit)
+UiStrings.Vfx_PpuInfo,"Tüm değerler piksel (px) cinsindendir, +y yukarıdır. Unity'ye aktarırken bu değerle birime çevrilir; Godot pikselleri olduğu gibi kullanır. Önizleme ızgarası da bu aralığı kullanır.","All values are in pixels (px) with +y up. Exporting to Unity converts them to units with this value; Godot uses pixels as they are. The preview grid uses this spacing too."
+UiStrings.Vfx_GroupEmitter,Yayıcı,Emitter
+UiStrings.Vfx_Enabled,Etkin,Enabled
+UiStrings.Vfx_Blend,Karışım,Blend
+UiStrings.Vfx_BlendAlpha,Normal,Normal
+UiStrings.Vfx_BlendAdditive,Toplamalı (parlama),Additive (glow)
+UiStrings.Vfx_BlendTip,"Normal alfa ile örter; toplamalı parlayan kıvılcım ve parıltılar için aydınlatır","Normal covers with alpha; additive brightens for glowing sparks and flashes"
+UiStrings.Vfx_Order,Çizim sırası,Draw order
+UiStrings.Vfx_OrderTip,"Büyük olan üstte çizilir (Unity Order in Layer, Godot z_index).","Higher draws on top (Unity Order in Layer, Godot z_index)."
+UiStrings.Vfx_SubTargetNote,"Bu başka bir yayıcının alt yayıcı hedefi; kendi başına yaymaz, yalnızca üst parçacıklar tetiklediğinde çıkar.","This is another emitter's sub-emitter target, so it doesn't emit on its own; it only appears when parent particles trigger it."
+UiStrings.Vfx_GroupEmission,Yayım,Emission
+UiStrings.Vfx_Rate,Oran,Rate
+UiStrings.Vfx_RateTip,Efekt süresince saniyede yayılan parçacık (0 = yalnızca patlama),Particles emitted per second during the effect duration (0 = bursts only)
+UiStrings.Vfx_Bursts,Patlamalar,Bursts
+UiStrings.Vfx_BurstTimeTip,Patlamanın her döngüdeki zamanı (saniye),When the burst fires within each cycle (seconds)
+UiStrings.Vfx_BurstCountTip,Bir kerede kaç tane,How many to emit at once
+UiStrings.Vfx_BurstRemoveTip,Bu patlamayı kaldır,Remove this burst
+UiStrings.Vfx_BurstAdd,Patlama ekle,Add burst
+UiStrings.Vfx_BurstAddTip,Belirli bir zamanda birçok parçacığı birden yayan bir patlama ekler (en fazla 16).,Adds a burst that emits many particles at once at a set time (up to 16).
+UiStrings.Vfx_Max,En fazla parçacık,Max particles
+UiStrings.Vfx_MaxTip,Aynı anda yaşayabilecek en fazla parçacık,Maximum number of particles alive at once
+UiStrings.Vfx_Delay,Başlangıç gecikmesi,Start delay
+UiStrings.Vfx_DelayTip,"Efektin başlangıcından bu yayıcının başlamasına kadar (saniye; döngüde de yalnızca ilk kez)","Time from the effect start until this emitter starts (seconds; only once, even when looping)"
+UiStrings.Vfx_GroupLifetime,Ömür ve uzay,Lifetime & space
+UiStrings.Vfx_Lifetime,Ömür,Lifetime
+UiStrings.Vfx_LifetimeTip,"Bir parçacığın yaşam süresi (saniye; aralık her parçacık için rastgele seçer)","How long one particle lives (seconds; a range picks a random value per particle)"
+UiStrings.Vfx_WorldSpace,Dünya uzayı (iz bırakır),World space (leaves a trail)
+UiStrings.Vfx_WorldSpaceInfo,"Açıkken parçacıklar doğdukları yerde kalır; efekti taşıyınca iz gibi geride kalırlar (adım tozu, füze dumanı). Kapalıyken efektle birlikte hareket ederler (auralar, vücuttaki ateş). Önizlemede efekti sürükleyip deneyin.","When on, particles stay where they were born, so moving the effect leaves them behind like a trail (footstep dust, missile smoke). When off, they move with the effect (auras, fire on a body). Try dragging the effect in the preview."
+UiStrings.Vfx_GroupShape,Şekil,Shape
+UiStrings.Vfx_ShapeKind,Doğma şekli,Spawn shape
+UiStrings.Vfx_ShapePoint,Nokta,Point
+UiStrings.Vfx_ShapeCircle,Daire,Circle
+UiStrings.Vfx_ShapeRing,Halka,Ring
+UiStrings.Vfx_ShapeBox,Kutu,Box
+UiStrings.Vfx_ShapeLine,Çizgi,Line
+UiStrings.Vfx_Radius,Yarıçap,Radius
+UiStrings.Vfx_Thickness,Bant kalınlığı,Band thickness
+UiStrings.Vfx_ThicknessTip,"Yarıçapa göre bant kalınlığı (%0 = yalnızca kenar, %100 = tüm disk)","Band thickness relative to the radius (0% = edge only, 100% = whole disc)"
+UiStrings.Vfx_Arc,Yay,Arc
+UiStrings.Vfx_ArcTip,"Daire veya halkanın yayı (360° = tam tur, sağdan saat yönünün tersine; açı başlangıcı belirler)","Arc of the circle or ring (360° = full turn, counterclockwise from the right; the angle sets the start)"
+UiStrings.Vfx_BoxSize,Boyut,Size
+UiStrings.Vfx_LineLength,Uzunluk,Length
+UiStrings.Vfx_ShapeAngle,Açı,Angle
+UiStrings.Vfx_ShapeAngleTip,"Şekil dönüşü (°, saat yönü tersi +): kutuyu veya çizgiyi döndürür; daire ya da halkada yayın başladığı yerdir","Shape rotation (°, counterclockwise +): rotates a box or line; for a circle or ring it is where the arc starts"
+UiStrings.Vfx_Offset,Kaydırma,Offset
+UiStrings.Vfx_OffsetTip,"Şekil merkezinin efekt orijininden uzaklığı (px, +y yukarı)","Distance of the shape center from the effect origin (px, +y up)"
+UiStrings.Vfx_GroupVelocity,Hız,Velocity
+UiStrings.Vfx_Direction,Yön,Direction
+UiStrings.Vfx_DialTip,"Yönü ayarlamak için tıklayın veya sürükleyin (0° = sağ, 90° = yukarı, Shift = 15° adım). Soluk dilim yayılımdır.","Click or drag to set the direction (0° = right, 90° = up, Shift = 15° steps). The faint wedge is the spread."
+UiStrings.Vfx_Spread,Yayılım,Spread
+UiStrings.Vfx_SpreadTip,Yönün her iki yanına açı (180° = tüm yönler),Angle to each side of the direction (180° = all directions)
+UiStrings.Vfx_Speed,Sürat,Speed
+UiStrings.Vfx_SpeedTip,Yön boyunca başlangıç sürati,Initial speed along the direction
+UiStrings.Vfx_RadialSpeed,Radyal sürat,Radial speed
+UiStrings.Vfx_RadialSpeedTip,"Şekil merkezinden dışa başlangıç sürati (negatif = içe; patlama dışa, emme içe)","Initial speed outward from the shape center (negative = inward; explosions go out, suction goes in)"
+UiStrings.Vfx_GroupForces,Kuvvetler,Forces
+UiStrings.Vfx_Gravity,Yerçekimi,Gravity
+UiStrings.Vfx_GravityTip,Sabit ivme (px/s²),Constant acceleration (px/s²)
+UiStrings.Vfx_GravityInfo,"+y yukarıdır; düşürmek için negatif y kullanın (örneğin −200). Pozitif y duman ve ateşi yükseltir.","+y is up, so use a negative y to make things fall (for example −200). A positive y makes smoke and fire rise."
+UiStrings.Vfx_RadialAccel,Radyal ivme,Radial accel
+UiStrings.Vfx_RadialAccelTip,Merkezden uzaklaştıran ivme (negatif = çeker),Acceleration away from the center (negative = pulls in)
+UiStrings.Vfx_TangentialAccel,Teğetsel ivme,Tangential accel
+UiStrings.Vfx_TangentialAccelTip,"Merkez etrafında ivme (+ = saat yönü tersi; girdap, hortum)","Acceleration around the center (+ = counterclockwise; swirls, vortexes)"
+UiStrings.Vfx_Drag,Sürtünme,Drag
+UiStrings.Vfx_DragTip,"Hız her saniye e^(−değer) katına düşer (0 = yok; 2–4 çabuk durur).","Speed shrinks by e^(−value) every second (0 = none; 2–4 stops quickly)."
+UiStrings.Vfx_Noise,Gürültü,Noise
+UiStrings.Vfx_NoiseTip,"Gürültü gücü (px/s, 0 = kapalı; ateş böceği, toz, kor)","Noise strength (px/s, 0 = off; fireflies, dust, embers)"
+UiStrings.Vfx_NoiseFrequency,Frekans,Frequency
+UiStrings.Vfx_NoiseFrequencyTip,"Gürültü frekansı (1/s; yüksek olan daha ince titrer)","Noise frequency (1/s; higher jitters more finely)"
+UiStrings.Vfx_GroupRotationSize,Dönüş ve boyut,Rotation & size
+UiStrings.Vfx_StartRotation,Başlangıç dönüşü,Start rotation
+UiStrings.Vfx_Spin,Dönme hızı,Spin
+UiStrings.Vfx_SpinTip,"Dönme hızı (°/sn, + = saat yönü tersi)","Spin speed (°/s, + = counterclockwise)"
+UiStrings.Vfx_Align,Hıza hizala,Align to velocity
+UiStrings.Vfx_AlignTip,"Açıkken görsel hareket yönüne bakar (çizgiler, yağmur, oklar); başlangıç dönüşü ve dönme hızı yerine. Görselin sağ tarafı önüdür.","When on, the image faces where it moves (streaks, rain, arrows), instead of start rotation and spin. The image's right side is its front."
+UiStrings.Vfx_StartSize,Başlangıç boyutu,Start size
+UiStrings.Vfx_StartSizeTip,Görselin kendi piksel boyutunun çarpanı (1 = olduğu gibi),Multiplier of the image's own pixel size (1 = as is)
+UiStrings.Vfx_SizeOverLife,Ömür boyunca boyut,Size over life
+UiStrings.Vfx_CurveTop,Üst,Top
+UiStrings.Vfx_CurveTopTip,Eğri alanının üstündeki değer (başlangıç boyutunun kaç katı),Value at the top of the curve area (how many times the start size)
+UiStrings.Vfx_CurvePresets,Şekiller,Shapes
+UiStrings.Vfx_CurvePresetsTip,Eğriyi yaygın bir eğriyle değiştirir.,Replaces the curve with a common one.
+UiStrings.Vfx_CurveConstant,Sabit,Constant
+UiStrings.Vfx_CurveShrink,Küçülme,Shrink
+UiStrings.Vfx_CurveGrow,Büyüme,Grow
+UiStrings.Vfx_CurvePop,Fırlayıp kaybolma,Pop and fade
+UiStrings.Vfx_CurvePulse,Nabız,Pulse
+UiStrings.Vfx_CurveInfo,"Yatay = ömür (solda doğar → sağda kaybolur), dikey = başlangıç boyutu çarpanı. Noktaları sürükleyin, boş yere çift tıklayarak nokta ekleyin (en fazla 8), ortadaki noktaya sağ tıklayarak kaldırın. Noktalar düz çizgiyle birleşir ve motora aynı eğriyle aktarılır.","Horizontal = lifetime (left born → right dies), vertical = multiplier of the start size. Drag points, double-click empty space to add one (up to 8), right-click a middle point to remove it. Points are joined by straight lines and exported to engines as the same curve."
+UiStrings.Vfx_GroupColor,Renk,Color
+UiStrings.Vfx_StartColor,Başlangıç rengi,Start color
+UiStrings.Vfx_StartColorInfo,Parçacık doğarken bu degradenin rastgele bir noktasındaki rengi alır (tek renk için iki durağa aynı rengi verin). Beyaz görselle çarpılır.,"When a particle is born it takes the color at a random point of this gradient (for a single color, give both stops the same color). It multiplies the white image."
+UiStrings.Vfx_ColorOverLife,Ömür boyunca renk,Color over life
+UiStrings.Vfx_ColorOverLifeInfo,Soldan (doğum) sağa (yok olma) başlangıç rengiyle çarpılan renk. Solarak kaybolması için son alfayı 0 yapın.,Color multiplied with the start color from left (born) to right (dies). Set the last alpha to 0 to fade out.
+UiStrings.Vfx_GradientInfo,"Çubuğun altındaki işarete tıklayarak o durağı seçin, yana sürükleyerek taşıyın. Durak eklemek için çubuğa çift tıklayın (en fazla 8), kaldırmak için sağ tıklayın. Renk kutusuna tıklayınca alfa dahil renk düzenleyici açılır.","Click a marker below the bar to select that stop, drag it sideways to move it. Double-click the bar to add a stop (up to 8), right-click to remove. Click the color box to open the color editor, alpha included."
+UiStrings.Vfx_GradientRemoveTip,Seçili durağı kaldır (ikisi her zaman kalır),Remove the selected stop (two always remain)
+UiStrings.Vfx_RangeMinTip,En az (tek değerken en çok da onu izler),"Minimum (when it's a single value, the maximum follows)"
+UiStrings.Vfx_RangeMaxTip,En çok (her parçacık en az ile en çok arasında rastgele seçer),Maximum (each particle picks a random value between min and max)
+UiStrings.Vfx_GroupTexture,Doku,Texture
+UiStrings.Vfx_Texture,Görsel,Image
+UiStrings.Vfx_TexturePickTip,Yerleşik görseller ile bu VFX'e eklenenler arasından seçmek için tıklayın (eklenen bir görseli kaldırmak için sağ tıklayın).,Click to choose from the built-in images and the images added to this VFX (right-click an added image to remove it).
+UiStrings.Vfx_TexturesBuiltin,"Yerleşik (beyaz; renk başlangıç renginden gelir)","Built-in (white; color comes from the start color)"
+UiStrings.Vfx_TexturesOwn,Bu VFX'teki görseller,Images in this VFX
+UiStrings.Vfx_TexturesOwnEmpty,Henüz yok. Aşağıdaki düğmelerle Çizim belgesinden veya bir PNG'den ekleyin.,None yet. Add one from the Draw document or a PNG with the buttons below.
+UiStrings.Vfx_TextureRemove,Bu görseli kaldır,Remove this image
+UiStrings.Vfx_TextureFromLayer,Geçerli katman,Current layer
+UiStrings.Vfx_TextureFromLayerTip,Çizim sekmesindeki belgenin geçerli karesindeki geçerli katmanı (çizilen kısma kırpılmış) bu VFX'e ekler ve bu yayıcıda kullanır. Başlangıç rengiyle boyanabilmesi için parçacık görsellerini beyaz çizin.,Adds the current layer at the current frame of the Draw tab's document (cropped to what's drawn) to this VFX and uses it for this emitter. Draw particle images in white so the start color can tint them.
+UiStrings.Vfx_TextureFromFrames,Belge kareleri,Document frames
+UiStrings.Vfx_TextureFromFramesTip,"Çizim sekmesindeki belgenin tüm karelerini (görünür katmanlar birleşik) animasyon karesi olarak ekler; titremesin diye hepsi aynı alana kırpılır. Kare oynatmayı aşağıda ayarlayın.","Adds all frames of the Draw tab's document (visible layers merged) as animation frames, all cropped to the same area so they don't jitter. Set frame playback below."
+UiStrings.Vfx_TextureFromFile,PNG'den görsel ekle,Add image from PNG
+UiStrings.Vfx_TextureFromFileTip,Bu VFX'e bir PNG dosyası ekler ve bu yayıcıda kullanır.,Adds one PNG file to this VFX and uses it for this emitter.
+UiStrings.Vfx_TextureNoDocument,Çizim sekmesinde açık belge yok.,No document is open in the Draw tab.
+UiStrings.Vfx_TextureEmpty,Çizilmiş piksel yok.,There are no drawn pixels.
+UiStrings.Vfx_TextureTooBig,Görsel sayfası çok büyük (en ve boy {max}px'e kadar). Daha küçük çizin veya daha az kare kullanın.,The image sheet is too large (up to {max}px wide and high). Draw smaller or use fewer frames.
+UiStrings.Vfx_TextureTooMany,Bir VFX en fazla {max} görsel içerebilir. Kullanılmayanları kaldırın.,A VFX can hold up to {max} images. Remove unused ones.
+UiStrings.Vfx_TextureLoadError,Görsel okunamadı: {reason},Couldn't read the image: {reason}
+UiStrings.Vfx_FrameCount,{count} kare,{count} frames
+UiStrings.Vfx_FrameMode,Kare oynatma,Frame playback
+UiStrings.Vfx_FrameModeTip,Görselde birden çok kare varken nasıl ilerlediği,How frames advance when the image has several
+UiStrings.Vfx_FrameOverLifetime,Ömür boyunca bir kez,Once over lifetime
+UiStrings.Vfx_FrameFps,Kare hızıyla döngü,Loop at a frame rate
+UiStrings.Vfx_FrameRandom,Rastgele bir kare,One random frame
+UiStrings.Vfx_FrameRate,Kare hızı,Frame rate
+UiStrings.Vfx_GroupTrail,İz,Trail
+UiStrings.Vfx_TrailOn,İz çiz,Draw a trail
+UiStrings.Vfx_TrailTip,"Her parçacığın geçtiği yer boyunca çizgi çizer (kayan yıldız, kılıç yayı). Parçacığın rengini kullanır.","Draws a line along where each particle has been (shooting stars, blade arcs). It uses the particle's color."
+UiStrings.Vfx_TrailLifetime,Uzunluk,Length
+UiStrings.Vfx_TrailLifetimeTip,İz uzunluğu (saniye: parçacığın bu kadar önceki konumuna kadar),Trail length (seconds: back to where the particle was this long ago)
+UiStrings.Vfx_TrailWidth,Genişlik,Width
+UiStrings.Vfx_TrailWidthTip,"İz genişliği (baş kısmında px; sona doğru incelir)","Trail width (px at the head; it tapers toward the end)"
+UiStrings.Vfx_GroupSub,Alt yayıcı,Sub-emitter
+UiStrings.Vfx_SubTarget,Tetiklenecek yayıcı,Emitter to spawn
+UiStrings.Vfx_SubNone,Yok,None
+UiStrings.Vfx_SubInfo,"Bu yayıcının her parçacığı başka bir yayıcının parçacıklarını doğurur (kıvılcımlara dağılan havai fişek, sıçrayan yağmur damlası). Hedef yayıcı kendi başına yaymaz, yalnızca buradan çıkar. Yalnızca bir seviye olur (hedefin kendi alt yayıcısı olamaz).","Each particle of this emitter spawns particles of another emitter (fireworks bursting into sparks, raindrops splashing). The target emitter doesn't emit on its own, only from here. Only one level is allowed (the target can't have its own sub-emitter)."
+UiStrings.Vfx_SubTrigger,Ne zaman,When
+UiStrings.Vfx_SubDeath,Ölünce,On death
+UiStrings.Vfx_SubBirth,Doğunca,On birth
+UiStrings.Vfx_SubCount,Adet,Count
+UiStrings.Vfx_SubIsTargetNote,Bu yayıcı başka bir yayıcının hedefi olduğundan alt yayıcısı olamaz.,"This emitter is another emitter's target, so it can't have a sub-emitter."
+UiStrings.Vfx_UnitSeconds,sn,s
+UiStrings.Vfx_UnitPerSecond,/sn,/s
+UiStrings.Vfx_UnitSpeed,px/s,px/s
+UiStrings.Vfx_UnitAccel,px/s²,px/s²
+UiStrings.Vfx_UnitDegPerSecond,°/s,°/s
+UiStrings.Vfx_UnitFps,fps,fps
+UiStrings.Vfx_ExportTitle,VFX'i dışa aktar,Export VFX
+UiStrings.Vfx_ExportButton,Dışa aktar,Export
+UiStrings.Vfx_ExportTarget,Hedef,Target
+UiStrings.Vfx_TargetUnity,Unity prefab'ı,Unity prefab
+UiStrings.Vfx_TargetUnityInfo,"Her yayıcı için bir Particle System alt nesnesi olan bir prefab (.prefab) ile malzemeleri ve dokuları (point filtre, sıkıştırmasız) yazar. Yeniden dışa aktarmak aynı GUID'leri korur, sahnelere yerleştirilmiş prefab'lar bağlı kalır. Klasör bir Unity projesinin Assets'i içinde olmalıdır.","Writes a prefab (.prefab) with one Particle System child object per emitter, plus materials and textures (point filter, no compression). Re-exporting keeps the same GUIDs, so prefabs placed in scenes stay linked. The folder must be inside a Unity project's Assets."
+UiStrings.Vfx_TargetGodot,Godot 4 sahnesi,Godot 4 scene
+UiStrings.Vfx_TargetGodotInfo,Her yayıcı için bir GPUParticles2D düğümü (ParticleProcessMaterial) olan bir sahne (.tscn) ile PNG dokularını yazar. Klasör bir Godot projesinin (project.godot bulunan klasör) içindeyse başvurular res:// yollarını kullanır.,"Writes a scene (.tscn) with one GPUParticles2D node (ParticleProcessMaterial) per emitter, plus PNG textures. If the folder is inside a Godot project (the folder with project.godot), references use res:// paths."
+UiStrings.Vfx_TargetSheet,Sprite sayfası,Sprite sheet
+UiStrings.Vfx_TargetSheetInfo,"Efekti karelere işler ve bir sayfa PNG'si ile bir JSON (kare dikdörtgenleri, süreler, pivot) yazar. Parçacık sistemi olmayan motor veya araçlarda animasyon olarak kullanın.","Bakes the effect into frame images and writes one sheet PNG plus a JSON (frame rectangles, durations, pivot). Use it as an animation in engines or tools without particle systems."
+UiStrings.Vfx_ExportLocation,Konum,Location
+UiStrings.Vfx_ExportFolder,Klasör,Folder
+UiStrings.Vfx_ExportBrowse,Klasör seç,Choose folder
+UiStrings.Vfx_UnityProject,Unity projesi…,Unity project…
+UiStrings.Vfx_UnityProjectTip,Unity Hub'a kayıtlı bir proje seçin ve onun Assets klasörüne (varsa VFX klasörüne) aktarın.,Pick a project registered in Unity Hub and export into its Assets folder (or its VFX folder if there is one).
+UiStrings.Vfx_GodotProject,Godot projesi,Godot project
+UiStrings.Vfx_GodotProjectTip,Godot proje yöneticisinin son projelerinden seçin ve o klasöre aktarın.,Pick from the Godot project manager's recent projects and export into that folder.
+UiStrings.Vfx_GodotNoProjects,Son Godot projesi bulunamadı,No recent Godot projects found
+UiStrings.Vfx_ExportName,Dosya adı,File name
+UiStrings.Vfx_ExportFps,Kare hızı,Frame rate
+UiStrings.Vfx_ExportFpsInfo,"İşlenecek saniyedeki kare sayısı. Döngülü efektler bir döngü, tek seferlikler bitene kadar (en fazla 10 sn) işlenir.","Frames per second to bake. Looping effects bake one cycle; one-shot effects bake until they end (up to 10 s)."
+UiStrings.Vfx_ExportFiles,Yazılacak dosyalar,Files to write
+UiStrings.Vfx_ExportNoFolder,Dışa aktarılacak klasörü seçin.,Choose a folder to export to.
+UiStrings.Vfx_ExportOverwrite,(üzerine yaz),(overwrite)
+UiStrings.Vfx_ExportNotUnity,Bu klasör bir Unity projesinin Assets'i içinde görünmüyor. Unity'nin dosyaları alması için Assets içine aktarın.,This folder doesn't seem to be inside a Unity project's Assets. Export inside Assets so Unity picks up the files.
+UiStrings.Vfx_ExportNotGodot,"Bu klasörün üstünde project.godot yok, dokular göreli yollarla bağlanır. res:// yolları için bir Godot projesinin içine aktarın.","There's no project.godot above this folder, so textures are linked with relative paths. Export inside a Godot project to use res:// paths."
+UiStrings.Vfx_ExportOpenFolder,Dışa aktardıktan sonra klasörü aç,Open the folder after exporting
+UiStrings.Vfx_ExportError,Dışa aktarılamadı: {reason},Couldn't export: {reason}
+UiStrings.Vfx_ExportDone,{count} dosya {folder} konumuna aktarıldı,Exported {count} files to {folder}
+UiStrings.Vfx_AssetsFilter,VFX,VFX
+UiStrings.Vfx_AssetsKind,VFX,VFX
+UiStrings.Vfx_AssetsContents,VFX: {0},VFX: {0}
+UiStrings.Vfx_AssetsEmitterCount,{0} yayıcı,{0} emitters
+UiStrings.Vfx_AssetsOpen,VFX'te aç,Open in VFX
+UiStrings.Vfx_AssetsOpenTip,Bu efekti Atölye sekmesinin VFX sayfasında açar,Open this effect on the VFX page of the Maker tab
+UiStrings.VfxAi_Title,VFX YZ,VFX AI
+UiStrings.VfxAi_ButtonTip,"Sağdaki YZ panelini açar veya kapatır. İstediğiniz efekti anlatın; YZ onu bu sekmede oluşturur ve önizlemeye bakarak iyileştirir (YZ sohbetiyle aynı Claude Code veya Codex oturumu).",Opens or closes the AI panel on the right. Describe the effect you want and the AI builds it in this tab and refines it while looking at the preview (same Claude Code or Codex login as the AI chat).
+UiStrings.VfxAi_Intro,"İstediğiniz parçacık efektini anlatın (örneğin: 32 px karakter için ateşli bir patlama, mavi bir büyü vuruşu, usulca yağan kar). YZ bir hazır ayardan veya mevcut efektten başlar, yayıcıları, renkleri ve dokuları ayarlar ve önizlemeye bakarak iyileştirir. Her değişiklik bir geri alma adımıdır. Unity, Godot veya sprite sayfasına dışa aktarma Dışa Aktar düğmesiyle yapılır.","Describe the particle effect you want (for example: a fiery explosion for a 32px character, a blue magic hit, gently falling snow). The AI starts from a preset or the current effect, sets emitters, colors and textures, and refines them while looking at the preview. Each change is one undo step. Exporting to Unity, Godot or a sprite sheet is done with the Export button."
+UiStrings.VfxAi_Watermark,"Örneğin: küçük bir vuruş kıvılcımı efekti (göndermek için Enter, yeni satır için Shift+Enter)","For example: a small hit spark effect (Enter to send, Shift+Enter for a new line)"
+UiStrings.VfxAi_AttachPreviewTip,Efekt önizlemesinden bir kare ekler.,Attach a frame of the effect preview.
+UiStrings.VfxAi_NoPreview,Efekt henüz eklenecek bir şey göstermiyor.,The effect shows nothing to attach yet.
+UiStrings.Ai_Vfx_Closed,VFX sekmesi açık değil. Kullanıcıdan açmasını isteyin.,The VFX tab isn't open. Ask the user to open the VFX tab.
+UiStrings.Ai_Scope_VfxOnly,{tool}: VFX YZ içinde kullanılamaz. Yalnızca açık çizime bakabilir ve VFX sekmesindeki efekti değiştirebilir.,{tool}: not available in the VFX AI. It can only look at the open drawing and change the effect in the VFX tab.
+UiStrings.Ai_Vfx_Applied,VFX sekmesine uygulandı: {name} (bir geri alma adımı).,Applied to the VFX tab: {name} (one undo step).
+UiStrings.Ai_Vfx_Picture,"Önizleme şeridi: {times} sn anlarında {frames} kare, soldan sağa, her biri {width}×{height} px, {zoom}.","Preview strip: {frames} frames at {times} s, left to right, each {width}×{height} px, {zoom}."
+UiStrings.Ai_Vfx_Warnings,Düzeltilen: {list},Adjusted: {list}
+UiStrings.Ai_Vfx_NoEmitter,"""{name}"" adlı yayıcı yok. Yayıcılar: {names}","There is no emitter named ""{name}"". Emitters: {names}"
+UiStrings.Ai_Vfx_NoPreset,"""{id}"" hazır ayarı yok. list_vfx_presets aracına bakın.","There is no preset ""{id}"". See list_vfx_presets."
+UiStrings.Ai_Vfx_BadArgs,Yanlış değer: {detail},Wrong value: {detail}
+UiStrings.Ai_Vfx_TextureSet,"""{id}"" dokusu ayarlandı ({width}×{height} px, {frames} kare), {zoom}. Kullanmak için bir yayıcının texture değerini bu id yapın.","Texture ""{id}"" set ({width}×{height} px, {frames} frames), {zoom}. Set an emitter's texture to this id to use it."
+UiStrings.Vfx_GroupRibbon,Şerit,Ribbon
+UiStrings.Vfx_Kind,Tür,Kind
+UiStrings.Vfx_KindParticles,Parçacıklar,Particles
+UiStrings.Vfx_KindRibbon,Şerit,Ribbon
+UiStrings.Vfx_KindTip,"Yayıcı türü: bir parçacık sürüsü ya da efekt konumunun geçtiği yolu bant olarak çizen şerit (kılıç izi, hareket izi).","Emitter kind: a swarm of particles, or a ribbon that draws the path the effect position travelled as a band (sword-swing trails, movement streaks)."
+UiStrings.Vfx_KindInfo,"Şerit yalnızca efekt hareket ederken görünür: önizlemenin üstünden bir hareket (Savurma, Atılma …) seçin ya da önizlemede sürükleyin. Animasyon sekmesinde bağlı olduğu nesneyi izler. Unity için Trail Renderer, Godot için Line2D olarak aktarılır.","A ribbon shows only while the effect moves: pick a motion (Swing, Dash …) above the preview or drag in the preview. In the Animation tab it follows the object it is attached to. Exported as a Trail Renderer (Unity) or a Line2D (Godot)."
+UiStrings.Vfx_RibbonLength,Uzunluk,Length
+UiStrings.Vfx_RibbonLengthTip,"Saniye cinsinden şerit uzunluğu: bant, efektin bu kadar önce bulunduğu yere kadar uzanır.",Ribbon length in seconds: the band reaches back to where the effect was this long ago.
+UiStrings.Vfx_RibbonWidth,Genişlik,Width
+UiStrings.Vfx_RibbonWidthTip,"Baştaki genişlik (px), kuyruğa doğru 0'a incelir.","Width at the head (px), tapering to 0 at the tail."
+UiStrings.Vfx_RibbonOffsetTip,"Efekt konumundan şeridin izlediği noktaya (px, +y yukarı). Efektle birlikte döner — örn. bıçak ucu.","From the effect position to the point the ribbon follows (px, +y up). Rotates with the effect — e.g. the blade tip."
+UiStrings.Vfx_RibbonWorldInfo,Açık: yol dünyada kalır ve iz oluşturur (olağan). Kapalı: bant efektle birlikte hareket eder.,On: the path stays in the world and forms a trail (usual). Off: the band moves along with the effect.
+UiStrings.Vfx_RibbonNote,Renk = başlangıç rengi (ilk anahtarı) × ömür boyunca renk (baş 0 → kuyruk 1).,Colour = start colour (its first key) × colour over life (head 0 → tail 1).
+UiStrings.Vfx_RateOverDistance,Mesafe başına,Rate over distance
+UiStrings.Vfx_RateOverDistanceTip,Efekt konumunun hareket ettiği her piksel başına yayılan parçacık (saniyelik orana eklenir).,Particles emitted per pixel the effect position moves (added to the rate per second).
+UiStrings.Vfx_RateOverDistanceInfo,"Yalnızca hareket ederken yayar — koşarken toz, atılırken artık görüntüler. Yüksek hızda bile yol boyunca eşit dağılır. Godot'da karşılığı yoktur, yalnızca zamana göre yayar.","Emits only while moving — dust when running, dash afterimages. Particles are spread evenly along the path even at high speed. Godot has no equivalent and emits over time only."
+UiStrings.Vfx_UnitPerPixel,/px,/px
+UiStrings.Vfx_Pivot,Pivot,Pivot
+UiStrings.Vfx_PivotCentre,Orta,Centre
+UiStrings.Vfx_PivotCentreTip,Açık: resmin ortası pivot olur.,On: the centre of the picture is the pivot.
+UiStrings.Vfx_PivotTip,"Resmin pivotu (sol üstten px, +y aşağı): bu nokta parçacık konumuna oturur ve resim onun etrafında döner.","Pivot of the picture (px from the top-left, +y down): this point sits on the particle position and the picture rotates around it."
+UiStrings.Vfx_TextureActor,Aktör (artık görüntü),Actor (afterimage)
+UiStrings.Vfx_TextureActorTip,"Her parçacık doğarken efektin bağlı olduğu şeyin o anki resmini alır — artık görüntüler. Animasyon sekmesinde nesnenin resmi, burada referans resim (yoksa yedek karakter).","Each particle captures the current picture of whatever the effect is attached to when it is born — afterimages. In the Animation tab that is the object's picture; here the reference image (or a stand-in character)."
+UiStrings.Vfx_TextureActorNote,Motorlarda karşılığı olmadığından bu yayıcı Unity ve Godot aktarımlarına alınmaz. Mesafe başına yayma ile birlikte kullanınca hareket ederken artık görüntü bırakır.,"Engines have no equivalent, so this emitter is left out of Unity and Godot exports. Combine it with rate over distance to leave afterimages while moving."
+UiStrings.Vfx_MotionNone,Hareket yok,No motion
+UiStrings.Vfx_MotionSwing,Savurma,Swing
+UiStrings.Vfx_MotionDash,Atılma,Dash
+UiStrings.Vfx_MotionCircle,Daire,Circle
+UiStrings.Vfx_MotionWalk,Yürüme,Walk
+UiStrings.Vfx_MotionTip,"Hareket önizlemesi: efekt konumunu belirli bir yol boyunca taşıyıp döndürür; şeritler, mesafe başına yayma ve artık görüntüler sürüklemeden görünür. Referans resim (yoksa yedek karakter) de birlikte hareket eder.","Motion preview: moves and turns the effect position along a set path so ribbons, rate over distance and afterimages show without dragging. The reference image (or a stand-in character) moves along."
+UiStrings.Vfx_ExportNotes,Farklar,Differences
+UiStrings.Vfx_ExportNote_ActorSkipped,"'{emitter}' yayıcısı aktör resmini (artık görüntü) kullanıyor; motorlarda karşılığı olmadığından aktarılmaz.","Emitter '{emitter}' uses the actor picture (afterimage); engines have no equivalent, so it is not exported."
+UiStrings.Vfx_ExportNote_DistanceIgnored,"'{emitter}': Godot'da mesafeye göre yayma yoktur; yalnızca zamana göre yayar.","'{emitter}': Godot has no emission by distance; it emits over time only."
+UiStrings.Vfx_ExportNote_DistanceForcesWorld,"'{emitter}': Unity mesafeye göre yalnızca dünya uzayında yayar, bu yüzden bu yayıcı dünya uzayına alındı.","'{emitter}': Unity emits by distance only in world space, so this emitter was switched to world space."
+UiStrings.Vfx_ExportNote_RibbonScript,"'{emitter}' şeridi, yolu kaydeden küçük bir betik içeren bir Line2D'dir.",Ribbon '{emitter}' is a Line2D with a small script inside the scene that records the path.
+UiStrings.Vfx_ExportNote_RibbonWorldOnly,"'{emitter}' şeridi: Unity TrailRenderer, dünya uzayı kapalı olsa da izini dünyada bırakır.","Ribbon '{emitter}': Unity's TrailRenderer always leaves its path in the world, even with world space off."
+UiStrings.Vfx_ExportNote_BirthSubEmitterApprox,"'{emitter}': Godot'da doğumda alt yayıcı yoktur, yaklaşık yapıldı (alt parçacıklar ebeveyn parçacıkta toplanmaz).","'{emitter}': Godot has no on-birth sub-emitter, so it is approximated (children don't gather on their parent particle)."
+UiStrings.Vfx_ExportNote_TrailNeedsForward,'{emitter}': parçacık izleri yalnızca Forward+ veya Mobile işleyicide görünür ve parçacık resmi yerine bant çizer.,'{emitter}': particle trails show only in the Forward+ or Mobile renderer and replace the particle sprite with a band.
+UiStrings.Vfx_ExportNote_AnimationPlayerStarts,"Yayma, AnimationPlayer tarafından başlatılır (otomatik oynatma). Düzenleyicide önizlemek için AnimationPlayer'ı oynatın.","Emission is started by the AnimationPlayer (autoplay). In the editor, play the AnimationPlayer to preview."
+UiStrings.Vfx_ExportNote_SheetActor,"'{emitter}': sayfa aktör resmi olmadan oluşturulur, bu yüzden bu artık görüntü yayıcısı hiçbir şey göstermez.","'{emitter}': the sheet is baked without an actor picture, so this afterimage emitter shows nothing."
+UiStrings.Vfx_ExportNote_SheetStill,"'{emitter}': sayfa efekti yerinde oluşturur, bu yüzden şeritler ve mesafe başına yayma görünmez (hareket efektlerini Animasyon sekmesinde kullanın).","'{emitter}': the sheet bakes the effect standing still, so ribbons and rate over distance do not appear (use moving effects in the Animation tab)."
+UiStrings.AnimFx_Vfx,VFX,VFX
+UiStrings.AnimFx_VfxTileTip,Bir nesneye sürükle: efekt · Alt+sürükle veya nesne listesine bırak: alt nesne,Drag onto an object: effect · Alt+drag or drop on the object list: child object
+UiStrings.AnimFx_VfxEmpty,Henüz VFX yok. Yukarıdaki VFX oluştur düğmesiyle oluşturun.,No VFX yet. Make one with the Make VFX button above.
+UiStrings.AnimFx_VfxOpenTab,VFX oluştur,Make VFX
+UiStrings.AnimFx_VfxOpenTabTip,VFX oluşturup düzenlemek için Atölye sekmesindeki VFX sayfasını açar. Kaydedilen VFX'ler burada görünür.,Opens the VFX page in the Maker tab to make and edit VFX. Saved VFX appear here.
+UiStrings.AnimFx_VfxInfo,"Sizin VFX'leriniz ve aldığınız VFX'ler. Birini zaman çizelgesindeki bir nesne satırına (bıraktığınız kareden başlar) veya sahnedeki bir nesneye (geçerli kareden başlar) sürükleyerek o nesnenin efekti olarak ekleyin: nesneyi izler ve efekt çubuğunun kareleri boyunca oynar. Bırakırken Alt'ı basılı tutarsanız veya nesne listesindeki bir satıra bırakırsanız bunun yerine o nesnenin altına alt VFX nesnesi olarak eklenir: nesnenin pivotunda duran, kendi anahtarları olan ayrı bir nesnedir; Görünür anahtarları yayılımı başlatır ve durdurur. Sahnede boş bir yere bırakırsanız oraya bir VFX nesnesi eklenir. Çift tıklama seçili nesneye ekler. Kılıç izleri (şerit yayıcılar), hareket ederken toz (mesafe başına yayılım) ve art görüntüler (Aktör dokusu) her iki şekilde de çalışır.","Your VFX and received VFX. Drag one onto an object row in the timeline (starts at the frame you drop on) or onto an object on the stage (starts at the current frame) to add it as an effect of that object: it follows the object and plays over the frames of the effect bar. Hold Alt while dropping, or drop onto a row of the object list, to add it as a child VFX object under that object instead: a separate object at the object's pivot with its own keys, whose Visible keys start and stop emission. Drop on an empty spot of the stage to add a VFX object there. Double-click adds it to the selected object. Sword trails (Ribbon emitters), dust while moving (rate over distance) and afterimages (Actor texture) work either way."
+UiStrings.AnimVfx_Info,"Bir VFX varlığından parçacıklar (bir kopyası animasyon dosyasına kaydedilir). Yayılım kare aralığı boyunca sürer; son kareden sonra yeni parçacık çıkmaz, kalanlar solar (zaman çizelgesi çubuğundaki solan kuyruk). Şerit yayıcılar kılıç izleri çizer, mesafe başına yayılım nesne hareket ederken toz bırakır, Aktör dokusunu kullanan yayıcılar nesnenin art görüntülerini bırakır.","Particles from a VFX asset (a copy is saved in the animation file). Emission runs over the frame range; after the last frame no new particles appear and the rest fade out (the fading tail on the timeline bar). Ribbon emitters draw sword trails, rate over distance leaves dust while the object moves, and emitters using the Actor texture leave afterimages of the object."
+UiStrings.AnimVfx_ObjectGroup,VFX nesnesi,VFX object
+UiStrings.AnimVfx_ObjectInfo,Bir VFX nesnesi parçacıklarını kendi konumunda ve dönüşünde yayar ve üst nesnesini izler. Yalnızca görünürken yayar: yayılımı başlatıp durdurmak için Görünür anahtarlarını kullanın (çıkmış parçacıklar kendiliğinden solar). Parçacıkları sahnede tıklanamaz — nesneyi nesne listesinden veya zaman çizelgesinden seçin. Aktör dokusunu kullanan yayıcılar üst nesnenin art görüntülerini bırakır.,A VFX object emits its particles at its own position and rotation and follows its parent. It emits only while it is visible: use Visible keys to start and stop emission (particles already out fade on their own). Its particles can't be clicked on the stage — select it in the object list or the timeline. Emitters using the Actor texture leave afterimages of the parent object.
+UiStrings.AnimVfx_Offset,Bağlantı noktası,Attach point
+UiStrings.AnimVfx_OffsetTip,"VFX'in, nesnenin pivotundan resim pikseli cinsinden ölçülen yeri (Y aşağı). Sahnedeki turuncu tutamacı da sürükleyebilirsiniz.","Where the VFX sits, measured from the object's pivot in picture pixels (Y down). You can also drag the orange handle on the stage."
+UiStrings.AnimVfx_FollowRotation,Dönüşü izle,Follow rotation
+UiStrings.AnimVfx_FollowRotationTip,"VFX'i nesneyle birlikte döndürür (yönler, şekiller ve yerel parçacıklar)","Turns the VFX with the object (directions, shapes and local particles)"
+UiStrings.AnimVfx_FrontTip,Parçacıkları nesnenin resminin önüne çizer (kapalı: arkasına),Draws the particles in front of the object's picture (off: behind)
+UiStrings.AnimVfx_Seed,Tohum,Seed
+UiStrings.AnimVfx_SeedTip,Parçacıkların rastgele desenini değiştirir,Changes the random pattern of the particles
+UiStrings.AnimVfx_Edit,VFX sayfasında düzenle,Edit on VFX page
+UiStrings.AnimVfx_EditTip,Bunun geldiği VFX varlığını açar. Orada kaydettikten sonra Varlıktan güncelle'ye basın.,"Opens the VFX asset this came from. After saving it there, press Update from asset."
+UiStrings.AnimVfx_Update,Varlıktan güncelle,Update from asset
+UiStrings.AnimVfx_UpdateTip,VFX varlığının güncel sürümünü bu animasyona yeniden kopyalar,Copies the current version of the VFX asset into this animation again
+UiStrings.AnimVfx_NoAsset,Kaynak VFX varlığı artık yok (bu animasyondaki kopya çalışmaya devam eder).,The source VFX asset is gone (the copy in this animation still works).
+UiStrings.AnimVfx_ToObject,Alt nesne yap,Make child object
+UiStrings.AnimVfx_ToObjectTip,"Bu efekti nesnenin altında bir VFX nesnesine dönüştürür (kendi anahtarları olur; kare aralığı Görünür anahtarlarına dönüşür)","Turns this effect into a VFX object under the object (it gets its own keys; the frame range becomes Visible keys)"
+UiStrings.AnimVfx_ToEffect,Üst nesnenin efekti yap,Make effect of parent
+UiStrings.AnimVfx_ToEffectTip,Bu VFX nesnesini üst nesnesinin efektine dönüştürür (Görünür anahtarları kare aralığı olur),Turns this VFX object into an effect of its parent object (the Visible keys become the frame range)
+UiStrings.Anim_AddVfxObject,VFX nesnesi ekle,Add VFX object
+UiStrings.AiPicker_Tip,Yapay zekayı ve modeli seçin. Sohbetin ortasında değiştirmek aynı konuşmayı sürdürür.,Choose the AI and model. Switching mid-chat keeps the same conversation.
+UiStrings.AiPicker_Search,Tüm yapay zekalarda ve modellerde ara…,Search all AIs and models…
+UiStrings.AiPicker_NoMatch,Eşleşen model yok.,No matching models.
+UiStrings.AiPicker_Login,Oturum aç,Sign in
+UiStrings.AiPicker_Install,Kurulum,Install
+UiStrings.AiPicker_Connect,Bağlan,Connect
+UiStrings.AiPicker_NeedLogin,Modellerini seçmek için {name} hesabında oturum açın.,Sign in to {name} to choose its models.
+UiStrings.AiPicker_NeedCli,{product} yüklü değil.,{product} isn't installed.
+UiStrings.AiPicker_NeedKey,Kullanmak için bir {name} API anahtarı ekleyin veya sunucusuna bağlanın.,Add a {name} API key or connect to its server to use it.
+UiStrings.AiPicker_Effort,Efor,Effort
+UiStrings.AiPicker_EffortTip,"Daha yüksek efor daha uzun düşünür ve daha iyi yanıt verebilir, ancak daha yavaştır ve kotanızdan daha fazla kullanır. Varsayılan = CLI'nin kendi ayarı.","Higher effort thinks longer and may answer better, but is slower and uses more of your quota. Default = the CLI's own setting."
+UiStrings.AiEffort_Default,Varsayılan,Default
+UiStrings.AiEffort_Low,Düşük,Low
+UiStrings.AiEffort_Medium,Orta,Medium
+UiStrings.AiEffort_High,Yüksek,High
+UiStrings.AiEffort_XHigh,Çok yüksek,Extra high
+UiStrings.AiEffort_Max,Maksimum,Max
+UiStrings.Chat_EffortChanged,Efor: {level} — sonraki mesajdan itibaren geçerli.,Effort: {level} — applies from the next message.
+UiStrings.Chat_ProviderSwitched,{name} · {model} modeline geçildi. Sonraki mesajdan itibaren bu yapay zeka şimdiye kadarki konuşmayı sürdürür.,"Switched to {name} · {model}. From the next message, this AI continues the conversation so far."
+UiStrings.Chat_History_Handoff,"Geçmiş bir sohbet açıldı. {name} için bu sohbette henüz bir oturum yok, bu yüzden sonraki mesaj şimdiye kadarki konuşmanın bir özetini içerir.","Opened a past chat. {name} has no session for this chat yet, so the next message includes a recap of the conversation so far."
+UiStrings.Chat_BackToChat,Sohbete dön,Back to chat
+UiStrings.Usage_Context,Bağlamın %{percent} kadarı kullanıldı ({used} / {total} token),Context {percent}% used ({used} / {total} tokens)
+UiStrings.Usage_ContextUnknown,Bağlam kullanımı bu sohbetteki ilk yanıttan sonra görünür.,Context usage appears after the first reply in this chat.
+UiStrings.Usage_Limit,{name} sınırının %{percent} kadarı kullanıldı,{name} limit {percent}% used
+UiStrings.Usage_LimitReset," — {time} saatinde sıfırlanır"," — resets {time}"
+UiStrings.Usage_Hours,{hours} saat,{hours}-hour
+UiStrings.Usage_Weekly,Haftalık,Weekly
+UiStrings.Anim_VfxNote_HiddenWithOwner,'{name}': Efekt hâlâ görünürken nesnesi veya bir üst öğesi kapanırsa motor VFX'i parçacıklarıyla birlikte hemen kaldırır (Chickxel yalnızca yayımı durdurur ve parçacıklar söner).,"'{name}': if its object or a parent turns off while the effect is still showing, the engine removes the VFX at once, particles included (Chickxel only stops emission and lets the particles fade)."
+UiStrings.Anim_VfxNote_UnityPlayMode,VFX'ler nesnelerinin altına iç içe prefab olarak eklenir; animasyon klibi onları açar ve yayımı durdurur. Parçacıklar yalnızca Play modunda hareket eder (Animation penceresinde zamanı kaydırınca duruk görünür).,VFX go in as nested prefabs under their objects; the animation clip turns them on and stops their emission. Particles move only in Play mode (scrubbing the Animation window shows them still).
+"UiStrings.Anim_VfxNote_UnityRuntime","VFX'ler nesnelerinin altına ChickxelVfx düğümü olarak girer; animasyon klibi onları başlatır ve yayımı denetler. Play modunda tam olarak Chickxel gibi çalışır; Animation penceresinde zamanı ileri kaydırmak yaklaşık bir görünüm verir (geri kaydırmak baştan başlatır). Proje doğrusal renk uzayı kullanıyorsa yarı saydam kenarlar biraz daha açık karışır.","VFX go in as ChickxelVfx nodes under their objects; the animation clip starts them and controls emission. In Play mode they run exactly like Chickxel; scrubbing the Animation window forward shows an approximation (scrubbing back restarts). Translucent edges blend a little lighter when the project uses the linear color space."
+"UiStrings.Anim_VfxNote_ActorReadable","'{name}' / '{emitter}': artgörüntü yayıcıları, sahibinin sprite dokusunda Read/Write açık olmasını ister (Chickxel yazdığı atlasta açar).","'{name}' / '{emitter}': afterimage emitters need Read/Write enabled on the owner's sprite texture (Chickxel enables it on the atlas it writes)."
+"UiStrings.Anim_VfxNote_GodotNoRuntime","Godot'ta henüz Chickxel çalışma zamanı yok; VFX'ler piksel kareleri olarak dışa aktarılır (Chickxel ile aynı).","Godot has no Chickxel runtime yet, so VFX are exported as pixel frames (same as Chickxel)."
+UiStrings.Anim_VfxNote_GodotMethodTracks,"VFX'ler nesnelerinin altına sahne örneği olarak eklenir; AnimationPlayer'ın metot izleri onları başlatır ve durdurur. Metot izleri yalnızca animasyon oynarken çalışır, düzenleyicide zamanı kaydırırken çalışmaz.","VFX go in as scene instances under their objects; method tracks of the AnimationPlayer start and stop them. Method tracks run only while the animation plays, not when scrubbing in the editor."
+UiStrings.Anim_VfxNote_DistanceAsTime,'{name}' / '{emitter}': Godot'ta mesafeye göre yayım yok; bu yüzden bu animasyondaki ortalama hareket hızının verdiği oranla zamana göre yayar.,"'{name}' / '{emitter}': Godot has no emission by distance, so it emits over time at the rate its average movement in this animation gives."
+UiStrings.Vfx_ExportPixelTitle,Piksel sürümü,Pixel version
+UiStrings.Vfx_ExportPixel,Piksel sürümünü de dışa aktar (kare kare sprite'lar),Also export the pixel version (frame-by-frame sprites)
+UiStrings.Vfx_ExportPixelInfo,"Motordaki parçacıklar akıcı hareket eder. Piksel sürümü, efektin önizlemedeki gibi piksel karelere pişirilmiş hâlidir: dilimlenmiş bir sprite sayfası, bir animasyon ve doğrudan yerleştirilebilen bir nesne (Unity prefab · Godot sahnesi), adının sonunda _pixelart ile. Piksel kusursuz oyunlarda kullanın. Aşağıdaki kare hızıyla pişirilir.","Particles in the engine move smoothly. The pixel version is the effect baked into pixel frames just like the preview: a sliced sprite sheet, an animation and a ready-to-place object (Unity prefab · Godot scene), named with _pixelart at the end. Use it in pixel-perfect games. It is baked at the frame rate below."
+UiStrings.Vfx_PropNone,Boş el,Empty hands
+UiStrings.Vfx_PropShortSword,Kısa kılıç,Short sword
+UiStrings.Vfx_PropSword,Uzun kılıç,Long sword
+UiStrings.Vfx_PropKatana,Katana,Katana
+UiStrings.Vfx_PropAxe,Balta,Axe
+UiStrings.Vfx_PropSpear,Mızrak,Spear
+UiStrings.Vfx_PropStaff,Büyü asası,Magic staff
+UiStrings.Vfx_PropTip,Civciv savururken elinde tuttuğu şey: efekt konumu tutamaktır ve efektin dönüşüyle birlikte döner. Varsayılan uzun kılıcın ucu tutamaktan 13 px uzaktadır; Kılıç izi hazır ayarının şerit kaydırmasıyla aynıdır. Yalnızca önizlemede kullanılır; efektle birlikte kaydedilir.,"What the chick holds while swinging: the effect position is its grip and it turns with the effect rotation. The default long sword's tip is 13 px from the grip, matching the Sword Trail preset's ribbon offset. Only used for previews; saved with the effect."
+UiStrings.Vfx_MotionSpeedTip,"Hareket hızı (0,25–3×): yürüme, savurma, atılma ve dairenin hızını değiştirir. Civcivin adımları yürünen mesafeyi izler, böylece ayakları uyumlu kalır. Yalnızca önizlemede kullanılır; efektle birlikte kaydedilir.","Motion speed (0.25–3×): changes how fast the walk, swing, dash and circle go. The chick's steps follow the distance walked, so its feet stay in step. Only used for previews; saved with the effect."
+UiStrings.Anim_RecordOnTip,Kayıt açık: sahnede veya denetçide yapılan değişiklikler geçerli karede anahtar olur. Kaydı durdurup başlangıç pozunu ayarlamak için tıklayın.,Recording: changes on the stage or in the inspector become keys at the current frame. Click to stop recording and set up the starting pose instead.
+UiStrings.Anim_RecordOffTip,Kayıt kapalı: değişiklikler anahtar oluşturmadan başlangıç pozunu ayarlar (anahtarı olan bir değer tüm animasyonunu aynı miktarda kaydırır). Kaydetmek için tıklayın.,Not recording: changes set the starting pose without making keys (a value that already has keys moves its whole animation by the same amount). Click to record.
+UiStrings.VfxLook_ChickxelTip,Chickxel görünümü: efekti oluşturduğunuz gibi gösterir.,Chickxel look: shows the effect as you made it.
+UiStrings.VfxLook_UnityTip,"Unity görünümü: efekti, Unity dışa aktarımının Unity'de (URP, doğrusal renk uzayı) göründüğü gibi gösterir.","Unity look: shows the effect as the Unity export looks in Unity (URP, linear color space)."
+UiStrings.VfxLook_GodotTip,"Godot görünümü: efekti, Godot dışa aktarımının Godot 4'te göründüğü gibi gösterir.",Godot look: shows the effect as the Godot export looks in Godot 4.
+UiStrings.VfxLook_Info,"Her motor aynı efekti biraz farklı çizer. Unity ve Godot görünümleri dışa aktarılan efektin o motorda nasıl göründüğünü taklit eder: şerit genişliğinin nasıl yayıldığı, düşen özellikler (art görüntüler, Godot'ta mesafeye göre yayma), bir patlamanın göründüğü kare, kutu şekillerinin nasıl yayıldığı ve Unity'nin doğrusal renk karıştırması (yarı saydam kısımlar daha açık görünür). Parçacıklar her motorda farklı rastgele sayılar kullanır; bu yüzden her parçacık değil, yalnızca stil, zamanlama ve şekiller eşleşir. Dışa aktarmalar ve sprite sayfaları etkilenmez.","Each engine draws the same effect a little differently. The Unity and Godot looks imitate how the exported effect shows in that engine: how ribbon width spreads, features that drop out (afterimages, distance emission in Godot), the frame a burst appears on, how box shapes spread, and Unity's linear color blending (translucent parts look lighter). Particles use different random numbers in each engine, so only the style, timing and shapes match, not each particle. Exports and sprite sheets are not affected."
+UiStrings.Pixelate_RunStop,Durdur,Stop
+UiStrings.Pixelate_RunStopTip,"Çalışan temizleme ve optimizasyonu, kalan ön ayarlar dahil durdurur.","Stops the cleanup and optimizing that are running now, including the remaining presets."
+UiStrings.Anim_VfxModePixels,"Piksel kareleri (Chickxel ile aynı)","Pixel frames (same as Chickxel)"
+UiStrings.Anim_VfxModeParticles,"Motor parçacıkları","Engine particles"
+"UiStrings.Anim_VfxModeRuntime","Chickxel çalışma zamanı (motorda çalışır, Chickxel ile aynı)","Chickxel runtime (runs in the engine, same as Chickxel)"
+"UiStrings.Anim_VfxModeInfo","Chickxel çalışma zamanı: Chickxel'in parçacık simülasyonunu (ChickxelVfxRuntime.dll) ve ChickxelVfx betiğini Unity projesine bir kez koyar (Assets/Chickxel/VfxRuntime) ve her VFX için bir efekt dosyası (.bytes) yazar. Oyun çalışırken nesnenin gerçek hareketinden Chickxel ile aynı pikselleri çizer; böylece Chickxel'de ve Unity'de hareket aynı görünür (dünya uzayındaki izler ve şeritler de yerinde kalır). Godot'ta henüz çalışma zamanı yok, piksel kareleri alır. Piksel kareleri: her VFX'i Chickxel'in çizdiği gibi, sahne karesi başına bir sprite olarak pişirir; böylece motor aynı pikselleri gösterir (Unity Animation penceresinde ya da Godot düzenleyicisinde zamanı kaydırırken de). Kareler bu animasyona bağlıdır, bu yüzden VFX motorda düzenlenemez. Motor parçacıkları: her VFX'i motorun parçacık sistemlerine dönüştürür (Unity'de Particle System ve Trail Renderer, Godot'ta GPUParticles2D ve Line2D). Motorda düzenlenebilir ve akıcı hareket eder, ancak Chickxel'den farklı görünür ve parçacıklar yalnızca oyun çalışırken hareket eder.","Chickxel runtime: puts Chickxel's particle simulation (ChickxelVfxRuntime.dll) and the ChickxelVfx script into the Unity project once (Assets/Chickxel/VfxRuntime) and writes an effect file (.bytes) per VFX. While the game plays it draws the same pixels as Chickxel from the object's real motion, so moving in Chickxel and moving in Unity look the same (world-space trails and ribbons stay in place too). Godot has no runtime yet and gets pixel frames. Pixel frames: bakes each VFX exactly as Chickxel draws it, one sprite per scene frame, so the engine shows the same pixels (also when scrubbing the Unity Animation window or the Godot editor). The frames are fixed to this animation, so the VFX can't be edited in the engine. Engine particles: turns each VFX into the engine's particle systems (Unity Particle System and Trail Renderer, Godot GPUParticles2D and Line2D). You can edit it in the engine and it moves smoothly, but it looks different from Chickxel and particles move only while the game plays."
+UiStrings.ShapePen_AllShapes,Tüm şekiller,All shapes
+UiStrings.ShapePen_AllShapesTip,Setteki tüm şekilleri kullanır (varsayılan). Yalnızca o şekli kullanmak için bir şekil karosuna tıklayın ya da yan yana olmayanlar dahil birkaç tane seçmek için Ctrl+tıklayın (Mac'te ⌘); damgalar ardından seçili şekiller arasında belirlenen sırayla ilerler.,"Uses every shape in the set (default). Click a shape tile to use only that shape, or Ctrl+click (⌘ on Mac) to pick several, even ones that are not next to each other; stamps then go through the picked shapes in the chosen order."
+UiStrings.Anim_OpenEngine,Motor dosyası aç,Open engine file
+UiStrings.Anim_OpenEngineTip,"Bir Unity prefab'ının veya klibinin ya da bir Godot sahnesinin animasyonunu yeni animasyon olarak açar. Özgün dosyalar değiştirilmez; kaydetme bir Chickxel animasyon dosyası oluşturur.","Opens the animation of a Unity prefab or clip, or a Godot scene, as a new animation. The original files are not changed; saving makes a Chickxel animation file."
+UiStrings.Anim_OpenUnity,Unity animasyonu aç…,Open Unity animation…
+UiStrings.Anim_OpenGodot,Godot sahnesi aç…,Open Godot scene…
+UiStrings.Anim_UnityFilter,"Unity prefab'ı, klip, denetleyici","Unity prefab, clip, controller"
+UiStrings.Anim_GodotFilter,Godot sahnesi,Godot scene
+UiStrings.Anim_EngineFilter,"Motor animasyonu (Unity, Godot)","Engine animation (Unity, Godot)"
+UiStrings.Anim_EngineOpening,{0} açılıyor…,Opening {0}…
+UiStrings.Anim_EngineScanned,{0} dosya denetlendi,{0} files checked
+UiStrings.Anim_EngineNotes,"Açıldı, ancak bunlar içe aktarılmadı.","Opened, but these were not imported."
+UiStrings.Anim_EngineNotesMore,… ve {0} tane daha,… and {0} more
+UiStrings.Anim_EngineEvents,{0} animasyon olayı içe aktarılmadı.,{0} animation events are not imported.
+UiStrings.FileBrowser_EngineBadge,"Oyun motoru animasyonu (Unity, Godot) — Animasyon sekmesinde yeni animasyon olarak açılır","Game engine animation (Unity, Godot) — opens in the Animation tab as a new animation"
+UiStrings.Aseprite_FileFilter,"Aseprite belgeleri (ASEPRITE, ASE)","Aseprite documents (ASEPRITE, ASE)"
+UiStrings.Aseprite_Opened,"{name} içe aktarıldı: {layers} katman, {frames} kare, {tags} etiket, {width}×{height}. Özgün dosya olduğu gibi kalır; kaydetme yeni bir .chickxel dosyası yazar.","Imported {name}: {layers} layers, {frames} frames, {tags} tags, {width}×{height}. The original is left as it is; saving writes a new .chickxel file."
+UiStrings.Aseprite_WarningsTitle,Aseprite içe aktarma,Aseprite import
+UiStrings.Aseprite_Warnings,{name} içindeki bazı şeyler olduğu gibi içe aktarılamadı.,Some things in {name} could not be imported as they are.
+UiStrings.Blend_MenuGroup,"Karışım, Kırpma, Maske","Blending, Clipping, Mask"
+UiStrings.Blend_MenuSettings,Karışım ve Opaklık…,Blending and Opacity…
+UiStrings.Blend_MenuClip,Alttaki Katmana Kırp,Clip to Layer Below
+UiStrings.Blend_MenuMask,Maske Katmanı Olarak Kullan,Use as Mask Layer
+UiStrings.Blend_MenuAddMask,Maske Ekle,Add Mask
+UiStrings.Blend_DialogTitle,Katman Karışımı ve Opaklığı,Layer Blending and Opacity
+UiStrings.Blend_GroupBlend,Karışım,Blending
+UiStrings.Blend_ModeLabel,Mod,Mode
+UiStrings.Blend_ModeInfo,"Bu katmanın (varsa alt öğeleriyle birlikte) alttaki resimle nasıl karışacağı. Normal üstünü örter, Çarp koyulaştırır, Ekran açıklaştırır. Üst öğe katmanın opaklığı düşürülmüşse veya modu Normal değilse, alt öğeleri yalnızca o üst öğenin içindeki resimle karışır.","How this layer (with its children, if it has any) mixes with the picture below. Normal covers it, Multiply darkens and Screen lightens. When a parent layer has lowered opacity or a mode other than Normal, its children mix only with the picture inside that parent."
+UiStrings.Blend_GroupClipMask,Kırpma ve maske,Clipping and mask
+UiStrings.Blend_ClipInfo,"Katman yalnızca altındaki en yakın kırpılmamış katmanın (taban) çizili olduğu yerlerde görünür. Art arda kırpılan katmanlar aynı tabanı paylaşır ve taban gizlenince onlar da gizlenir. En alttaki alt katman için taban, üst öğe katmanın kendi resmidir.","The layer shows only where the nearest non-clipped layer below it (the base) is drawn. Layers clipped in a row share the same base, and hiding the base hides them too. For the lowest child layer, the base is the parent layer's own picture."
+UiStrings.Blend_MaskCheck,Maske katmanı olarak kullan,Use as a mask layer
+UiStrings.Blend_MaskInfo,"Maske katmanı çizilmez. Hemen altındaki katmanın (alt öğeleriyle birlikte) yalnızca bu katmanın boyalı olduğu yerlerde görünmesini sağlar. Silinen alanlar katmanı gizler, boyalı alanlar gösterir (renk önemli değildir). Opaklık maske gücüdür; gözü kapatmak maskeyi kapatır. Maskenin resmi olmayan kareler maskelenmez.","A mask layer is not drawn. It lets the layer right below it (with its children) show only where this layer is painted. Erased areas hide the layer and painted areas reveal it (the color doesn't matter). Opacity is the mask strength, and turning off the eye turns the mask off. Frames where the mask has no picture are not masked."
+UiStrings.Blend_MaskUnused,"Maske katmanı karışım modunu ve kırpmayı kullanmaz; opaklığı maske gücüdür.","A mask layer doesn't use the blend mode or clipping, and its opacity is the mask strength."
+UiStrings.Blend_ClipNoBase,"Altta kırpılacak katman yok, bu yüzden kırpmanın burada etkisi olmaz.","There is no layer below to clip to, so clipping has no effect here."
+UiStrings.Blend_MaskAdded,"""{0}"" üzerine bir maske katmanı eklendi. Silinen alanlar gizlenir.","Added a mask layer above ""{0}"". Erased areas will be hidden."
+UiStrings.Blend_Mode_Normal,Normal,Normal
+UiStrings.Blend_Mode_Multiply,Çarp,Multiply
+UiStrings.Blend_Mode_Screen,Ekran,Screen
+UiStrings.Blend_Mode_Overlay,Kaplama,Overlay
+UiStrings.Blend_Mode_Darken,Koyulaştır,Darken
+UiStrings.Blend_Mode_Lighten,Açıklaştır,Lighten
+UiStrings.Blend_Mode_ColorDodge,Renk Soldurma,Color Dodge
+UiStrings.Blend_Mode_ColorBurn,Renk Yanması,Color Burn
+UiStrings.Blend_Mode_HardLight,Sert Işık,Hard Light
+UiStrings.Blend_Mode_SoftLight,Yumuşak Işık,Soft Light
+UiStrings.Blend_Mode_Difference,Fark,Difference
+UiStrings.Blend_Mode_Exclusion,Dışlama,Exclusion
+UiStrings.Blend_Mode_Addition,Ekle,Addition
+UiStrings.Blend_Mode_Subtract,Çıkar,Subtract
+UiStrings.Blend_Mode_Divide,Böl,Divide
+UiStrings.Blend_Mode_Hue,Ton,Hue
+UiStrings.Blend_Mode_Saturation,Doygunluk,Saturation
+UiStrings.Blend_Mode_Color,Renk,Color
+UiStrings.Blend_Mode_Luminosity,Parlaklık,Luminosity
+UiStrings.DocPalette_Title,Belge paleti,Document palette
+UiStrings.DocPalette_TitleIndexed,Belge · Dizinlenmiş,Document · Indexed
+UiStrings.DocPalette_TitleRgb,Belge · RGB,Document · RGB
+UiStrings.DocPalette_TitleTip,"Bu belgeye kaydedilen palet. Dizinlenmiş renk modunda çizim yalnızca bu renklerle saklanır ve bir yuvayı düzenlemek, belgede o yuvayla çizilmiş her pikseli yeniden renklendirir. Rengini düzenlemek için yuvaya çift tıklayın; yeniden sıralamak için sürükleyin.","The palette saved in this document. In indexed color mode the artwork is stored only in these colors, and editing a slot recolors every pixel drawn with it across the document. Double-click a slot to edit its color; drag to reorder."
+UiStrings.DocPalette_MenuTip,Belge paleti menüsü,Document palette menu
+UiStrings.DocPalette_SnapNote,{name}: {result} olarak çizilir,{name}: draws as {result}
+UiStrings.DocPalette_SnapTransparent,saydam,transparent
+UiStrings.DocPalette_SnapSlot,{color} (yuva {index}),{color} (slot {index})
+UiStrings.DocPalette_SnapTip,"Dizinlenmiş renk modunda yalnızca belge paletiyle çizebilirsiniz. Palette olmayan bir renk çizilirken en yakın palet rengine dönüşür; yarı saydam bir renk ise %50 opaklık sınırına göre opak veya saydam olur. Seçilen rengi olduğu gibi kullanmak için belge paleti menüsündeki ""Geçerli rengi ekle"" ile palete ekleyin.","In indexed color mode you can only draw with the document palette. A color that is not in the palette becomes the nearest palette color when drawn, and a semi-transparent color becomes opaque or transparent at 50% opacity. To draw with the picked color as is, add it with ""Add current color"" in the document palette menu."
+UiStrings.DocPalette_SwatchTipUsed,Yuva {index} · {color} · {count} px,Slot {index} · {color} · {count} px
+UiStrings.DocPalette_SwatchTip,Yuva {index} · {color},Slot {index} · {color}
+UiStrings.DocPalette_FromApp,Uygulama paletinden kopyala,Copy from an app palette
+UiStrings.DocPalette_FromAppItem,{name} ({count} renk),{name} ({count} colors)
+UiStrings.DocPalette_EditColor,Birincil rengin yuvasındaki rengi düzenle…,Edit the color of the primary color's slot…
+UiStrings.DocPalette_Cleanup,Paleti temizle…,Clean up palette…
+UiStrings.DocPalette_CopyToApp,Uygulama paletlerine kopyala,Copy to app palettes
+UiStrings.DocPalette_ToRgb,RGB renk moduna dönüştür,Convert to RGB color mode
+UiStrings.DocPalette_ToIndexed,Dizinlenmiş renk moduna dönüştür…,Convert to indexed color mode…
+UiStrings.DocPalette_SortLabel,Belge paletini sırala,Sort document palette
+UiStrings.DocPalette_EditColorTitle,Yuva {index} rengi,Color of slot {index}
+UiStrings.DocPalette_MergeAsk,"{color} zaten {index} numaralı yuvada var. İki yuva birleştirilsin mi?
+Düzenlediğiniz yuva kaldırılır ve onunla çizilmiş pikseller {index} numaralı yuvanın rengini alır.","{color} is already in slot {index}. Merge the two slots?
+The slot you were editing is removed, and pixels drawn with it take the color of slot {index}."
+UiStrings.DocPalette_TooMany,"""{name}"" paletinde {count} renk var ve belge paleti olarak kullanılamaz (en fazla {max} renk).","Palette ""{name}"" has {count} colors and cannot be used as the document palette (up to {max} colors)."
+UiStrings.DocPalette_FromAppAsk,"Belge paleti ""{name}"" ({count} renk) ile değiştirilsin mi? Rengi yeni palette olmayan pikseller en yakın renge dönüşür.","Replace the document palette with ""{name}"" ({count} colors)? Pixels whose color is not in the new palette become the nearest color."
+UiStrings.DocPalette_CopiedToApp,Belge paleti ({count} renk) uygulama paletlerine kopyalandı.,Copied the document palette ({count} colors) to the app palettes.
+UiStrings.DocPalette_NowRgb,RGB renk moduna dönüştürüldü. Belge paleti korunur.,Converted to RGB color mode. The document palette is kept.
+UiStrings.DocPalette_UseAppPalette,Belge paleti olarak kullan,Use as document palette
+UiStrings.IndexedConvert_Title,Dizinlenmiş renk moduna dönüştür,Convert to indexed color mode
+UiStrings.IndexedConvert_Ok,Dönüştür,Convert
+UiStrings.IndexedConvert_PaletteGroup,Palet,Palette
+UiStrings.IndexedConvert_Exact,Çizimdeki renkler olduğu gibi ({count} renk),Colors in the artwork as they are ({count} colors)
+UiStrings.IndexedConvert_ExactTooMany,"Çizimdeki renkler olduğu gibi (kullanılamaz: {count} renk, en fazla {max})","Colors in the artwork as they are (unavailable: {count} colors, up to {max})"
+UiStrings.IndexedConvert_ExactNone,Çizimdeki renkler olduğu gibi (çizim boş),Colors in the artwork as they are (the artwork is empty)
+UiStrings.IndexedConvert_Reduce,Renkleri azalt — renk sayısı,Reduce colors — color count
+UiStrings.IndexedConvert_Document,Belge paleti olduğu gibi ({count} renk),Document palette as it is ({count} colors)
+UiStrings.IndexedConvert_App,Uygulama paleti,App palette
+UiStrings.IndexedConvert_Summary,Çizimde {before} renk → {after} renkli palet,{before} colors in the artwork → palette of {after} colors
+UiStrings.IndexedConvert_Info,"Dizinlenmiş renk modunda her katmanın, karenin ve kaplamanın çizimi yalnızca belge paletinin renkleriyle saklanır. Palette olmayan renkler en yakın renge dönüşür (dither ile iki renkli desen), yarı saydam pikseller ise %50 opaklık sınırına göre opak veya saydam olur. Bundan sonra bir palet yuvasını düzenlemek o yuvayla çizilmiş her pikseli yeniden renklendirir ve çizdiğiniz her şey palete uydurulur. Karo haritası katmanlarının karoları, katman efektleri ve katman opaklığı çizim sırasında hesaplandığından palet dışı renkler yine de görünebilir. Tek bir geri alma adımı dönüştürmeyi geri alır.","In indexed color mode the artwork of every layer, frame and skin is stored only in the colors of the document palette. Colors that are not in the palette become the nearest color (a two-color pattern with dithering), and semi-transparent pixels become opaque or transparent at 50% opacity. From then on, editing a palette slot recolors every pixel drawn with it, and anything you draw is matched to the palette. Tiles of tilemap layers, layer effects and layer opacity are computed when drawn, so colors outside the palette can still appear. One undo step reverts the conversion."
+UiStrings.IndexedConvert_NoSource,"Palet olarak kullanılacak renk yok. Bir şey çizin veya bir uygulama paletine renk ekleyin, sonra yeniden deneyin.","There are no colors to use as a palette. Draw something or add colors to an app palette, then try again."
+UiStrings.IndexedConvert_Done,Dizinlenmiş renk moduna dönüştürüldü ({count} renkli palet).,Converted to indexed color mode (palette of {count} colors).
+UiStrings.PaletteCleanup_Title,Paleti temizle,Clean up palette
+UiStrings.PaletteCleanup_ColorsGroup,Renk başına kullanılan piksel,Pixels used per color
+UiStrings.PaletteCleanup_Summary,{count} renk · {unused} kullanılmıyor,{count} colors · {unused} unused
+UiStrings.PaletteCleanup_SummaryOther,{count} renk · {unused} kullanılmıyor · palet dışı renklerde {other} px,{count} colors · {unused} unused · {other} px in colors outside the palette
+UiStrings.PaletteCleanup_RowUsed,{count} px,{count} px
+UiStrings.PaletteCleanup_RowUnused,kullanılmıyor,unused
+UiStrings.PaletteCleanup_CleanGroup,Temizle,Clean up
+UiStrings.PaletteCleanup_RemoveUnused,Kullanılmayan renkleri kaldır ({count}),Remove unused colors ({count})
+UiStrings.PaletteCleanup_RemoveUnusedTip,Hiçbir hücrenin kullanmadığı yuvaları kaldırır. Çizim değişmez.,Removes slots that no cel uses. The artwork does not change.
+UiStrings.PaletteCleanup_MergeSimilar,Benzer renkleri birleştir ({count}),Merge similar colors ({count})
+UiStrings.PaletteCleanup_Threshold,Eşik,Threshold
+UiStrings.PaletteCleanup_MergeTip,"Renk farkı (OKLab uzaklığı × 100) eşiğe eşit veya eşikten küçük olan yuvaları daha önceki bir yuvada birleştirir. Dizinlenmiş renk modunda, birleştirilen yuvayla çizilmiş pikseller kalan yuvanın rengini alır. 1–2 zar zor görülen bir farktır; daha büyük değerler daha farklı renkleri birleştirir. Düğmedeki sayı, geçerli eşiğin kaç yuvayı kaldıracağını gösterir.","Merges slots whose color difference (OKLab distance × 100) is at or below the threshold into an earlier slot. In indexed color mode, pixels drawn with a merged slot take the color of the slot that remains. 1–2 is a difference you can barely see; larger values merge colors that differ more. The number on the button is how many slots the current threshold removes."
+UiStrings.PaletteCleanup_Sort,Tona göre sırala,Sort by hue
+UiStrings.PaletteCleanup_SortTip,"Yuvaları tona, sonra parlaklığa göre yeniden sıralar (griler sonda). Çizim değişmez, ama yuva numaraları değişir.","Reorders slots by hue, then brightness (grays last). The artwork does not change, but slot numbers do."
+UiStrings.PaletteCleanup_Removed,Kullanılmayan {count} yuva kaldırıldı.,Removed {count} unused slots.
+UiStrings.PaletteCleanup_Merged,{count} yuva birleştirildi.,Merged {count} slots.
+UiStrings.PaletteCleanup_Sorted,Tona göre sıralandı.,Sorted by hue.
+UiStrings.PaletteCleanup_Undo,Her eylem tek bir geri alma adımıdır.,Each action is one undo step.
+UiStrings.Export_IndexedPng,Dizinlenmiş (paletli) PNG olarak yaz,Write as indexed (palette) PNG
+UiStrings.Export_IndexedPngTip,"Belge paletini PNG paleti olarak yazar. Yuva numaraları belge paletiyle aynıdır (saydamlık son yuvadır) ve bit derinliği renk sayısına göre 1, 2, 4 veya 8 olur. ""Renklendirme için dışa aktar"" açıksa bunun yerine RGBA PNG yazılır.","Writes the document palette as the PNG palette. Slot numbers match the document palette (transparency is the last slot), and the bit depth is 1, 2, 4 or 8 to fit the color count. With ""Export for tinting"" on, an RGBA PNG is written instead."
+UiStrings.Export_IndexedPngSnapped,"Dizinlenmiş PNG: yarı saydam veya palet dışı renklerdeki {count} piksel en yakın palet rengi (veya saydam) olarak yazılır — katman efektleri, opaklık veya karoların oluşturduğu renkler.","Indexed PNG: {count} pixels that are semi-transparent or in colors outside the palette are written as the nearest palette color (or transparent) — colors made by layer effects, opacity or tiles."
+UiStrings.Export_IndexedPngNoRoom,"Dizinlenmiş PNG: palette 256 renk var, saydamlık için yuva kalmıyor. Saydam piksel içeren görüntüler RGBA PNG olarak yazılır.","Indexed PNG: the palette has 256 colors, leaving no slot for transparency. Images with transparent pixels are written as RGBA PNG."
+UiStrings.Export_GifDocumentPalette,Dizinlenmiş renk modu: belge paleti GIF genel paleti olarak kullanılır.,Indexed color mode: the document palette is used as the GIF global palette.
+UiStrings.Export_PngGroup,PNG,PNG
+UiStrings.BatchExport_Menu,Klasörü toplu dışa aktar…,Batch export folder…
+UiStrings.BatchExport_Title,Klasörü toplu dışa aktar,Batch export folder
+UiStrings.BatchExport_Run,Dışa aktar,Export
+UiStrings.BatchExport_GroupFolder,Klasör,Folder
+UiStrings.BatchExport_Browse,Klasöre gözat,Browse for folder
+UiStrings.BatchExport_PickTitle,Dışa aktarılacak projelerin bulunduğu klasörü seçin.,Choose the folder that holds the projects to export.
+UiStrings.BatchExport_Recursive,Alt klasörleri dahil et,Include subfolders
+UiStrings.BatchExport_GroupFiles,Bulunan dosyalar,Files found
+UiStrings.BatchExport_SelectAll,Tümünü seç,Select all
+UiStrings.BatchExport_SelectNone,Hiçbirini seçme,Select none
+UiStrings.BatchExport_Count,Bulunan {total} dosyadan {chosen} tanesi seçili,{chosen} selected of {total} found
+UiStrings.BatchExport_PickFolderHint,İçindeki projeleri (.chickxel) ve animasyon belgelerini (.chickxel-anim) bulmak için bir klasör seçin.,Choose a folder to find the projects (.chickxel) and animation documents (.chickxel-anim) in it.
+UiStrings.BatchExport_NoFolder,Böyle bir klasör yok.,There is no such folder.
+UiStrings.BatchExport_Scanning,Aranıyor…,Searching…
+UiStrings.BatchExport_NoneFound,Bu klasörde dışa aktarılacak dosya yok.,This folder has no files to export.
+UiStrings.BatchExport_Rows,"{count} dışa aktarma satırı, {onSave} tanesi kaydederken","{count} export rows, {onSave} on save"
+UiStrings.BatchExport_NoRows,Kayıtlı dışa aktarma yok,No saved exports
+UiStrings.BatchExport_Unreadable,Okunamıyor,Cannot be read
+UiStrings.BatchExport_GroupOptions,Seçenekler,Options
+UiStrings.BatchExport_OnSave,Yalnızca kaydederken oluşturulacak şekilde ayarlanmış satırlar,Only rows set to be made when saving
+UiStrings.BatchExport_Info,"Seçilen her dosya için, kayıtlı dışa aktarma listesinin (Dışa aktar penceresindeki liste) tüm satırları kayıtlı adları, konumları ve ayarlarıyla oluşturulur. Yalnızca kaydederken oluşturulan satırları oluşturmak için bunu açın.
+
+Dosyalar diskten okunur, bu yüzden açık belgelerdeki kaydedilmemiş değişiklikler dahil edilmez. Proje dosyaları değiştirilmez ve eski sonuç dosyaları temizlenmez.","For every chosen file, all rows of its saved export list (the list in the Export window) are made with their saved names, locations and settings. Turn this on to make only the rows that are made when saving.
+
+Files are read from disk, so unsaved changes in open documents are not included. Project files are not changed, and old result files are not cleaned up."
+UiStrings.BatchExport_Outside,Proje klasörünün dışına aktaran satırları da yaz,Also write rows that export outside the project's folder
+UiStrings.BatchExport_OutsideInfo,"Kapalıyken, kayıtlı konumu o proje dosyasının klasörünün dışını (bir üst klasör, başka bir klasör veya başka bir sürücü) gösteren satırlar yazılmaz ve atlanır. Böylece size gönderilen bir proje beklenmedik bir yerdeki dosyaların üzerine yazamaz.
+
+Başka bir yere, örneğin bir Unity proje klasörüne aktaran kendi projeleriniz için açın.","When off, rows whose saved location points outside the folder of that project file (a parent folder, another folder or another drive) are not written and are skipped. This keeps a project you received from overwriting files somewhere unexpected.
+
+Turn it on for your own projects that export elsewhere, such as into a Unity project folder."
+UiStrings.BatchExport_OutsideHint,"Proje klasörünün dışını gösterdiği için atlanan satırlar, Seçenekler altındaki 'Proje klasörünün dışına aktaran satırları da yaz' seçeneğini açıp yeniden dışa aktarırsanız yazılır.",Rows skipped for pointing outside the project's folder are written if you turn on 'Also write rows that export outside the project's folder' under Options and export again.
+UiStrings.BatchExport_GroupProgress,İlerleme,Progress
+UiStrings.BatchExport_Cancelling,İptal ediliyor…,Cancelling…
+UiStrings.BatchExport_Done,"Bitti, {count} dosya","Done, {count} files"
+UiStrings.BatchExport_DoneSkipped,"{count} dosya, {skipped} atlandı","{count} files, {skipped} skipped"
+UiStrings.BatchExport_Failed,Başarısız,Failed
+UiStrings.BatchExport_Cancelled,İptal edildi,Cancelled
+UiStrings.BatchExport_Nothing,Dışa aktarılacak bir şey yok,Nothing to export
+UiStrings.Cli_PresetFileTooLarge,Hazır ayar dosyası çok büyük (en fazla {mb} MB).,The preset file is too large (up to {mb} MB).
+UiStrings.Cli_PresetFileNotObject,Bu bir hazır ayar JSON dosyası değil (bir hazır ayar nesnesi veya adım ayarları nesnesi olmalıdır).,This is not a preset JSON (it must be a preset object or a step settings object).
+UiStrings.Export_EngineTiled,Tiled (.tmj harita + .tsj karo setleri),Tiled (.tmj map + .tsj tilesets)
+UiStrings.Export_EngineTiledTip,"Karo haritası katmanlarını ayrıca karo setleriyle (.tsj + karo sayfası PNG) birlikte Tiled JSON haritası (.tmj) olarak yazar. Izgara katları karo katmanlarına, serbest katlar nesne katmanlarındaki karo nesnelerine dönüşür; çevirmeler, döndürme, animasyonlu karolar ve büyük karolar korunur. Tiled 1.10 veya sonrasında ve Tiled JSON okuyan motorlarda (Phaser ve diğerleri) açılır.","Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others)."
+UiStrings.Export_TilemapGroup,Karo haritası,Tilemap
+UiStrings.Export_Tilemap,Karo haritalarını da dışa aktar,Also export tilemaps
+UiStrings.Export_TilemapUnityTip,"Karo haritası katmanlarını ayrıca Unity Tilemap olarak yazar: sprite'lı karo sayfası PNG'leri (.meta), her karo seti için bir karo varlığı (.asset) ve bir Grid ile kat başına bir Tilemap içeren bir prefab (sayfa adı + _tilemap.prefab).","Also writes the tilemap layers as a Unity Tilemap: tile sheet PNGs with sprites (.meta), a tile asset (.asset) per tileset, and a prefab (sheet name + _tilemap.prefab) with a Grid and one Tilemap per floor."
+UiStrings.Export_TilemapGodotTip,"Karo haritası katmanlarını ayrıca Godot karo haritası olarak yazar: karo sayfası PNG'leri, bir TileSet kaynağı (sayfa adı + _tileset.tres) ve kat başına bir TileMapLayer içeren bir sahne (sayfa adı + _tilemap.tscn). Godot 4.3 veya sonrası.","Also writes the tilemap layers as a Godot tilemap: tile sheet PNGs, a TileSet resource (sheet name + _tileset.tres) and a scene (sheet name + _tilemap.tscn) with one TileMapLayer per floor. Godot 4.3 or later."
+UiStrings.Export_TilemapNone,Bu belgede karo haritası katmanı yok.,This document has no tilemap layer.
+UiStrings.Export_TilePadding,Karo iç boşluğu,Tile padding
+UiStrings.Export_TileExtrude,Kenarları uzat,Extrude edges
+UiStrings.Export_TileExtrudeTip,"İç boşluğu saydam bırakmak yerine her karonun kenar pikselleriyle doldurur; böylece motor haritayı ölçeklediğinde veya kamera hareket ettiğinde karolar arasında ek yeri görünmez.","Fills the padding with the edge pixels of each tile instead of leaving it transparent, so no seams show between tiles when the engine scales the map or the camera moves."
+UiStrings.Export_TilePaddingInfo,"Karo sayfasında her karonun çevresinde bırakılan iç boşluk (px). Motor haritayı ölçeklerken veya kaydırırken komşu karolardan renk sızıyorsa 1–2 px ayarlayın ve ""Kenarları uzat"" seçeneğini açın. Sayfa kenar boşluğu bu değere, karolar arasındaki aralık bu değerin iki katına eşittir; motorun okuması için ikisi de karo seti dosyasına yazılır. 0, karoları kenar kenara yerleştirir.","Padding (px) kept around each tile on the tile sheet. If colors bleed from neighboring tiles when the engine scales the map or scrolls, set 1–2 px and turn on ""Extrude edges"". The sheet margin equals this value and the spacing between tiles is twice this value; both are written to the tileset file so the engine reads them. 0 packs tiles edge to edge."
+UiStrings.Export_TilemapUnityNote,"Animasyonlu karolar 2D Tilemap Extras paketindeki AnimatedTile olarak yazılır. Unity projesinde bu paket yoksa, ilk görüntüyü gösteren düz karolar olarak yazılır.","Animated tiles are written as AnimatedTile from the 2D Tilemap Extras package. If the Unity project does not have that package, they are written as plain tiles showing the first image."
+UiStrings.Export_TilemapGodotNote,Godot 4.3 veya sonrasında açılır. Otomatik karo kuralları ve çarpışma şekilleri dışa aktarılmaz (harita ortaya çıkan karoları içerir).,Opens in Godot 4.3 or later. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapTiledNote,Görüntü sayfası her zamanki gibi dışa aktarılır. Otomatik karo kuralları ve çarpışma şekilleri dışa aktarılmaz (harita ortaya çıkan karoları içerir).,The image sheet is exported as usual. Auto tile rules and collision shapes are not exported (the map contains the resulting tiles).
+UiStrings.Export_TilemapMoreFiles,ve {count} tane daha,and {count} more
+UiStrings.TilesetExport_Button,Karo setini dışa aktar…,Export tileset…
+UiStrings.TilesetExport_ButtonTip,"Yalnızca bu karo setini Tiled, Godot veya Unity karo seti dosyaları olarak (karo sayfası PNG'leriyle) dışa aktarır. Haritaları da dışa aktarmak için Dosya > Dışa aktar bölümünde karo haritası dışa aktarmayı açın.","Exports just this tileset as Tiled, Godot or Unity tileset files (with tile sheet PNGs). To export maps too, turn on tilemap export in File > Export."
+UiStrings.TilesetExport_Title,Karo Setini Dışa Aktar,Export Tileset
+UiStrings.TilesetExport_Ok,Dışa aktar,Export
+UiStrings.TilesetExport_Format,Biçim,Format
+UiStrings.TilesetExport_Tiled,Tiled karo seti (.tsj),Tiled tileset (.tsj)
+UiStrings.TilesetExport_TiledTip,Her karo sayfası PNG'si için bir Tiled JSON karo seti (.tsj) yazar. Farklı boyutlardaki karolar ayrı sayfalara gider.,Writes a Tiled JSON tileset (.tsj) for each tile sheet PNG. Tiles of different sizes go to separate sheets.
+UiStrings.TilesetExport_Godot,Godot TileSet (.tres),Godot TileSet (.tres)
+UiStrings.TilesetExport_GodotTip,Karo sayfası PNG'lerini ve bunları kullanan tek bir TileSet kaynağını (.tres) yazar. Godot 4.3 veya sonrası.,Writes the tile sheet PNGs and one TileSet resource (.tres) that uses them. Godot 4.3 or later.
+UiStrings.TilesetExport_Unity,Unity karoları (.asset),Unity tiles (.asset)
+UiStrings.TilesetExport_UnityTip,Sprite'lı karo sayfası PNG'lerini (.meta) ve her karo için bir Tile içeren bir karo varlığını (.asset) yazar. Bir Unity projesinin Assets klasörü içinde bir klasör seçin.,Writes the tile sheet PNGs with sprites (.meta) and a tile asset (.asset) holding a Tile for each tile. Choose a folder inside the Assets folder of a Unity project.
+UiStrings.TilesetExport_Sheet,Karo sayfası,Tile sheet
+UiStrings.TilesetExport_Folder,Hedef klasör,Destination folder
+UiStrings.TilesetExport_Browse,Klasör seç…,Choose folder…
+UiStrings.TilesetExport_NoFolder,Bir klasör seçin.,Choose a folder.
+UiStrings.TilesetExport_Done,"{count} dosya dışa aktarıldı.
+{folder}","Exported {count} files.
+{folder}"
+UiStrings.Psd_FileFilter,Photoshop belgeleri,Photoshop documents
+UiStrings.Psd_Opened,"{name} açıldı: {layers} katman, {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
+UiStrings.Psd_WarningsIntro,{name} içeriğinin bir kısmı olduğu gibi içe aktarılamadı.,Some content of {name} could not be imported as is.
+UiStrings.Region_WindowTitle,Bölgeler,Regions
+UiStrings.Region_ListGroup,Bölge listesi,Region list
+UiStrings.Region_PropsGroup,Özellikler,Properties
+UiStrings.Region_FrameGroup,Bu kare ({0}),This frame ({0})
+UiStrings.Region_KindBox,Kutu,Box
+UiStrings.Region_KindPoint,Nokta,Point
+UiStrings.Region_AddBoxTip,Kutu bölgesi ekle: hitbox gibi bir dikdörtgen. Bu karede tek bir anahtarla başlar.,Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,Nokta bölgesi ekle: namlu ağzı veya el gibi bir eylem noktası. Bu karede tek bir anahtarla başlar.,Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,Bölgeyi sil,Delete region
+UiStrings.Region_DeleteTip,Seçili bölgeyi tüm karelerdeki anahtarlarıyla birlikte siler.,Deletes the selected region with its keys on every frame.
+UiStrings.Region_MoveUp,Yukarı taşı,Move up
+UiStrings.Region_MoveDown,Aşağı taşı,Move down
+UiStrings.Region_MoveTip,Liste sırasını değiştirir. Dışa aktarılan dosyalar bölgeleri bu sırayla listeler.,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_Name,Ad,Name
+UiStrings.Region_Kind,Tür,Kind
+UiStrings.Region_Color,Renk,Color
+UiStrings.Region_ColorTip,Tuvalde çizilen renk. Ayrıca Aseprite biçimli JSON'da color olarak ve Godot sahnelerinde hata ayıklama rengi olarak dışa aktarılır.,The color drawn on the canvas. Also exported as color in Aseprite-format JSON and as the debug color in Godot scenes.
+UiStrings.Region_UserData,Kullanıcı verisi,User data
+UiStrings.Region_UserDataTip,Oyun kodunuzun okuması için serbest metin (örneğin damage=3). Aseprite biçimli JSON'da data olarak dışa aktarılır.,Free text for your game code to read (for example damage=3). Exported as data in Aseprite-format JSON.
+UiStrings.Region_Position,Konum,Position
+UiStrings.Region_Size,Boyut,Size
+UiStrings.Region_Center,9 dilim merkezi,9-slice center
+UiStrings.Region_CenterTip,"Kutu 9 dilim olarak kullanıldığında gerilen merkez. Dört kenardan (L, R, T, B) ölçülen kenarlıklar olarak ayarlayın. Aseprite biçimli JSON'da center olarak dışa aktarılır.","The stretching center when the box is used as a 9-slice. Set it as borders measured from the four sides (L, R, T, B). Exported as center in Aseprite-format JSON."
+UiStrings.Region_Pivot,Pivot,Pivot
+UiStrings.Region_PivotTip,Kutunun sol üst köşesinden ölçülen bir referans noktası. Aseprite biçimli JSON'da pivot olarak dışa aktarılır.,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
+UiStrings.Region_AddKey,Bu kareye anahtar ekle,Add key on this frame
+UiStrings.Region_AddKeyTip,"Bu kareye bir anahtar ekler. Bir anahtarın şekli sonraki anahtara kadar sürer; bu yüzden anahtar ekledikten sonra yapılan düzenlemeler bölgeyi yalnızca bu kareden itibaren değiştirir.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_RemoveKey,Anahtarı kaldır,Remove key
+UiStrings.Region_RemoveKeyTip,Bu karedeki anahtarı kaldırır. Buradan itibaren önceki anahtarın şekli devam eder.,Removes the key on this frame. From here the previous key's shape continues.
+UiStrings.Region_EmptyKey,Bu kareden itibaren yok,None from this frame
+UiStrings.Region_EmptyKeyTip,Bu kareye bir 'yok' anahtarı ekler. Bölge sonraki anahtara kadar bulunmaz (örneğin yalnızca saldırı karelerinde var olan bir hitbox).,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_Keys,Anahtarlı kareler: {0},Frames with keys: {0}
+UiStrings.Region_KeysNone,"Anahtar yok, bu yüzden hiçbir karede görünmez.","No keys, so it appears on no frame."
+UiStrings.Region_Empty,Henüz bölge yok. Aşağıdaki düğmelerle ekleyin veya Bölge aracıyla tuvalin boş alanında sürükleyin.,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
+UiStrings.Region_NoneSelected,Seçili bölge yok. Tuvalde bir bölgeye tıklayın veya yeni bir bölge oluşturmak için boş alanda sürükleyin.,"No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Close,Kapat,Close
+UiStrings.Region_StatusNone,Bu karede yok,Not on this frame
+UiStrings.Region_StatusPoint,"Nokta ({0}, {1})","Point ({0}, {1})"
+UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
+UiStrings.Region_StatusKeyed,{0} · anahtar,{0} · key
+UiStrings.Region_OptionsTitle,Bölge,Region
+UiStrings.Region_OptionsInfo,"Kare başına hitbox'lar (kutular) ve eylem noktaları (noktalar) yerleştirir.
+· Yeni bölge için boş alanda sürükleyin, taşımak için bölgeyi sürükleyin, yeniden boyutlandırmak için seçili kutunun köşelerini veya kenarlarını sürükleyin (piksel ızgarasına yapışır)
+· Bir anahtarın şekli sonraki anahtara kadar sürer. Şekli başka bir karede değiştirmek için önce oraya bir anahtar ekleyin.
+· Ok tuşları seçili bölgeyi 1px taşır (Shift 8px).
+· Dışa aktarma: Aseprite biçimli JSON'da meta.slices, Unity prefab'larında BoxCollider2D ve boş nesneler, Godot sahnelerinde Area2D ve Marker2D","Places hitboxes (boxes) and action points (points) per frame.
+· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
+· Arrow keys move the selected region by 1px (Shift 8px).
+· Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
+UiStrings.Region_NewKind,Yeni bölge,New region
+UiStrings.Region_NewBoxTip,Boş alanda sürüklemek bir kutu bölgesi oluşturur.,Dragging empty space makes a box region.
+UiStrings.Region_NewPointTip,Boş alana tıklamak bir nokta bölgesi oluşturur.,Clicking empty space makes a point region.
+UiStrings.Region_OpenList,Bölge listesi…,Region list…
+UiStrings.Region_OpenListTip,"Bölgeler penceresini açar: adı, türü, rengi, kullanıcı verisini ve tam koordinatları düzenleyin.","Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.UserData_LayerMenu,Kullanıcı verisi…,User data…
+UiStrings.UserData_LayerTitle,Kullanıcı verisi — {0},User data — {0}
+UiStrings.UserData_Prompt,"Oyun kodunuzun okuması için serbest metin. Aseprite biçimli JSON'da data olarak dışa aktarılır; kaldırmak için boş bırakın.","Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
+UiStrings.AnimEvent_Row,Olaylar,Events
+UiStrings.AnimEvent_Group,Olay işaretçisi,Event marker
+UiStrings.AnimEvent_Add,Olay işaretçisi ekle,Add event marker
+UiStrings.AnimEvent_AddSound,Ses işaretçisi ekle…,Add sound marker…
+UiStrings.AnimEvent_AddTip,"Geçerli kareye bir olay işaretçisi ekler. Unity veya Godot'ya dışa aktarıldığında animasyon, o kareden geçerken işaretçinin adını ve değerini oyun kodunuza bildirir. Zaman çizelgesinin üstündeki olay satırında boş bir yere çift tıklayabilir veya ses işaretçisi eklemek için satıra sağ tıklayabilirsiniz.","Adds an event marker at the current frame. When exported to Unity or Godot, the animation tells your game code the marker's name and value as it passes that frame. You can also double-click an empty spot of the event row at the top of the timeline, or right-click the row to add a sound marker."
+UiStrings.AnimEvent_SoundPreviewTip,"Oynatma sırasında ses işaretçilerinin seslerini çalar. Kapalıyken işaretçiler yine yanar ama sessiz kalır. Duyabileceğiniz biçimler bilgisayara bağlıdır (Windows'ta WAV, macOS'ta WAV ve MP3, Linux'ta WAV ve OGG).","Plays the sounds of sound markers during playback. When off, markers still light up but stay silent. The formats you can hear depend on the computer (WAV on Windows, WAV and MP3 on macOS, WAV and OGG on Linux)."
+UiStrings.AnimEvent_Kind,Tür,Kind
+UiStrings.AnimEvent_KindEvent,Olay,Event
+UiStrings.AnimEvent_KindSound,Ses,Sound
+UiStrings.AnimEvent_Value,Değer,Value
+UiStrings.AnimEvent_ValueNone,Yok,None
+UiStrings.AnimEvent_ValueText,Metin,Text
+UiStrings.AnimEvent_ValueInt,Tam sayı,Integer
+UiStrings.AnimEvent_ValueFloat,Ondalık sayı,Decimal
+UiStrings.AnimEvent_Sound,Ses dosyası,Sound file
+UiStrings.AnimEvent_PickSound,Ses dosyası seç,Choose sound file
+UiStrings.AnimEvent_PickSoundTip,"Bir WAV, OGG veya MP3 dosyası seçin. Unity veya Godot'ya dışa aktardığınızda dışa aktarma klasörüne kopyalanır.","Choose a WAV, OGG or MP3 file. It is copied into the export folder when you export to Unity or Godot."
+UiStrings.AnimEvent_PlaySound,Sesi çal,Play the sound
+UiStrings.AnimEvent_Delete,İşaretçileri sil,Delete markers
+UiStrings.AnimEvent_DeleteTip,Seçili işaretçileri siler (Delete tuşuyla aynı).,Deletes the selected markers (same as the Delete key).
+UiStrings.AnimEvent_SelectAll,Tüm işaretçileri seç,Select all markers
+UiStrings.AnimEvent_DeleteAll,Tüm işaretçileri sil,Delete all markers
+UiStrings.AnimEvent_NameInfo,"Oyun motorunun aldığı ad. Unity: birlikte dışa aktarılan alıcı betik bu adla bir işlev alır (harf, rakam ve alt çizgi dışındaki karakterler alt çizgiye dönüşür; Update gibi Unity'nin kendi kullandığı adların sonuna alt çizgi eklenir) ve adı ile değeri EventFired ve onEvent üzerinden bildirir. Godot: sahnenin kök düğümü bu ad ve değerle anim_event(event_name, value) sinyalini yayar. Adı boş olan bir ses işaretçisi yalnızca sesini çalar; adı varsa olay olarak da bildirilir.","The name the game engine receives. Unity: the receiver script exported alongside gets a function with this name (characters other than letters, digits and underscores become underscores; names Unity uses itself, like Update, get a trailing underscore) and reports the name and value through EventFired and onEvent. Godot: the scene's root node emits the anim_event(event_name, value) signal with this name and value. A sound marker with an empty name only plays its sound; with a name it is also reported as an event."
+UiStrings.AnimEvent_Unnamed,(adsız),(unnamed)
+UiStrings.AnimEvent_NoSound,(ses dosyası yok),(no sound file)
+UiStrings.AnimEvent_NoSoundNote,"Bir ses dosyası seçin, yoksa bu işaretçi dışa aktarılmaz.","Choose a sound file, or this marker is not exported."
+UiStrings.AnimEvent_SoundMissing,Ses dosyası bulunamıyor. Yeniden seçene kadar Unity veya Godot'ya dışa aktarma başarısız olur.,The sound file can't be found. Exporting to Unity or Godot fails until you choose it again.
+UiStrings.AnimEvent_SoundFormat,"Bu, hem Unity'nin hem Godot'nun okuduğu bir biçim (WAV, OGG, MP3) değil, bu yüzden dışa aktarılamaz.","This is not a format both Unity and Godot read (WAV, OGG, MP3), so it can't be exported."
+UiStrings.AnimEvent_NoPreview,Bu biçim bu bilgisayarda önizlenemez. Yine de olduğu gibi dışa aktarılır.,This format can't be previewed on this computer. It is still exported as is.
+UiStrings.AnimEvent_NameMissing,Adı olmayan bir olay dışa aktarılmaz.,An event without a name is not exported.
+UiStrings.Timelapse_Title,Hızlandırılmış kayıt,Timelapse
+UiStrings.Timelapse_PrefsRecord,Yeni belgelerde hızlandırılmış kayıt yap,Record a timelapse in new documents
+UiStrings.Timelapse_PrefsInfo,"Oluşturduğunuz veya bir görüntü dosyasından açtığınız belgelerde çizim sürecini kaydeder. Belge her değiştiğinde düzenlenen karenin bir anlık görüntüsü saklanır ve geri alınan eylemlerin anlık görüntüleri kaldırılır. Kayıt proje dosyasının (.chickxel) içine kaydedilir — en fazla {shots} anlık görüntü ve {megabytes} MB; bunun ötesinde her iki anlık görüntüden biri atılır — ve galeriye yüklenen düzenlenebilir dosyaya dahil edilmez. Dosya > Hızlandırılmış Kaydı Dışa Aktar… ile GIF, APNG veya MP4 olarak dışa aktarın; orada her belge için kaydı açıp kapatabilir veya temizleyebilirsiniz. Daha önce kaydettiğiniz proje dosyaları yalnızca orada açtıktan sonra kayıt yapar.","Records the drawing process in documents you create or open from an image file. Each time the document changes, one shot of the frame being edited is kept, and shots of undone actions are removed. The recording is saved inside the project file (.chickxel) — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped — and is not included in the editable file uploaded to the gallery. Export it as GIF, APNG or MP4 from File > Export Timelapse…, where you can also turn recording on or off or clear it for each document. Project files you already saved record only after you turn it on there."
+UiStrings.Timelapse_ExportTitle,Hızlandırılmış Kaydı Dışa Aktar,Export Timelapse
+UiStrings.Timelapse_RecordGroup,Kayıt,Recording
+UiStrings.Timelapse_RecordThis,Bu belgenin çizim sürecini kaydet,Record this document's drawing process
+UiStrings.Timelapse_RecordInfo,"Bu açıkken, belge her değiştiğinde (fırça darbeleri, yapıştırma, dönüştürmeler, katman işlemleri vb.) düzenlenen karenin bir anlık görüntüsü saklanır. Resim aynı kaldığında hiçbir şey saklanmaz ve bir eylemi geri almak onun anlık görüntülerini kaldırır (yineleme geri getirir). Kayıt proje dosyasının içine kaydedilir — en fazla {shots} anlık görüntü ve {megabytes} MB; bunun ötesinde her iki anlık görüntüden biri atılır ve sonraki anlık görüntüler daha seyrek alınır, böylece tüm süreç eşit biçimde kapsanır.","While this is on, one shot of the frame being edited is kept each time the document changes (strokes, pasting, transforms, layer operations and so on). Nothing is kept when the picture stays the same, and undoing an action removes its shots (redo brings them back). The recording is saved inside the project file — up to {shots} shots and {megabytes} MB; beyond that every other shot is dropped and later shots are taken less often so the whole process stays evenly covered."
+UiStrings.Timelapse_Shots,{count} anlık görüntü kaydedildi · {size},{count} shots recorded · {size}
+UiStrings.Timelapse_Clear,Kaydı temizle,Clear recording
+UiStrings.Timelapse_ClearTip,Bu belgenin tüm hızlandırılmış kaydını siler. Bu işlem geri alınamaz.,Deletes this document's whole timelapse recording. This can't be undone.
+UiStrings.Timelapse_ClearAsk,Bu belgenin tüm hızlandırılmış kaydı ({count} anlık görüntü) silinsin mi? Bu işlem geri alınamaz.,Delete this document's whole timelapse recording ({count} shots)? This can't be undone.
+UiStrings.Timelapse_SpeedGroup,Hız,Speed
+UiStrings.Timelapse_SpeedTotal,Toplam uzunluk,Total length
+UiStrings.Timelapse_SpeedEach,Kare başına,Per frame
+UiStrings.Timelapse_SpeedInfo,"Toplam uzunluk: kaydedilen anlık görüntüleri o süreye eşit olarak yayar (çok sayıda olduğunda yalnızca bir kısmı kullanılır; son karede bekleme ayrıca eklenir). Kare başına: kaydedilen her anlık görüntüyü o süre boyunca gösterir. Bir kare {min} ms'den kısa olamaz.","Total length: spreads the recorded shots evenly over that time (only some are used when there are many; the hold on the last frame is added separately). Per frame: shows every recorded shot for that long. A frame can't be shorter than {min} ms."
+UiStrings.Timelapse_Seconds,sn,s
+UiStrings.Timelapse_Scale,Ölçek,Scale
+UiStrings.Timelapse_ScaleTip,Çizimin her pikselinin kaç piksel olacağı (piksel piksel büyütülür). Sonucun uzun kenarı {max} px ile sınırlıdır.,How many pixels each art pixel becomes (enlarged pixel for pixel). The longer side of the result is limited to {max} px.
+UiStrings.Timelapse_Hold,Son karede bekle,Hold last frame
+UiStrings.Timelapse_HoldTip,Bitmiş resmin sonda ne kadar daha kalacağı,How much longer the finished picture stays at the end
+UiStrings.Timelapse_Background,Arka plan,Background
+UiStrings.Timelapse_BgTransparent,Saydam,Transparent
+UiStrings.Timelapse_BgColor,Renk,Color
+UiStrings.Timelapse_Mp4Info,"MP4, ffmpeg ile oluşturulur (yolunu Tercihler'in Video sekmesinde ayarlayın veya ffmpeg'i yükleyin). Videoda saydamlık yoktur, bu yüzden arka plan rengiyle doldurulur.","MP4 is made with ffmpeg (set its path on the Video tab of Preferences, or install it). Video has no transparency, so the background color fills it."
+UiStrings.Timelapse_GifInfo,"Arka plan rengiyle GIF her karede yalnızca değişen kısmı saklar, bu yüzden dosya çok daha küçük olur. Saydam arka plan her karede tüm resmi saklar.","With a background color, a GIF stores only the part that changed in each frame, so the file is much smaller. A transparent background stores the whole picture in every frame."
+UiStrings.Timelapse_Summary,{frames} kare ({shots} anlık görüntü kaydedildi) · {width}×{height} px · {seconds} sn,{frames} frames ({shots} shots recorded) · {width}×{height} px · {seconds} s
+UiStrings.Timelapse_Empty,Henüz hiçbir şey kaydedilmedi. Anlık görüntü toplamak için kaydı açıp çizin.,Nothing is recorded yet. Turn recording on and draw to collect shots.
+UiStrings.Timelapse_Unreadable,Okunamayan {count} anlık görüntü önceki kareyle değiştirildi.,{count} unreadable shots were replaced with the previous frame.
+UiStrings.Timelapse_Progress,Hızlandırılmış kayıt yazılıyor…,Writing the timelapse…
+MainStrings.Menu_Edit_ColorMode,Renk modu,Color mode
+MainStrings.Menu_Edit_ColorMode_Rgb,RGB renk,RGB color
+MainStrings.Menu_Edit_ColorMode_Indexed,Dizinlenmiş renk…,Indexed color…
+MainStrings.Menu_Edit_ColorMode_Cleanup,Paleti temizle…,Clean up palette…
+MainStrings.Tool_Region_Name,Bölge,Region
+MainStrings.Tool_Region_Hint,"Hitbox'lar ve eylem noktaları: kutu veya nokta oluşturmak için boş alanda sürükleyin, taşımak için bölgeyi, yeniden boyutlandırmak için köşeyi sürükleyin · Sağ tık: anahtar menüsü","Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,Bölgeler,Regions
+MainStrings.Bar_RegionsTip,"Bölgeleri göster: bu karenin hitbox'ları ve eylem noktaları, adlarıyla birlikte renkli kutular ve noktalar olarak",Show regions: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,Bölgeleri göster,Show regions
+MainStrings.Menu_FrameLayer_Regions,"Bölgeler (hitbox'lar, eylem noktaları)…","Regions (hitboxes, action points)…"
+MainStrings.Timelapse_Menu,Hızlandırılmış Kaydı Dışa Aktar…,Export Timelapse…
+CoreStrings.Aseprite_InvalidFile,Aseprite dosyası değil veya üst bilgisi bozuk.,"Not an Aseprite file, or its header is damaged."
+CoreStrings.Aseprite_Truncated,Aseprite dosyası beklenmedik biçimde bitiyor (tam kopyalanmamış veya bozuk).,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
+CoreStrings.Aseprite_UnsupportedDepth,"Aseprite dosyasında bilinmeyen renk derinliği: {depth} bit (yalnızca 32, 16 ve 8 bit açılabilir).","Unknown color depth in the Aseprite file: {depth} bits (only 32, 16 and 8 bits can be opened)."
+CoreStrings.Aseprite_InvalidSize,{width}×{height} boyutunda bir Aseprite tuvali açılamaz (her kenar 1 ile {max} px arasında).,An Aseprite canvas of {width}×{height} cannot be opened (each side 1 to {max} px).
+CoreStrings.Aseprite_NoFrames,Aseprite dosyasında kare yok.,The Aseprite file has no frames.
+CoreStrings.Aseprite_InvalidFrame,Aseprite dosyasındaki {frame}. karenin üst bilgisi bozuk.,The header of frame {frame} in the Aseprite file is damaged.
+CoreStrings.Aseprite_InvalidChunk,Aseprite dosyasının {frame}. karesi uzunluğu uyuşmayan veri içeriyor.,Frame {frame} of the Aseprite file contains data whose length does not match.
+CoreStrings.Aseprite_PaletteTooLarge,Aseprite paleti çok büyük: {count} renk (en fazla {max}).,The Aseprite palette is too large: {count} colors (up to {max}).
+CoreStrings.Aseprite_TooManyLayers,Aseprite dosyasında çok fazla katman var (en fazla {max}).,The Aseprite file has too many layers (up to {max}).
+CoreStrings.Aseprite_TooDeep,Aseprite dosyasındaki gruplar çok derin iç içe geçmiş (en fazla {max} düzey).,The groups in the Aseprite file are nested too deeply (up to {max} levels).
+CoreStrings.Aseprite_CelTooLarge,Aseprite dosyasındaki {width}×{height} boyutunda bir hücre veya karo açılamaz (her kenar en fazla {max} px).,A cel or tile of {width}×{height} in the Aseprite file cannot be opened (each side up to {max} px).
+CoreStrings.Aseprite_TooMuchData,Aseprite dosyasındaki görüntü verisi çok büyük (açıldığında {limit} MB'den fazla).,The image data in the Aseprite file is too large (more than {limit} MB when unpacked).
+CoreStrings.Aseprite_BadImageData,Aseprite dosyasındaki {frame}. karenin görüntü verisi açılamıyor (sıkıştırılmış veri bozuk veya eksik).,The image data of frame {frame} in the Aseprite file cannot be unpacked (the compressed data is damaged or incomplete).
+CoreStrings.Aseprite_DocumentTooLarge,"Bu Aseprite dosyası belgeye dönüştürülemeyecek kadar büyük (tuval {width}×{height}, hücre görüntüleri toplamı {limit} MB'den fazla).","This Aseprite file is too large to turn into a document (canvas {width}×{height}, cel images total more than {limit} MB)."
+CoreStrings.Aseprite_Warn_Indexed,Dizinlenmiş renkli belge RGBA renkleri olarak içe aktarıldı ({count} renkli paleti yalnızca piksellerde kalır).,The indexed-color document was imported as RGBA colors (its {count}-color palette remains only in the pixels).
+CoreStrings.Aseprite_Warn_BlendModes,Karışım modu olan {count} katman Normal modda içe aktarıldı: {names},{count} layer(s) with a blend mode were imported in Normal mode: {names}
+CoreStrings.Aseprite_Warn_Tilemaps,{count} karo haritası katmanı normal katman piksellerine açıldı (karo seti bağlantısı korunmaz).,{count} tilemap layer(s) were expanded into normal layer pixels (the tileset link is not kept).
+CoreStrings.Aseprite_Warn_MissingTilesets,Karo seti görüntüsü dosyanın içinde olmadığı için boş bırakılan karo haritası katmanları: {names},Tilemap layers left empty because the tileset image is not inside the file: {names}
+CoreStrings.Aseprite_Warn_ReferenceLayers,{count} referans katmanı içe aktarılmadı.,{count} reference layer(s) were not imported.
+CoreStrings.Aseprite_Warn_ZIndex,Hücre z-index değeri (kare başına çizim sırası değişiklikleri) içe aktarılmadı. Katmanlar katman sırasına göre çizilir.,Cel z-index (per-frame draw order changes) was not imported. Layers are drawn in layer order.
+CoreStrings.Aseprite_Warn_PingPongReverse,Ters ileri-geri etiketleri ileri-geri olarak içe aktarıldı: {names},Ping-pong reverse tags were imported as ping-pong: {names}
+CoreStrings.Aseprite_Warn_Repeats,Etiket tekrar sayıları içe aktarılmadı (döngü yok olarak ayarlandı): {names},Tag repeat counts were not imported (set to no loop): {names}
+CoreStrings.Aseprite_Warn_Slices,{count} dilim içe aktarılmadı.,{count} slice(s) were not imported.
+CoreStrings.Aseprite_Warn_UserData,{count} kullanıcı verisi metni içe aktarılmadı.,{count} user data text(s) were not imported.
+CoreStrings.Aseprite_Warn_BrokenLinks,Eksik bir hücreyi gösteren {count} bağlı hücre boş bırakıldı.,{count} linked cel(s) pointing to a missing cel were left empty.
+CoreStrings.Aseprite_Warn_Unsupported,Bu sürümün tanımadığı biçimdeki {count} katman veya hücre içe aktarılmadı.,{count} layer(s) or cel(s) in a format this version does not know were not imported.
+CoreStrings.Aseprite_Warn_PixelRatio,{width}:{height} piksel en boy oranı içe aktarılmadı (pikseller kare gösterilir).,The pixel aspect ratio {width}:{height} was not imported (pixels are shown square).
+CoreStrings.Aseprite_Warn_ColorProfile,Renk profili (ICC veya gama) uygulanmadı. Renk değerleri dosyada yazıldığı gibi kullanılır.,The color profile (ICC or gamma) was not applied. Color values are used as written in the file.
+CoreStrings.Psd_InvalidFile,Bu bir PSD dosyası değil.,This is not a PSD file.
+CoreStrings.Psd_UnsupportedVersion,Desteklenmeyen PSD sürümü: {version},Unsupported PSD version: {version}
+CoreStrings.Psd_Truncated,PSD verisi beklenmedik biçimde bitiyor.,The PSD data ends unexpectedly.
+CoreStrings.Psd_InvalidHeader,PSD üst bilgisi geçersiz.,The PSD header is invalid.
+CoreStrings.Psd_ImageTooLarge,Görüntü çok büyük: {width}x{height} (kenar başına en fazla {max}),The image is too large: {width}x{height} (up to {max} per side)
+CoreStrings.Psd_UnsupportedColorMode,Desteklenmeyen PSD renk modu: {mode},Unsupported PSD color mode: {mode}
+CoreStrings.Psd_UnsupportedDepth,Desteklenmeyen PSD bit derinliği: {depth},Unsupported PSD bit depth: {depth}
+CoreStrings.Psd_TooManyLayers,Çok fazla katman: {count} (en fazla {max}),Too many layers: {count} (up to {max})
+CoreStrings.Psd_InvalidLayer,{index} numaralı katman kaydı geçersiz.,Layer record {index} is invalid.
+CoreStrings.Psd_ChannelLength,'{name}' katmanının kanal uzunluğu görüntü boyutuyla uyuşmuyor.,The channel length of layer '{name}' does not match its image size.
+CoreStrings.Psd_BadCompression,Desteklenmeyen PSD sıkıştırma yöntemi: {value},Unsupported PSD compression method: {value}
+CoreStrings.Psd_BadRle,RLE ile sıkıştırılmış görüntü verisi geçersiz.,The RLE-compressed image data is invalid.
+CoreStrings.Psd_BadZip,ZIP ile sıkıştırılmış görüntü verisi geçersiz.,The ZIP-compressed image data is invalid.
+CoreStrings.Psd_TooManyPixels,Katman görüntüleri çok büyük: toplam {pixels} piksel (en fazla {max}),The layer images are too large: {pixels} pixels in total (up to {max})
+CoreStrings.Psd_NoImage,PSD'de okunacak görüntü yok.,The PSD has no image to read.
+CoreStrings.Psd_WarnColorMode,{mode} renkleri renk profili olmadan RGB'ye dönüştürüldü. Renkler ve yarı saydam karışım özgünden farklı olabilir.,{mode} colors were converted to RGB without a color profile. Colors and translucent blending may differ from the original.
+CoreStrings.Psd_WarnDepth,{depth} bit kanallar 8 bite düşürüldü.,{depth}-bit channels were reduced to 8 bits.
+CoreStrings.Psd_WarnDepth32,32 bit (HDR) renkler 8 bite düşürüldü. Yarı saydam karışım özgünden farklı olabilir.,32-bit (HDR) colors were reduced to 8 bits. Translucent blending may differ from the original.
+CoreStrings.Psd_WarnClipping,{count} kırpma maskesi katmanı kırpma olmadan içe aktarıldı.,{count} clipping-mask layer(s) were imported without clipping.
+CoreStrings.Psd_WarnMasks,{count} katman maskesi uygulanmadı.,{count} layer mask(s) were not applied.
+CoreStrings.Psd_WarnVectorMasks,{count} vektör maskesi uygulanmadı.,{count} vector mask(s) were not applied.
+CoreStrings.Psd_WarnEffects,Katman stili olan {count} katman stiller olmadan içe aktarıldı.,{count} layer(s) with layer styles were imported without the styles.
+CoreStrings.Psd_WarnAdjustments,{count} ayarlama katmanı içe aktarılmadı.,{count} adjustment layer(s) were not imported.
+CoreStrings.Psd_WarnNoPixels,"Pikseli olmayan {count} katman (dolgu, şekil vb.) içe aktarılmadı.","{count} layer(s) without pixels (fill, shape, etc.) were not imported."
+CoreStrings.Psd_WarnText,{count} metin katmanı piksel olarak içe aktarıldı (metin düzenlenemez).,{count} text layer(s) were imported as pixels (the text cannot be edited).
+CoreStrings.Psd_WarnSmartObjects,{count} akıllı nesne piksel olarak içe aktarıldı.,{count} smart object(s) were imported as pixels.
+CoreStrings.Psd_WarnCropped,{count} katmanın çok dışarıda kalan kısımları kırpıldı.,The far-outside parts of {count} layer(s) were cropped.
+CoreStrings.Psd_WarnExtraChannels,{count} alfa/spot kanalı içe aktarılmadı.,{count} alpha/spot channel(s) were not imported.
+CoreStrings.Psd_WarnTight,Belge büyük olduğundan her katman konumlandırılmış katman (kendi alan boyutunda) olarak içe aktarıldı.,"The document is large, so every layer was imported as a positioned layer (its own area size)."
+CoreStrings.EngineImport_UnknownFile,Motor animasyon dosyası değil: {name},Not an engine animation file: {name}
+CoreStrings.EngineImport_FileMissing,Dosya bulunamadı: {name},File not found: {name}
+CoreStrings.EngineImport_FileTooLarge,Dosya çok büyük: {name},The file is too large: {name}
+CoreStrings.EngineImport_UnityNotText,Unity'nin ikili biçimde kaydettiği dosyalar okunamaz: {name}. Unity'de Project Settings > Editor > Asset Serialization ayarını Force Text yapıp yeniden kaydedin.,"Files that Unity saved in binary form can't be read: {name}. In Unity, set Project Settings > Editor > Asset Serialization to Force Text and save again."
+CoreStrings.EngineImport_NoObjects,Nesne yok: {name},There are no objects: {name}
+CoreStrings.EngineImport_NoClip,Animasyon klibi değil: {name},Not an animation clip: {name}
+CoreStrings.EngineImport_TooManyObjects,Çok fazla nesne var veya hiyerarşi çok derin.,"There are too many objects, or the hierarchy is too deep."
+CoreStrings.EngineImport_TooManyAnimations,Çok fazla animasyon var.,There are too many animations.
+CoreStrings.EngineImport_TooManyKeys,Çok fazla anahtar var: {name},There are too many keys: {name}
+CoreStrings.EngineImport_TooManyPictures,Çok fazla resim var veya resimler çok büyük.,"There are too many pictures, or they are too large."
+CoreStrings.EngineImport_TooLong,Animasyon çok uzun.,The animation is too long.
+CoreStrings.EngineImport_GodotSyntax,Godot sahnesi okunamıyor (satır {line}).,The Godot scene can't be read (line {line}).
+CoreStrings.EngineImport_GodotNotScene,Godot metin sahnesi (.tscn) değil: {name},Not a Godot text scene (.tscn): {name}
+CoreStrings.EngineImport_GodotOldFormat,Yalnızca Godot 4 ile kaydedilmiş sahneler açılabilir: {name},Only scenes saved by Godot 4 can be opened: {name}
+CoreStrings.EngineImport_Warning_TextureMissing,"Resim dosyası bulunamadı, boş bırakıldı: {name}","Picture file not found, left empty: {name}"
+CoreStrings.EngineImport_Warning_TextureUnreadable,"Dosya okunamıyor, boş bırakıldı: {name}","The file can't be read, left empty: {name}"
+CoreStrings.EngineImport_Warning_SpriteMissing,"Sprite bulunamadı, boş bırakıldı: {guid}","Sprite not found, left empty: {guid}"
+CoreStrings.EngineImport_Warning_PixelsPerUnit,Pixels Per Unit değeri farklı ({from}) olan sprite'lar sahnenin birimine ({to}) göre yeniden boyutlandırıldı.,Sprites with a different Pixels Per Unit ({from}) were resized to the scene's unit ({to}).
+CoreStrings.EngineImport_Warning_Tint,Sprite rengi (tint) içe aktarılmaz (yalnızca opaklık).,Sprite color (tint) is not imported (opacity only).
+CoreStrings.EngineImport_Warning_DrawMode,Sliced ve Tiled çizim modları düz sprite olarak içe aktarılır.,Sliced and Tiled draw modes are imported as plain sprites.
+CoreStrings.EngineImport_Warning_NestedPrefab,İç içe prefab'lar ve sahneler (VFX vb.) atlanır: {name},Nested prefabs and scenes (VFX and so on) are skipped: {name}
+CoreStrings.EngineImport_Warning_Particles,Parçacıklar ve izler atlanır.,Particles and trails are skipped.
+CoreStrings.EngineImport_Warning_Mesh,3D mesh'ler atlanır.,3D meshes are skipped.
+CoreStrings.EngineImport_Warning_Skinning,Kemik skinning (Sprite Skin) atlanır. Sprite'lar deformasyon olmadan içe aktarılır.,Bone skinning (Sprite Skin) is skipped. Sprites are imported without deformation.
+CoreStrings.EngineImport_Warning_OtherAnimators,Birden fazla Animator var. Yalnızca ilki içe aktarılır: {name},There are several Animators. Only the first is imported: {name}
+CoreStrings.EngineImport_Warning_BlendTree,Blend tree'ler klip başına bir animasyon olarak içe aktarılır.,Blend trees are imported as one animation per clip.
+CoreStrings.EngineImport_Warning_Curve,İçe aktarılmadı: {name},Not imported: {name}
+CoreStrings.EngineImport_Warning_Script,Betik özelliklerindeki eğriler atlanır.,Curves on script properties are skipped.
+CoreStrings.EngineImport_Warning_Humanoid,Humanoid animasyonu atlanır.,Humanoid animation is skipped.
+CoreStrings.EngineImport_Warning_NoPrefab,"Bu klibi kullanan bir prefab bulunamadı, bu yüzden yalnızca eğrilerde adı geçen nesneler oluşturuldu (başlangıç pozu ve sprite'lar eğrilerden gelir).","No prefab using this clip was found, so only the objects named in the curves were created (starting pose and sprites come from the curves)."
+CoreStrings.EngineImport_Warning_ClipMissing,Klip okunamıyor ve atlanıyor: {name},The clip can't be read and is skipped: {name}
+CoreStrings.EngineImport_Warning_ObjectMissing,"Eğrinin gösterdiği nesne yok, atlandı: {path}","The object a curve points to doesn't exist, skipped: {path}"
+CoreStrings.EngineImport_Warning_NoAnimations,"Animasyon yok, bu yüzden yalnızca nesneler içe aktarıldı.","There is no animation, so only the objects were imported."
+CoreStrings.EngineImport_Warning_OutsideProject,Proje dışındaki dosyalar okunmaz: {path},Files outside the project are not read: {path}
+CoreStrings.EngineImport_Warning_Texture,Doku türü içe aktarılmadı: {type},Texture type not imported: {type}
+CoreStrings.EngineImport_Warning_NodeType,Çizilemeyen düğümler boş nesne olarak içe aktarılır: {type},Nodes that can't be drawn are imported as empty objects: {type}
+CoreStrings.EngineImport_Warning_ExternalAnimations,Sahnenin dışındaki dosyalara kaydedilmiş animasyonlar içe aktarılmaz.,Animations saved in files outside the scene are not imported.
+DomainStrings.Blend_Change,"Katman karışımı, kırpma ve maske","Layer blending, clipping and mask"
+DomainStrings.Blend_AddMask,Maske ekle,Add mask
+DomainStrings.Blend_MaskLayerName,{layer} maskesi,{layer} mask
+DomainStrings.Blend_NoMaskInAutoLayout,Alt öğelerini otomatik düzenleyen bir katmanın içine maske ekleyemezsiniz. Önce otomatik düzeni kapatın.,You can't add a mask inside a layer that arranges its children automatically. Turn off auto layout first.
+DomainStrings.Indexed_ConvertToIndexed,Dizinlenmiş renge dönüştür,Convert to indexed color
+DomainStrings.Indexed_ConvertToRgba,RGB renge dönüştür,Convert to RGB color
+DomainStrings.Indexed_ChangeColor,Palet rengini değiştir,Change palette color
+DomainStrings.Indexed_AddColor,Palet rengi ekle,Add palette color
+DomainStrings.Indexed_RemoveColor,Palet rengini kaldır,Remove palette color
+DomainStrings.Indexed_MoveColor,Paleti yeniden sırala,Reorder palette
+DomainStrings.Indexed_SetPalette,Belge paletini değiştir,Change document palette
+DomainStrings.Indexed_MergeColors,Palet renklerini birleştir,Merge palette colors
+DomainStrings.Indexed_RemoveUnused,Kullanılmayan palet renklerini kaldır,Remove unused palette colors
+DomainStrings.Indexed_PaletteFull,Belge paleti en fazla {max} renk alır.,The document palette holds up to {max} colors.
+DomainStrings.Indexed_DuplicateColor,Bu renk belge paletinde zaten var.,That color is already in the document palette.
+DomainStrings.Indexed_NeedOneColor,Dizinlenmiş renk modunda belge paletinde en az bir renk olmalıdır.,The document palette needs at least one color in indexed color mode.
+DomainStrings.Indexed_PngNoRoom,"{colors} renkli bir palet ve bir saydam girdi 256 girdiyi aşıyor, bu yüzden dizinlenmiş PNG olarak yazılamaz.","A palette of {colors} colors plus a transparent entry exceeds 256 entries, so it cannot be written as an indexed PNG."
+DomainStrings.Cli_UnknownCommand,Bilinmeyen komut: {name},Unknown command: {name}
+DomainStrings.Cli_UnknownOption,Bilinmeyen seçenek: {option},Unknown option: {option}
+DomainStrings.Cli_MissingValue,{option} için bir değer gerekir.,{option} needs a value.
+DomainStrings.Cli_NoValueExpected,{option} değer almaz.,{option} does not take a value.
+DomainStrings.Cli_BadFormat,"""{value}"" desteklenen bir biçim değil. Biçimler: {formats}","""{value}"" is not a supported format. Formats: {formats}"
+DomainStrings.Cli_BadScale,"""{value}"" ölçeği geçerli değil (1 ile {max} arasında bir tam sayı).","Scale ""{value}"" is not valid (a whole number from 1 to {max})."
+DomainStrings.Cli_BadFrames,"""{value}"" kare aralığı geçerli değil (örneğin 3-8; numaralar 1'den başlar).","Frame range ""{value}"" is not valid (for example 3-8; numbers start at 1)."
+DomainStrings.Cli_NoInputs,En az bir dosya veya klasör verin.,Give at least one file or folder.
+DomainStrings.Cli_NeedsFormat,"--scale, --tag ve --frames için --format gerekir (biçim verilmezse kayıtlı dışa aktarma listesi olduğu gibi çalışır).","--scale, --tag and --frames need --format (without a format the saved export list runs as it is)."
+DomainStrings.Cli_OnSaveWithFormat,"--on-save, --format ile birlikte kullanılamaz.",--on-save cannot be used with --format.
+DomainStrings.Cli_TagAndFrames,--tag ve --frames birlikte kullanılamaz.,--tag and --frames cannot be used together.
+DomainStrings.Cli_NeedsPreset,--preset <ad|dosya> verin (adları --list-presets ile görün).,Give --preset <name|file> (see the names with --list-presets).
+DomainStrings.Cli_Error,Hata: {message},Error: {message}
+DomainStrings.Cli_SeeHelp,Kullanım: {command},Usage: {command}
+DomainStrings.Cli_LogFailed,"""{path}"" günlük dosyası oluşturulamıyor: {error}","Cannot create the log file ""{path}"": {error}"
+DomainStrings.Cli_NoFilesFound,İşlenecek dosya bulunamadı (alt klasörleri dahil etmek için --recursive kullanın).,No files to process were found (use --recursive to include subfolders).
+DomainStrings.Cli_MissingInput,Böyle bir dosya veya klasör yok: {path},No such file or folder: {path}
+DomainStrings.Cli_PresetOptimizes,(otomatik iyileştirme),(auto-optimize)
+DomainStrings.Cli_PresetSaved,Hazır ayar yazıldı: {path},Preset written: {path}
+DomainStrings.Cli_Error_NoPreset,"""{name}"" hazır ayarı bulunamadı (adları --list-presets ile görün).","Preset ""{name}"" was not found (see the names with --list-presets)."
+DomainStrings.Cli_Error_PresetUnreadable,"""{name}"" hazır ayarı okunamıyor: {error}","Cannot read the preset ""{name}"": {error}"
+DomainStrings.Cli_Line_Output,-> {path},-> {path}
+DomainStrings.Cli_Line_Warning,Not: {message},Note: {message}
+DomainStrings.Cli_Line_Nothing,"Bu dosyada dışa aktarılacak bir şey yok; atlandı (--format ile bir biçim verebilirsiniz).","Nothing to export in this file; skipped (you can give a format with --format)."
+DomainStrings.Cli_Line_Skipped,Atlandı: {path} ({reason}),Skipped: {path} ({reason})
+DomainStrings.Cli_Line_Cancelled,İptal edildi.,Cancelled.
+DomainStrings.Cli_Line_Failed,Başarısız: {message},Failed: {message}
+DomainStrings.Cli_Summary,"Bitti: {ok} başarılı, {failed} başarısız, {nothing} dosyada yapılacak iş yok, {files} dosya yazıldı, {skipped} dosya atlandı","Done: {ok} ok, {failed} failed, {nothing} with nothing to do, {files} files written, {skipped} files skipped"
+DomainStrings.Cli_Summary_DryRun,"Deneme çalıştırması (hiçbir şey yazılmadı): {ok} işlenecek, {failed} başarısız, {nothing} dosyada yapılacak iş yok, {files} dosya yazılacak, {skipped} dosya atlanacak","Dry run (nothing written): {ok} to process, {failed} failed, {nothing} with nothing to do, {files} files to write, {skipped} files to skip"
+DomainStrings.Cli_Error_NotExportable,Dışa aktarılabilir bir dosya değil (.chickxel veya .chickxel-anim).,Not an exportable file (.chickxel or .chickxel-anim).
+DomainStrings.Cli_Skip_NoTag,"""{name}"" aralık etiketi artık yok","range tag ""{name}"" no longer exists"
+DomainStrings.Cli_Skip_Outside,temel klasörün dışında,outside the base folder
+DomainStrings.Cli_Hint_AllowOutside,"Temel klasörün dışını gösterdiği için atlanan sonuçlar, --allow-outside verdiğinizde yazılır.",Results skipped for pointing outside the base folder are written when you pass --allow-outside.
+DomainStrings.Cli_Error_Collision,Bu çalıştırmadaki başka bir girdi bu dosyayı zaten oluşturuyor: {name},Another input in this run already makes this file: {name}
+DomainStrings.Cli_Error_NoTag,"""{name}"" adlı bir etiket (animasyon) yok. Kullanılabilenler: {names}","There is no tag (animation) named ""{name}"". Available: {names}"
+DomainStrings.Cli_Error_FrameRange,{from}-{to} kare aralığı kare sayısını ({count}) aşıyor.,Frame range {from}-{to} is beyond the number of frames ({count}).
+DomainStrings.Cli_Error_Mp4NeedsAnimation,mp4 yalnızca animasyon belgelerinden (.chickxel-anim) oluşturulur.,mp4 is only made from animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_NothingToExport,Dışa aktarılacak bir şey yok.,There is nothing to export.
+DomainStrings.Cli_Error_FramesNotForAnimation,"--frames, animasyon belgeleriyle (.chickxel-anim) kullanılamaz.",--frames cannot be used with animation documents (.chickxel-anim).
+DomainStrings.Cli_Error_FormatNotForAnimation,"Animasyon belgeleri (.chickxel-anim) {format} olarak dışa aktarılamaz (gif, apng, frames, mp4, unity, godot).","Animation documents (.chickxel-anim) cannot be exported as {format} (gif, apng, frames, mp4, unity, godot)."
+DomainStrings.Cli_Error_TagNotForEngine,"Oyun motoru biçimleri her zaman tüm animasyonları dışa aktarır, bu yüzden --tag kullanılamaz.","Game engine formats always export every animation, so --tag cannot be used."
+DomainStrings.Cli_Error_NoFfmpeg,"ffmpeg bulunamadı, bu yüzden MP4 oluşturulamıyor (PATH'e ekleyin veya uygulamada Tercihler > Video altında konumunu ayarlayın).","ffmpeg was not found, so MP4 cannot be made (put it on PATH or set its location in the app under Preferences > Video)."
+DomainStrings.Cli_Warn_ActionSkipped,"""{name}"" animasyonunda çizilecek bir şey yok veya animasyon çok büyük; atlandı.","Animation ""{name}"" has nothing to draw or is too large; skipped."
+DomainStrings.Cli_Warn_FramesTrimmed,"Çok fazla kare var; {total} kareden yalnızca ilk {used} tanesi temizlendi.","Too many frames; only the first {used} of {total} were cleaned up."
+DomainStrings.Cli_Error_UnreadableImage,Görüntü okunamadı.,The image could not be read.
+DomainStrings.Cli_Error_NoSprite,Görüntüde temizlenecek bir şey bulunamadı (her şey arka plan olarak kaldırıldı).,Nothing to clean up was found in the image (everything was removed as background).
+DomainStrings.Cli_Pixelate_Empty,Sonuç tamamen saydam.,The result is fully transparent.
+DomainStrings.Cli_Pixelate_NearlyEmpty,Sonuç kaynak görüntünün yalnızca bir kısmını kapsıyor (hücre boyutu yanlış algılandı).,The result covers only part of the source image (the cell size was detected wrongly).
+DomainStrings.Cli_Pixelate_OneColor,Sonuçta yalnızca tek renk var.,The result has only one color.
+DomainStrings.Cli_Pixelate_TooSmall,Sonuç çok küçük.,The result is too small.
+DomainStrings.Cli_Error_WouldOverwriteSource,Sonuç kaynak dosyanın üzerine yazılacaktı. --out ile başka bir klasör verin.,The result would overwrite the source file. Give another folder with --out.
+DomainStrings.Cli_Help_Main,"Chickxel {version} - pencere olmadan dışa aktarma ve dönüştürme
+
+Kullanım:
+  {program} export <dosya|klasör>... [seçenekler]
+      Projeleri (.chickxel) ve animasyon belgelerini (.chickxel-anim) dışa aktarır.
+  {program} pixelate <görüntü|klasör>... --preset <ad|dosya> [seçenekler]
+      Görüntüleri bir Piksele Dönüştür hazır ayarıyla dönüştürür.
+  {program} <komut> --help     Tek bir komutun yardımı
+  {program} --version          Sürüm
+  İlk bağımsız değişken bir komut değilse pencere her zamanki gibi açılır ([dosya], --open <dosya>, --open-folder <klasör>).
+
+Tüm komutların seçenekleri:
+  -q, --quiet        İlerlemeyi yazdırma (atlanan ve başarısız olan öğeler yine yazdırılır).
+      --json         Sonucu standart çıktıya tek bir JSON belgesi olarak yazdır (atlama ve hata metni standart hataya gider).
+      --log <dosya>  Yazdırılan her şeyi o dosyaya da yaz (UTF-8, var olan dosyanın yerini alır).
+
+Çıkış kodları:
+  0   Her şey başarılı oldu (dışa aktarılacak bir şeyi olmadığı için geçilen dosyalar dahil)
+  1   Bir şey başarısız oldu veya atlandı, verilen bir yol yok ya da işlenecek dosya bulunamadı
+  2   Yanlış kullanım (hiçbir şey yapılmadı)","Chickxel {version} - export and convert without a window
+
+Usage:
+  {program} export <file|folder>... [options]
+      Exports projects (.chickxel) and animation documents (.chickxel-anim).
+  {program} pixelate <image|folder>... --preset <name|file> [options]
+      Converts images with a Pixelate preset.
+  {program} <command> --help   Help for one command
+  {program} --version          Version
+  When the first argument is not a command, the window opens as usual ([file], --open <file>, --open-folder <folder>).
+
+Options for every command:
+  -q, --quiet        Do not print progress (skipped and failed items are still printed).
+      --json         Print the result as one JSON document on standard output (skip and failure text goes to standard error).
+      --log <file>   Also write everything printed to that file (UTF-8, an existing file is replaced).
+
+Exit codes:
+  0   Everything succeeded (including files passed over because they have nothing to export)
+  1   Something failed or was skipped, a given path does not exist, or no files to process were found
+  2   Wrong usage (nothing was done)"
+DomainStrings.Cli_Help_Platforms,"Her işletim sisteminde çalıştırma:
+  Windows   Chickxel.exe pencereli bir programdır. Metni, başlatıldığı terminalde görünür, ancak bazı kabuklar
+            bitmesini beklemez.
+    Toplu iş dosyaları (.bat, .cmd), cmd /c
+        Olduğu gibi çalıştırın: kabuk bekler ve %ERRORLEVEL% çıkış kodunu tutar.
+    cmd istemine doğrudan yazıldığında
+        cmd beklemez: istem önce geri döner ve %ERRORLEVEL% değişmez. start /wait ile başlatın:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        Metni bir dosyaya göndermek için /b ekleyin (/b olmadan > dosyaya ulaşmaz ve metin terminalde görünür):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Doğrudan çalıştırılırsa PowerShell beklemez ve $LASTEXITCODE değişmez. Çıktıyı pipe'layın veya Start-Process kullanın:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Değişkenler ve dosyalar için de pipe kullanın ($t = .\Chickxel.exe ... ve > out.txt beklemez ve boş kalır):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Olduğu gibi çalıştırın: bash bekler ve $? çıkış kodunu tutar. Pipe'a veya dosyaya gönderilen metin UTF-8'dir.
+    Çıktıyı yönlendirme
+        cmd'de > dosya ve | program her zamanki gibi çalışır (metin konsol kod sayfasındadır). cmd isteminde | cmd'yi bekletir,
+        ancak %ERRORLEVEL% son programınkidir. PowerShell'in Out-File komutu PowerShell'in kendi kodlamasıyla yazar
+        (5.1'de UTF-16, 7'de UTF-8). Terminal olmadan başlatıldığında (kısayol, Görev Zamanlayıcı) metni saklamak için
+        --log <dosya> kullanın (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art","Running on each OS:
+  Windows   Chickxel.exe is a windowed program. Its text shows in the terminal it was started from, but some shells
+            do not wait for it to finish.
+    Batch files (.bat, .cmd), cmd /c
+        Run it as it is: the shell waits and %ERRORLEVEL% holds the exit code.
+    Typed directly at a cmd prompt
+        cmd does not wait: the prompt returns first and %ERRORLEVEL% does not change. Start it with start /wait:
+          start /wait """" Chickxel.exe export art
+          echo %ERRORLEVEL%
+        To send the text to a file, add /b (without /b, > does not reach the file and the text shows in the terminal):
+          start /wait /b """" Chickxel.exe export art > out.txt
+    PowerShell
+        Run directly, PowerShell does not wait and $LASTEXITCODE does not change. Pipe the output or use Start-Process:
+          .\Chickxel.exe export art | Out-Host; $LASTEXITCODE
+          $p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode
+        Use a pipe for variables and files too ($t = .\Chickxel.exe ... and > out.txt do not wait and stay empty):
+          $t = .\Chickxel.exe --version | Out-String
+          .\Chickxel.exe export art | Out-File out.txt
+    Git Bash
+        Run it as it is: bash waits and $? holds the exit code. Text sent to a pipe or file is UTF-8.
+    Redirecting output
+        In cmd, > file and | program work as usual (text is in the console code page). At a cmd prompt | makes cmd wait,
+        but %ERRORLEVEL% is that of the last program. PowerShell's Out-File writes in PowerShell's own encoding
+        (UTF-16 in 5.1, UTF-8 in 7). When started without a terminal (shortcut, Task Scheduler), use --log <file>
+        to keep the text (UTF-8).
+  macOS     /Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art
+  Linux     ./Chickxel export art"
+DomainStrings.Cli_Help_Export,"Kullanım: {program} export <dosya|klasör>... [seçenekler]
+
+Projeleri (.chickxel) ve animasyon belgelerini (.chickxel-anim) pencere olmadan dışa aktarır. İçindeki her dosyayı aktarmak için klasör verin.
+Dosyalar yalnızca okunur (kaydedilmez ve eski sonuç dosyaları çöp kutusuna taşınmaz).
+
+--format olmadan
+  Dosyaya kayıtlı dışa aktarma listesi olduğu gibi oluşturulur: uygulamanın Dışa aktar penceresindeki listenin her satırı (görüntü sayfaları,
+  GIF, APNG, kare başına PNG, Unity, Godot ve JSON dosyaları) kayıtlı adı, konumu ve ayarlarıyla. Listesi boş olan dosyalar geçilir.
+
+--format <biçim> ile
+  Yalnızca o biçim, dosyanın adıyla --out klasörüne yazılır (verilmezse dosyanın yanına). Yerleşim, aralık ve kaplamalar gibi diğer
+  sayfa ayarları kaydedildiği gibi kalır.
+    sheet             Kare sayfası (kayıtlı görüntü biçimi)
+    png jpg tga bmp   O görüntü biçiminde kare sayfası
+    atlas             Katman atlası (<ad>_parts)
+    frames            Kare başına PNG (<ad>_001.png ...)
+    gif apng          Animasyonlu görüntü (sonsuz döngü, saydam arka plan, özgün hız; apng dosyası <ad>.png olur)
+    json              Kare sayfası + JSON verisi (Aseprite biçimi)
+    unity             Sayfa + .meta (projede açık olan katman atlası, Sprite Library, prefab ve animasyonlarla birlikte)
+    godot             Kare sayfası + SpriteFrames (.tres); godot-scene ayrıca AnimatedSprite2D sahnesini (.tscn) yazar
+    mp4               Yalnızca animasyon belgeleri (ffmpeg gerekir)
+  Animasyon belgeleri (.chickxel-anim) gif, apng, frames, mp4, unity ve godot kabul eder.
+
+Seçenekler:
+  -o, --out <klasör>   Sonuç klasörü. Klasör girdileri alt klasör yapısını korur. --format olmadan, kayıtlı göreli yollar ve
+                       varsayılan adlar bu klasöre göre çözülür.
+  -f, --format <biçim>   {formats}
+      --scale <N>      Ölçek (sayfalar 1-16, gif/apng/frames 1-10, mp4 1-32). --format ile.
+      --tag <ad>       Yalnızca o etiketin kareleri (animasyon belgelerinde yalnızca o addaki animasyon). --format ile.
+      --frames <a-b>   Yalnızca o kareler (zaman çizelgesi numaraları: 1'den başlar, son dahil). Yalnızca projeler, --format ile.
+                       Sayfa biçimlerinde bu, yalnızca o kareleri tutan bir belgeyi dışa aktarmakla aynıdır (hücre numaraları tutulan kareleri izler).
+  -r, --recursive      Alt klasörleri dahil et
+      --on-save        Kayıtlı listenin yalnızca kaydederken oluşturulmak üzere işaretli satırları (uygulamanın kaydederken oluşturdukları)
+      --allow-outside  Kayıtlı bir yol temel klasörün (dosyanın klasörü veya --out klasörü) dışını gösterdiğinde de yaz.
+                       Aksi halde bu satırlar yazılmaz; atlanır ve bildirilir (çıkış kodu 1).
+      --dry-run        Hiçbir şey yazma; yalnızca oluşturulacak dosyaları göster.
+
+Tek çalıştırmada iki dosya aynı sonuç dosyasını oluşturacaksa, sonraki yazılmaz ve başarısız olarak bildirilir.
+
+Örnekler:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json","Usage: {program} export <file|folder>... [options]
+
+Exports projects (.chickxel) and animation documents (.chickxel-anim) without a window. Give a folder to export every file in it.
+Files are only read (they are not saved, and old result files are not moved to the trash).
+
+Without --format
+  The export list saved in the file is made as it is: every row in the list of the app's Export window (image sheets, GIF, APNG,
+  PNG per frame, Unity, Godot and JSON files) with its saved name, location and settings. Files with an empty list are passed over.
+
+With --format <format>
+  Only that format is written, named after the file, to the --out folder (next to the file when omitted). The other sheet settings
+  such as layout, spacing and skins stay as saved.
+    sheet             Frame sheet (saved image format)
+    png jpg tga bmp   Frame sheet in that image format
+    atlas             Layer atlas (<name>_parts)
+    frames            PNG per frame (<name>_001.png ...)
+    gif apng          Animated image (loops forever, transparent background, original speed; the apng file is <name>.png)
+    json              Frame sheet + JSON data (Aseprite format)
+    unity             Sheet + .meta (with the layer atlas, Sprite Library, prefab and animations turned on in the project)
+    godot             Frame sheet + SpriteFrames (.tres); godot-scene also writes the AnimatedSprite2D scene (.tscn)
+    mp4               Animation documents only (needs ffmpeg)
+  Animation documents (.chickxel-anim) accept gif, apng, frames, mp4, unity and godot.
+
+Options:
+  -o, --out <folder>   Result folder. Folder inputs keep their subfolder structure. Without --format, saved relative paths and
+                       default names are resolved against this folder.
+  -f, --format <format>  {formats}
+      --scale <N>      Scale (sheets 1-16, gif/apng/frames 1-10, mp4 1-32). With --format.
+      --tag <name>     Only the frames of that tag (for animation documents, only the animation with that name). With --format.
+      --frames <a-b>   Only those frames (timeline numbers: from 1, end included). Projects only, with --format.
+                       For sheet formats this equals exporting a document that keeps only those frames (cell numbers follow the kept frames).
+  -r, --recursive      Include subfolders
+      --on-save        Only the rows of the saved list marked to be made when saving (what the app makes on save)
+      --allow-outside  Also write when a saved path points outside the base folder (the file's folder, or the --out folder).
+                       Otherwise such rows are not written; they are skipped and reported (exit code 1).
+      --dry-run        Write nothing; only show the files that would be made.
+
+When two files in one run would make the same result file, the later one is not written and is reported as failed.
+
+Examples:
+  {program} export hero.chickxel
+  {program} export Sprites --recursive --out build/sprites --format png --scale 2
+  {program} export hero.chickxel --format gif --tag walk --out out
+  {program} export Sprites -r --dry-run --json"
+DomainStrings.Cli_Help_Pixelate,"Kullanım: {program} pixelate <görüntü|klasör>... --preset <ad|dosya> [seçenekler]
+       {program} pixelate --list-presets
+
+Görüntü dosyalarını (PNG, JPG, BMP, GIF, WebP vb.) tek bir Piksele Dönüştür hazır ayarıyla dönüştürür. Piksele Dönüştür penceresinde o
+hazır ayarı seçip Temizle'ye basmakla aynıdır (otomatik iyileştiren bir hazır ayar iyileştirmeyi çalıştırır ve en yüksek puanlı sonucu yazar).
+Animasyonlu görüntüler kare kare temizlenir. Kaynak dosyalar değiştirilmez.
+
+Seçenekler:
+  -p, --preset <ad|dosya>      Hazır ayar adı (uygulamada kayıtlı, büyük/küçük harf duyarsız) veya bir hazır ayar JSON dosyası
+      --list-presets           Hazır ayar adlarını göster. [Köşeli ayraç] içindeki adlar yerleşik hazır ayarların sabit adlarıdır (her dilde --preset ile kullanılabilir).
+      --export-preset <dosya>  --preset ile seçilen hazır ayarı bir JSON dosyasına yaz (başka bir bilgisayarda --preset <dosya> ile kullanın).
+  -o, --out <klasör>           Sonuç klasörü (verilmezse kaynağın yanındaki ""{folder}"" klasörü). Klasör girdileri alt klasör yapısını korur.
+  -f, --format <png|chickxel>  png (varsayılan): tek kare için <ad>.png, birden fazla kare için <ad>_001.png ...
+                               chickxel: proje dosyası <ad>.chickxel (her biri tek kare)
+  -r, --recursive              Alt klasörleri dahil et
+      --dry-run                Hiçbir şey yazma; yalnızca oluşturulacak dosyaları göster (temizleme çalıştırılmaz, bu yüzden PNG adları tek kare varsayar).
+
+Bir sonuç kendi kaynak dosyasının üzerine yazılacaksa o görüntü yazılmaz ve başarısız olarak bildirilir. Sonuç klasörünün içindeki görüntüler
+kaynak olarak okunmaz.
+
+Örnekler:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel","Usage: {program} pixelate <image|folder>... --preset <name|file> [options]
+       {program} pixelate --list-presets
+
+Converts image files (PNG, JPG, BMP, GIF, WebP and so on) with one Pixelate preset. It is the same as choosing that preset in the
+Pixelate window and pressing Clean up (a preset that auto-optimizes runs the optimization and writes the highest-scoring result).
+Animated images are cleaned up frame by frame. Source files are not changed.
+
+Options:
+  -p, --preset <name|file>     Preset name (saved in the app, case-insensitive) or a preset JSON file
+      --list-presets           Show the preset names. Names in [brackets] are fixed names of built-in presets (usable with --preset in any language).
+      --export-preset <file>   Write the preset chosen with --preset to a JSON file (use it on another computer with --preset <file>).
+  -o, --out <folder>           Result folder (the ""{folder}"" folder next to the source when omitted). Folder inputs keep their subfolder structure.
+  -f, --format <png|chickxel>  png (default): <name>.png for one frame, <name>_001.png ... for several
+                               chickxel: project file <name>.chickxel (one frame each)
+  -r, --recursive              Include subfolders
+      --dry-run                Write nothing; only show the files that would be made (cleanup is not run, so PNG names assume one frame).
+
+When a result would overwrite its source file, that image is not written and is reported as failed. Images inside the result folder
+are not read as sources.
+
+Examples:
+  {program} pixelate art --preset ""Default"" --out pixel
+  {program} pixelate boss.png --preset my-preset.json --format chickxel"
+DomainStrings.TileExport_SheetTooLarge,"""{name}"" karo setinin karo sayfası çok büyük (kenar başına en fazla {max}px).","The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
+DomainStrings.TileExport_ObjectLayer,{floor} · nesneler,{floor} · objects
+DomainStrings.TileExport_GodotRange,"""{layer}"" katmanındaki karolar Godot karo haritasının hücre aralığının (-32768 ile 32767) dışında.","Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
+DomainStrings.Region_Add,Bölge ekle,Add region
+DomainStrings.Region_Edit,Bölgeyi düzenle,Edit region
+DomainStrings.Region_Delete,Bölgeyi sil,Delete region
+DomainStrings.Region_Move,Bölgeyi yeniden sırala,Reorder region
+DomainStrings.Region_SetKey,Bölge anahtarı ekle,Add region key
+DomainStrings.Region_RemoveKey,Bölge anahtarını kaldır,Remove region key
+DomainStrings.Region_Shape,Bölge şeklini değiştir,Change region shape
+DomainStrings.Region_UserData,Kullanıcı verisi,User data
+DomainStrings.Region_EmptyName,Bölge adı boş.,Region name is empty.
+DomainStrings.Region_DuplicateName,Bu adda bir bölge zaten var: {name},A region with this name already exists: {name}
+DomainStrings.Region_TooMany,Bir belgede en fazla {max} bölge olabilir.,A document can have up to {max} regions.
+DomainStrings.Region_BadFileEntries,Dosyadan okunamayan {count} bölge girdisi kaldırıldı.,Removed {count} unreadable region entries from the file.
+DomainStrings.AnimEvent_SoundMissing,Bir ses işaretçisinin ses dosyası bulunamadı: {path},Couldn't find the sound file of a sound marker: {path}
+DomainStrings.AnimEvent_SoundFormat,"Ses işaretçileri yalnızca wav, ogg veya mp3 dosyalarını kullanabilir: {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
+DomainStrings.Timelapse_IndexUnreadable,"Hızlandırılmış kayıt okunamadı, bu yüzden dosya kayıt olmadan açılır (çizim değişmez).","Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."
+DomainStrings.Timelapse_ShotsSkipped,Hızlandırılmış kayıtta okunamayan {count} anlık görüntü atlandı.,Skipped {count} unreadable shots in the timelapse recording.
+CoreStrings.Aseprite_Warn_IndexedAlpha,"Dizinlenmiş belgeler yarı saydam piksel içeremez; bu yüzden {count} yarı saydam piksel opak (alfa 128 veya üzeri) ya da saydam yapıldı.","Indexed documents cannot hold semi-transparent pixels, so {count} semi-transparent pixel(s) were made opaque (alpha 128 or more) or transparent."
+CoreStrings.Aseprite_Warn_PaletteDuplicates,"Belge paleti aynı rengi iki kez içeremez; bu yüzden {count} yinelenen palet yuvası kaldırıldı (sonraki yuvalar öne kayar).","The document palette cannot hold the same color twice, so {count} duplicate palette entry(ies) were removed (later entries move up)."
+CoreStrings.Aseprite_Warn_GroupBlending,Bir grubun içindeki karışım modlu katmanlar grubun dışındaki çizimle de karışır (Aseprite bunları yalnızca grup içinde karıştırır): {names},Blend-mode layers inside a group also blend with artwork outside the group (Aseprite blends them only within the group): {names}
+CoreStrings.Aseprite_Warn_UserDataColors,"Belgeye, katmanlara veya hücrelere eklenmiş {count} renk (kullanıcı verisi renkleri) içe aktarılmadı.","{count} color(s) attached to the document, layers or cels (user data colors) were not imported."
+CoreStrings.Aseprite_Warn_UserDataProperties,{count} kullanıcı verisi özellik tablosu (uzantıların kullandığı değerler) içe aktarılmadı.,{count} user data properties table(s) (values used by extensions) were not imported.
+CoreStrings.Psd_WarnBlendSubstituted,{count} katman Chickxel'de olmayan bir karışım modu kullanıyor ve en yakın modla içe aktarıldı: {layers},{count} layer(s) use a blend mode that Chickxel doesn't have and were imported with the closest mode: {layers}
+CoreStrings.Psd_WarnGroupBlending,{count} grubun içindeki karışım modları Photoshop'takinden farklı karışabilir: {layers},Blend modes inside {count} group(s) may mix differently than in Photoshop: {layers}
+CoreStrings.Psd_WarnVectorAsPixels,{count} vektör maskesi maske katmanı (piksel) olarak içe aktarıldı.,{count} vector mask(s) were imported as mask layers (pixels).
+CoreStrings.Psd_WarnMaskDensity,Vektör maskesiyle birlikte kullanılan {count} katman maskesinin yoğunluğu uygulanmadı.,The density of {count} layer mask(s) used together with a vector mask was not applied.
+CoreStrings.Psd_WarnMaskFeather,{count} maskenin geçiş yumuşatması (kenar bulanıklığı) uygulanmadı.,The feather (edge blur) of {count} mask(s) was not applied.
+CoreStrings.Psd_WarnMaskHidesAll,Maskesi tarafından tamamen gizlenen {count} katman gizli katman olarak içe aktarıldı.,{count} layer(s) fully hidden by their mask were imported as hidden layers.
+CoreStrings.EngineImport_UnityUnreadable,Unity dosyası okunamadı: {name},Could not read the Unity file: {name}
+CoreStrings.EngineImport_Warning_EventArguments,"{name} olayının yalnızca bir metin, tam sayı veya ondalık sayı bağımsız değişkeni aktarılır (diğer bağımsız değişkenleri içe aktarılmaz).","Only one text, integer or decimal argument of the event {name} is carried over (its other arguments are not imported)."
+DomainStrings.Cli_Help_PixelateRepeat,"Her seferinde aynı sonuca ihtiyacınız olduğunda:
+  Süre sınırı olan, otomatik iyileştiren bir hazır ayar o sürede çalıştırabildiği denemelerin en iyisini yazar; bu yüzden aynı
+  görüntü çalıştırmadan çalıştırmaya biraz farklı çıkabilir (bilgisayarın ne kadar meşgul olduğuna göre). --list-presets bu tür
+  hazır ayarların süre sınırını gösterir.
+  Aynı sonuçlar için iyileştirme yapmayan bir hazır ayar veya süre sınırı olmayan bir hazır ayar dosyası kullanın: hazır ayarı
+  --export-preset ile yazın, o dosyada ""Seconds"" değerini 0 yapın ve --preset <dosya> ile verin. O zaman yalnızca deneme
+  sayısına (""Trials"") göre biter; aynı görüntü aynı sonucu verir (daha az deneme daha çabuk biter).","When you need the same result every time:
+  An auto-optimizing preset with a time limit writes the best of the trials it managed to run in that time, so the same image
+  can come out slightly different from run to run (depending on how busy the computer is). --list-presets shows the time
+  limit of such presets.
+  For identical results use a preset that does not optimize, or a preset file without a time limit: write the preset with
+  --export-preset, change ""Seconds"" to 0 in that file and pass it with --preset <file>. It then ends by the number of
+  trials (""Trials"") only, so the same image gives the same result (fewer trials finish sooner)."
+DomainStrings.Cli_PresetTimeLimit,({seconds} sn süre sınırı - sonuçlar çalıştırmadan çalıştırmaya değişebilir),({seconds} s time limit - results can differ between runs)
+CoreStrings.Psd_TooDeep,PSD'deki gruplar çok derin iç içe geçmiş (en fazla {max} düzey).,The groups in the PSD are nested too deeply (up to {max} levels).
+CoreStrings.EngineImport_GodotUnreadable,Godot sahnesi okunamadı: {name},Could not read the Godot scene: {name}
+DomainStrings.TileExport_MapTooLarge,"Karolar birbirinden çok uzak, bu yüzden Tiled haritası çok büyük olur ({width}×{height} hücre; toplamda en fazla {max} hücre).","The tiles are too far apart, so the Tiled map would be too large ({width}×{height} cells; up to {max} cells in all)."
+DomainStrings.AnimEvent_SoundTooLarge,Bir ses işaretçisinin ses dosyası çok büyük (en fazla {mb} MB): {path},The sound file of a sound marker is too large (up to {mb} MB): {path}
+UiStrings.AnimFx_Slash,"Kesme izi","Slash trail"
+UiStrings.AnimFx_Group,Efekt,Effect
+UiStrings.AnimFx_Color,Renk,Color
+UiStrings.AnimFx_Edge,"Kenar rengi","Edge color"
+UiStrings.AnimFx_Trail,"İz uzunluğu","Trail length"
+UiStrings.AnimFx_Inner,"Şerit başlangıcı","Band start"
+UiStrings.AnimFx_Dither,"Eski kısmı seyrekleştir","Dither the old part"
+UiStrings.AnimFx_Pixel,"Resim pikselleriyle boya","Paint in picture pixels"

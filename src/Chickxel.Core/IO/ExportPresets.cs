@@ -28,6 +28,12 @@ public sealed class ExportPreset
     /// <summary>게임 엔진(null = 적용할 때 프로젝트의 엔진을 그대로).</summary>
     public ExportEngine? Engine { get; set; }
     public bool GodotScene { get; set; }
+    /// <summary>엔진이 Tiled(예전 버전이 모르는 값이라 <see cref="Engine"/>에는 None으로 쓰고 여기에 적는다).</summary>
+    public bool Tiled { get; set; }
+    /// <summary>Unity·Godot에서 타일맵도 내보내기.</summary>
+    public bool ExportTilemap { get; set; }
+    public int TilePadding { get; set; }
+    public bool TileExtrude { get; set; }
     public bool TintBase { get; set; }
     public bool WriteSpriteLibrary { get; set; }
     public bool WritePrefab { get; set; }
@@ -45,7 +51,11 @@ public sealed class ExportPreset
         ExportParts = x.ExportParts,
         ImageFormat = x.ImageFormat,
         JpegQuality = x.JpegQuality,
-        Engine = x.Engine,
+        Engine = x.Engine == ExportEngine.Tiled ? ExportEngine.None : x.Engine,
+        Tiled = x.Engine == ExportEngine.Tiled,
+        ExportTilemap = x.ExportTilemap,
+        TilePadding = x.TilePadding,
+        TileExtrude = x.TileExtrude,
         GodotScene = x.GodotScene,
         TintBase = x.TintBase,
         WriteSpriteLibrary = x.WriteSpriteLibrary,
@@ -67,6 +77,10 @@ public sealed class ExportPreset
         x.ImageFormat = ImageFormat;
         x.JpegQuality = JpegQuality;
         if ((Engine ?? WriteMeta switch { true => ExportEngine.Unity, false => ExportEngine.None, null => (ExportEngine?)null }) is { } engine) x.Engine = engine;
+        if (Tiled) x.Engine = ExportEngine.Tiled;
+        x.ExportTilemap = ExportTilemap;
+        x.TilePadding = TilePadding;
+        x.TileExtrude = TileExtrude;
         x.GodotScene = GodotScene;
         x.TintBase = TintBase;
         x.WriteSpriteLibrary = WriteSpriteLibrary;
@@ -87,6 +101,7 @@ public sealed class ExportPreset
         Name = name ?? Name, ExportOnSave = ExportOnSave, ExportFrames = ExportFrames, ExportParts = ExportParts,
         ImageFormat = ImageFormat, JpegQuality = JpegQuality, WriteMeta = WriteMeta, Engine = Engine, GodotScene = GodotScene, TintBase = TintBase, WriteSpriteLibrary = WriteSpriteLibrary,
         WritePrefab = WritePrefab, WriteAnimations = WriteAnimations, Sheet = Sheet.Clone(), PartsSheet = PartsSheet?.Clone(),
+        Tiled = Tiled, ExportTilemap = ExportTilemap, TilePadding = TilePadding, TileExtrude = TileExtrude,
     };
 }
 

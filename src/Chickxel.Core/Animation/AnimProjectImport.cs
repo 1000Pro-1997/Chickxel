@@ -28,7 +28,8 @@ public static class AnimProjectImport
     {
         var o = LayerImage(project, layer, durations, owned);
         o.ParentId = parent?.Id;
-        o.Visible = layer.Visible;
+        // 마스크 레이어는 문서에서 그려지지 않는다(가리는 일은 오브젝트로 옮기지 못하므로 숨긴 오브젝트로만 둔다)
+        o.Visible = layer.Visible && !layer.IsMask;
         // 불투명도는 그림에 굽지 않고 오브젝트 값으로(애니메이션도 자손까지 곱함 — 문서처럼 부모가 자식을 함께 옅게)
         if (layer.Opacity < 255) o.Values[AnimProperty.Opacity] = layer.Opacity / 255f;
         // 위치는 부모 피벗에서 이 피벗까지(문서에서와 같은 자리에 보이게)

@@ -77,7 +77,7 @@ public sealed class MergeSource
     /// null이면 지킬 구조가 있는 프로젝트다(<see cref="HasStructure"/>).
     /// </summary>
     internal Layer? ImageLayer
-        => Project.Layers is [{ Kind: LayerKind.Normal, Visible: true, Opacity: 255 } l] && l.Effects.Count == 0 && l.Skins.Count == 1 ? l : null;
+        => Project.Layers is [{ Kind: LayerKind.Normal, Visible: true, Opacity: 255, HasBlending: false } l] && l.Effects.Count == 0 && l.Skins.Count == 1 ? l : null;
 
     /// <summary>그림 한 장으로 볼 수 없는 구조(여러 레이어·자리 있는 레이어·스킨·효과·숨김·불투명도)가 있는 프로젝트인지 — 합칠 때 그 구조를 그대로 옮긴다.</summary>
     public bool HasStructure => ImageLayer is null;
@@ -478,7 +478,7 @@ public static class ProjectMerge
         /// <summary>다른 프로젝트 레이어의 스킨을 대상 레이어에 그대로 더할 수 있는지: 종류·불투명도·효과·자동 배치, 자리 있는 레이어면 크기·(옮긴) 위치·피벗·테두리가 같다.</summary>
         private bool SkinsFit(MergeSource s, Layer source, Layer target)
         {
-            if (source.Kind != target.Kind || source.Opacity != target.Opacity || source.AutoLayout != target.AutoLayout
+            if (source.Kind != target.Kind || source.Opacity != target.Opacity || !source.SameBlending(target) || source.AutoLayout != target.AutoLayout
                 || !source.Effects.SequenceEqual(target.Effects)) return false;
             if (!source.IsPart) return true;
             var shift = Shift(s);
@@ -551,7 +551,7 @@ public static class ProjectMerge
                 if (s.ImageLayer is { } image)
                 {
                     var target = _stack.LastOrDefault(l => l.Parent is null && l.Name == image.Name && FramesFit(s, image, l))
-                                 ?? _stack.LastOrDefault(l => l is { Kind: LayerKind.Normal, Visible: true, Opacity: 255 } && l.Effects.All(e => e.Frames is not null));
+                                 ?? _stack.LastOrDefault(l => l is { Kind: LayerKind.Normal, Visible: true, Opacity: 255, HasBlending: false } && l.Effects.All(e => e.Frames is not null));
                     if (target is null)
                     {
                         target = CopyLayer(s, image, null, frameMap, start);
@@ -623,7 +623,7 @@ public static class ProjectMerge
             for (int k = 0; k < src.Count; k++)
             {
                 var (a, b) = (src[k], dst[k]);
-                if (a.Kind != b.Kind || a.Name != b.Name || a.Visible != b.Visible || a.Opacity != b.Opacity || a.AutoLayout != b.AutoLayout
+                if (a.Kind != b.Kind || a.Name != b.Name || a.Visible != b.Visible || a.Opacity != b.Opacity || !a.SameBlending(b) || a.AutoLayout != b.AutoLayout
                     || !SameEffects(a, b) || ParentAt(src, a) != ParentAt(dst, b))
                     return false;
                 if (a.IsPart && (a.PartSize != b.PartSize || new Point(a.PartOffset.X + shift.X, a.PartOffset.Y + shift.Y) != b.PartOffset
@@ -794,6 +794,9 @@ public static class ProjectMerge
                 Visible = src.Visible,
                 Locked = src.Locked,
                 Opacity = src.Opacity,
+                BlendMode = src.BlendMode,
+                ClipToBelow = src.ClipToBelow,
+                IsMask = src.IsMask,
                 Kind = src.Kind,
                 Parent = parent,
                 Collapsed = src.Collapsed,
@@ -804,6 +807,7 @@ public static class ProjectMerge
                 Pivot = src.IsPart ? src.Pivot : ShiftPivot(src.Pivot, s, options),
                 PartBorder = src.PartBorder,
                 PartSourceRect = src.PartSourceRect,
+                UserData = src.UserData,
                 Effects = frameShift == 0 || src.Effects.All(e => e.Frames is null)
                     ? src.Effects
                     : src.Effects.Select(e => e.Frames is { } r ? e with { Frames = new FrameRange(r.From + frameShift, r.To + frameShift) } : e).ToArray(),

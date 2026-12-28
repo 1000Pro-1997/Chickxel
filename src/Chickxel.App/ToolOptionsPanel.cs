@@ -607,6 +607,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         // ── 변형 모드(Ctrl+T 지금 셀 · Alt+Shift+C 레이어 전체)·캔버스 크기 모드(Ctrl+Alt+C): 숫자는 캔버스 손잡이와 함께 움직인다.
         _transform = new TransformOptions(_ctx);
         _canvasResize = new CanvasResizeOptions(_ctx, this, ShowStatus);
+        _region = new RegionOptions(_ctx, this);
 
         // ── 효과(타임라인에서 효과 하나를 고르면): 효과 창과 같은 효과 고유 설정 + 나머지 설정은 효과 창에서
         _effect = new EffectEditOptions(_ctx, this, ShowStatus, (layer, index) => EffectDialogRequested?.Invoke(layer, index));
@@ -627,6 +628,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         headerRow.VerticalAlignment = VerticalAlignment.Center;
         header.Child = headerRow;
         var toolStack = Ui.Stack(_boxes);
+        toolStack.Children.Add(_region.Box);
         // 브러시·보정·문지르기 묶음의 "이름 | 값" 줄은 상자들에 걸쳐 이름 칸 폭을 맞춘다.
         Grid.SetIsSharedSizeScope(toolStack, true);
         var toolBody = Ui.FoldableHeader(header, toolStack);
@@ -817,6 +819,7 @@ public sealed partial class ToolOptionsPanel : UserControl, IHelpTargetSource
         RefreshTileMode();
         RefreshModelMode();
         _effect.RefreshVisible();
+        _region.RefreshVisible(_brushMaker);
         if (_ctx.IsTransforming || _ctx.IsCanvasResizing)
         {
             // 변형·캔버스 크기 모드 중에는 그 값만 보인다. 변형은 지금 셀(Ctrl+T)·레이어 전체(Alt+Shift+C)에 따라 제목·설명만 다르다.

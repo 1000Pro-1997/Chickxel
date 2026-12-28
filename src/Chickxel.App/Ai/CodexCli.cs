@@ -23,6 +23,8 @@ public sealed partial class CodexProvider : AiProvider
     public override string Name => "Codex";
     public override string ProductName => "Codex CLI";
     public override string Command => "codex";
+    /// <summary>Codex <c>model_reasoning_effort</c> 값.</summary>
+    public override IReadOnlyList<string> EffortLevels { get; } = ["low", "medium", "high", "xhigh"];
     public override string NpmPackage => "@openai/codex";
     public override string AccountText => UiStrings.S_CodexCli_AccountText_1E08625C6D;
     public override IReadOnlyList<string> LoginArgs { get; } = ["login"];
@@ -223,6 +225,9 @@ public sealed class CodexSession : IChatSession
 
     public string? Model { get; set; }
 
+    /// <summary>생각 정도(<c>model_reasoning_effort</c>, null = Codex 설정·기본값). 차례마다 프로세스를 띄울 때 적용된다.</summary>
+    public string? Effort { get; set; }
+
     /// <summary>Codex는 프로젝트 폴더의 AGENTS.md·git 저장소를 읽지 않도록 늘 빈 작업 폴더에서 돈다(이 값은 쓰지 않음).</summary>
     public string? WorkingDirectory { get; set; }
 
@@ -247,6 +252,9 @@ public sealed class CodexSession : IChatSession
     public event Action<ExitInfo>? Exited;
     public event Action<string>? Notice;
     public event Action<string>? McpProblem;
+    public event Action<AiUsage>? UsageUpdated;
+    /// <summary>이 스레드의 기록 파일(<c>sessions/…/rollout-…-&lt;스레드&gt;.jsonl</c> — 찾으면 기억).</summary>
+    private string? _rolloutFile;
 
     public void Send(string text, IReadOnlyList<byte[]> pngImages)
     {
@@ -290,6 +298,7 @@ public sealed class CodexSession : IChatSession
     {
         Cancel();
         SessionId = null;
+        _rolloutFile = null;
         _shownNotices.Clear();
         _mcpProblemShown = false;
     }
@@ -312,6 +321,7 @@ public sealed class CodexSession : IChatSession
         foreach (var image in _pendingImages) args.AddRange(["-i", image]);
         args.AddRange(["--json", "--skip-git-repo-check"]);
         if (!string.IsNullOrEmpty(Model)) args.AddRange(["-m", Model]);
+        if (!string.IsNullOrEmpty(Effort)) args.AddRange(["-c", $"model_reasoning_effort=\"{Effort}\""]);
         foreach (var setting in ConfigOverrides()) args.AddRange(["-c", setting]);
         args.Add("-"); // 메시지는 표준 입력으로
 
@@ -477,10 +487,12 @@ public sealed class CodexSession : IChatSession
                     McpProblem?.Invoke(_mcp.DescribeProblem(_mcpSince, null));
                 }
                 Finish(new TurnResult(false, null, null, null, null));
+                ReadUsageLater();
                 break;
             case "turn.failed":
                 var message = AiCli.Str(o["error"]?["message"]) ?? _lastError ?? UiStrings.S_CodexCli_Handle_5F455D112B;
                 Finish(new TurnResult(true, null, message, null, null, IsAuthError(message)));
+                ReadUsageLater();
                 break;
             case "error":
                 // 다시 연결 중 같은 안내도 오므로 기억만 해 두고(차례가 실패하면 이유로 씀) 한 번씩만 알린다.
@@ -499,6 +511,89 @@ public sealed class CodexSession : IChatSession
         IsTurnActive = false;
         _pendingText = null;
         TurnCompleted?.Invoke(result);
+    }
+
+    /// <summary>
+    /// <c>codex exec --json</c>는 사용량을 알려 주지 않으므로, 차례가 끝나면 Codex가 남기는 스레드 기록 파일의 마지막 <c>token_count</c>(문맥 크기·문맥 창·사용 한도)를
+    /// 작업 스레드에서 읽어 알린다(기록이 다 써지도록 잠깐 기다림). 그사이 다른 스레드로 바뀌었으면 버린다.
+    /// </summary>
+    private void ReadUsageLater()
+    {
+        if (SessionId is not { } thread) return;
+        var known = _rolloutFile;
+        _ = Task.Run(async () =>
+        {
+            await Task.Delay(400);
+            var file = known ?? FindRollout(thread);
+            if (file is null || ReadTokenCount(file) is not { } usage) return;
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (SessionId != thread) return;
+                _rolloutFile = file;
+                UsageUpdated?.Invoke(usage);
+            });
+        });
+    }
+
+    /// <summary>스레드 기록 파일(<c>&lt;CODEX_HOME&gt;/sessions/년/월/일/rollout-…-&lt;스레드&gt;.jsonl</c>). 없으면 null.</summary>
+    private static string? FindRollout(string thread)
+    {
+        var root = Path.Combine(CodexProvider.CodexHome, "sessions");
+        try
+        {
+            return Directory.Exists(root) ? Directory.EnumerateFiles(root, "rollout-*" + thread + ".jsonl", SearchOption.AllDirectories).FirstOrDefault() : null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>기록 파일 끝부분에서 마지막 <c>token_count</c>를 읽는다: 마지막 요청의 입력 토큰(= 문맥 크기), 모델 문맥 창, 사용 한도(primary·secondary). 없으면 null.</summary>
+    internal static AiUsage? ReadTokenCount(string file)
+    {
+        const int TailBytes = 256 * 1024;
+        string tail;
+        try
+        {
+            using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            stream.Seek(Math.Max(0, stream.Length - TailBytes), SeekOrigin.Begin);
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+            tail = reader.ReadToEnd();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+        var lines = tail.Split('\n');
+        for (int i = lines.Length - 1; i >= 0; i--)
+        {
+            if (!lines[i].Contains("\"token_count\"", StringComparison.Ordinal)) continue;
+            JsonObject? o;
+            try
+            {
+                o = JsonNode.Parse(lines[i]) as JsonObject;
+            }
+            catch (JsonException)
+            {
+                continue; // 잘린 첫 줄
+            }
+            var ev = o?["payload"] as JsonObject ?? o;
+            if (ev is null || AiCli.Str(ev["type"]) != "token_count") continue;
+            var info = ev["info"] as JsonObject;
+            long? context = AiCli.Num(info?["last_token_usage"]?["input_tokens"]) is { } t ? (long)t : null;
+            long? window = AiCli.Num(info?["model_context_window"]) is { } w ? (long)w : null;
+            var limits = new List<AiRateWindow>();
+            foreach (var key in new[] { "primary", "secondary" })
+            {
+                if (ev["rate_limits"]?[key] is not JsonObject r || AiCli.Num(r["used_percent"]) is not { } percent) continue;
+                DateTimeOffset? resets = AiCli.Num(r["resets_at"]) is { } s ? DateTimeOffset.FromUnixTimeSeconds((long)s) : null;
+                int? minutes = AiCli.Num(r["window_minutes"]) is { } m ? (int)m : null;
+                limits.Add(new AiRateWindow(key, percent / 100, resets, minutes));
+            }
+            return new AiUsage(context, window, limits);
+        }
+        return null;
     }
 
     private void HandleItem(string phase, JsonObject item)

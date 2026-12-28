@@ -60,6 +60,12 @@ public static partial class ProjectIO
         /// 내용은 <c>tilesets/&lt;이름표&gt;.chickxel-tileset</c>.
         /// </summary>
         public List<TilesetRefDto>? Tilesets { get; set; }
+        /// <summary>색 모드("Indexed", 없으면 RGB — <see cref="ReadIndexed"/>). 없어도 되는 값이라 파일 버전은 그대로다.</summary>
+        public string? ColorMode { get; set; }
+        /// <summary>문서 팔레트("#RRGGBB" 목록, 없으면 빈 팔레트).</summary>
+        public List<string>? Palette { get; set; }
+        /// <summary>영역(히트박스·액션 포인트·이름 붙인 영역, 없으면 없음 — 모르는 예전 판은 읽지 않고 버림).</summary>
+        public List<RegionDto>? Regions { get; set; }
     }
 
     private sealed class TilesetRefDto
@@ -95,6 +101,12 @@ public static partial class ProjectIO
         public bool Visible { get; set; } = true;
         public bool Locked { get; set; }
         public int Opacity { get; set; } = 255;
+        /// <summary>블렌드 모드(없으면 보통 — 버전 9부터).</summary>
+        public LayerBlendMode? Blend { get; set; }
+        /// <summary>아래 레이어에 클리핑(없으면 끔 — 버전 9부터).</summary>
+        public bool? Clip { get; set; }
+        /// <summary>마스크 레이어(없으면 끔 — 버전 9부터).</summary>
+        public bool? Mask { get; set; }
         /// <summary>null = 일반.</summary>
         public FileLayerKind? Kind { get; set; }
         /// <summary>부모 레이어 번호(자리 있는 레이어, 없으면 최상위). 버전 6 이하: 부위의 그룹 번호.</summary>
@@ -140,6 +152,8 @@ public static partial class ProjectIO
         public bool? TileFreePlacement { get; set; }
         /// <summary>타일맵 레이어: 픽셀 앵커 층 Id들(없으면 모든 층이 격자, FreePlacement가 켜져 있으면 모든 층이 픽셀).</summary>
         public int[]? TileFreeFloors { get; set; }
+        /// <summary>사용자 데이터(게임 코드가 읽을 글, 없으면 없음).</summary>
+        public string? UserData { get; set; }
     }
 
     /// <summary>그룹 자동 배치(<see cref="GroupLayout"/>). 없는 값은 기본값.</summary>
@@ -294,6 +308,8 @@ public static partial class ProjectIO
         public TagDirection Direction { get; set; } = TagDirection.Forward;
         public bool Loop { get; set; } = true;
         public string? Color { get; set; }
+        /// <summary>사용자 데이터(게임 코드가 읽을 글, 없으면 없음).</summary>
+        public string? UserData { get; set; }
     }
 
     internal sealed class UnityDto
@@ -399,6 +415,8 @@ public static partial class ProjectIO
         public double Speed { get; set; } = 1;
         public int Fps { get; set; } = GifTiming.DefaultFps;
         public bool OnSave { get; set; }
+        /// <summary>프레임마다 PNG를 인덱스 PNG로 쓰기(없으면 켜짐 — 끈 것만 적음).</summary>
+        public bool? IndexedPng { get; set; }
     }
 
     internal sealed class ExportDto
@@ -412,6 +430,8 @@ public static partial class ProjectIO
         public int JpegQuality { get; set; } = 90;
         /// <summary>색 바꾸기용 흰색 명암으로 내보내기(없으면 꺼짐).</summary>
         public bool? TintBase { get; set; }
+        /// <summary>인덱스 색 모드 문서의 PNG 시트를 인덱스 PNG로 쓰기(없으면 켜짐 — 끈 것만 적음).</summary>
+        public bool? IndexedPng { get; set; }
         public string? PartsFileName { get; set; }
         public int SingleFrame { get; set; }
         /// <summary>예전 Unity .meta 설정(null = 자동). 새 파일은 <see cref="Engine"/>을 쓰고 이 값은 예전 버전이 읽도록 Unity면 true, 아니면 false.</summary>
@@ -420,6 +440,8 @@ public static partial class ProjectIO
         public ExportEngine? Engine { get; set; }
         /// <summary>Godot 씬(.tscn) 같이 쓰기(없으면 꺼짐).</summary>
         public bool? GodotScene { get; set; }
+        /// <summary>타일맵 내보내기(없으면 꺼짐 — <see cref="TileExportDto"/>).</summary>
+        public TileExportDto? Tiles { get; set; }
         /// <summary>Sprite Library(.spriteLib) 같이 쓰기(없으면 꺼짐).</summary>
         public bool? SpriteLibrary { get; set; }
         /// <summary>Unity 프리팹 같이 쓰기(없으면 꺼짐).</summary>
@@ -473,10 +495,12 @@ public static partial class ProjectIO
             ImageFormat = x.ImageFormat,
             JpegQuality = x.JpegQuality,
             TintBase = x.TintBase ? true : null,
+            IndexedPng = x.IndexedPng ? null : false,
             SingleFrame = x.SingleFrameIndex,
             WriteMeta = x.Engine == ExportEngine.Unity,
-            Engine = x.Engine,
+            Engine = TileExportDto.FileEngine(x.Engine),
             GodotScene = x.GodotScene ? true : null,
+            Tiles = TileExportDto.From(x),
             SpriteLibrary = x.WriteSpriteLibrary ? true : null,
             Prefab = x.WritePrefab ? true : null,
             Animations = x.WriteAnimations ? true : null,
@@ -495,6 +519,7 @@ public static partial class ProjectIO
                 Speed = a.Timing.Speed,
                 Fps = a.Timing.Fps,
                 OnSave = a.OnSave,
+                IndexedPng = a.IndexedPng ? null : false,
             } }).ToList(),
             KeepImportedRects = x.KeepImportedRects,
             Sheet = SheetDto.From(p, x.Common),

@@ -3,6 +3,7 @@ using System.Security.Cryptography;
 using System.Text.Json.Nodes;
 using Chickxel.Core.Effects;
 using Chickxel.Core.IO;
+using Chickxel.Core.Vfx;
 
 namespace Chickxel.Core.Assets;
 
@@ -129,6 +130,7 @@ public static class AssetContent
         GradientAsset gradient => new GradientAsset("", gradient.Gradient with { Name = "", Favorite = false }),
         EffectRecipe recipe => recipe with { Id = "", Name = "", Description = null },
         ShapeSetAsset shapes => new ShapeSetAsset("", Unnamed(shapes.Set)),
+        VfxAsset vfx => new VfxAsset("", Unnamed(vfx.Effect)),
         _ => value,
     }));
 
@@ -136,6 +138,13 @@ public static class AssetContent
     {
         var copy = new StampSet { Id = "set", Name = "", Order = set.Order };
         copy.Shapes.AddRange(set.Shapes);
+        return copy;
+    }
+
+    private static VfxEffect Unnamed(VfxEffect effect)
+    {
+        var copy = effect.Clone();
+        copy.Name = "";
         return copy;
     }
 
@@ -208,6 +217,9 @@ public sealed record AssetEntry(string Id, string Kind, IAssetData Data)
 
     /// <summary>브러시 모양 에셋의 모양(아니면 null).</summary>
     public Edit.BrushTip? BrushTip => Data is BrushTipAsset t ? t.Tip : null;
+
+    /// <summary>VFX 값(저장소의 원본 — 고칠 때는 <see cref="VfxEffect.Clone"/>).</summary>
+    public VfxEffect? Vfx => Data is VfxAsset v ? v.Effect : null;
 }
 
 /// <summary>
@@ -277,6 +289,8 @@ public sealed class AssetCatalog
             ? official : null;
 
     public IReadOnlyList<AssetEntry> Gradients => Available(AssetKinds.Gradient);
+
+    public IReadOnlyList<AssetEntry> VfxEffects => Available(AssetKinds.Vfx);
 
     public IReadOnlyList<AssetEntry> ShapeSets => Available(AssetKinds.ShapeSet);
 

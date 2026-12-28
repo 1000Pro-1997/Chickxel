@@ -4,20 +4,13 @@ using Chickxel.Core.IO;
 
 namespace Chickxel.App;
 
-/// <summary>에셋 관리자의 탭(탭 칸 차례와 같음).</summary>
-public enum AssetManagerTab
-{
-    Installed,
-    Store,
-    Updates,
-}
-
 /// <summary>
-/// 에셋 관리자(계획 8장): 설치됨·상점·업데이트 탭. 설치됨 탭은 왼쪽에 에셋 목록(내 에셋 — <see cref="AppAssets.IsMine"/> — 과 받은 에셋),
+/// 에셋 관리자(계획 8장): 설치한 에셋 한 화면. 왼쪽에 에셋 목록(내 에셋 — <see cref="AppAssets.IsMine"/> — 과 받은 에셋),
 /// 오른쪽에 고른 에셋의 상세(미리보기, 작성자, 라이선스, 상점 ID·버전, 출처)와 동작(즐겨찾기, 고치기, 복사, 내보내기, 올리기, 삭제 …)을 둔다.
 /// 종류 거르기(효과·그라데이션·모양 펜)와 이름 검색은 메모리 카탈로그에서 한다. 모양 펜 거르기의 내 에셋은 모양 펜 세트 모음의 내 세트(<c>.ShapeSets</c>)다.
-/// 상점·업데이트는 온라인 카탈로그(<c>.Store</c>)를 쓴다.
-/// 모달이며, 효과 창·그라데이션 프리셋 창·모양 펜 세트 줄에서도 종류 거르기와 처음 탭을 정해 연다. 저장소가 바뀌면(<see cref="AppAssets.Changed"/>)
+/// 상점은 앱 안에서 둘러보지 않는다: 도구 막대의 상점 둘러보기가 홈페이지의 에셋 쪽을 열고, 홈페이지의 "Chickxel에서 열기"가 상점 패키지 창
+/// (<see cref="StorePackageWindow"/>)을 띄운다. 새 버전은 목록 위 업데이트 줄과 줄·상세의 표시로 보인다(<c>.Updates</c>).
+/// 모달이며, 효과 창·그라데이션 프리셋 창·모양 펜 세트 줄에서도 종류 거르기와 고를 에셋을 정해 연다. 저장소가 바뀌면(<see cref="AppAssets.Changed"/>)
 /// 또는 세트 모음이 바뀌면(<see cref="EditorContext.ShapeSetsChanged"/>) 목록을 다시 만든다.
 /// </summary>
 public sealed partial class AssetManagerWindow : DialogBase
@@ -26,7 +19,6 @@ public sealed partial class AssetManagerWindow : DialogBase
     private readonly StackPanel _detail = new() { Spacing = 6 };
     private readonly TabStrip _filter;
     private readonly TextBox _search;
-    private readonly TabControl _tabs = new();
     private readonly Action _onChanged;
     /// <summary>다시 만든 뒤 고를 항목(<see cref="AssetKey"/>).</summary>
     private string? _selectKey;
@@ -39,35 +31,32 @@ public sealed partial class AssetManagerWindow : DialogBase
     private static AssetManagerWindow? s_current;
 
     /// <summary>
-    /// 에셋 관리자를 연다. <paramref name="kind"/>는 처음 종류 거르기(<see cref="AssetKinds"/>, null = 고를 에셋의 종류 — 설치됨·상점 탭이 같이 씀),
-    /// <paramref name="selectAssetId"/>는 처음 고를 에셋, <paramref name="tab"/>은 처음 보일 탭(상점·업데이트면 온라인 목록을 바로 받는다).
+    /// 에셋 관리자를 연다. <paramref name="kind"/>는 처음 종류 거르기(<see cref="AssetKinds"/>, null = 고를 에셋의 종류),
+    /// <paramref name="selectAssetId"/>는 처음 고를 에셋. 마지막 업데이트 확인에서 하루가 지났으면 백그라운드로 확인한다.
     /// </summary>
-    public static void Open(Window owner, string? kind = null, string? selectAssetId = null, AssetManagerTab tab = AssetManagerTab.Installed)
+    public static void Open(Window owner, string? kind = null, string? selectAssetId = null)
     {
         AppAssets.ShowProblems(owner);
-        new AssetManagerWindow(kind, selectAssetId, tab, MainOf(owner)).ShowDialog(owner);
+        new AssetManagerWindow(kind, selectAssetId, MainOf(owner)).ShowDialog(owner);
     }
 
     /// <summary>
-    /// 홈페이지 "Chickxel에서 열기": 상점 탭에서 온라인 목록을 새로 받아 패키지 <paramref name="packageId"/>를 고른다(거르기·검색은 비움).
-    /// 설치는 사용자가 상세의 설치 단추로 한다. 에셋 관리자가 이미 열려 있으면 그 창에서 보인다.
+    /// 에셋 <paramref name="assetId"/>를 에셋 관리자에서 고른다(상점 패키지 창에서 설치한 뒤 — 거르기는 그 에셋의 종류로, 검색은 비움).
+    /// 에셋 관리자가 이미 열려 있으면 그 창에서 고른다.
     /// </summary>
-    public static void ShowRemotePackage(Window owner, string packageId)
+    public static void ShowInstalled(Window owner, string assetId)
     {
         if (s_current is { } open)
         {
-            open.ShowRemotePackage(packageId);
             open.Activate();
+            open.SelectAsset(assetId);
             return;
         }
-        AppAssets.ShowProblems(owner);
-        var window = new AssetManagerWindow(null, null, AssetManagerTab.Store, MainOf(owner));
-        window.ShowRemotePackage(packageId);
-        window.ShowDialog(owner);
+        Open(owner, null, assetId);
     }
 
     /// <summary>
-    /// 패키지 파일 더블클릭: 에셋 관리자 설치됨 탭에서 <paramref name="path"/>의 에셋을 가져오고(가져오기와 같음 — <see cref="AppAssets.InstallFile"/>)
+    /// 패키지 파일 더블클릭: 에셋 관리자에서 <paramref name="path"/>의 에셋을 가져오고(가져오기와 같음 — <see cref="AppAssets.InstallFile"/>)
     /// 처음 들어간 에셋을 고른다. 에셋 관리자가 이미 열려 있으면 그 창에서 한다.
     /// </summary>
     public static void InstallPackageFile(Window owner, string path)
@@ -79,13 +68,13 @@ public sealed partial class AssetManagerWindow : DialogBase
             return;
         }
         AppAssets.ShowProblems(owner);
-        var window = new AssetManagerWindow(null, null, AssetManagerTab.Installed, MainOf(owner));
+        var window = new AssetManagerWindow(null, null, MainOf(owner));
         // 창이 뜬 뒤에 가져와 묻는 창·오류 상자가 에셋 관리자 위에 뜨게 한다.
         window.Opened += (_, _) => Dispatcher.UIThread.Post(() => window.InstallFile(path));
         window.ShowDialog(owner);
     }
 
-    private AssetManagerWindow(string? kind, string? selectAssetId, AssetManagerTab tab, MainForm? main) : base(UiStrings.Assets_Title)
+    private AssetManagerWindow(string? kind, string? selectAssetId, MainForm? main) : base(UiStrings.Assets_Title)
     {
         s_current = this;
         _shapeCtx = main?.ShapeSetContext;
@@ -100,7 +89,7 @@ public sealed partial class AssetManagerWindow : DialogBase
         _selectKey = selectAssetId is null ? null : AssetKey(selectAssetId);
 
         _filter = new TabStrip(TabStripKind.Segmented, UiStrings.Assets_FilterEffects, UiStrings.Assets_FilterGradients, UiStrings.Assets_FilterShapeSets,
-            UiStrings.Assets_FilterBrushes)
+            UiStrings.Assets_FilterBrushes, UiStrings.Vfx_AssetsFilter)
         {
             // 처음 종류: 준 종류, 없으면 고를 에셋의 종류, 그것도 없으면 효과.
             SelectedIndex = FilterIndex(kind ?? (selectAssetId is null ? null : AppAssets.Catalog.Find(selectAssetId)?.Kind)),
@@ -127,7 +116,12 @@ public sealed partial class AssetManagerWindow : DialogBase
         });
         _restoreBrushes = Ui.Button(VectorIcon.Undo2, UiStrings.Assets_RestoreBrushes,
             async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.Brush, UiStrings.Assets_RestoreBrushes)).Tip(UiStrings.Brush_RestoreTip);
+        _restoreVfx = Ui.Button(VectorIcon.Undo2, UiStrings.Assets_RestoreVfx,
+            async (sender, _) => await RestoreDefaults((Control)sender!, AssetKinds.Vfx, UiStrings.Assets_RestoreVfx)).Tip(UiStrings.Assets_RestoreVfxTip);
         _newSetFromCanvas = Ui.Button(VectorIcon.Film, UiStrings.Assets_NewSetFromCanvas, (_, _) => NewShapeSetFromCanvas()).Tip(UiStrings.Assets_NewSetFromCanvasTip);
+        // 상점은 홈페이지에서 둘러본다(거르는 종류의 탭) — 패키지 쪽의 "Chickxel에서 열기"가 상점 패키지 창을 띄운다
+        var browseStore = Ui.Button(VectorIcon.ExternalLink, UiStrings.Assets_BrowseStore, (_, _) => AppCommunity.Open(this, StoreWebsiteUrl()))
+            .Tip(UiStrings.Assets_OpenWebsiteTip);
         var toolbar = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 6) };
         toolbar.Children.AddRange([
             _filter.HelpAt(HelpPage, anchor: "Filter by Effects"), _search.HelpAt(HelpPage, anchor: "Filter by Effects"),
@@ -135,10 +129,12 @@ public sealed partial class AssetManagerWindow : DialogBase
             publish.HelpAt(HelpPage, anchor: "Import from File"), _restoreEffects.HelpAt(HelpPage, anchor: "Import from File"),
             _restoreGradients.HelpAt(HelpPage, anchor: "Import from File"),
             _newSetFromCanvas.HelpAt("screen-asset-manager-shapes", anchor: "New set from canvas"), _restoreSets.HelpAt("screen-asset-manager-shapes", anchor: "New set from canvas"),
-            _newBrush, _restoreBrushes,
+            _newBrush, _restoreBrushes, _restoreVfx,
+            browseStore.HelpAt("screen-asset-manager-store", anchor: "The online list is downloaded"),
         ]);
         ShowToolbarFor();
         foreach (var child in toolbar.Children) child.Margin = new Thickness(0, 0, 8, 0);
+        var updateBar = UpdateBar();
 
         _list.SelectionChanged += (_, _) =>
         {
@@ -149,35 +145,25 @@ public sealed partial class AssetManagerWindow : DialogBase
         };
         _list.HelpAt(HelpPage, anchor: "The list shows My assets");
         var split = new Grid { ColumnDefinitions = new ColumnDefinitions("340,*"), Children = { _list, DetailScroller(_detail).HelpAt(HelpPage, anchor: "Shows the selected asset's preview") } };
-        var installed = new DockPanel().HelpAt(HelpPage, anchor: "Installed tab");
+        var panel = new DockPanel().HelpAt(HelpPage, anchor: "Installed tab");
         DockPanel.SetDock(toolbar, Dock.Top);
-        installed.Children.Add(toolbar);
-        installed.Children.Add(split);
-
-        // 탭 머리(①)는 탭 칸 설명으로, 탭 안은 각 탭 절로.
-        _updatesTab = new TabItem { Header = UiStrings.Assets_TabUpdates, Content = UpdatesTab() }.HelpAt(HelpPage, anchor: "There are Installed");
-        _tabs.Items.Add(new TabItem { Header = UiStrings.Assets_TabInstalled, Content = installed }.HelpAt(HelpPage, anchor: "There are Installed"));
-        _tabs.Items.Add(new TabItem { Header = UiStrings.Assets_TabStore, Content = StoreTab(_filter.SelectedIndex) }.HelpAt(HelpPage, anchor: "There are Installed"));
-        _tabs.Items.Add(_updatesTab);
+        DockPanel.SetDock(updateBar, Dock.Top);
+        panel.Children.AddRange([toolbar, updateBar, split]);
         this.HelpAt(HelpPage);
-        // 온라인 목록은 상점·업데이트 탭을 처음 열 때 받는다(관리자를 열기만 해서는 요청하지 않음).
-        _tabs.SelectionChanged += (_, _) =>
-        {
-            if (_tabs.SelectedIndex > 0 && !_remoteStarted) LoadRemote();
-        };
-        _tabs.SelectedIndex = (int)tab;
-        if (tab != AssetManagerTab.Installed && !_remoteStarted) LoadRemote();
 
         var root = (DockPanel)Content!;
         root.Children.Remove(Body);
-        root.Children.Add(_tabs);
+        root.Children.Add(panel);
 
         _onChanged = () => Dispatcher.UIThread.Post(() =>
         {
+            if (_closing.IsCancellationRequested) return;
             Refresh();
-            RefreshRemoteViews();
+            RefreshUpdates();
         });
         AppAssets.Changed += _onChanged;
+        // 업데이트 확인·설치 상태가 바뀌면 업데이트 줄과 목록의 새 버전 표시를 다시 그린다
+        StoreUpdates.Changed += _onChanged;
         EventHandler onShapeSetsChanged = (_, _) => Dispatcher.UIThread.Post(Refresh);
         if (_shapeCtx is not null)
         {
@@ -187,6 +173,7 @@ public sealed partial class AssetManagerWindow : DialogBase
         Closed += (_, _) =>
         {
             AppAssets.Changed -= _onChanged;
+            StoreUpdates.Changed -= _onChanged;
             if (_shapeCtx is not null)
             {
                 _shapeCtx.ShapeSetsChanged -= onShapeSetsChanged;
@@ -196,6 +183,9 @@ public sealed partial class AssetManagerWindow : DialogBase
             if (s_current == this) s_current = null;
         };
         Refresh();
+        RefreshUpdates();
+        // 받아 둔 목록으로 먼저 보이고, 마지막 확인에서 하루가 지났을 때만 새로 받는다(지금 확인 단추는 바로)
+        StoreUpdates.StartDaily();
     }
 
     /// <summary>
@@ -207,12 +197,13 @@ public sealed partial class AssetManagerWindow : DialogBase
 
     private AssetEntry? Selected => (_list.SelectedItem as ListBoxItem)?.Tag as AssetEntry;
 
-    /// <summary>종류 거르기 칸 번호의 에셋 종류: 0 = 효과(효과 레시피와 스크립트 효과), 1 = 그라데이션, 2 = 모양 펜 세트, 3 = 브러시. 상점 탭도 같은 칸을 쓴다.</summary>
+    /// <summary>종류 거르기 칸 번호의 에셋 종류: 0 = 효과(효과 레시피와 스크립트 효과), 1 = 그라데이션, 2 = 모양 펜 세트, 3 = 브러시, 4 = VFX. 상점 둘러보기도 같은 칸의 종류로 연다.</summary>
     private static string[] FilterKinds(int index) => index switch
     {
         1 => [AssetKinds.Gradient],
         2 => [AssetKinds.ShapeSet],
         3 => [AssetKinds.Brush, AssetKinds.BrushTip],
+        4 => [AssetKinds.Vfx],
         _ => [AssetKinds.EffectRecipe, AssetKinds.EffectScript],
     };
 
@@ -222,13 +213,9 @@ public sealed partial class AssetManagerWindow : DialogBase
         AssetKinds.Gradient => 1,
         AssetKinds.ShapeSet => 2,
         AssetKinds.Brush or AssetKinds.BrushTip => 3,
+        AssetKinds.Vfx => 4,
         _ => 0,
     };
-
-    /// <summary>패키지가 보이는 종류 거르기 칸 번호(처음 나오는 효과·그라데이션·모양 펜 세트 에셋 기준).</summary>
-    private static int FilterIndex(IEnumerable<string> kinds)
-        => FilterIndex(kinds.FirstOrDefault(k => k is AssetKinds.Gradient or AssetKinds.EffectRecipe or AssetKinds.EffectScript or AssetKinds.ShapeSet
-            or AssetKinds.Brush or AssetKinds.BrushTip));
 
     private string[] KindFilter => FilterKinds(_filter.SelectedIndex);
 
@@ -289,7 +276,7 @@ public sealed partial class AssetManagerWindow : DialogBase
     private void AddRow(AssetEntry entry, Control content)
         => _list.Items.Add(new ListBoxItem { Content = content, Tag = entry, HorizontalContentAlignment = HorizontalAlignment.Stretch });
 
-    private static TextBlock Dim(string text) => new()
+    internal static TextBlock Dim(string text) => new()
     {
         Text = text,
         Foreground = AppTheme.DimTextBrush,
@@ -300,6 +287,7 @@ public sealed partial class AssetManagerWindow : DialogBase
     /// <summary>
     /// 에셋 줄: 즐겨찾기 별, 종류 아이콘, 이름(그라데이션은 띠). 아래에는 작성자 배지(받은 에셋만 프로필 그림)와
     /// 받은 에셋의 상점 버전 또는 올린 내 에셋의 버전·고침 상태, 들어온 길(상점·기본 설치·파일 — <see cref="AppAssets.SourceTag"/>)을 보인다.
+    /// 상점에 더 새 버전이 있으면(<see cref="StoreUpdates.NewerFor"/>) 맨 아래에 강조색으로 새 버전을 적는다.
     /// </summary>
     private static Control AssetRow(AssetEntry entry, bool mine)
     {
@@ -326,6 +314,7 @@ public sealed partial class AssetManagerWindow : DialogBase
             : [shapeCount, entry.Store?.Version, AppAssets.SourceTag(entry.Source)];
         panel.Children.Add(IdentityBadge.Author(entry.Store is not null ? entry.Author : null, 16, fallback: authorName, dim: true,
             fontSize: AppTheme.SmallFontSize, caption: string.Join(" · ", parts.Where(s => !string.IsNullOrEmpty(s)))));
+        if (StoreUpdates.NewerFor(entry) is { } newer) panel.Children.Add(UpdateBadge(newer));
         return panel;
     }
 

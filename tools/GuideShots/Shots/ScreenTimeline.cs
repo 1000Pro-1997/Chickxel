@@ -222,8 +222,8 @@ internal static class ScreenTimelineShots
         k.Click(main, FrameHead(main, 2), mods: RawInputModifiers.Shift);
         k.Dialog(() => ShotKit.Call(Timeline(main), "SetDuration"), w => k.Save(w, "screen-timeline-7"));
 
-        // 5: 레이어 메뉴의 불투명도… 창
-        k.Dialog(() => ShotKit.Call(Timeline(main), "SetLayerOpacity", shadow), w => k.Save(w, "screen-timeline-5"));
+        // 5: 레이어 메뉴의 블렌드·불투명도… 창
+        k.Dialog(() => ShotKit.Call(Timeline(main), "EditLayerBlending", shadow), w => k.Save(w, "screen-timeline-5"));
 
         // 6: 왼쪽 위 빈 칸 우클릭 — 새로 만들기
         var corner = GridRect(main, 0, TagH, NameW, HeadH);

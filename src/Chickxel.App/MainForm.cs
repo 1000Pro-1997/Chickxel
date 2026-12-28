@@ -52,6 +52,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         (ToolKind.ReplaceBrush, "색 바꾸기 브러시", MainStrings.Tool_ReplaceBrush_Name, "C", MainStrings.Tool_ReplaceBrush_Hint),
         (ToolKind.Pivot, "피벗", MainStrings.Tool_Pivot_Name, "K", MainStrings.Tool_Pivot_Hint),
         (ToolKind.Slice, "9-slice", "9-slice", "S", MainStrings.Ui_035),
+        (ToolKind.Region, "영역", MainStrings.Tool_Region_Name, "", MainStrings.Tool_Region_Hint),
     ];
 
     /// <summary>
@@ -64,6 +65,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         [ToolKind.Shape], [ToolKind.Text],
         [ToolKind.Select, ToolKind.EllipseSelect, ToolKind.Lasso, ToolKind.MagicWand],
         [ToolKind.Move], [ToolKind.Dodge, ToolKind.Smudge], [ToolKind.Dither], [ToolKind.ReplaceBrush], [ToolKind.Pivot], [ToolKind.Slice],
+        [ToolKind.Region],
     ];
 
     /// <summary>도구 막대 칸(<see cref="ToolSlots"/>)에서 <paramref name="keep"/>인 도구만 남긴 칸들(빈 칸은 뺌) — 다른 창의 작은 도구 막대가 쓴다.</summary>
@@ -547,6 +549,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         right.Children.Add(_cbTileView);
         _cbTileCells.IsVisible = _cbTileAnim.IsVisible = _cbTileView.IsVisible = false;
         _cbPivot = Toggle(right, MainStrings.Ui_047, MainStrings.Ui_048, () => SetShowPivot(!_canvas.ShowPivot));
+        _cbRegions = Toggle(right, MainStrings.Bar_Regions, MainStrings.Bar_RegionsTip, () => SetShowRegions(!_canvas.ShowRegions));
         _cbOnion = Toggle(right, MainStrings.Ui_049, MainStrings.Ui_050, () => _ctx.OnionSkin = !_ctx.OnionSkin);
         _cbFocus = Toggle(right, UiStrings.FocusLayer_Bar, UiStrings.FocusLayer_Tip, ToggleFocusLayer);
         _cbEffects = Toggle(right, MainStrings.Ui_CanvasEffects, MainStrings.Ui_CanvasEffectsTip, ToggleCanvasEffects);
@@ -728,10 +731,13 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             DocCmd("다른 이름으로 저장…", MainStrings.Menu_File_SaveAs_073, () => SaveByCommand(SaveAs()), "Ctrl+Shift+S", KeyScope.Global, (Key.S, Ctrl | Shift)),
             _miRevert = Cmd("저장한 내용으로 되돌리기", MainStrings.Menu_File_Command_075, RevertToSaved),
             DocCmd("내보내기…", MainStrings.Menu_File_OpenExportDialog_077, OpenExportDialog, "Ctrl+E", KeyScope.Global, (Key.E, Ctrl)),
+            Cmd("폴더 일괄 내보내기…", UiStrings.BatchExport_Menu, ShowBatchExport),
+            DocCmd("타임랩스 내보내기…", MainStrings.Timelapse_Menu, ExportTimelapse),
             WithIcon(DocCmd("갤러리에 올리기…", UiStrings.Gallery_Menu, UploadToGallery), VectorIcon.Upload),
             DocCmd("닫기", MainStrings.Menu_File_CloseProject_081, CloseActiveTab, "Ctrl+W", KeyScope.Global, (Key.W, Ctrl)),
             new Separator(),
             WithIcon(Cmd("앱 휴지통 보기…", UiStrings.S_FileBrowserPanel_ListMenu_5FC61831E6, () => _browser.ShowTrash()), VectorIcon.Trash),
+            Cmd("복구 저장 문서 보기…", UiStrings.Recovery_Menu, () => ShowRecovery()),
             Cmd("시작 화면", MainStrings.Menu_File_Command_083, ShowStart),
             // 끝내기 단축키는 OS가 처리한다(Windows Alt+F4, macOS 앱 메뉴의 ⌘Q).
             Cmd("끝내기", MainStrings.Menu_File_Close_085, Close, Platform.IsMac ? "Ctrl+Q" : "Alt+F4"));
@@ -769,6 +775,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             PixelDocCmd("레이어 크기…", MainStrings.Menu_Edit_BeginLayerResize, BeginLayerTransform, "Alt+Shift+C", KeyScope.NotInText, (Key.C, Alt | Shift)),
             DocCmd("캔버스 전체 좌우 뒤집기(모든 프레임)", MainStrings.Menu_Edit_Structural_123, () => _ctx.Structural(() => _ctx.Project!.FlipCanvasHorizontal())),
             DocCmd("캔버스 전체 상하 뒤집기(모든 프레임)", MainStrings.Menu_Edit_Structural_125, () => _ctx.Structural(() => _ctx.Project!.FlipCanvasVertical())),
+            BuildColorModeMenu(),
             PixelDocCmd("이미지에서 팔레트 만들기", MainStrings.Menu_Edit_Command_127, _colors.PaletteFromImage),
             PixelDocCmd("팔레트 색으로 변환…", MainStrings.Menu_Edit_Command_129, _colors.ConvertImageToActivePalette),
             new Separator(),
@@ -861,6 +868,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             // 파일 탐색기에 포커스가 있으면 F2는 탐색기의 파일 이름 바꾸기가 받는다(창의 미리 받기가 먼저 돌아 레이어 이름 바꾸기가 가로채지 않게).
             DocKeyCmd("레이어 이름 바꾸기", MainStrings.Menu_FrameLayer_BeginRenameLayer_188, _timeline.BeginRenameLayer,
                 () => { if (_browser.IsKeyboardFocusWithin) return false; _timeline.BeginRenameLayer(); return true; }, "F2", KeyScope.NotInText, (Key.F2, NoMods)),
+            BuildBlendMenu(),
             DocCmd("이전 스킨(현재 그룹)", MainStrings.Menu_FrameLayer_StepSkin_190, () => StepSkin(-1), "Alt+[", KeyScope.NotInText, (Key.OemOpenBrackets, Alt)),
             DocCmd("다음 스킨(현재 그룹)", MainStrings.Menu_FrameLayer_StepSkin_192, () => StepSkin(1), "Alt+]", KeyScope.NotInText, (Key.OemCloseBrackets, Alt)),
             DocCmd("스킨 관리…", MainStrings.Menu_FrameLayer_OpenSkinManager_194, () => _timeline.OpenSkinManager(null)),
@@ -871,6 +879,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         // ←→ = 이전·다음 프레임(글자 입력란 밖이면 어디서든 — 팔레트 등을 만진 뒤에도). ArrowStepFrame이 타임라인 표·캔버스 옮기기 모드를 가른다.
         foreach (var (k, delta, name, display) in new[] { (Key.Left, -1, "이전 프레임(방향키)", MainStrings.Shortcut_StepFrameArrowPrevious), (Key.Right, 1, "다음 프레임(방향키)", MainStrings.Shortcut_StepFrameArrowNext) })
             Bind("프레임·레이어", name, MainStrings.ShortcutCategory_FrameLayer, display, KeyScope.NotInText, () => ArrowStepFrame(delta), (k, NoMods));
+
+        AddRegionCommands(view, frame);
 
         // 도구: 선택 도구 넷은 "선택" 아래, 그리기 옵션과 브러시 명령은 "그리기 옵션" 아래에 넣어 메뉴를 짧게 둔다.
         var tools = TopMenu("도구(_T)", MainStrings.Menu_Tools);
@@ -1179,6 +1189,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         // 실행취소 기록이 바뀔 때마다(편집·실행취소·다시 실행, 문서 바꿈) 자동 저장 타이머를 처음부터 다시 잰다.
         _ctx.UndoChanged += (_, _) => { UpdateUndoItems(); RestartAutoSave(); _thumbRefresh.Restart(); };
         _autoSave.Tick += (_, _) => AutoSaveTick();
+        InitRecovery();
         _ctx.ToolChanged += (_, _) => UpdateToolUi();
         _ctx.ToolOptionsChanged += (_, _) => UpdateToolUi();
         _ctx.OnionSkinChanged += (_, _) => UpdateToolUi();
@@ -1341,6 +1352,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _timeline.Thumbnails = s.TimelineThumbnails;
         _canvas.ShowPixelGrid = s.ShowPixelGrid;
         _canvas.ShowPivot = s.ShowPivot;
+        _canvas.ShowRegions = s.ShowRegions;
         _canvas.ShowTileGrid = s.ShowTileGrid;
         _canvas.OutsideView = s.OutsideView;
         _ctx.TileListByFloor = s.TileListByFloor;
@@ -1412,6 +1424,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _ctx.ShapePenTint = s.ShapePenTint;
         _ctx.ShapePenSpacing = s.ShapePenSpacing;
         _ctx.ShapePenOptimizedSpacing = s.ShapePenOptimizedSpacing;
+        _ctx.ShapePenOrder = s.ShapePenOrder;
         _ctx.CurvePenMode = s.CurvePenMode;
         _ctx.CurvePenTolerance = s.CurvePenTolerance;
         _ctx.CurvePenCornerAngle = s.CurvePenCornerAngle;
@@ -1484,8 +1497,11 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         RestoreSession();
         _startupLoaded = true;
         if (_args.OpenFile is not null) OpenFile(_args.OpenFile);
+        StartRecovery();
         // 에셋 저장소를 열어 첫 실행의 예전 프리셋 migration을 끝내고, 손상된 상태 파일이 있으면 한 번 알린다.
         Dispatcher.UIThread.Post(() => AppAssets.ShowProblems(this), DispatcherPriority.Background);
+        // 상점 업데이트 확인: 마지막 확인에서 하루가 지났을 때만 백그라운드로(자동 업데이트가 켜져 있으면 그 뒤 설치하고 알림 — StoreUpdates).
+        Dispatcher.UIThread.Post(StoreUpdates.StartDaily, DispatcherPriority.Background);
         // OS가 넘긴 주소·패키지·프로젝트 파일은 지난번 탭을 연 뒤에 처리한다(그 뒤에 온 것도 바로 — 그 파일이 앞 탭이 되게).
         Dispatcher.UIThread.Post(() => AppActivation.SetHandler(HandleActivation), DispatcherPriority.Background);
         // 튜토리얼 창은 지난번 탭을 다 연 뒤에(그 위에 뜨게).
@@ -1517,7 +1533,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             : null);
 
     /// <summary>
-    /// OS가 넘긴 일: 창을 앞으로 가져오고, 홈페이지 링크·패키지는 에셋 관리자에서, 프로젝트는 문서 탭에서 연다.
+    /// OS가 넘긴 일: 창을 앞으로 가져오고, 홈페이지 링크(Chickxel에서 열기)는 상점 패키지 창에서, 패키지 파일은 에셋 관리자에서, 프로젝트는 문서 탭에서 연다.
     /// 다른 대화상자가 떠 있으면 패키지 창은 그 위에 연다.
     /// </summary>
     private void HandleActivation(Activation activation)
@@ -1528,7 +1544,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         switch (activation)
         {
             case Activation.OpenPackage open:
-                AssetManagerWindow.ShowRemotePackage(owner, open.Id);
+                StorePackageWindow.Show(owner, open.Id);
                 break;
             case Activation.InstallFile install:
                 AssetManagerWindow.InstallPackageFile(owner, install.Path);
@@ -1600,6 +1616,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         s.Zoom = _canvas.Zoom;
         s.ShowPixelGrid = _canvas.ShowPixelGrid;
         s.ShowPivot = _canvas.ShowPivot;
+        s.ShowRegions = _canvas.ShowRegions;
         s.ShowTileGrid = _canvas.ShowTileGrid;
         s.OutsideView = _canvas.OutsideView;
         s.TileListByFloor = _ctx.TileListByFloor;
@@ -1670,6 +1687,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         s.ShapePenTint = _ctx.ShapePenTint;
         s.ShapePenSpacing = _ctx.ShapePenSpacing;
         s.ShapePenOptimizedSpacing = _ctx.ShapePenOptimizedSpacing;
+        s.ShapePenOrder = _ctx.ShapePenOrder;
         s.CurvePenMode = _ctx.CurvePenMode;
         s.CurvePenTolerance = _ctx.CurvePenTolerance;
         s.CurvePenCornerAngle = _ctx.CurvePenCornerAngle;
@@ -2055,6 +2073,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _cbTiled.IsChecked = _miTiled.IsChecked = _canvas.TiledMode;
         _cbOutside.Refresh();
         _cbPivot.IsChecked = _miPivot.IsChecked = _canvas.ShowPivot;
+        SyncRegionView();
         _cbOnion.IsChecked = _miOnion.IsChecked = _ctx.OnionSkin;
         _cbFocus.IsChecked = _miFocus.IsChecked = _canvas.FocusLayer;
         _cbEffects.IsChecked = _miEffects.IsChecked = _ctx.CanvasEffects;
@@ -2068,7 +2087,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         if (!UpdateTileToolUi()) UpdateModelToolUi();
     }
 
-    private void ShowMessage(string text) => _stMessage.Text = text;
+    /// <summary>상태 줄 왼쪽에 알릴 글을 보인다(다음 알림까지 남음).</summary>
+    internal void ShowMessage(string text) => _stMessage.Text = text;
 
     private void SetPixelGrid(bool on) { _canvas.ShowPixelGrid = on; UpdateToolUi(); }
     private void SetTileGrid(bool on) { _canvas.ShowTileGrid = on; UpdateToolUi(); }
@@ -2294,10 +2314,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private async void ShowPreferences()
     {
         var dlg = new PreferencesDialog(_settings.Language ?? UiLanguage.Current, _settings.UndoSteps, _settings.UndoHistoryEnabled, _settings.UndoHistoryPolicy, _history,
-            _settings.AutoSave, _settings.AutoSaveIdleSeconds, _settings.TrashPolicy, _settings.UpdateCheck, _settings.DiscordPresence, _settings.UsageStats,
+            _settings.AutoSave, _settings.AutoSaveIdleSeconds, _settings.RecoverySave, _settings.RecoveryKeepDays,
+            _settings.TrashPolicy, _settings.UpdateCheck, _settings.DiscordPresence, _settings.UsageStats,
             _commands.Select(c => c.Info).ToList(), _commands.ToDictionary(c => c.Info.Id, c => c.Keys.ToList()),
             _settings.ReferencesFolder, _settings.ReferencesShowExamples, _settings.FfmpegPath, OpenAiStatus,
             _settings.NotifyEnabled, _settings.NotifySound, _settings.NotifyWhenActive);
+        dlg.RecordTimelapse = _settings.RecordTimelapse;
         var result = dlg.ShowDialog(this);
         if (dlg.ResetRequested)
         {
@@ -2322,6 +2344,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _settings.UpdateCheck = dlg.UpdateCheck;
         _settings.DiscordPresence = dlg.DiscordPresence;
         _settings.UsageStats = dlg.UsageStats;
+        _settings.RecordTimelapse = dlg.RecordTimelapse;
         _settings.NotifyEnabled = dlg.Notify;
         _settings.NotifySound = dlg.NotifySound;
         _settings.NotifyWhenActive = dlg.NotifyWhenActive;
@@ -2336,6 +2359,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         _settings.AutoSave = dlg.AutoSave;
         _settings.AutoSaveIdleSeconds = dlg.AutoSaveIdleSeconds;
         if (!_settings.AutoSave) _autoSave.Stop();
+        _settings.RecoverySave = dlg.RecoverySave;
+        _settings.RecoveryKeepDays = dlg.RecoveryKeepDays;
+        ApplyRecoverySettings();
         _ctx.UndoCapacity = dlg.UndoSteps;
         _browser.Trash.Purge(dlg.TrashPolicy);
         // 참고 자료 폴더를 바꾸면 다음에 쓸 때 새 폴더를 연다(열린 자료 창은 닫음).
@@ -2690,6 +2716,12 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             OpenWorkspace(Workspace.Animation);
             return WorkspaceTool(Workspace.Animation) is AnimationEditor animation && animation.OpenPath(full);
         }
+        // 게임 엔진의 애니메이션 파일(Unity 프리팹·클립, Godot 씬)도 애니메이션 탭에서 새 애니메이션으로 연다
+        if (Chickxel.Core.Animation.AnimEngineImport.IsEngineFile(full))
+        {
+            OpenWorkspace(Workspace.Animation);
+            return WorkspaceTool(Workspace.Animation) is AnimationEditor engineHost && engineHost.OpenEnginePath(full);
+        }
         var target = !SpriteProject.IsProjectFile(full) && ProjectImport.FindProjectForImage(full, App.PathCipher) is { } owner
             ? owner
             : full;
@@ -2887,7 +2919,10 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         }, DispatcherPriority.Background);
     }
 
-    /// <summary>파일 > 갤러리에 올리기(메뉴 줄 갤러리 단추도): 타임라인에서 고른 프레임을 넘겨 창을 열고, 올렸으면 다음 저장 때 다시 권할 수 있게 한다.</summary>
+    /// <summary>
+    /// 파일 > 갤러리에 올리기(메뉴 줄 갤러리 단추도): 타임라인에서 고른 프레임을 넘겨 창을 열고, 올렸으면 다음 저장 때 다시 권할 수 있게 한다.
+    /// 애니메이션 탭이면 그 애니메이션을, 올릴 수 있는 도구 탭(VFX·기능 제작 — <see cref="IWorkspacePublish"/>)이면 그 도구의 올리기를 한다.
+    /// </summary>
     private void UploadToGallery()
     {
         // 애니메이션 탭: 고른 애니메이션을 그린 프레임을 올린다
@@ -2896,12 +2931,47 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             animation.UploadToGallery();
             return;
         }
+        if (_workspace != Workspace.Draw)
+        {
+            if (DockedPublish?.PublishButton is { IsEffectivelyEnabled: true } publish) publish.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            return;
+        }
         if (_ctx.Project is not { } p) return;
         if (GalleryUploadDialog.Run(_ctx, this, _timeline.SelectedFrames())) _galleryButton.Uploaded(p);
     }
 
-    /// <summary>갤러리 단추: 열린 문서가 있거나 애니메이션 탭을 보고 있을 때.</summary>
-    private void UpdateGalleryButton() => _galleryButton.IsEnabled = _ctx.HasProject || _workspace == Workspace.Animation;
+    /// <summary>지금 보는 탭에 넣은 도구가 올리기를 두었으면 그 도구(따로 뜬 창이면 null — 본 창은 그리기 화면).</summary>
+    private IWorkspacePublish? DockedPublish => _workspace != Workspace.Draw && _slots[_workspace] is { Content: not null, Tool: IWorkspacePublish publish } ? publish : null;
+
+    /// <summary>갤러리 단추가 켜짐·꺼짐을 지켜보는 도구 올리기 단추.</summary>
+    private Button? _watchedPublish;
+
+    /// <summary>
+    /// 갤러리 단추: 그리기는 열린 문서가 있을 때, 애니메이션 탭은 늘, 올릴 수 있는 도구 탭은 그 도구의 올리기 단추가 켜져 있을 때(풍선도 그 올리기 설명), 다른 도구 탭은 꺼짐.
+    /// </summary>
+    internal void UpdateGalleryButton()
+    {
+        var tool = DockedPublish;
+        var publish = tool?.PublishButton;
+        if (!ReferenceEquals(publish, _watchedPublish))
+        {
+            if (_watchedPublish is { } old) old.PropertyChanged -= OnPublishChanged;
+            _watchedPublish = publish;
+            if (publish is not null) publish.PropertyChanged += OnPublishChanged;
+        }
+        _galleryButton.IsEnabled = _workspace switch
+        {
+            Workspace.Draw => _ctx.HasProject,
+            Workspace.Animation => true,
+            _ => publish is { IsEffectivelyEnabled: true },
+        };
+        _galleryButton.SetTip(tool?.PublishTip);
+    }
+
+    private void OnPublishChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == IsEffectivelyEnabledProperty) UpdateGalleryButton();
+    }
 
     /// <summary>자동 저장 타이머를 처음부터 다시 잰다(편집할 때마다 — 편집이 멈춘 지 정한 시간이 지나야 저장). 꺼져 있으면 멈춘다.</summary>
     private void RestartAutoSave()
@@ -3199,8 +3269,11 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     /// <summary>파일 목록에서 이름을 바꿈: 열린 문서들의 경로(프로젝트 파일 또는 가져온 PNG)를 따라 바꾼다.</summary>
     private void OnFileRenamed(string oldPath, string newPath)
     {
-        int i = _settings.RecentFiles.FindIndex(p => string.Equals(p, oldPath, StringComparison.OrdinalIgnoreCase));
-        if (i >= 0) _settings.RecentFiles[i] = newPath;
+        foreach (var recent in new[] { _settings.RecentFiles, _settings.AnimRecentFiles })
+        {
+            int i = recent.FindIndex(p => string.Equals(p, oldPath, StringComparison.OrdinalIgnoreCase));
+            if (i >= 0) recent[i] = newPath;
+        }
         foreach (var doc in OpenDocs)
         {
             var source = doc.SourcePath;
@@ -3239,6 +3312,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private void OnFileDeleted(string path)
     {
         _settings.RecentFiles.RemoveAll(p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase));
+        _settings.AnimRecentFiles.RemoveAll(p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase));
         _history.Deleted(path);
         foreach (var doc in OpenDocs.Where(d => d.Matches(path)))
         {
@@ -3740,6 +3814,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         split.ExportedFiles = p.ExportedFiles;
         split.Path = p.Path;
         split.History.Clear();
+        split.Timelapse.CopyFrom(p.Timelapse);
         split.IsDirty = true;
         if (CurrentDoc is { } current) ReplaceProject(current, split, keepView: false);
         ShowMessage(MainStrings.FormatMessage_393(count: split.Frames.Count, width: split.Width, height: split.Height));
@@ -3942,8 +4017,11 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         return AdoptMcp(started, owner) ? _mcp : null;
     }
 
-    /// <summary>AI 채팅 창을 연다(효과 만들기 AI 칸에서 CLI 설치·로그인을 하러 갈 때).</summary>
-    internal void ShowAiChat() => ToggleChat();
+    /// <summary>AI 채팅 창을 그 AI의 확인·로그인 화면으로 연다(도구 AI 칸에서 CLI 설치·로그인을 하러 갈 때 — 로그인하면 그 AI로 대화).</summary>
+    internal async void ShowAiChat(Ai.AiProvider provider)
+    {
+        if (await OpenChatAsync() is { } chat) chat.ShowLogin(provider);
+    }
 
     /// <summary>AI 참고 자료 창을 연다(이미 열려 있으면 앞으로). 자료 폴더를 열 수 없으면 알린다.</summary>
     private void ShowReferences()

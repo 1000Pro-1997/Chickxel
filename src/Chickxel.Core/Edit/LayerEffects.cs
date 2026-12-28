@@ -163,6 +163,61 @@ public static class LayerEffects
     }
 
     /// <summary>
+    /// 레이어 효과 목록이 <paramref name="before"/>에서 <paramref name="after"/>로 바뀔 때 그 레이어 결과가 달라질 수 있는 프레임 번호(프레임 <paramref name="frameCount"/>개 중).
+    /// null이면 모든 프레임. 프레임마다 실제로 그릴 목록(<see cref="At"/> — 범위 밖 효과를 빼고 움직이는 효과의 진행을 채움)과 범위 뒤에 이어 가는 끝 모습
+    /// (<see cref="AnimatedEffect.HoldEnd"/>)을 비교하므로, 일부 프레임에만 넣거나 고친 효과는 그 프레임만 다시 그린다.
+    /// 다만 다른 프레임에 다른 효과를 입힌 그림을 보는 효과(잔상·<c>ctx.renderedFrameSource</c>를 쓰는 미루는 스크립트)가 있으면 순서가 중요하다:
+    /// 그 그림은 미루지 않는 효과로만 그리므로, 미루지 않는 효과가 어느 프레임에서든 바뀌었으면 모든 프레임(어느 프레임이 어느 프레임을 볼지 모름),
+    /// 미루는 효과만 바뀌었으면 그 프레임만이다. 다른 레이어를 읽는 스크립트처럼 목록 밖에 달린 결과는 부르는 쪽이 따로 다룬다.
+    /// </summary>
+    public static HashSet<int>? ChangedFrames(IReadOnlyList<LayerEffect> before, IReadOnlyList<LayerEffect> after, int frameCount)
+    {
+        var frames = new HashSet<int>();
+        bool othersChanged = false;
+        var beforeOthers = before.Where(e => !IsDeferred(e)).ToArray();
+        var afterOthers = after.Where(e => !IsDeferred(e)).ToArray();
+        for (int f = 0; f < frameCount; f++)
+        {
+            if (!SameAt(before, after, f, frameCount)) frames.Add(f);
+            if (!othersChanged && !SameAt(beforeOthers, afterOthers, f, frameCount)) othersChanged = true;
+        }
+        bool readsRendered = before.Concat(after).Any(e => e.Enabled && WantsRenderedFrames(e));
+        return othersChanged && readsRendered ? null : frames;
+    }
+
+    /// <summary>두 목록이 프레임 <paramref name="frame"/>에서 같은 그림을 그리는지: 그 프레임에 그릴 목록(그리지 않는 것을 뺀)과 이어 가는 끝 모습이 값으로 같은지.</summary>
+    private static bool SameAt(IReadOnlyList<LayerEffect> a, IReadOnlyList<LayerEffect> b, int frame, int frameCount)
+    {
+        if (!new EffectListKey(Drawn(At(a, frame, frameCount))).Equals(new EffectListKey(Drawn(At(b, frame, frameCount))))) return false;
+        return HeldAt(a, frame).SequenceEqual(HeldAt(b, frame));
+
+        // 범위가 이 프레임 앞에서 끝나고 끝 모습을 이어 가는 효과(링크 여부는 그림에 달렸으므로 모두 넣어 보수적으로 비교)
+        static IEnumerable<LayerEffect> HeldAt(IReadOnlyList<LayerEffect> list, int frame)
+            => list.Where(e => e is AnimatedEffect { Enabled: true, HoldEnd: true, Frames: { } r } && frame > r.To);
+    }
+
+    /// <summary>
+    /// 실제로 그리는 효과만 남긴 목록(<see cref="Apply(PixelImage, IReadOnlyList{LayerEffect}, Rectangle)"/>와 같은 규칙): 꺼진 클리핑 효과는 빼고, 꺼진(범위 밖이라 끈 것 포함)
+    /// 기준 효과는 그 뒤에 이어진 클리핑 효과와 함께 뺀다(기준이 없으면 클리핑 효과는 그리지 않음). 범위 효과를 넣고 빼도 다른 프레임 목록이 달라지지 않게.
+    /// </summary>
+    private static List<LayerEffect> Drawn(IReadOnlyList<LayerEffect> effects)
+    {
+        var list = new List<LayerEffect>(effects.Count);
+        bool skipClipped = false;
+        foreach (var e in effects)
+        {
+            if (e.ClipToPrevious)
+            {
+                if (e.Enabled && !skipClipped) list.Add(e);
+                continue;
+            }
+            skipClipped = !e.Enabled;
+            if (e.Enabled) list.Add(e);
+        }
+        return list;
+    }
+
+    /// <summary>
     /// 켜진 효과 중 다른 레이어나 효과 원본 테두리를 읽는 스크립트 효과(<c>ctx.layer</c> 등, <c>ctx.slice</c> — <see cref="ScriptDefinition.UsesOtherLayers"/>)가
     /// 있는지 — 있으면 이 레이어 결과는 자기 셀·효과 밖(고른 레이어의 셀·효과·이름, 9-slice 테두리)에도 달려 있다.
     /// </summary>

@@ -76,6 +76,8 @@ public sealed partial class PixelTools
         GetModelStateTool, SetModelTool, RenderModelTool, SetModelViewTool, GetTipMakerTool, SetTipMakerTool, GetBrushMakerTool, SetBrushMakerTool,
         // 애니메이션 탭(문서와 따로인 장면 — 새 탭으로 만들기는 빼고)
         GetAnimationTool, AddAnimObjectTool, SetAnimObjectTool, RemoveAnimObjectTool, SetAnimKeysTool, SetAnimSceneTool, SetAnimActionTool, RenderAnimationTool,
+        // VFX 탭(효과 파일 — 문서가 아님)
+        GetVfxGuideTool, GetVfxTool, SetVfxTool, SetVfxEmitterTool, AddVfxEmitterTool, RemoveVfxEmitterTool, PreviewVfxTool, ListVfxPresetsTool, LoadVfxPresetTool, SetVfxTextureTool,
     ];
     /// <summary>다른 문서를 열거나 만드는 도구(범위가 있으면 거부).</summary>
     private static readonly HashSet<string> FileSwitchTools = ["open_file", "new_project", ExportAnimationTool];
@@ -197,6 +199,16 @@ public sealed partial class PixelTools
                 SetTipMakerTool => SetTipMaker(a),
                 GetBrushMakerTool => GetBrushMaker(),
                 SetBrushMakerTool => SetBrushMaker(a),
+                GetVfxGuideTool => GetVfxGuide(),
+                GetVfxTool => GetVfx(),
+                SetVfxTool => SetVfx(a),
+                SetVfxEmitterTool => SetVfxEmitter(a),
+                AddVfxEmitterTool => AddVfxEmitter(a),
+                RemoveVfxEmitterTool => RemoveVfxEmitter(a),
+                PreviewVfxTool => PreviewVfx(a),
+                ListVfxPresetsTool => ListVfxPresets(),
+                LoadVfxPresetTool => LoadVfxPreset(a),
+                SetVfxTextureTool => SetVfxTexture(a),
                 SetModelTool => SetModelMakerModel(a),
                 SetModelViewTool => SetModelMakerView(a),
                 ImportSkinTool => ImportImageAsSkin(name, a),

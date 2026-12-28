@@ -18,7 +18,7 @@ namespace Chickxel.App;
 /// 형식 묶음 제목 줄 오른쪽 "프리셋 ▾" = <see cref="PresetButton"/>(<see cref="ExportPresetBar"/>).
 /// 프로젝트 이벤트는 <see cref="Attach"/>~<see cref="Detach"/> 사이에만 듣고, 미리보기는 <see cref="PreviewShown"/>일 때만 만든다. 접은 묶음은 <see cref="AppSettings"/>에 기억한다.
 /// </summary>
-public sealed class SheetExportPages
+public sealed partial class SheetExportPages
 {
     /// <summary>Import Settings 이름표 너비(Unity 항목 이름).</summary>
     private const int LabelWidth = 160;
@@ -95,6 +95,8 @@ public sealed class SheetExportPages
         var godotOptions = Ui.Stack(godotScene, godotFiles);
         var jsonFiles = Note("");
         var jsonOptions = Ui.Stack(jsonFiles);
+        unityOptions.Children.Add(TileOptions(ExportEngine.Unity));
+        godotOptions.Children.Add(TileOptions(ExportEngine.Godot));
         _refresh.Add(p =>
         {
             var files = p.Path is null ? [] : ProjectExport.GetEngineDataPaths(p, p.Path);
@@ -108,12 +110,13 @@ public sealed class SheetExportPages
             EngineChoice(ExportEngine.None, UiStrings.Export_EngineNone, UiStrings.Export_EngineNoneTip, null),
             EngineChoice(ExportEngine.Unity, UiStrings.Export_EngineUnity, UiStrings.Export_EngineUnityTip, unityOptions),
             EngineChoice(ExportEngine.Godot, UiStrings.Export_EngineGodot, UiStrings.Export_EngineGodotTip, godotOptions),
-            EngineChoice(ExportEngine.Json, UiStrings.Export_EngineJson, UiStrings.Export_EngineJsonTip, jsonOptions));
+            EngineChoice(ExportEngine.Json, UiStrings.Export_EngineJson, UiStrings.Export_EngineJsonTip, jsonOptions),
+            EngineChoice(ExportEngine.Tiled, UiStrings.Export_EngineTiled, UiStrings.Export_EngineTiledTip, TileOptions(ExportEngine.Tiled)));
         // 색 바꾸기용(흰색 명암): 엔진에서 스프라이트 색을 골라 칠할 바탕으로
         var tint = Toggle(UiStrings.Export_TintBase, p => X(p).TintBase, (p, v) => X(p).TintBase = v, UiStrings.Export_TintBase).Tip(UiStrings.Export_TintBaseTip);
         var tintLine = Line(tint, Ui.InfoBadge(UiStrings.Export_TintBaseInfo, TintBaseExample));
         tintLine.Margin = new Thickness(0, 6, 0, 0);
-        _formatOptions = Ui.Stack(engines, JpegQualityLine(), tintLine);
+        _formatOptions = Ui.Stack(engines, JpegQualityLine(), tintLine, IndexedPngOptions());
         _formatOptions.Margin = new Thickness(0, 2, 0, 0);
 
         // ── 왼쪽: 설정(위에서 아래로) ──
@@ -334,6 +337,7 @@ public sealed class SheetExportPages
         ExportEngine.Unity => " + Unity",
         ExportEngine.Godot => " + Godot",
         ExportEngine.Json => " + JSON",
+        ExportEngine.Tiled => " + Tiled",
         _ => "",
     };
 
@@ -1275,6 +1279,7 @@ public sealed class SheetExportPages
         if (showFrames)
         {
             var frameFiles = ProjectExport.BuildFrameSheets(p, baseName);
+            _indexedImages.AddRange(frameFiles.Select(f => f.Sheet.Image));
             string splitNote = !X(p).Frames.SplitTags || frameFiles.Count > 1 ? ""
                 : p.Sprite.Mode == SpriteMode.Single ? UiStrings.S_UnityExportDialog_RebuildPreview_B622FBC7F1 : p.Tags.Count == 0 ? UiStrings.S_UnityExportDialog_RebuildPreview_DEE196AED0 : "";
             _framesSection.Title.Text = string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_UnityExportDialog_RebuildPreview_9735FBD681,_framesSection.Number,FileNames(frameFiles, ext),splitNote,Off(X(p).ExportFrames));
@@ -1285,10 +1290,12 @@ public sealed class SheetExportPages
         {
             var partsName = p.Path is null ? X(p).PartsFileName ?? baseName + "_parts" : Path.GetFileNameWithoutExtension(ProjectExport.GetPartsImagePath(p));
             var partFiles = ProjectExport.BuildPartsSheets(p, partsName);
+            _indexedImages.AddRange(partFiles.Select(f => f.Sheet.Image));
             _partsSection.Title.Text = string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_UnityExportDialog_RebuildPreview_FFABCA970A,_partsSection.Number,FileNames(partFiles, ext),Off(X(p).ExportParts));
             FillSection(_partsSection, partFiles, ext, showNames: true, UiStrings.S_UnityExportDialog_RebuildPreview_84CC456F81, SelectPartEntry);
         }
         else _partsSection.Clear();
+        SyncIndexedNote(p);
         HighlightCurrent();
     }
 

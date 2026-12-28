@@ -84,23 +84,76 @@ public class ChatRecapTests
     [Fact]
     public void Compose_puts_recap_before_the_new_message()
     {
-        var text = ChatRecap.Compose("User: hi", "next");
+        var text = ChatRecap.Compose(ChatRecap.Header, "User: hi", "next");
         Assert.Equal($"{ChatRecap.Header}\nUser: hi\n\n{ChatRecap.NewMessage}\nnext", text);
     }
 
     [Fact]
-    public void NeedsRecap_round_trips_through_the_store()
+    public void Compose_uses_the_given_header()
+    {
+        var text = ChatRecap.Compose(ChatRecap.SinceHeader, "User: hi", "next");
+        Assert.Equal($"{ChatRecap.SinceHeader}\nUser: hi\n\n{ChatRecap.NewMessage}\nnext", text);
+    }
+
+    [Fact]
+    public void Prepare_without_session_and_turns_returns_the_message()
+    {
+        Assert.Equal("next", ChatRecap.Prepare([], null, "next"));
+        Assert.Equal("next", ChatRecap.Prepare([new ChatItem { Kind = ChatItemKind.Notice, Text = "model" }], null, "next"));
+    }
+
+    [Fact]
+    public void Prepare_without_session_recaps_the_whole_chat()
+    {
+        var text = ChatRecap.Prepare([U("first question"), A("first answer")], null, "next");
+        Assert.StartsWith(ChatRecap.Header + "\n", text);
+        Assert.Contains("User: first question", text);
+        Assert.Contains("Assistant: first answer", text);
+        Assert.EndsWith($"{ChatRecap.NewMessage}\nnext", text);
+    }
+
+    [Fact]
+    public void Prepare_with_session_that_saw_everything_returns_the_message()
+    {
+        var items = new List<ChatItem> { U("first question"), A("first answer"), F("1s") };
+        Assert.Equal("next", ChatRecap.Prepare(items, new ChatProviderSession("s", null, items.Count), "next"));
+    }
+
+    [Fact]
+    public void Prepare_with_session_recaps_only_turns_after_it()
+    {
+        var items = new List<ChatItem> { U("first question"), A("first answer"), F("1s"), U("second question"), A("second answer") };
+        var text = ChatRecap.Prepare(items, new ChatProviderSession("s", null, 3), "next");
+        Assert.StartsWith(ChatRecap.SinceHeader + "\n", text);
+        Assert.Contains("User: second question", text);
+        Assert.Contains("Assistant: second answer", text);
+        Assert.DoesNotContain("first question", text);
+        Assert.DoesNotContain("first answer", text);
+        Assert.EndsWith($"{ChatRecap.NewMessage}\nnext", text);
+    }
+
+    [Fact]
+    public void Sessions_round_trip_through_the_store()
     {
         var root = Path.Combine(Path.GetTempPath(), "chickxel-recap-tests-" + Guid.NewGuid().ToString("N"));
         try
         {
             var store = new ChatHistoryStore(root);
-            var chat = new SavedChat { Id = "c1", Provider = "claude", Title = "t", NeedsRecap = true, Items = [U("hi")] };
+            var chat = new SavedChat
+            {
+                Id = "c1", Provider = "codex", Title = "t", Items = [U("hi"), A("yo")],
+                Sessions = new() { ["claude"] = new("s1", @"C:\work", 1), ["codex"] = new("t2", null, 2) },
+            };
             store.Save(chat);
-            var loaded = store.Load("claude", "c1");
+            var loaded = store.Load("c1");
             Assert.NotNull(loaded);
-            Assert.True(loaded.NeedsRecap);
-            Assert.Null(loaded.SessionId);
+            Assert.Equal("codex", loaded.Provider);
+            Assert.Equal(2, loaded.Sessions!.Count);
+            Assert.Equal(new ChatProviderSession("s1", @"C:\work", 1), loaded.Sessions["claude"]);
+            Assert.Equal(new ChatProviderSession("t2", null, 2), loaded.Sessions["codex"]);
+
+            store.Save(new SavedChat { Id = "c2", Provider = "claude", Title = "t", Items = [U("hi")] });
+            Assert.Null(store.Load("c2")!.Sessions);
         }
         finally
         {

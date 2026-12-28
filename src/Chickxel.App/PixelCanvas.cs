@@ -32,7 +32,7 @@ public sealed partial class PixelCanvas : Control
 
     private enum DragMode { None, Pan, Stroke, Shape, Gradient, Fill, Picker, Marquee, Lasso, LassoFill, MoveSelection, MoveLayer, MoveText, Pivot, Arrange, Slice,
         TransformMove, TransformScale, TransformMargin, TransformImageMove, TransformRotate, TransformPivot, TransformGizmo, CanvasResizeEdge, CanvasResizeMove,
-        TextCreate, TextSelect, TextResize, TextMoveBox, Tile, CurvePen, CurvePenHandle, Box, Model3D }
+        TextCreate, TextSelect, TextResize, TextMoveBox, Tile, CurvePen, CurvePenHandle, Box, Model3D, Region }
 
     /// <summary>변형 모드에서 화면 위치가 가리키는 것.</summary>
     private enum TransformHit { None, Move, Scale, Rotate, Pivot }
@@ -1206,6 +1206,7 @@ public sealed partial class PixelCanvas : Control
         if (pivots && !_peekPrevious) DrawAllPivots(g);
         else if (_ctx.Tool == ToolKind.Pivot && _ctx.IsArrangeParentSelected && !_peekPrevious) DrawPartPivots(g);
         if (pivots || _ctx.Tool == ToolKind.Pivot && !_ctx.IsTilemapSelected) DrawPivot(g);
+        if ((_showRegions || RegionTool) && !_peekPrevious) DrawRegions(g);
         if (_vectorGuides is { Count: > 0 } vectors && !_ctx.IsTransforming) DrawVectorGuides(g, vectors);
         if (_guideSurfaces is { Count: > 0 } surfaces && !_ctx.IsTransforming) DrawGuideSurfaces(g, surfaces);
         if (_guideRegion is { } guideRegion && !_ctx.IsTransforming) DrawGuideRegion(g, guideRegion);
@@ -2409,6 +2410,12 @@ public sealed partial class PixelCanvas : Control
             if (BeginModelDrag(button, loc)) e.Pointer.Capture(this);
             return;
         }
+        if (RegionTool)
+        {
+            // 영역 도구: 어느 레이어 화면에서든 영역을 잡거나 새로 끈다(그리기는 하지 않음).
+            if (BeginRegionDrag(button, loc)) e.Pointer.Capture(this);
+            return;
+        }
         if (_ctx.IsArrangeParentSelected)
         {
             // 그룹 화면: 9-slice 도구로 부위의 초록 선을 잡으면 그 선을, 이동 도구면 그룹 전체(자손째), 아니면 어떤 도구든 부위 배치.
@@ -2716,6 +2723,9 @@ public sealed partial class PixelCanvas : Control
             case DragMode.Pivot:
                 DragPivot(loc);
                 break;
+            case DragMode.Region:
+                DragRegion(loc);
+                break;
             case DragMode.Slice:
                 DragSlice(loc);
                 break;
@@ -2863,6 +2873,10 @@ public sealed partial class PixelCanvas : Control
                 break;
             case DragMode.Pivot:
                 _ctx.CommitPivot(_pivotBefore);
+                break;
+            case DragMode.Region:
+                EndRegionDrag();
+                UpdateCursor(ScreenToPixel(location));
                 break;
             case DragMode.Slice:
                 var draft = _sliceDraft;
@@ -3645,6 +3659,7 @@ public sealed partial class PixelCanvas : Control
             _ctx.MoveCanvasResizeImage(dx, dy);
             return true;
         }
+        if (RegionTool && _ctx.SelectedRegion >= 0) return NudgeRegion(dx, dy);
         if (_ctx.IsArrangeParentSelected) return NudgePart(dx, dy);
         if (_ctx.IsTransforming)
         {
@@ -4762,6 +4777,11 @@ public sealed partial class PixelCanvas : Control
         {
             // 타일 스포이드(도구, 또는 Alt를 누르고 있는 동안)
             Cursor = _ctx.TileTool == TileTool.Picker || _drag == DragMode.None && (KeyState.IsDown(Key.LeftAlt) || KeyState.IsDown(Key.RightAlt)) ? PickerCursor.Value : CrossCursor;
+            return;
+        }
+        if (RegionTool)
+        {
+            Cursor = RegionCursor();
             return;
         }
         if (_ctx.Tool == ToolKind.Slice && SliceHitAt(_mouseScreen) is { } hit)

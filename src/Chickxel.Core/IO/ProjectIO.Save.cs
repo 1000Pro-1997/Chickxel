@@ -138,6 +138,8 @@ public static partial class ProjectIO
         var cancel = stage?.Cancellation ?? CancellationToken.None;
         cancel.ThrowIfCancellationRequested();
         WriteThumbnail(zip, project, thumbnail, cancel);
+        // 그리는 과정 기록(ProjectIO.Timelapse.cs)은 남에게 줄 파일에는 넣지 않는다
+        if (adjust is null) WriteTimelapse(zip, project);
     }
 
     /// <summary>
@@ -282,7 +284,8 @@ public static partial class ProjectIO
     /// 원래 프로젝트를 고쳐도 된다. 파일을 쓰고 다시 읽는 것과 같은 길(<see cref="ToDto"/> → <see cref="FromDto"/>)이라 사본을 저장한 결과가
     /// 원래 프로젝트를 저장한 결과와 같다.
     /// </summary>
-    internal static SpriteProject SnapshotForSave(SpriteProject project, string fullPath, LocalPathCipher? cipher)
+    /// <param name="fullPath">사본의 경로(저장할 프로젝트 파일). null이면 경로 없는 사본(복구 저장 — <see cref="SnapshotForRecovery"/>).</param>
+    internal static SpriteProject SnapshotForSave(SpriteProject project, string? fullPath, LocalPathCipher? cipher)
     {
         var (copy, files) = FromDto(ToDto(project, fullPath), null, cipher);
         var fileLayers = files.Layers;
@@ -325,6 +328,7 @@ public static partial class ProjectIO
             if (firstOf[i] == i && project.LinkColorRaw(cels[i].Source) is var color and >= 0) copy.SetLinkColorRaw(copies[i], color);
             copy.SetCelRaw(cels[i].Layer, cels[i].Frame, copies[firstOf[i]], cels[i].Skin);
         }
+        if (project.TimelapseIfAny is { } timelapse) copy.Timelapse.CopyFrom(timelapse);
         copy.ExportedFiles = project.ExportedFiles;
         copy.Path = fullPath;
         copy.IsDirty = false;

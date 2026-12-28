@@ -128,6 +128,7 @@ public static class ProjectImport
         }
         var doc = analysis.Document ?? throw new ArgumentException(Chickxel.Core.Localization.DomainStrings.Import_NoDocument, nameof(analysis));
         var imported = FromDocument(doc, mode ?? analysis.SuggestedMode);
+        ProjectIO.StartIndexedFromPng(imported, analysis.SourcePath);
         imported.Path = GetProjectPathForPng(analysis.SourcePath);
         imported.IsDirty = false;
         return new ProjectOpenResult(imported, true, analysis.SourcePath, Join(warnings));

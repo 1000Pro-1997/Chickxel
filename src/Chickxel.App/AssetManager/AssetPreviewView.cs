@@ -41,6 +41,7 @@ public sealed class AssetPreviewView : Control
         if (_shapes is not null) _frames = [ImageUtil.ToBitmap(AssetPreview.RenderShapeSet(_shapes))];
         else if (_entry?.PreviewPath is { } path && TryLoad(path) is { } image) _frames = [ImageUtil.ToBitmap(image)];
         else if (_entry?.ShapeSet is { } set) _frames = [ImageUtil.ToBitmap(AssetPreview.RenderShapeSet(set.Shapes))];
+        else if (_entry?.Vfx is { } vfx) _frames = [ImageUtil.ToBitmap(AssetPreview.Upscale(Chickxel.Core.Vfx.VfxAssetFormat.Still(vfx), 160))];
         else if (_entry?.EffectTemplate is { } recipe)
         {
             bool animated = recipe.Effects.Any(effect => effect is AnimatedEffect || effect.ColorGradients.Values.Any(g => g.Animated));

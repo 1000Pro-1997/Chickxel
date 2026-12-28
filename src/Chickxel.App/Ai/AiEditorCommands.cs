@@ -230,15 +230,17 @@ internal sealed class AiEditorCommands(IAiHost host)
     }
 
     /// <summary>
-    /// 레이어 이름·보이기·불투명도(null은 그대로)와 피벗(<paramref name="pivotEdit"/>)을 한 단계로 바꾸고 레이어(피벗 시작 프레임이 있으면 그 프레임도)를 현재로 만든다.
+    /// 레이어 이름·보이기·불투명도·블렌드 모드·클리핑·마스크(null은 그대로)와 피벗(<paramref name="pivotEdit"/>)을 한 단계로 바꾸고 레이어(피벗 시작 프레임이 있으면 그 프레임도)를 현재로 만든다.
     /// 바뀔 것이 없으면 레이어만 현재로 만들고 false.
     /// </summary>
-    public bool SetLayer(string tool, SpriteProject p, int index, string? name, bool? visible, int? opacity, Action? pivotEdit, int? pivotFrom)
+    public bool SetLayer(string tool, SpriteProject p, int index, string? name, bool? visible, int? opacity, Action? pivotEdit, int? pivotFrom,
+        LayerBlendMode? blend = null, bool? clip = null, bool? mask = null)
     {
         var layer = p.Layers[index];
         bool properties = !((name is null || name.Trim() == layer.Name) && (visible is null || visible == layer.Visible)
                             && (opacity is null || opacity == layer.Opacity));
-        if (!properties && pivotEdit is null)
+        bool blending = !((blend is null || blend == layer.BlendMode) && (clip is null || clip == layer.ClipToBelow) && (mask is null || mask == layer.IsMask));
+        if (!properties && !blending && pivotEdit is null)
         {
             Ctx.SetCurrentLayer(index);
             return false;
@@ -250,6 +252,7 @@ internal sealed class AiEditorCommands(IAiHost host)
         p.Edit(Label(tool), ProjectChange.Layers | (pivotEdit is null ? ProjectChange.None : ProjectChange.Frames), () =>
         {
             if (properties) p.SetLayerProperties(index, name, visible, null, (byte?)opacity);
+            if (blending) p.SetLayerBlending(index, blend, clip, mask);
             pivotEdit?.Invoke();
         });
         if (pivotFrom is { } from) Ctx.SetCurrent(index, from);
