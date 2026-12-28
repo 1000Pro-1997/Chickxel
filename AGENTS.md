@@ -90,6 +90,11 @@
 - 줄 끝은 `.gitattributes`(`* text=auto`)가 맞추므로 손으로 바꾸지 않습니다. 셸 스크립트는 LF이고, 새 스크립트는 `git update-index --chmod=+x`로 실행 권한을 줍니다(Windows는 권한을 기록하지 않음).
 - GitHub Actions의 macOS 작업이 러너를 받지 못해 취소되면 `rerun unacquired jobs` 워크플로가 자동으로 다시 돌립니다(세 번째 시도까지). 코드 문제가 아니므로 고치지 않습니다.
 
+## 모바일은 보류
+
+- 모바일(Android 포트 — `mobile-port` 브랜치, `src/Chickxel.Android`, `ChickxelMobile` 빌드)은 사용자가 다시 말할 때까지 보류합니다. 사용자가 **"모바일"이라고 말한 작업만** 모바일로 다루고, 그 말이 없으면 모두 데스크톱 작업입니다.
+- 작업·커밋·푸시는 `main`에서 합니다. `mobile-port` 브랜치로 바꾸거나 거기에 커밋·푸시하지 않고, 모바일 빌드·검사도 돌리지 않습니다.
+
 ## 업데이트 내역은 14개 언어로
 
 - 새 버전 절은 영어 `CHANGELOG.md`(원본)·한국어 `CHANGELOG.ko.md`에 쓰고, 같은 절을 `CHANGELOG.zh-Hans.md`·`CHANGELOG.zh-Hant.md`·`CHANGELOG.ja.md`·`CHANGELOG.es.md`·`CHANGELOG.pt-BR.md`·`CHANGELOG.de.md`·`CHANGELOG.fr.md`·`CHANGELOG.ru.md`·`CHANGELOG.tr.md`·`CHANGELOG.id.md`·`CHANGELOG.vi.md`·`CHANGELOG.th.md` 맨 위(설명 문장 아래)에도 번역해 더합니다. 버전 머리 `## vX.Y.Z (날짜)`와 `###`·`-` 형식은 그대로, 메뉴·단추 이름은 그 언어의 앱 번역(`src/Chickxel.App/Localization/Languages/<코드>.csv`)과 같은 글자로 씁니다.
