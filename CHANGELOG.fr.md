@@ -2,6 +2,22 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.177 (2026-12-30)
+
+### Utiliser Chickxel dans le terminal avec la commande `chickxel`
+- Après un premier lancement de Chickxel, la commande `chickxel` fonctionne dans les nouveaux terminaux (PowerShell, cmd, terminaux macOS et Linux), y compris pour l'application téléchargée en ZIP.
+- Taper simplement `chickxel` ouvre l'écran du terminal : le poussin et le logo, les commandes pour démarrer, des liens vers le site, Discord, GitHub et la boutique de ressources, et une zone de saisie en bas.
+- `/export` et `/pixelate` demandent le fichier et le format étape par étape. `/help` affiche toutes les commandes par groupes, et `/help call` l'utilisation complète d'une commande.
+- Les textes suivent la langue choisie dans Chickxel.
+
+![L'écran d'accueil de Chickxel dans un terminal](https://1000pro-1997.github.io/Chickxel/assets/changelog/terminal-home.png)
+
+### Voir et modifier projets et VFX sans la fenêtre
+- `chickxel call <fichier> <outil>` lance n'importe lequel des 87 outils d'édition du chat IA et de MCP sans la fenêtre : dessin et remplissage, calques et images, effets, tilemaps, préréglages et émetteurs VFX. Les modifications sont enregistrées.
+- `chickxel batch` lance plusieurs outils dans l'ordre et enregistre une seule fois ; si l'un échoue, rien n'est enregistré. `chickxel view` dessine une image, les images d'animation ou un aperçu VFX dans le terminal avec des blocs.
+- Des agents IA comme Claude Code ou Codex peuvent voir l'état actuel et le modifier sans ouvrir Chickxel. `chickxel tools` liste les outils et leurs arguments, et `--json` donne les résultats en JSON.
+- Les cibles sont des projets .chickxel, des images comme PNG (enregistrées à côté en .chickxel), des fichiers JSON de VFX et vos VFX (`vfx:<nom>`, listés par `chickxel vfx-list`). `chickxel new` crée un projet vide.
+
 ## v1.14.176 (2026-12-28)
 
 ### VFX : créez des effets de particules pour les moteurs de jeu

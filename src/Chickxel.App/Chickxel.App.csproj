@@ -32,6 +32,7 @@
   <ItemGroup>
     <!-- 픽셀로 정리 기본 프리셋(처음 설치·기본값 되살리기). Settings는 단계 설정 JSON 객체 그대로, 나머지는 OptimizePreset과 같은 이름. -->
     <EmbeddedResource Include="Assets\Pixelate\default-presets.json" LogicalName="Chickxel.Pixelate.default-presets.json" />
+    <EmbeddedResource Include="../../docs/assets/mascot/chick-original.png" LogicalName="Chickxel.Terminal.Chick.png" />
   </ItemGroup>
 
   <ItemGroup>

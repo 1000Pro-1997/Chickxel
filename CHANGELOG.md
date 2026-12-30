@@ -2,6 +2,22 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.177 (2026-12-30)
+
+### Use Chickxel from the terminal with the `chickxel` command
+- After you start Chickxel once, the `chickxel` command works in new terminals (PowerShell, cmd, macOS and Linux terminals), including for apps downloaded as a ZIP.
+- Typing just `chickxel` opens the terminal screen: the chick and logo, getting-started commands, links to the website, Discord, GitHub and the asset store, and an input box at the bottom.
+- `/export` and `/pixelate` ask for the file and format step by step. `/help` shows every command in groups, and `/help call` shows the full usage of one command.
+- The text follows the language chosen in Chickxel.
+
+![The Chickxel start screen in a terminal](https://1000pro-1997.github.io/Chickxel/assets/changelog/terminal-home.png)
+
+### View and edit projects and VFX without the window
+- `chickxel call <file> <tool>` runs any of the 87 editing tools of the AI chat and MCP without the window: drawing and fills, layers and frames, effects, tilemaps, VFX presets and emitters. Changes are saved.
+- `chickxel batch` runs several tools in order and saves once; if one fails, nothing is saved. `chickxel view` draws a picture, frames or a VFX preview in the terminal with blocks.
+- AI agents such as Claude Code or Codex can look at the current state and edit it without opening Chickxel. `chickxel tools` lists the tools and their arguments, and `--json` gives results as JSON.
+- Targets are .chickxel projects, images such as PNG (saved beside them as .chickxel), VFX JSON files and your VFX (`vfx:<name>`, listed by `chickxel vfx-list`). `chickxel new` creates an empty project.
+
 ## v1.14.176 (2026-12-28)
 
 ### VFX: make particle effects for game engines

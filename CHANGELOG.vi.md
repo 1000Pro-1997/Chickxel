@@ -2,6 +2,22 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.177 (2026-12-30)
+
+### Dùng Chickxel trong terminal bằng lệnh `chickxel`
+- Sau khi mở Chickxel một lần, lệnh `chickxel` dùng được trong terminal mới (PowerShell, cmd, terminal macOS và Linux), kể cả với ứng dụng tải về dạng ZIP.
+- Chỉ gõ `chickxel` sẽ mở màn hình terminal: chú gà con và logo, các lệnh bắt đầu, liên kết tới trang web, Discord, GitHub và cửa hàng tài nguyên, cùng ô nhập ở dưới.
+- `/export` và `/pixelate` hỏi tệp và định dạng từng bước. `/help` hiện mọi lệnh theo nhóm, còn `/help call` hiện cách dùng đầy đủ của một lệnh.
+- Chữ hiển thị theo ngôn ngữ đã chọn trong Chickxel.
+
+![Màn hình bắt đầu của Chickxel trong terminal](https://1000pro-1997.github.io/Chickxel/assets/changelog/terminal-home.png)
+
+### Xem và sửa dự án và VFX mà không cần cửa sổ
+- `chickxel call <tệp> <công cụ>` chạy bất kỳ công cụ nào trong 87 công cụ chỉnh sửa của trò chuyện AI và MCP mà không cần cửa sổ: vẽ và tô, lớp và khung hình, hiệu ứng, tilemap, preset và bộ phát VFX. Thay đổi được lưu.
+- `chickxel batch` chạy nhiều công cụ theo thứ tự và lưu một lần; nếu một công cụ lỗi thì không lưu gì. `chickxel view` vẽ hình, các khung hình hoặc bản xem trước VFX trong terminal bằng khối.
+- Các tác nhân AI như Claude Code hay Codex có thể xem trạng thái hiện tại và sửa mà không cần mở Chickxel. `chickxel tools` liệt kê công cụ và tham số, còn `--json` trả kết quả dạng JSON.
+- Đích có thể là dự án .chickxel, ảnh như PNG (lưu bên cạnh thành .chickxel), tệp JSON VFX và VFX của bạn (`vfx:<tên>`, liệt kê bằng `chickxel vfx-list`). `chickxel new` tạo dự án trống.
+
 ## v1.14.176 (2026-12-28)
 
 ### VFX: tạo hiệu ứng hạt cho game engine

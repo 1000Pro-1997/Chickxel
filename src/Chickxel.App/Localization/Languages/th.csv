@@ -9323,3 +9323,171 @@ UiStrings.AnimFx_Trail,ความยาวรอย,"Trail length"
 UiStrings.AnimFx_Inner,จุดเริ่มแถบ,"Band start"
 UiStrings.AnimFx_Dither,ทำส่วนเก่าให้โปร่ง,"Dither the old part"
 UiStrings.AnimFx_Pixel,ระบายเป็นพิกเซลของภาพ,"Paint in picture pixels"
+UiStrings.Terminal_Usage,"วิธีใช้: {program} tui [--preview]
+ใช้ --preview เพื่อพิมพ์หน้าจอหลัก","Usage: {program} tui [--preview]
+Use --preview to print the home screen."
+UiStrings.Terminal_Subtitle,เทอร์มินัลพิกเซลอาร์ต,Pixel art terminal
+UiStrings.Terminal_Input,พาธไฟล์หรือโฟลเดอร์ (เว้นว่างเพื่อยกเลิก),File or folder path (blank to cancel)
+UiStrings.Terminal_Format,"รูปแบบ (png, gif ฯลฯ / เว้นว่างเพื่อใช้การตั้งค่าที่บันทึกไว้)","Format (png, gif, etc. / blank for saved settings)"
+UiStrings.Terminal_Preset,ชื่อพรีเซ็ตหรือพาธ JSON (เว้นว่างเพื่อยกเลิก),Preset name or JSON path (blank to cancel)
+UiStrings.Terminal_Output,โฟลเดอร์ผลลัพธ์ (เว้นว่างเพื่อใช้ค่าเริ่มต้น),Output folder (blank for default)
+UiStrings.Terminal_Done,เสร็จแล้ว,Done.
+UiStrings.Terminal_CheckOutput,ดูผลลัพธ์ด้านบน,See the result above.
+UiStrings.Terminal_Tips,เริ่มต้นใช้งาน,Getting started
+UiStrings.Terminal_TipExport,"ส่งออกโปรเจกต์เป็น PNG, GIF หรือสไปรต์ชีต","Export projects to PNG, GIF or sprite sheets"
+UiStrings.Terminal_TipPixelate,เปลี่ยนภาพเป็นพิกเซลอาร์ตด้วยพรีเซ็ต,Turn images into pixel art with a preset
+UiStrings.Terminal_TipPresets,แสดงรายการพรีเซ็ตที่ใช้ได้,List the presets you can use
+UiStrings.Terminal_TipHelp,แสดงคำสั่งและตัวเลือกทั้งหมด,Show every command and option
+UiStrings.Terminal_Footer,/help ความช่วยเหลือ · /clear ล้างหน้าจอ · /quit ออก,/help for help · /clear to clear · /quit to exit
+UiStrings.Terminal_Unknown,ไม่รู้จักคำสั่ง: {command} — พิมพ์ /help เพื่อดูคำสั่ง,Unknown command: {command} — type /help to see the commands.
+UiStrings.Terminal_FilePlaceholder,ไฟล์,file
+UiStrings.Headless_Usage,"ดูและแก้ไขโดยไม่ต้องเปิดหน้าต่าง (เครื่องมือเดียวกับแชต AI และ MCP)
+  {program} tools [เครื่องมือ] [--json]          แสดงรายการเครื่องมือ ใส่ชื่อเครื่องมือเพื่อดูอาร์กิวเมนต์
+  {program} call <เป้าหมาย> <เครื่องมือ> [JSON|@ไฟล์|-]  เรียกใช้เครื่องมือหนึ่งตัวและบันทึกถ้ามีการเปลี่ยนแปลง
+  {program} batch <เป้าหมาย> <ไฟล์.json|->      เรียกใช้ [{{""tool"": …, ""args"": {{…}}}}, …] ตามลำดับแล้วบันทึกครั้งเดียว
+  {program} view <เป้าหมาย> [--frame N] [--layer N] [--frames] [--count N]  แสดงเป็นภาพในเทอร์มินัล
+  {program} new <ไฟล์.chickxel> [--size 32x32] [--background #RRGGBB]  สร้างโปรเจกต์เปล่า
+  {program} vfx-list [--json]                 แสดงรายการ VFX ของฉัน
+
+เป้าหมาย: โปรเจกต์ .chickxel · PNG หรือภาพอื่น (บันทึกเป็น .chickxel ไว้ข้างกัน) · ไฟล์ VFX JSON (.json สร้างใหม่ถ้ายังไม่มี) · vfx:<ชื่อหรือ ID> (VFX ของฉัน)
+ทั่วไป: --out <พาธ> บันทึกที่อื่น · --dry-run ไม่บันทึก · --images <โฟลเดอร์> ที่เก็บภาพผลลัพธ์ · --json แสดงผลเป็น JSON
+ตัวอย่าง: {program} call hero.chickxel get_image '{{""scale"":8}}'","View and edit without the window (the same tools as AI chat and MCP)
+  {program} tools [tool] [--json]             List the tools; give a tool name to see its arguments
+  {program} call <target> <tool> [JSON|@file|-]  Run one tool and save if anything changed
+  {program} batch <target> <file.json|->        Run [{{""tool"": …, ""args"": {{…}}}}, …] in order and save once
+  {program} view <target> [--frame N] [--layer N] [--frames] [--count N]   Show it as a picture in the terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   Create an empty project
+  {program} vfx-list [--json]                  List my VFX
+
+Targets: .chickxel project · PNG or other image (saved as .chickxel next to it) · VFX JSON file (.json, created if missing) · vfx:<name or ID> (my VFX)
+Common: --out <path> save elsewhere · --dry-run don't save · --images <folder> where image results go · --json JSON output
+Example: {program} call hero.chickxel get_image '{{""scale"":8}}'"
+UiStrings.Headless_CallArgs,call ต้องมีเป้าหมายและชื่อเครื่องมือ (JSON อาร์กิวเมนต์ไม่บังคับ),call needs a target and a tool name (argument JSON is optional).
+UiStrings.Headless_BatchArgs,batch ต้องมีเป้าหมายและไฟล์ที่มีรายการเรียกใช้,batch needs a target and a file with the calls.
+UiStrings.Headless_BatchShape,"รายการเรียกใช้ต้องเป็นอาร์เรย์ของออบเจกต์ {""tool"": ชื่อ, ""args"": {…}}","The call list must be an array of {""tool"": name, ""args"": {…}} objects."
+UiStrings.Headless_ViewArgs,view ต้องมีเป้าหมายหนึ่งรายการ,view needs one target.
+UiStrings.Headless_NewArgs,new ต้องมีพาธของไฟล์ที่จะสร้าง,new needs the path of the file to create.
+UiStrings.Headless_NoTool,ไม่รู้จักเครื่องมือ: {name},Unknown tool: {name}
+UiStrings.Headless_NoTarget,ไม่พบไฟล์: {path},File not found: {path}
+UiStrings.Headless_NotVfx,อ่านไฟล์นี้เป็น VFX JSON ไม่ได้: {path},Couldn't read this as VFX JSON: {path}
+UiStrings.Headless_NoVfxAsset,ไม่พบใน VFX ของฉัน: {name},Not found in my VFX: {name}
+UiStrings.Headless_NoVfx,คุณยังไม่มี VFX,You have no VFX yet.
+UiStrings.Headless_BadArgs,อาร์กิวเมนต์ของเครื่องมือต้องเป็นออบเจกต์ JSON: {error},Tool arguments must be a JSON object: {error}
+UiStrings.Headless_NeedsValue,{option} ต้องมีค่าที่ถูกต้อง,{option} needs a valid value.
+UiStrings.Headless_UnknownOption,ไม่รู้จักตัวเลือก: {option},Unknown option: {option}
+UiStrings.Headless_BadSize,ขนาดต้องอยู่ระหว่าง 1 ถึง {max}: {width}×{height},Size must be 1 to {max}: {width}×{height}
+UiStrings.Headless_BadFrame,เฟรมต้องอยู่ตั้งแต่ 0 ถึงน้อยกว่า {count}: {frame},Frame must be from 0 to less than {count}: {frame}
+UiStrings.Headless_BadLayer,เลเยอร์ต้องอยู่ตั้งแต่ 0 ถึงน้อยกว่า {count}: {layer},Layer must be from 0 to less than {count}: {layer}
+UiStrings.Headless_FileExists,มีไฟล์นี้อยู่แล้ว: {path},The file already exists: {path}
+UiStrings.Headless_Created,โปรเจกต์ใหม่ {width}×{height},New project {width}×{height}
+UiStrings.Headless_SavedAtEnd,เมื่อไม่มีหน้าต่าง การเปลี่ยนแปลงจะบันทึกเมื่อคำสั่งจบ,"Without the window, changes are saved when the command ends."
+UiStrings.Headless_OneFile,เมื่อไม่มีหน้าต่าง จะแก้ไขเฉพาะไฟล์เป้าหมาย ใช้คำสั่งอื่นสำหรับไฟล์อื่น,"Without the window, only the target file is edited. Run another command for other files."
+UiStrings.Headless_NeedsWindow,เครื่องมือนี้ต้องใช้หน้าต่าง Chickxel (เปิดหน้าต่างแล้วเชื่อมต่อผ่าน MCP),This tool needs the Chickxel window (open it and connect through MCP).
+UiStrings.Headless_VfxOnly,เครื่องมือ VFX ใช้ได้กับเป้าหมาย VFX เท่านั้น (ไฟล์ .json หรือ vfx:ชื่อ),VFX tools only work on a VFX target (.json file or vfx:name).
+UiStrings.Headless_ProjectOnly,เครื่องมือนี้ใช้ได้กับเป้าหมายที่เป็นโปรเจกต์เท่านั้น (.chickxel หรือภาพ),This tool only works on a project target (.chickxel or an image).
+UiStrings.Headless_Saved,บันทึกแล้ว: {path},Saved: {path}
+UiStrings.Headless_NotSaved,ไม่ได้บันทึกเนื่องจากเกิดข้อผิดพลาด,Not saved because of the error.
+UiStrings.Headless_Image,ภาพ: {path},Image: {path}
+UiStrings.Headless_NoColorView,เทอร์มินัลนี้แสดงสีไม่ได้ ใช้ call <เป้าหมาย> get_image เพื่อรับไฟล์ PNG,This terminal can't show colors. Use call <target> get_image to get a PNG.
+UiStrings.Headless_ViewProject,{name} · {width}×{height} · เฟรม {frame}/{frames} · {layers} เลเยอร์,{name} · {width}×{height} · frame {frame}/{frames} · {layers} layers
+UiStrings.Headless_ViewVfx,{name} · ตัวปล่อย {emitters} ตัว · {frames} เฟรมใน {seconds} วินาที,{name} · {emitters} emitters · {frames} frames over {seconds}s
+UiStrings.Terminal_TipView,แสดงภาพ โปรเจกต์ หรือ VFX ในเทอร์มินัล,"Show an image, project or VFX in the terminal"
+UiStrings.Terminal_TipCall,แก้ไขโดยไม่ต้องเปิดหน้าต่างด้วยเครื่องมือ AI,Edit without the window using the AI tools
+UiStrings.Terminal_TipTools,แสดงรายการเครื่องมือที่ใช้ได้,List the tools you can use
+UiStrings.Terminal_Target,เป้าหมาย,target
+UiStrings.Terminal_Links,ลิงก์,Links
+UiStrings.Terminal_LinkSite,เว็บไซต์,Website
+UiStrings.Terminal_LinkDiscord,Discord,Discord
+UiStrings.Terminal_LinkStore,ร้านแอสเซต,Asset store
+UiStrings.Terminal_Hints,"ลากไฟล์มาวางในเทอร์มินัลเพื่อพิมพ์พาธของไฟล์
+บอก AI ของคุณให้ ""แก้ไขด้วย chickxel call"" เพื่อทำงานโดยไม่ต้องเปิดหน้าต่าง","Drag a file into the terminal to type its path.
+Ask your AI to ""edit it with chickxel call"" to work without the window."
+UiStrings.Headless_HelpTools,"วิธีใช้: {program} tools [เครื่องมือ|คำ] [--json]
+
+แสดงรายการเครื่องมือ AI ที่ใช้ได้โดยไม่ต้องเปิดหน้าต่าง (เครื่องมือเดียวกับแชต AI และ MCP) ไม่รวมเครื่องมือที่ต้องใช้หน้าต่าง
+  tools                  เครื่องมือทั้งหมดพร้อมคำอธิบายหนึ่งบรรทัด
+  tools draw_pixels      คำอธิบายและอาร์กิวเมนต์ของเครื่องมือนั้น (JSON schema)
+  tools layer            เฉพาะเครื่องมือที่ชื่อมีคำนั้น
+  --json                 JSON ในรูปแบบ tools/list ของ MCP","Usage: {program} tools [tool|word] [--json]
+
+List the AI tools you can use without the window (the same tools as the AI chat and MCP). Window-only tools are left out.
+  tools                  every tool with a one-line description
+  tools draw_pixels      that tool's description and arguments (JSON schema)
+  tools layer            only tools whose name contains the word
+  --json                 JSON in the shape of MCP tools/list"
+UiStrings.Headless_HelpCall,"วิธีใช้: {program} call <เป้าหมาย> <เครื่องมือ> [อาร์กิวเมนต์] [--out <พาธ>] [--dry-run] [--images <โฟลเดอร์>] [--json]
+
+เรียกใช้เครื่องมือหนึ่งตัว ถ้าเป้าหมายเปลี่ยน จะบันทึกเมื่อจบ
+  อาร์กิวเมนต์         ข้อความ JSON, @ไฟล์ (JSON ในไฟล์), - หรือ @- (อินพุตมาตรฐาน) ค่าเริ่มต้น: ไม่มีอาร์กิวเมนต์
+  --out <พาธ>       บันทึกที่อื่น               --dry-run   ไม่บันทึก
+  --images <โฟลเดอร์>  ที่เก็บภาพผลลัพธ์ (PNG) (ค่าเริ่มต้น: โฟลเดอร์ชั่วคราว)
+  --json            ผลลัพธ์ของเครื่องมือเป็น JSON ดิบ
+ตัวอย่าง:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+ดูอาร์กิวเมนต์ของเครื่องมือได้ด้วย {program} tools <เครื่องมือ>","Usage: {program} call <target> <tool> [args] [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run one tool. If the target changed, it is saved at the end.
+  args              JSON text, @file (JSON in a file), - or @- (standard input). Default: no arguments
+  --out <path>      save somewhere else   --dry-run   don't save
+  --images <folder> where image results (PNG) go (default: temp folder)
+  --json            the tool result as raw JSON
+Examples:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+See a tool's arguments with {program} tools <tool>."
+UiStrings.Headless_HelpBatch,"วิธีใช้: {program} batch <เป้าหมาย> <ไฟล์.json|-> [--out <พาธ>] [--dry-run] [--images <โฟลเดอร์>] [--json]
+
+เรียกใช้หลายเครื่องมือตามลำดับ และบันทึกครั้งเดียวถ้าสำเร็จทั้งหมด ถ้ามีตัวใดล้มเหลว จะหยุดตรงนั้นและไม่บันทึกอะไร
+รูปแบบไฟล์:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]","Usage: {program} batch <target> <file.json|-> [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run several tools in order and save once if they all succeed. If one fails, it stops there and nothing is saved.
+File shape:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]"
+UiStrings.Headless_HelpView,"วิธีใช้: {program} view <เป้าหมาย> [--frame N] [--layer N] [--frames] [--count N]
+
+วาดภาพในเทอร์มินัลด้วยครึ่งบล็อก (เทอร์มินัลที่ไม่มีสีจะแสดงเฉพาะข้อมูล)
+  --frame N    เฟรม N (เริ่มจาก 0)         --layer N   เฉพาะเลเยอร์นั้น
+  --frames     ทุกเฟรมเรียงข้างกัน
+  --count N    VFX: แถบ N ช่อง (1–16 ค่าเริ่มต้น 6)","Usage: {program} view <target> [--frame N] [--layer N] [--frames] [--count N]
+
+Draw the picture in the terminal with half blocks (terminals without color get the info only).
+  --frame N    frame N (from 0)          --layer N   only that layer
+  --frames     every frame side by side
+  --count N    VFX: a strip of N cells (1–16, default 6)"
+UiStrings.Headless_HelpNew,"วิธีใช้: {program} new <ไฟล์.chickxel> [--size 32x32] [--background #RRGGBB]
+
+สร้างโปรเจกต์เปล่า จะไม่เขียนทับไฟล์ที่มีอยู่แล้ว ถ้าไม่มีนามสกุล จะเติม .chickxel ให้","Usage: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Create an empty project. An existing file is never overwritten. Without an extension, .chickxel is added."
+UiStrings.Headless_HelpVfxList,"วิธีใช้: {program} vfx-list [--json]
+
+แสดงรายการ VFX ของคุณ (คลังแอสเซต) ใช้ vfx:<ID> ที่ต้นบรรทัดเป็นเป้าหมายของ call, batch และ view","Usage: {program} vfx-list [--json]
+
+List your VFX (asset library). Use the vfx:<ID> at the start of a line as the target of call, batch and view."
+UiStrings.Headless_HelpTargets,"เป้าหมาย:
+  hero.chickxel     โปรเจกต์
+  hero.png          ภาพ (บันทึกไว้ข้างกันเป็น hero.chickxel)
+  fire.json         ไฟล์ VFX JSON (สร้างใหม่ถ้ายังไม่มี)
+  vfx:<ชื่อ|ID>       VFX หนึ่งรายการของคุณ (VFX ที่ได้รับจะบันทึกเป็นสำเนาใหม่)","Targets:
+  hero.chickxel     a project
+  hero.png          an image (saved beside it as hero.chickxel)
+  fire.json         a VFX JSON file (created if missing)
+  vfx:<name|ID>     one of your VFX (received VFX are saved as a new copy)"
+UiStrings.Headless_ToolsHint,{count} เครื่องมือ · อาร์กิวเมนต์: tools {example} · ค้นหาตามชื่อ: tools layer,{count} tools · arguments: tools {example} · search by name: tools layer
+UiStrings.Terminal_GroupExport,ส่งออกและแปลง,Export and convert
+UiStrings.Terminal_GroupEdit,ดูและแก้ไขโดยไม่ต้องเปิดหน้าต่าง,View and edit without the window
+UiStrings.Terminal_GroupTerminal,เทอร์มินัล,Terminal
+UiStrings.Terminal_TipBatch,เรียกใช้หลายเครื่องมือตามลำดับแล้วบันทึกครั้งเดียว,Run several tools in order and save once
+UiStrings.Terminal_TipNew,สร้างโปรเจกต์เปล่า,Create an empty project
+UiStrings.Terminal_TipToolsFind,แสดงรายการเครื่องมือ ใส่ชื่อหรือคำเพื่อกรอง,List tools; give a name or word to narrow it down
+UiStrings.Terminal_TipVfxList,แสดงรายการ VFX ของคุณและชื่อเป้าหมาย (vfx:ID),List your VFX and their target names (vfx:ID)
+UiStrings.Terminal_TipHelpCommand,วิธีใช้ทั้งหมดของคำสั่งหนึ่ง (/help call),Full usage of one command (/help call)
+UiStrings.Terminal_TipHelpAll,ความช่วยเหลือบรรทัดคำสั่งทั้งหมด (รวมหมายเหตุแยกตาม OS),The whole command-line help (incl. per-OS notes)
+UiStrings.Terminal_TipClear,ล้างหน้าจอและแสดงหน้าจอเริ่มต้น,Clear the screen and show the start screen
+UiStrings.Terminal_TipQuit,ออก,Quit
+UiStrings.Terminal_HelpOutside,นอกหน้าจอนี้ ใช้คำสั่งเดียวกันโดยไม่มี /: chickxel call hero.chickxel get_image,"Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image"
+UiStrings.Terminal_Command,คำสั่ง,command

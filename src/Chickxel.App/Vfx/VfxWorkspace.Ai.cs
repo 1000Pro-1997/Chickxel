@@ -1,3 +1,4 @@
+using Chickxel.Core.Vfx;
 using Chickxel.App.Localization;
 using Chickxel.Core.Model;
 
@@ -8,7 +9,7 @@ namespace Chickxel.App;
 /// 미리보기 띠를 보며 고친다. 칸은 창 오른쪽 끝에 위에서 아래까지 놓이고, 따로 뜬 창이면 아래 단추 줄 왼쪽의 AI 단추가, 본 창 탭 안이면 위 막대 AI 단추가 연다
 /// (<see cref="IWorkspaceAi"/>).
 /// </summary>
-internal sealed partial class VfxWorkspace : IWorkspaceAi
+internal sealed partial class VfxWorkspace : IWorkspaceAi, Ai.IVfxTarget
 {
     /// <summary>AI 칸 너비(DIP).</summary>
     private const int AiPanelWidth = 380;
@@ -22,6 +23,12 @@ internal sealed partial class VfxWorkspace : IWorkspaceAi
 
     /// <summary>연 VFX가 받은 것(처음 고칠 때 내 사본이 됨) — AI 도구가 알림.</summary>
     internal bool IsReceived => _received;
+
+    bool Ai.IVfxTarget.IsReceived => IsReceived;
+    VfxMotion Ai.IVfxTarget.PreviewMotion { get => PreviewMotion; set => PreviewMotion = value; }
+    double Ai.IVfxTarget.PreviewSpeed { get => PreviewSpeed; set => PreviewSpeed = value; }
+    VfxPreviewProp Ai.IVfxTarget.PreviewProp { get => PreviewProp; set => PreviewProp = value; }
+    VfxBakeOptions Ai.IVfxTarget.StripOptions(VfxMotion motion, double seconds, double fps) => StripOptions(motion, seconds, fps);
 
     /// <summary>AI 칸과 여는 단추를 만든다(생성자에서). 단추는 따로 뜬 창일 때만 보인다(탭 안이면 위 막대 AI 단추).</summary>
     private void BuildAi()

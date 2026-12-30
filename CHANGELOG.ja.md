@@ -2,6 +2,22 @@
 
 本書は CHANGELOG.md（英語原文）の翻訳であり、バージョン見出しは原文と同じです。
 
+## v1.14.177 (2026-12-30)
+
+### ターミナルの `chickxel` コマンドで Chickxel を使う
+- Chickxel を一度起動すると、新しいターミナル（PowerShell・cmd・macOS と Linux のターミナル）で `chickxel` コマンドが使えます。ZIP で入手したアプリでも使えます。
+- `chickxel` だけを入力するとターミナル画面が開きます。ひよこのロゴ、はじめのコマンド、ホームページ・Discord・GitHub・アセットストアへのリンク、下の入力欄が表示されます。
+- `/export` と `/pixelate` はファイルと形式を順に尋ねて書き出しとピクセル変換を行います。`/help` はすべてのコマンドをまとめて表示し、`/help call` のように一つのコマンドの詳しい使い方も表示します。
+- 表示言語は Chickxel で選んだ言語に従います。
+
+![ターミナルに表示した Chickxel のスタート画面](https://1000pro-1997.github.io/Chickxel/assets/changelog/terminal-home.png)
+
+### ウィンドウを開かずにプロジェクトと VFX を確認・編集
+- `chickxel call <ファイル> <ツール>` で、AI チャットや MCP と同じ 87 種類の編集ツールをウィンドウなしで使えます。描画・塗りつぶし、レイヤー・フレーム、エフェクト、タイルマップ、VFX プリセットとエミッターに対応し、変更は保存されます。
+- `chickxel batch` は複数のツールを順に実行して一度に保存し、一つでも失敗すると保存しません。`chickxel view` は画像・フレーム・VFX プレビューをターミナルにブロックで描きます。
+- Claude Code や Codex などの AI エージェントに任せると、Chickxel を開かずに今の状態を見ながら編集します。`chickxel tools` でツールと引数を確認でき、`--json` で結果を JSON で受け取れます。
+- 対象は .chickxel プロジェクト、PNG などの画像（横に .chickxel として保存）、VFX JSON ファイル、自分の VFX（`vfx:<名前>`、一覧は `chickxel vfx-list`）です。`chickxel new` で空のプロジェクトも作れます。
+
 ## v1.14.176 (2026-12-28)
 
 ### VFX：ゲームエンジン向けのパーティクルエフェクトを作る

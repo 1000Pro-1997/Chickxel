@@ -2,6 +2,22 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.177 (2026-12-30)
+
+### Chickxel im Terminal mit dem Befehl `chickxel`
+- Nachdem du Chickxel einmal gestartet hast, funktioniert der Befehl `chickxel` in neuen Terminals (PowerShell, cmd, Terminals unter macOS und Linux), auch bei der als ZIP geladenen App.
+- Nur `chickxel` öffnet den Terminal-Bildschirm: Küken und Logo, Befehle für den Einstieg, Links zu Website, Discord, GitHub und Asset-Shop sowie ein Eingabefeld unten.
+- `/export` und `/pixelate` fragen Datei und Format Schritt für Schritt ab. `/help` zeigt alle Befehle in Gruppen, `/help call` die vollständige Verwendung eines Befehls.
+- Die Texte folgen der in Chickxel gewählten Sprache.
+
+![Der Startbildschirm von Chickxel in einem Terminal](https://1000pro-1997.github.io/Chickxel/assets/changelog/terminal-home.png)
+
+### Projekte und VFX ohne Fenster ansehen und bearbeiten
+- `chickxel call <Datei> <Werkzeug>` führt jedes der 87 Bearbeitungswerkzeuge von KI-Chat und MCP ohne Fenster aus: Zeichnen und Füllen, Ebenen und Frames, Effekte, Tilemaps, VFX-Vorlagen und Emitter. Änderungen werden gespeichert.
+- `chickxel batch` führt mehrere Werkzeuge nacheinander aus und speichert einmal; schlägt eines fehl, wird nichts gespeichert. `chickxel view` zeichnet ein Bild, die Frames oder eine VFX-Vorschau mit Blöcken ins Terminal.
+- KI-Agenten wie Claude Code oder Codex sehen den aktuellen Stand und bearbeiten ihn, ohne Chickxel zu öffnen. `chickxel tools` listet die Werkzeuge und ihre Argumente, `--json` liefert Ergebnisse als JSON.
+- Ziele sind .chickxel-Projekte, Bilder wie PNG (daneben als .chickxel gespeichert), VFX-JSON-Dateien und deine VFX (`vfx:<Name>`, aufgelistet mit `chickxel vfx-list`). `chickxel new` erstellt ein leeres Projekt.
+
 ## v1.14.176 (2026-12-28)
 
 ### VFX: Partikeleffekte für Game-Engines erstellen

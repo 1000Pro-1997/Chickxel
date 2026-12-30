@@ -4,6 +4,22 @@
 
 한국어 소제목 작성 기준은 [배포 안내](DEVELOPMENT.md#배포-파일-만들기)를 따릅니다.
 
+## v1.14.177 (2026-12-30)
+
+### 터미널에서 `chickxel` 명령으로 칙셀 쓰기
+- 칙셀을 한 번 켜면 새 터미널(PowerShell·cmd·macOS·Linux 터미널)에서 `chickxel` 명령을 쓸 수 있습니다. ZIP으로 받은 앱도 됩니다.
+- `chickxel`만 치면 터미널 화면이 열립니다. 병아리와 로고, 시작하기 명령, 홈페이지·디스코드·GitHub·에셋 상점 링크, 아래 입력 칸이 나옵니다.
+- `/export`·`/pixelate`는 파일과 형식을 하나씩 물어 내보내기와 픽셀 변환을 합니다. `/help`는 모든 명령을 묶어 보여 주고, `/help call`처럼 명령 하나의 자세한 쓰는 법도 보여 줍니다.
+- 화면 언어는 칙셀에서 고른 언어를 따릅니다.
+
+![터미널의 칙셀 첫 화면](https://1000pro-1997.github.io/Chickxel/assets/changelog/terminal-home.png)
+
+### 창 없이 프로젝트·VFX 보고 고치기
+- `chickxel call <파일> <도구>`로 AI 채팅·MCP와 같은 편집 도구 87가지를 창 없이 씁니다. 그리기·채우기, 레이어·프레임, 효과, 타일맵, VFX 프리셋과 방출기까지 되고, 바뀌면 저장합니다.
+- `chickxel batch`는 도구 여러 개를 차례로 실행해 한 번에 저장하고, 하나라도 실패하면 저장하지 않습니다. `chickxel view`는 그림·프레임·VFX 미리보기를 터미널에 블록 그림으로 그립니다.
+- Claude Code·Codex 같은 AI 에이전트에게 맡기면 칙셀 창을 띄우지 않고 지금 모습을 보며 고칩니다. `chickxel tools`로 도구와 인자를 보고, `--json`을 붙이면 결과를 JSON으로 받습니다.
+- 대상은 .chickxel 프로젝트, PNG 같은 그림(옆에 .chickxel로 저장), VFX JSON 파일, 내 VFX(`vfx:<이름>`, 목록은 `chickxel vfx-list`)입니다. `chickxel new`로 빈 프로젝트도 만듭니다.
+
 ## v1.14.176 (2026-12-28)
 
 ### VFX: 게임 엔진용 파티클 효과 만들기

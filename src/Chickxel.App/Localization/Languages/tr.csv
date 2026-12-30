@@ -9316,3 +9316,171 @@ UiStrings.AnimFx_Trail,"İz uzunluğu","Trail length"
 UiStrings.AnimFx_Inner,"Şerit başlangıcı","Band start"
 UiStrings.AnimFx_Dither,"Eski kısmı seyrekleştir","Dither the old part"
 UiStrings.AnimFx_Pixel,"Resim pikselleriyle boya","Paint in picture pixels"
+UiStrings.Terminal_Usage,"Kullanım: {program} tui [--preview]
+Ana ekranı yazdırmak için --preview kullanın.","Usage: {program} tui [--preview]
+Use --preview to print the home screen."
+UiStrings.Terminal_Subtitle,Piksel sanatı terminali,Pixel art terminal
+UiStrings.Terminal_Input,Dosya veya klasör yolu (iptal için boş bırakın),File or folder path (blank to cancel)
+UiStrings.Terminal_Format,"Biçim (png, gif vb. / kayıtlı ayarlar için boş)","Format (png, gif, etc. / blank for saved settings)"
+UiStrings.Terminal_Preset,Hazır ayar adı veya JSON yolu (iptal için boş bırakın),Preset name or JSON path (blank to cancel)
+UiStrings.Terminal_Output,Çıktı klasörü (varsayılan için boş),Output folder (blank for default)
+UiStrings.Terminal_Done,Bitti.,Done.
+UiStrings.Terminal_CheckOutput,Sonuç yukarıda.,See the result above.
+UiStrings.Terminal_Tips,Başlarken,Getting started
+UiStrings.Terminal_TipExport,"Projeleri PNG, GIF veya sprite sayfası olarak dışa aktar","Export projects to PNG, GIF or sprite sheets"
+UiStrings.Terminal_TipPixelate,Resimleri hazır ayarla piksel sanatına dönüştür,Turn images into pixel art with a preset
+UiStrings.Terminal_TipPresets,Kullanılabilir hazır ayarları listele,List the presets you can use
+UiStrings.Terminal_TipHelp,Tüm komutları ve seçenekleri göster,Show every command and option
+UiStrings.Terminal_Footer,/help yardım · /clear temizle · /quit çıkış,/help for help · /clear to clear · /quit to exit
+UiStrings.Terminal_Unknown,Bilinmeyen komut: {command} — komutları görmek için /help yazın.,Unknown command: {command} — type /help to see the commands.
+UiStrings.Terminal_FilePlaceholder,dosya,file
+UiStrings.Headless_Usage,"Pencere olmadan görüntüle ve düzenle (AI sohbeti ve MCP ile aynı araçlar)
+  {program} tools [araç] [--json]             Araçları listeler; argümanlarını görmek için araç adı verin
+  {program} call <hedef> <araç> [JSON|@dosya|-]  Bir aracı çalıştırır, bir şey değiştiyse kaydeder
+  {program} batch <hedef> <dosya.json|->      [{{""tool"": …, ""args"": {{…}}}}, …] sırayla çalıştırır ve bir kez kaydeder
+  {program} view <hedef> [--frame N] [--layer N] [--frames] [--count N]  Terminalde resim olarak gösterir
+  {program} new <dosya.chickxel> [--size 32x32] [--background #RRGGBB]  Boş bir proje oluşturur
+  {program} vfx-list [--json]                 VFX'lerimi listeler
+
+Hedefler: .chickxel proje · PNG veya başka resim (yanına .chickxel olarak kaydedilir) · VFX JSON dosyası (.json, yoksa oluşturulur) · vfx:<ad veya ID> (VFX'lerim)
+Ortak: --out <yol> başka yere kaydet · --dry-run kaydetme · --images <klasör> resim sonuçlarının yeri · --json JSON çıktısı
+Örnek: {program} call hero.chickxel get_image '{{""scale"":8}}'","View and edit without the window (the same tools as AI chat and MCP)
+  {program} tools [tool] [--json]             List the tools; give a tool name to see its arguments
+  {program} call <target> <tool> [JSON|@file|-]  Run one tool and save if anything changed
+  {program} batch <target> <file.json|->        Run [{{""tool"": …, ""args"": {{…}}}}, …] in order and save once
+  {program} view <target> [--frame N] [--layer N] [--frames] [--count N]   Show it as a picture in the terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   Create an empty project
+  {program} vfx-list [--json]                  List my VFX
+
+Targets: .chickxel project · PNG or other image (saved as .chickxel next to it) · VFX JSON file (.json, created if missing) · vfx:<name or ID> (my VFX)
+Common: --out <path> save elsewhere · --dry-run don't save · --images <folder> where image results go · --json JSON output
+Example: {program} call hero.chickxel get_image '{{""scale"":8}}'"
+UiStrings.Headless_CallArgs,call için bir hedef ve araç adı gerekir (argüman JSON'u isteğe bağlıdır).,call needs a target and a tool name (argument JSON is optional).
+UiStrings.Headless_BatchArgs,batch için bir hedef ve çağrıları içeren bir dosya gerekir.,batch needs a target and a file with the calls.
+UiStrings.Headless_BatchShape,"Çağrı listesi {""tool"": ad, ""args"": {…}} nesnelerinden oluşan bir dizi olmalıdır.","The call list must be an array of {""tool"": name, ""args"": {…}} objects."
+UiStrings.Headless_ViewArgs,view için bir hedef gerekir.,view needs one target.
+UiStrings.Headless_NewArgs,new için oluşturulacak dosyanın yolu gerekir.,new needs the path of the file to create.
+UiStrings.Headless_NoTool,Bilinmeyen araç: {name},Unknown tool: {name}
+UiStrings.Headless_NoTarget,Dosya bulunamadı: {path},File not found: {path}
+UiStrings.Headless_NotVfx,"Bu, VFX JSON olarak okunamadı: {path}",Couldn't read this as VFX JSON: {path}
+UiStrings.Headless_NoVfxAsset,VFX'lerimde bulunamadı: {name},Not found in my VFX: {name}
+UiStrings.Headless_NoVfx,Henüz VFX'iniz yok.,You have no VFX yet.
+UiStrings.Headless_BadArgs,Araç argümanları bir JSON nesnesi olmalıdır: {error},Tool arguments must be a JSON object: {error}
+UiStrings.Headless_NeedsValue,{option} için geçerli bir değer gerekir.,{option} needs a valid value.
+UiStrings.Headless_UnknownOption,Bilinmeyen seçenek: {option},Unknown option: {option}
+UiStrings.Headless_BadSize,Boyut 1 ile {max} arasında olmalıdır: {width}×{height},Size must be 1 to {max}: {width}×{height}
+UiStrings.Headless_BadFrame,Kare 0 ile {count} (hariç) arasında olmalıdır: {frame},Frame must be from 0 to less than {count}: {frame}
+UiStrings.Headless_BadLayer,Katman 0 ile {count} (hariç) arasında olmalıdır: {layer},Layer must be from 0 to less than {count}: {layer}
+UiStrings.Headless_FileExists,Dosya zaten var: {path},The file already exists: {path}
+UiStrings.Headless_Created,Yeni proje {width}×{height},New project {width}×{height}
+UiStrings.Headless_SavedAtEnd,Pencere olmadan değişiklikler komut bitince kaydedilir.,"Without the window, changes are saved when the command ends."
+UiStrings.Headless_OneFile,Pencere olmadan yalnızca hedef dosya düzenlenir. Diğer dosyalar için başka bir komut çalıştırın.,"Without the window, only the target file is edited. Run another command for other files."
+UiStrings.Headless_NeedsWindow,Bu araç Chickxel penceresi gerektirir (pencereyi açıp MCP ile bağlanın).,This tool needs the Chickxel window (open it and connect through MCP).
+UiStrings.Headless_VfxOnly,VFX araçları yalnızca VFX hedefinde çalışır (.json dosyası veya vfx:ad).,VFX tools only work on a VFX target (.json file or vfx:name).
+UiStrings.Headless_ProjectOnly,Bu araç yalnızca proje hedefinde çalışır (.chickxel veya resim).,This tool only works on a project target (.chickxel or an image).
+UiStrings.Headless_Saved,Kaydedildi: {path},Saved: {path}
+UiStrings.Headless_NotSaved,Hata nedeniyle kaydedilmedi.,Not saved because of the error.
+UiStrings.Headless_Image,Resim: {path},Image: {path}
+UiStrings.Headless_NoColorView,Bu terminal renk gösteremiyor. PNG almak için call <hedef> get_image kullanın.,This terminal can't show colors. Use call <target> get_image to get a PNG.
+UiStrings.Headless_ViewProject,{name} · {width}×{height} · kare {frame}/{frames} · {layers} katman,{name} · {width}×{height} · frame {frame}/{frames} · {layers} layers
+UiStrings.Headless_ViewVfx,{name} · {emitters} yayıcı · {seconds} sn'de {frames} kare,{name} · {emitters} emitters · {frames} frames over {seconds}s
+UiStrings.Terminal_TipView,"Terminalde bir resim, proje veya VFX göster","Show an image, project or VFX in the terminal"
+UiStrings.Terminal_TipCall,AI araçlarıyla pencere olmadan düzenle,Edit without the window using the AI tools
+UiStrings.Terminal_TipTools,Kullanılabilir araçları listele,List the tools you can use
+UiStrings.Terminal_Target,hedef,target
+UiStrings.Terminal_Links,Bağlantılar,Links
+UiStrings.Terminal_LinkSite,Web sitesi,Website
+UiStrings.Terminal_LinkDiscord,Discord,Discord
+UiStrings.Terminal_LinkStore,Varlık mağazası,Asset store
+UiStrings.Terminal_Hints,"Yolunu yazmak için bir dosyayı terminale sürükleyin.
+Pencere olmadan çalışmak için AI'nize ""chickxel call ile düzenle"" deyin.","Drag a file into the terminal to type its path.
+Ask your AI to ""edit it with chickxel call"" to work without the window."
+UiStrings.Headless_HelpTools,"Kullanım: {program} tools [araç|kelime] [--json]
+
+Pencere olmadan kullanabileceğiniz AI araçlarını listeler (AI sohbeti ve MCP ile aynı araçlar). Yalnızca pencereyle çalışan araçlar dahil değildir.
+  tools                  tek satırlık açıklamasıyla her araç
+  tools draw_pixels      o aracın açıklaması ve argümanları (JSON schema)
+  tools layer            yalnızca adında kelime geçen araçlar
+  --json                 MCP tools/list biçiminde JSON","Usage: {program} tools [tool|word] [--json]
+
+List the AI tools you can use without the window (the same tools as the AI chat and MCP). Window-only tools are left out.
+  tools                  every tool with a one-line description
+  tools draw_pixels      that tool's description and arguments (JSON schema)
+  tools layer            only tools whose name contains the word
+  --json                 JSON in the shape of MCP tools/list"
+UiStrings.Headless_HelpCall,"Kullanım: {program} call <hedef> <araç> [argümanlar] [--out <yol>] [--dry-run] [--images <klasör>] [--json]
+
+Bir aracı çalıştırır. Hedef değiştiyse sonunda kaydedilir.
+  argümanlar        JSON metni, @dosya (dosyadaki JSON), - veya @- (standart girdi). Varsayılan: argüman yok
+  --out <yol>       başka yere kaydet     --dry-run   kaydetme
+  --images <klasör>  resim sonuçlarının (PNG) yeri (varsayılan: geçici klasör)
+  --json            araç sonucunu ham JSON olarak verir
+Örnekler:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+Bir aracın argümanlarını {program} tools <araç> ile görün.","Usage: {program} call <target> <tool> [args] [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run one tool. If the target changed, it is saved at the end.
+  args              JSON text, @file (JSON in a file), - or @- (standard input). Default: no arguments
+  --out <path>      save somewhere else   --dry-run   don't save
+  --images <folder> where image results (PNG) go (default: temp folder)
+  --json            the tool result as raw JSON
+Examples:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+See a tool's arguments with {program} tools <tool>."
+UiStrings.Headless_HelpBatch,"Kullanım: {program} batch <hedef> <dosya.json|-> [--out <yol>] [--dry-run] [--images <klasör>] [--json]
+
+Birkaç aracı sırayla çalıştırır ve hepsi başarılı olursa bir kez kaydeder. Biri başarısız olursa orada durur, hiçbir şey kaydedilmez.
+Dosya biçimi:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]","Usage: {program} batch <target> <file.json|-> [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run several tools in order and save once if they all succeed. If one fails, it stops there and nothing is saved.
+File shape:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]"
+UiStrings.Headless_HelpView,"Kullanım: {program} view <hedef> [--frame N] [--layer N] [--frames] [--count N]
+
+Resmi terminalde yarım bloklarla çizer (renksiz terminallerde yalnızca bilgi gösterilir).
+  --frame N    N. kare (0'dan)           --layer N   yalnızca o katman
+  --frames     tüm kareler yan yana
+  --count N    VFX: N hücrelik şerit (1–16, varsayılan 6)","Usage: {program} view <target> [--frame N] [--layer N] [--frames] [--count N]
+
+Draw the picture in the terminal with half blocks (terminals without color get the info only).
+  --frame N    frame N (from 0)          --layer N   only that layer
+  --frames     every frame side by side
+  --count N    VFX: a strip of N cells (1–16, default 6)"
+UiStrings.Headless_HelpNew,"Kullanım: {program} new <dosya.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Boş bir proje oluşturur. Var olan dosyanın üzerine asla yazılmaz. Uzantı yoksa .chickxel eklenir.","Usage: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Create an empty project. An existing file is never overwritten. Without an extension, .chickxel is added."
+UiStrings.Headless_HelpVfxList,"Kullanım: {program} vfx-list [--json]
+
+VFX'lerinizi listeler (varlık kitaplığı). Satır başındaki vfx:<ID> değerini call, batch ve view için hedef olarak kullanın.","Usage: {program} vfx-list [--json]
+
+List your VFX (asset library). Use the vfx:<ID> at the start of a line as the target of call, batch and view."
+UiStrings.Headless_HelpTargets,"Hedefler:
+  hero.chickxel     bir proje
+  hero.png          bir resim (yanına hero.chickxel olarak kaydedilir)
+  fire.json         bir VFX JSON dosyası (yoksa oluşturulur)
+  vfx:<ad|ID>       VFX'lerinizden biri (alınan VFX yeni kopya olarak kaydedilir)","Targets:
+  hero.chickxel     a project
+  hero.png          an image (saved beside it as hero.chickxel)
+  fire.json         a VFX JSON file (created if missing)
+  vfx:<name|ID>     one of your VFX (received VFX are saved as a new copy)"
+UiStrings.Headless_ToolsHint,{count} araç · argümanlar: tools {example} · ada göre ara: tools layer,{count} tools · arguments: tools {example} · search by name: tools layer
+UiStrings.Terminal_GroupExport,Dışa aktar ve dönüştür,Export and convert
+UiStrings.Terminal_GroupEdit,Pencere olmadan görüntüle ve düzenle,View and edit without the window
+UiStrings.Terminal_GroupTerminal,Terminal,Terminal
+UiStrings.Terminal_TipBatch,Birkaç aracı sırayla çalıştır ve bir kez kaydet,Run several tools in order and save once
+UiStrings.Terminal_TipNew,Boş bir proje oluştur,Create an empty project
+UiStrings.Terminal_TipToolsFind,Araçları listele; daraltmak için ad veya kelime verin,List tools; give a name or word to narrow it down
+UiStrings.Terminal_TipVfxList,VFX'lerinizi ve hedef adlarını (vfx:ID) listele,List your VFX and their target names (vfx:ID)
+UiStrings.Terminal_TipHelpCommand,Bir komutun tam kullanımı (/help call),Full usage of one command (/help call)
+UiStrings.Terminal_TipHelpAll,Komut satırı yardımının tamamı (işletim sistemi notları dahil),The whole command-line help (incl. per-OS notes)
+UiStrings.Terminal_TipClear,Ekranı temizle ve başlangıç ekranını göster,Clear the screen and show the start screen
+UiStrings.Terminal_TipQuit,Çıkış,Quit
+UiStrings.Terminal_HelpOutside,Bu ekranın dışında aynı komutları / olmadan kullanın: chickxel call hero.chickxel get_image,"Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image"
+UiStrings.Terminal_Command,komut,command

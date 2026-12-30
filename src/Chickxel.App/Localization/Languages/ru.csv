@@ -9316,3 +9316,171 @@ UiStrings.AnimFx_Trail,"Длина следа","Trail length"
 UiStrings.AnimFx_Inner,"Начало полосы","Band start"
 UiStrings.AnimFx_Dither,"Растрировать старую часть","Dither the old part"
 UiStrings.AnimFx_Pixel,"Рисовать пикселями рисунка","Paint in picture pixels"
+UiStrings.Terminal_Usage,"Использование: {program} tui [--preview]
+--preview выводит главный экран.","Usage: {program} tui [--preview]
+Use --preview to print the home screen."
+UiStrings.Terminal_Subtitle,Терминал для пиксель-арта,Pixel art terminal
+UiStrings.Terminal_Input,Путь к файлу или папке (пусто — отмена),File or folder path (blank to cancel)
+UiStrings.Terminal_Format,"Формат (png, gif и т. д. / пусто — сохранённые настройки)","Format (png, gif, etc. / blank for saved settings)"
+UiStrings.Terminal_Preset,Имя пресета или путь к JSON (пусто — отмена),Preset name or JSON path (blank to cancel)
+UiStrings.Terminal_Output,Папка вывода (пусто — по умолчанию),Output folder (blank for default)
+UiStrings.Terminal_Done,Готово.,Done.
+UiStrings.Terminal_CheckOutput,Результат смотрите выше.,See the result above.
+UiStrings.Terminal_Tips,С чего начать,Getting started
+UiStrings.Terminal_TipExport,"Экспорт проектов в PNG, GIF или спрайт-листы","Export projects to PNG, GIF or sprite sheets"
+UiStrings.Terminal_TipPixelate,Превратить изображения в пиксель-арт с пресетом,Turn images into pixel art with a preset
+UiStrings.Terminal_TipPresets,Список доступных пресетов,List the presets you can use
+UiStrings.Terminal_TipHelp,Показать все команды и параметры,Show every command and option
+UiStrings.Terminal_Footer,/help — справка · /clear — очистить · /quit — выход,/help for help · /clear to clear · /quit to exit
+UiStrings.Terminal_Unknown,"Неизвестная команда: {command} — введите /help, чтобы увидеть команды.",Unknown command: {command} — type /help to see the commands.
+UiStrings.Terminal_FilePlaceholder,файл,file
+UiStrings.Headless_Usage,"Просмотр и правка без окна (те же инструменты, что в ИИ-чате и MCP)
+  {program} tools [инструмент] [--json]       Список инструментов; укажите имя, чтобы увидеть аргументы
+  {program} call <цель> <инструмент> [JSON|@файл|-]  Запустить один инструмент и сохранить, если что-то изменилось
+  {program} batch <цель> <файл.json|->        Выполнить [{{""tool"": …, ""args"": {{…}}}}, …] по порядку и сохранить один раз
+  {program} view <цель> [--frame N] [--layer N] [--frames] [--count N]  Показать как картинку в терминале
+  {program} new <файл.chickxel> [--size 32x32] [--background #RRGGBB]  Создать пустой проект
+  {program} vfx-list [--json]                 Список моих VFX
+
+Цели: проект .chickxel · PNG или другое изображение (сохраняется рядом как .chickxel) · файл VFX JSON (.json, создаётся, если нет) · vfx:<имя или ID> (мои VFX)
+Общие: --out <путь> сохранить в другое место · --dry-run не сохранять · --images <папка> куда сохранять изображения · --json вывод в JSON
+Пример: {program} call hero.chickxel get_image '{{""scale"":8}}'","View and edit without the window (the same tools as AI chat and MCP)
+  {program} tools [tool] [--json]             List the tools; give a tool name to see its arguments
+  {program} call <target> <tool> [JSON|@file|-]  Run one tool and save if anything changed
+  {program} batch <target> <file.json|->        Run [{{""tool"": …, ""args"": {{…}}}}, …] in order and save once
+  {program} view <target> [--frame N] [--layer N] [--frames] [--count N]   Show it as a picture in the terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   Create an empty project
+  {program} vfx-list [--json]                  List my VFX
+
+Targets: .chickxel project · PNG or other image (saved as .chickxel next to it) · VFX JSON file (.json, created if missing) · vfx:<name or ID> (my VFX)
+Common: --out <path> save elsewhere · --dry-run don't save · --images <folder> where image results go · --json JSON output
+Example: {program} call hero.chickxel get_image '{{""scale"":8}}'"
+UiStrings.Headless_CallArgs,Для call нужны цель и имя инструмента (JSON аргументов необязателен).,call needs a target and a tool name (argument JSON is optional).
+UiStrings.Headless_BatchArgs,Для batch нужны цель и файл с вызовами.,batch needs a target and a file with the calls.
+UiStrings.Headless_BatchShape,"Список вызовов должен быть массивом объектов {""tool"": имя, ""args"": {…}}.","The call list must be an array of {""tool"": name, ""args"": {…}} objects."
+UiStrings.Headless_ViewArgs,Для view нужна одна цель.,view needs one target.
+UiStrings.Headless_NewArgs,Для new нужен путь создаваемого файла.,new needs the path of the file to create.
+UiStrings.Headless_NoTool,Неизвестный инструмент: {name},Unknown tool: {name}
+UiStrings.Headless_NoTarget,Файл не найден: {path},File not found: {path}
+UiStrings.Headless_NotVfx,Не удалось прочитать как VFX JSON: {path},Couldn't read this as VFX JSON: {path}
+UiStrings.Headless_NoVfxAsset,Не найдено в моих VFX: {name},Not found in my VFX: {name}
+UiStrings.Headless_NoVfx,У вас пока нет VFX.,You have no VFX yet.
+UiStrings.Headless_BadArgs,Аргументы инструмента должны быть объектом JSON: {error},Tool arguments must be a JSON object: {error}
+UiStrings.Headless_NeedsValue,Для {option} нужно допустимое значение.,{option} needs a valid value.
+UiStrings.Headless_UnknownOption,Неизвестный параметр: {option},Unknown option: {option}
+UiStrings.Headless_BadSize,Размер должен быть от 1 до {max}: {width}×{height},Size must be 1 to {max}: {width}×{height}
+UiStrings.Headless_BadFrame,Кадр должен быть от 0 и меньше {count}: {frame},Frame must be from 0 to less than {count}: {frame}
+UiStrings.Headless_BadLayer,Слой должен быть от 0 и меньше {count}: {layer},Layer must be from 0 to less than {count}: {layer}
+UiStrings.Headless_FileExists,Файл уже существует: {path},The file already exists: {path}
+UiStrings.Headless_Created,Новый проект {width}×{height},New project {width}×{height}
+UiStrings.Headless_SavedAtEnd,Без окна изменения сохраняются по завершении команды.,"Without the window, changes are saved when the command ends."
+UiStrings.Headless_OneFile,Без окна изменяется только файл-цель. Для других файлов запустите другую команду.,"Without the window, only the target file is edited. Run another command for other files."
+UiStrings.Headless_NeedsWindow,Этому инструменту нужно окно Chickxel (откройте его и подключитесь через MCP).,This tool needs the Chickxel window (open it and connect through MCP).
+UiStrings.Headless_VfxOnly,Инструменты VFX работают только с целью VFX (файл .json или vfx:имя).,VFX tools only work on a VFX target (.json file or vfx:name).
+UiStrings.Headless_ProjectOnly,Этот инструмент работает только с проектом (.chickxel или изображение).,This tool only works on a project target (.chickxel or an image).
+UiStrings.Headless_Saved,Сохранено: {path},Saved: {path}
+UiStrings.Headless_NotSaved,Не сохранено из-за ошибки.,Not saved because of the error.
+UiStrings.Headless_Image,Изображение: {path},Image: {path}
+UiStrings.Headless_NoColorView,"Этот терминал не показывает цвета. Используйте call <цель> get_image, чтобы получить PNG.",This terminal can't show colors. Use call <target> get_image to get a PNG.
+UiStrings.Headless_ViewProject,{name} · {width}×{height} · кадр {frame}/{frames} · слоёв: {layers},{name} · {width}×{height} · frame {frame}/{frames} · {layers} layers
+UiStrings.Headless_ViewVfx,{name} · эмиттеров: {emitters} · кадров: {frames} за {seconds} с,{name} · {emitters} emitters · {frames} frames over {seconds}s
+UiStrings.Terminal_TipView,"Показать изображение, проект или VFX в терминале","Show an image, project or VFX in the terminal"
+UiStrings.Terminal_TipCall,Править без окна с помощью ИИ-инструментов,Edit without the window using the AI tools
+UiStrings.Terminal_TipTools,Список доступных инструментов,List the tools you can use
+UiStrings.Terminal_Target,цель,target
+UiStrings.Terminal_Links,Ссылки,Links
+UiStrings.Terminal_LinkSite,Сайт,Website
+UiStrings.Terminal_LinkDiscord,Discord,Discord
+UiStrings.Terminal_LinkStore,Магазин ассетов,Asset store
+UiStrings.Terminal_Hints,"Перетащите файл в терминал, чтобы вставить его путь.
+Попросите ИИ «изменить через chickxel call», чтобы работать без окна.","Drag a file into the terminal to type its path.
+Ask your AI to ""edit it with chickxel call"" to work without the window."
+UiStrings.Headless_HelpTools,"Использование: {program} tools [инструмент|слово] [--json]
+
+Список ИИ-инструментов, доступных без окна (те же, что в ИИ-чате и MCP). Инструменты, которым нужно окно, не показываются.
+  tools                  все инструменты с описанием в одну строку
+  tools draw_pixels      описание и аргументы этого инструмента (JSON schema)
+  tools layer            только инструменты, в имени которых есть это слово
+  --json                 JSON в формате MCP tools/list","Usage: {program} tools [tool|word] [--json]
+
+List the AI tools you can use without the window (the same tools as the AI chat and MCP). Window-only tools are left out.
+  tools                  every tool with a one-line description
+  tools draw_pixels      that tool's description and arguments (JSON schema)
+  tools layer            only tools whose name contains the word
+  --json                 JSON in the shape of MCP tools/list"
+UiStrings.Headless_HelpCall,"Использование: {program} call <цель> <инструмент> [аргументы] [--out <путь>] [--dry-run] [--images <папка>] [--json]
+
+Запускает один инструмент. Если цель изменилась, она сохраняется в конце.
+  аргументы         текст JSON, @файл (JSON из файла), - или @- (стандартный ввод). По умолчанию: без аргументов
+  --out <путь>      сохранить в другое место  --dry-run   не сохранять
+  --images <папка>  куда сохранять изображения (PNG) (по умолчанию: временная папка)
+  --json            результат инструмента как необработанный JSON
+Примеры:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+Аргументы инструмента: {program} tools <инструмент>.","Usage: {program} call <target> <tool> [args] [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run one tool. If the target changed, it is saved at the end.
+  args              JSON text, @file (JSON in a file), - or @- (standard input). Default: no arguments
+  --out <path>      save somewhere else   --dry-run   don't save
+  --images <folder> where image results (PNG) go (default: temp folder)
+  --json            the tool result as raw JSON
+Examples:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+See a tool's arguments with {program} tools <tool>."
+UiStrings.Headless_HelpBatch,"Использование: {program} batch <цель> <файл.json|-> [--out <путь>] [--dry-run] [--images <папка>] [--json]
+
+Выполняет несколько инструментов по порядку и сохраняет один раз, если все прошли успешно. При ошибке останавливается, ничего не сохраняется.
+Формат файла:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]","Usage: {program} batch <target> <file.json|-> [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run several tools in order and save once if they all succeed. If one fails, it stops there and nothing is saved.
+File shape:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]"
+UiStrings.Headless_HelpView,"Использование: {program} view <цель> [--frame N] [--layer N] [--frames] [--count N]
+
+Рисует картинку в терминале полублоками (терминалы без цвета показывают только сведения).
+  --frame N    кадр N (с 0)              --layer N   только этот слой
+  --frames     все кадры рядом
+  --count N    VFX: полоса из N ячеек (1–16, по умолчанию 6)","Usage: {program} view <target> [--frame N] [--layer N] [--frames] [--count N]
+
+Draw the picture in the terminal with half blocks (terminals without color get the info only).
+  --frame N    frame N (from 0)          --layer N   only that layer
+  --frames     every frame side by side
+  --count N    VFX: a strip of N cells (1–16, default 6)"
+UiStrings.Headless_HelpNew,"Использование: {program} new <файл.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Создаёт пустой проект. Существующий файл никогда не перезаписывается. Без расширения добавляется .chickxel.","Usage: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Create an empty project. An existing file is never overwritten. Without an extension, .chickxel is added."
+UiStrings.Headless_HelpVfxList,"Использование: {program} vfx-list [--json]
+
+Список ваших VFX (библиотека ассетов). Используйте vfx:<ID> в начале строки как цель для call, batch и view.","Usage: {program} vfx-list [--json]
+
+List your VFX (asset library). Use the vfx:<ID> at the start of a line as the target of call, batch and view."
+UiStrings.Headless_HelpTargets,"Цели:
+  hero.chickxel     проект
+  hero.png          изображение (сохраняется рядом как hero.chickxel)
+  fire.json         файл VFX JSON (создаётся, если нет)
+  vfx:<имя|ID>      один из ваших VFX (полученные VFX сохраняются как новая копия)","Targets:
+  hero.chickxel     a project
+  hero.png          an image (saved beside it as hero.chickxel)
+  fire.json         a VFX JSON file (created if missing)
+  vfx:<name|ID>     one of your VFX (received VFX are saved as a new copy)"
+UiStrings.Headless_ToolsHint,Инструментов: {count} · аргументы: tools {example} · поиск по имени: tools layer,{count} tools · arguments: tools {example} · search by name: tools layer
+UiStrings.Terminal_GroupExport,Экспорт и преобразование,Export and convert
+UiStrings.Terminal_GroupEdit,Просмотр и правка без окна,View and edit without the window
+UiStrings.Terminal_GroupTerminal,Терминал,Terminal
+UiStrings.Terminal_TipBatch,Выполнить несколько инструментов по порядку и сохранить один раз,Run several tools in order and save once
+UiStrings.Terminal_TipNew,Создать пустой проект,Create an empty project
+UiStrings.Terminal_TipToolsFind,Список инструментов; укажите имя или слово для отбора,List tools; give a name or word to narrow it down
+UiStrings.Terminal_TipVfxList,Список ваших VFX и их имён-целей (vfx:ID),List your VFX and their target names (vfx:ID)
+UiStrings.Terminal_TipHelpCommand,Полная справка по одной команде (/help call),Full usage of one command (/help call)
+UiStrings.Terminal_TipHelpAll,Вся справка командной строки (вкл. заметки по ОС),The whole command-line help (incl. per-OS notes)
+UiStrings.Terminal_TipClear,Очистить экран и показать начальный экран,Clear the screen and show the start screen
+UiStrings.Terminal_TipQuit,Выход,Quit
+UiStrings.Terminal_HelpOutside,Вне этого экрана используйте те же команды без /: chickxel call hero.chickxel get_image,"Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image"
+UiStrings.Terminal_Command,команда,command

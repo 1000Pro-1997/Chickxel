@@ -2,6 +2,22 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.177 (2026-12-30)
+
+### `chickxel` komutuyla Chickxel'i terminalden kullanın
+- Chickxel'i bir kez açtıktan sonra `chickxel` komutu yeni terminallerde (PowerShell, cmd, macOS ve Linux terminalleri) çalışır; ZIP olarak indirilen uygulamada da.
+- Yalnızca `chickxel` yazmak terminal ekranını açar: civciv ve logo, başlangıç komutları, web sitesi, Discord, GitHub ve varlık mağazası bağlantıları ve altta bir giriş kutusu.
+- `/export` ve `/pixelate` dosyayı ve biçimi adım adım sorar. `/help` tüm komutları gruplar halinde, `/help call` ise bir komutun tam kullanımını gösterir.
+- Metinler Chickxel'de seçilen dili izler.
+
+![Terminalde Chickxel başlangıç ekranı](https://1000pro-1997.github.io/Chickxel/assets/changelog/terminal-home.png)
+
+### Projeleri ve VFX'i pencere açmadan görüntüleyin ve düzenleyin
+- `chickxel call <dosya> <araç>`, yapay zeka sohbeti ve MCP'nin 87 düzenleme aracından herhangi birini pencere olmadan çalıştırır: çizim ve doldurma, katmanlar ve kareler, efektler, karo haritalar, VFX hazır ayarları ve yayıcılar. Değişiklikler kaydedilir.
+- `chickxel batch` birkaç aracı sırayla çalıştırıp bir kez kaydeder; biri başarısız olursa hiçbir şey kaydedilmez. `chickxel view` bir resmi, kareleri veya VFX önizlemesini terminalde bloklarla çizer.
+- Claude Code veya Codex gibi yapay zeka ajanları Chickxel'i açmadan mevcut durumu görüp düzenleyebilir. `chickxel tools` araçları ve argümanlarını listeler, `--json` sonuçları JSON olarak verir.
+- Hedefler .chickxel projeleri, PNG gibi resimler (yanına .chickxel olarak kaydedilir), VFX JSON dosyaları ve kendi VFX'lerinizdir (`vfx:<ad>`, `chickxel vfx-list` ile listelenir). `chickxel new` boş bir proje oluşturur.
+
 ## v1.14.176 (2026-12-28)
 
 ### VFX: oyun motorları için parçacık efektleri yapın

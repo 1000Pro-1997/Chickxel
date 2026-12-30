@@ -9316,3 +9316,171 @@ UiStrings.AnimFx_Trail,軌跡の長さ,"Trail length"
 UiStrings.AnimFx_Inner,帯の始まり,"Band start"
 UiStrings.AnimFx_Dither,古い部分を間引く,"Dither the old part"
 UiStrings.AnimFx_Pixel,絵のピクセルで塗る,"Paint in picture pixels"
+UiStrings.Terminal_Usage,"使い方: {program} tui [--preview]
+--preview を付けるとホーム画面を出力します。","Usage: {program} tui [--preview]
+Use --preview to print the home screen."
+UiStrings.Terminal_Subtitle,ピクセルアート ターミナル,Pixel art terminal
+UiStrings.Terminal_Input,ファイルまたはフォルダーのパス（空欄でキャンセル）,File or folder path (blank to cancel)
+UiStrings.Terminal_Format,形式（png、gif など / 空欄で保存済みの設定）,"Format (png, gif, etc. / blank for saved settings)"
+UiStrings.Terminal_Preset,プリセット名または JSON のパス（空欄でキャンセル）,Preset name or JSON path (blank to cancel)
+UiStrings.Terminal_Output,出力フォルダー（空欄で既定）,Output folder (blank for default)
+UiStrings.Terminal_Done,完了しました。,Done.
+UiStrings.Terminal_CheckOutput,上の結果を確認してください。,See the result above.
+UiStrings.Terminal_Tips,はじめに,Getting started
+UiStrings.Terminal_TipExport,プロジェクトを PNG・GIF・スプライトシートに書き出す,"Export projects to PNG, GIF or sprite sheets"
+UiStrings.Terminal_TipPixelate,プリセットで画像をピクセルアートに変換,Turn images into pixel art with a preset
+UiStrings.Terminal_TipPresets,使えるプリセットの一覧,List the presets you can use
+UiStrings.Terminal_TipHelp,すべてのコマンドとオプションを表示,Show every command and option
+UiStrings.Terminal_Footer,/help でヘルプ · /clear で消去 · /quit で終了,/help for help · /clear to clear · /quit to exit
+UiStrings.Terminal_Unknown,不明なコマンド: {command} — /help でコマンドを確認できます。,Unknown command: {command} — type /help to see the commands.
+UiStrings.Terminal_FilePlaceholder,ファイル,file
+UiStrings.Headless_Usage,"ウィンドウなしで表示・編集（AI チャットや MCP と同じツール）
+  {program} tools [ツール] [--json]           ツールの一覧。ツール名を付けると引数を表示
+  {program} call <対象> <ツール> [JSON|@file|-]  ツールを 1 つ実行し、変更があれば保存
+  {program} batch <対象> <file.json|->          [{{""tool"": …, ""args"": {{…}}}}, …] を順に実行して 1 回だけ保存
+  {program} view <対象> [--frame N] [--layer N] [--frames] [--count N]     ターミナルに画像として表示
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   空のプロジェクトを作成
+  {program} vfx-list [--json]                  マイ VFX の一覧
+
+対象: .chickxel プロジェクト · PNG などの画像（隣に .chickxel として保存） · VFX JSON ファイル（.json、なければ作成） · vfx:<名前または ID>（マイ VFX）
+共通: --out <パス> 別の場所に保存 · --dry-run 保存しない · --images <フォルダー> 画像結果の保存先 · --json JSON で出力
+例: {program} call hero.chickxel get_image '{{""scale"":8}}'","View and edit without the window (the same tools as AI chat and MCP)
+  {program} tools [tool] [--json]             List the tools; give a tool name to see its arguments
+  {program} call <target> <tool> [JSON|@file|-]  Run one tool and save if anything changed
+  {program} batch <target> <file.json|->        Run [{{""tool"": …, ""args"": {{…}}}}, …] in order and save once
+  {program} view <target> [--frame N] [--layer N] [--frames] [--count N]   Show it as a picture in the terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   Create an empty project
+  {program} vfx-list [--json]                  List my VFX
+
+Targets: .chickxel project · PNG or other image (saved as .chickxel next to it) · VFX JSON file (.json, created if missing) · vfx:<name or ID> (my VFX)
+Common: --out <path> save elsewhere · --dry-run don't save · --images <folder> where image results go · --json JSON output
+Example: {program} call hero.chickxel get_image '{{""scale"":8}}'"
+UiStrings.Headless_CallArgs,call には対象とツール名が必要です（引数 JSON は省略可）。,call needs a target and a tool name (argument JSON is optional).
+UiStrings.Headless_BatchArgs,batch には対象と、呼び出しを書いたファイルが必要です。,batch needs a target and a file with the calls.
+UiStrings.Headless_BatchShape,"呼び出しの一覧は {""tool"": 名前, ""args"": {…}} オブジェクトの配列にしてください。","The call list must be an array of {""tool"": name, ""args"": {…}} objects."
+UiStrings.Headless_ViewArgs,view には対象が 1 つ必要です。,view needs one target.
+UiStrings.Headless_NewArgs,new には作成するファイルのパスが必要です。,new needs the path of the file to create.
+UiStrings.Headless_NoTool,不明なツール: {name},Unknown tool: {name}
+UiStrings.Headless_NoTarget,ファイルが見つかりません: {path},File not found: {path}
+UiStrings.Headless_NotVfx,VFX JSON として読み込めませんでした: {path},Couldn't read this as VFX JSON: {path}
+UiStrings.Headless_NoVfxAsset,マイ VFX に見つかりません: {name},Not found in my VFX: {name}
+UiStrings.Headless_NoVfx,VFX はまだありません。,You have no VFX yet.
+UiStrings.Headless_BadArgs,ツールの引数は JSON オブジェクトにしてください: {error},Tool arguments must be a JSON object: {error}
+UiStrings.Headless_NeedsValue,{option} には有効な値が必要です。,{option} needs a valid value.
+UiStrings.Headless_UnknownOption,不明なオプション: {option},Unknown option: {option}
+UiStrings.Headless_BadSize,サイズは 1〜{max} にしてください: {width}×{height},Size must be 1 to {max}: {width}×{height}
+UiStrings.Headless_BadFrame,フレームは 0 以上 {count} 未満にしてください: {frame},Frame must be from 0 to less than {count}: {frame}
+UiStrings.Headless_BadLayer,レイヤーは 0 以上 {count} 未満にしてください: {layer},Layer must be from 0 to less than {count}: {layer}
+UiStrings.Headless_FileExists,ファイルはすでにあります: {path},The file already exists: {path}
+UiStrings.Headless_Created,新規プロジェクト {width}×{height},New project {width}×{height}
+UiStrings.Headless_SavedAtEnd,ウィンドウなしでは、変更はコマンドの終了時に保存されます。,"Without the window, changes are saved when the command ends."
+UiStrings.Headless_OneFile,ウィンドウなしでは対象のファイルだけを編集します。ほかのファイルは別のコマンドで実行してください。,"Without the window, only the target file is edited. Run another command for other files."
+UiStrings.Headless_NeedsWindow,このツールには Chickxel のウィンドウが必要です（ウィンドウを開いて MCP で接続してください）。,This tool needs the Chickxel window (open it and connect through MCP).
+UiStrings.Headless_VfxOnly,VFX ツールは VFX の対象（.json ファイルまたは vfx:名前）でのみ使えます。,VFX tools only work on a VFX target (.json file or vfx:name).
+UiStrings.Headless_ProjectOnly,このツールはプロジェクトの対象（.chickxel または画像）でのみ使えます。,This tool only works on a project target (.chickxel or an image).
+UiStrings.Headless_Saved,保存しました: {path},Saved: {path}
+UiStrings.Headless_NotSaved,エラーのため保存しませんでした。,Not saved because of the error.
+UiStrings.Headless_Image,画像: {path},Image: {path}
+UiStrings.Headless_NoColorView,このターミナルは色を表示できません。call <対象> get_image で PNG を取得してください。,This terminal can't show colors. Use call <target> get_image to get a PNG.
+UiStrings.Headless_ViewProject,{name} · {width}×{height} · フレーム {frame}/{frames} · レイヤー {layers} 枚,{name} · {width}×{height} · frame {frame}/{frames} · {layers} layers
+UiStrings.Headless_ViewVfx,{name} · エミッター {emitters} 個 · {seconds} 秒で {frames} フレーム,{name} · {emitters} emitters · {frames} frames over {seconds}s
+UiStrings.Terminal_TipView,画像・プロジェクト・VFX をターミナルに表示,"Show an image, project or VFX in the terminal"
+UiStrings.Terminal_TipCall,AI ツールを使ってウィンドウなしで編集,Edit without the window using the AI tools
+UiStrings.Terminal_TipTools,使えるツールの一覧,List the tools you can use
+UiStrings.Terminal_Target,対象,target
+UiStrings.Terminal_Links,リンク,Links
+UiStrings.Terminal_LinkSite,ホームページ,Website
+UiStrings.Terminal_LinkDiscord,Discord,Discord
+UiStrings.Terminal_LinkStore,アセットストア,Asset store
+UiStrings.Terminal_Hints,"ファイルをターミナルにドラッグするとパスを入力できます。
+ウィンドウなしで作業するには、AI に「chickxel call で編集して」と頼んでください。","Drag a file into the terminal to type its path.
+Ask your AI to ""edit it with chickxel call"" to work without the window."
+UiStrings.Headless_HelpTools,"使い方: {program} tools [ツール|語] [--json]
+
+ウィンドウなしで使える AI ツールの一覧です（AI チャットや MCP と同じツール）。ウィンドウ専用のツールは含みません。
+  tools                  すべてのツールと 1 行の説明
+  tools draw_pixels      そのツールの説明と引数（JSON スキーマ）
+  tools layer            名前にその語を含むツールだけ
+  --json                 MCP の tools/list と同じ形の JSON","Usage: {program} tools [tool|word] [--json]
+
+List the AI tools you can use without the window (the same tools as the AI chat and MCP). Window-only tools are left out.
+  tools                  every tool with a one-line description
+  tools draw_pixels      that tool's description and arguments (JSON schema)
+  tools layer            only tools whose name contains the word
+  --json                 JSON in the shape of MCP tools/list"
+UiStrings.Headless_HelpCall,"使い方: {program} call <対象> <ツール> [引数] [--out <パス>] [--dry-run] [--images <フォルダー>] [--json]
+
+ツールを 1 つ実行します。対象が変わった場合は最後に保存します。
+  引数                   JSON テキスト、@file（ファイル内の JSON）、- または @-（標準入力）。既定: 引数なし
+  --out <パス>           別の場所に保存        --dry-run   保存しない
+  --images <フォルダー>  画像結果（PNG）の保存先（既定: 一時フォルダー）
+  --json                 ツールの結果をそのままの JSON で出力
+例:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+ツールの引数は {program} tools <ツール> で確認できます。","Usage: {program} call <target> <tool> [args] [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run one tool. If the target changed, it is saved at the end.
+  args              JSON text, @file (JSON in a file), - or @- (standard input). Default: no arguments
+  --out <path>      save somewhere else   --dry-run   don't save
+  --images <folder> where image results (PNG) go (default: temp folder)
+  --json            the tool result as raw JSON
+Examples:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+See a tool's arguments with {program} tools <tool>."
+UiStrings.Headless_HelpBatch,"使い方: {program} batch <対象> <file.json|-> [--out <パス>] [--dry-run] [--images <フォルダー>] [--json]
+
+複数のツールを順に実行し、すべて成功したら 1 回だけ保存します。1 つでも失敗するとそこで止まり、何も保存しません。
+ファイルの形:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]","Usage: {program} batch <target> <file.json|-> [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run several tools in order and save once if they all succeed. If one fails, it stops there and nothing is saved.
+File shape:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]"
+UiStrings.Headless_HelpView,"使い方: {program} view <対象> [--frame N] [--layer N] [--frames] [--count N]
+
+ハーフブロックでターミナルに絵を描きます（色を表示できないターミナルでは情報だけ）。
+  --frame N    フレーム N（0 から）      --layer N   そのレイヤーだけ
+  --frames     すべてのフレームを横に並べる
+  --count N    VFX: N コマの帯（1–16、既定 6）","Usage: {program} view <target> [--frame N] [--layer N] [--frames] [--count N]
+
+Draw the picture in the terminal with half blocks (terminals without color get the info only).
+  --frame N    frame N (from 0)          --layer N   only that layer
+  --frames     every frame side by side
+  --count N    VFX: a strip of N cells (1–16, default 6)"
+UiStrings.Headless_HelpNew,"使い方: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+空のプロジェクトを作成します。既存のファイルは上書きしません。拡張子がなければ .chickxel を付けます。","Usage: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Create an empty project. An existing file is never overwritten. Without an extension, .chickxel is added."
+UiStrings.Headless_HelpVfxList,"使い方: {program} vfx-list [--json]
+
+マイ VFX（アセットライブラリ）の一覧を表示します。行頭の vfx:<ID> を call・batch・view の対象に使えます。","Usage: {program} vfx-list [--json]
+
+List your VFX (asset library). Use the vfx:<ID> at the start of a line as the target of call, batch and view."
+UiStrings.Headless_HelpTargets,"対象:
+  hero.chickxel     プロジェクト
+  hero.png          画像（隣に hero.chickxel として保存）
+  fire.json         VFX JSON ファイル（なければ作成）
+  vfx:<名前|ID>     マイ VFX のひとつ（受け取った VFX は新しいコピーとして保存）","Targets:
+  hero.chickxel     a project
+  hero.png          an image (saved beside it as hero.chickxel)
+  fire.json         a VFX JSON file (created if missing)
+  vfx:<name|ID>     one of your VFX (received VFX are saved as a new copy)"
+UiStrings.Headless_ToolsHint,ツール {count} 個 · 引数: tools {example} · 名前で検索: tools layer,{count} tools · arguments: tools {example} · search by name: tools layer
+UiStrings.Terminal_GroupExport,書き出しと変換,Export and convert
+UiStrings.Terminal_GroupEdit,ウィンドウなしで表示・編集,View and edit without the window
+UiStrings.Terminal_GroupTerminal,ターミナル,Terminal
+UiStrings.Terminal_TipBatch,複数のツールを順に実行して 1 回だけ保存,Run several tools in order and save once
+UiStrings.Terminal_TipNew,空のプロジェクトを作成,Create an empty project
+UiStrings.Terminal_TipToolsFind,ツールの一覧。名前や語で絞り込み,List tools; give a name or word to narrow it down
+UiStrings.Terminal_TipVfxList,マイ VFX と対象名（vfx:ID）の一覧,List your VFX and their target names (vfx:ID)
+UiStrings.Terminal_TipHelpCommand,1 つのコマンドの詳しい使い方（/help call）,Full usage of one command (/help call)
+UiStrings.Terminal_TipHelpAll,コマンドラインのヘルプ全体（OS ごとの注意を含む）,The whole command-line help (incl. per-OS notes)
+UiStrings.Terminal_TipClear,画面を消してスタート画面を表示,Clear the screen and show the start screen
+UiStrings.Terminal_TipQuit,終了,Quit
+UiStrings.Terminal_HelpOutside,この画面の外では、/ を付けずに同じコマンドを使います: chickxel call hero.chickxel get_image,"Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image"
+UiStrings.Terminal_Command,コマンド,command

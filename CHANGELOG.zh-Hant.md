@@ -2,6 +2,22 @@
 
 本文件為 CHANGELOG.md（英文原文）的翻譯，版本標題與原文相同。
 
+## v1.14.177 (2026-12-30)
+
+### 在終端機用 `chickxel` 指令使用 Chickxel
+- 啟動一次 Chickxel 後，新的終端機（PowerShell、cmd、macOS 與 Linux 終端機）中即可使用 `chickxel` 指令，以 ZIP 下載的應用程式也可以。
+- 只輸入 `chickxel` 會開啟終端機畫面：小雞標誌、入門指令、官網、Discord、GitHub 與素材商店的連結，以及底部的輸入框。
+- `/export` 與 `/pixelate` 會逐步詢問檔案與格式，完成匯出與像素化。`/help` 分組顯示所有指令，`/help call` 等可查看單一指令的詳細用法。
+- 介面語言會跟隨在 Chickxel 中選擇的語言。
+
+![終端機中的 Chickxel 開始畫面](https://1000pro-1997.github.io/Chickxel/assets/changelog/terminal-home.png)
+
+### 不開視窗就能檢視與編輯專案和 VFX
+- `chickxel call <檔案> <工具>` 不需視窗即可使用 AI 聊天與 MCP 的 87 種編輯工具：繪製與填色、圖層與影格、效果、圖塊地圖、VFX 預設與發射器。有變更時會儲存。
+- `chickxel batch` 依序執行多個工具並一次儲存；任何一個失敗都不會儲存。`chickxel view` 在終端機中以方塊繪製圖片、影格或 VFX 預覽。
+- 交給 Claude Code、Codex 等 AI 代理時，它們不必開啟 Chickxel 就能查看目前狀態並編輯。`chickxel tools` 列出工具與參數，加上 `--json` 可取得 JSON 結果。
+- 目標可以是 .chickxel 專案、PNG 等圖片（在旁邊儲存為 .chickxel）、VFX JSON 檔案以及你的 VFX（`vfx:<名稱>`，以 `chickxel vfx-list` 列出）。`chickxel new` 可建立空白專案。
+
 ## v1.14.176 (2026-12-28)
 
 ### VFX：製作給遊戲引擎用的粒子特效

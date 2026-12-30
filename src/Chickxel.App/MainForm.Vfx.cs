@@ -1,6 +1,6 @@
 namespace Chickxel.App;
 
-public sealed partial class MainForm
+public sealed partial class MainForm : Ai.IVfxHost
 {
     /// <summary>
     /// VFX 만들기를 연다: 기능 제작의 'VFX' 쪽 안에(기능 제작이 닫혀 있으면 함께 연다 — VFX는 따로 탭·창을 두지 않음). 이미 열려 있으면 그 쪽을 보인다.
@@ -25,6 +25,8 @@ public sealed partial class MainForm
 
     /// <summary>열려 있는 VFX 작업 화면(AI 도구가 씀 — 닫혀 있으면 null).</summary>
     internal VfxWorkspace? CurrentVfxWorkspace => WorkspaceTool(Workspace.Vfx) as VfxWorkspace;
+
+    Ai.IVfxTarget? Ai.IVfxHost.Vfx => CurrentVfxWorkspace;
 
     bool Ai.IAiHost.VfxTabShown => CurrentVfxWorkspace is { IsOnScreen: true };
 }

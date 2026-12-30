@@ -9323,3 +9323,171 @@ UiStrings.AnimFx_Trail,"Panjang jejak","Trail length"
 UiStrings.AnimFx_Inner,"Awal pita","Band start"
 UiStrings.AnimFx_Dither,"Dither bagian lama","Dither the old part"
 UiStrings.AnimFx_Pixel,"Warnai dalam piksel gambar","Paint in picture pixels"
+UiStrings.Terminal_Usage,"Penggunaan: {program} tui [--preview]
+Gunakan --preview untuk mencetak layar beranda.","Usage: {program} tui [--preview]
+Use --preview to print the home screen."
+UiStrings.Terminal_Subtitle,Terminal pixel art,Pixel art terminal
+UiStrings.Terminal_Input,Jalur file atau folder (kosongkan untuk batal),File or folder path (blank to cancel)
+UiStrings.Terminal_Format,"Format (png, gif, dll. / kosongkan untuk pengaturan tersimpan)","Format (png, gif, etc. / blank for saved settings)"
+UiStrings.Terminal_Preset,Nama preset atau jalur JSON (kosongkan untuk batal),Preset name or JSON path (blank to cancel)
+UiStrings.Terminal_Output,Folder keluaran (kosongkan untuk bawaan),Output folder (blank for default)
+UiStrings.Terminal_Done,Selesai.,Done.
+UiStrings.Terminal_CheckOutput,Lihat hasilnya di atas.,See the result above.
+UiStrings.Terminal_Tips,Memulai,Getting started
+UiStrings.Terminal_TipExport,"Ekspor proyek ke PNG, GIF, atau sprite sheet","Export projects to PNG, GIF or sprite sheets"
+UiStrings.Terminal_TipPixelate,Ubah gambar menjadi pixel art dengan preset,Turn images into pixel art with a preset
+UiStrings.Terminal_TipPresets,Daftar preset yang bisa dipakai,List the presets you can use
+UiStrings.Terminal_TipHelp,Tampilkan semua perintah dan opsi,Show every command and option
+UiStrings.Terminal_Footer,/help bantuan · /clear bersihkan · /quit keluar,/help for help · /clear to clear · /quit to exit
+UiStrings.Terminal_Unknown,Perintah tidak dikenal: {command} — ketik /help untuk melihat perintah.,Unknown command: {command} — type /help to see the commands.
+UiStrings.Terminal_FilePlaceholder,file,file
+UiStrings.Headless_Usage,"Lihat dan edit tanpa jendela (alat yang sama dengan obrolan AI dan MCP)
+  {program} tools [alat] [--json]             Daftar alat; beri nama alat untuk melihat argumennya
+  {program} call <target> <alat> [JSON|@file|-]  Jalankan satu alat dan simpan jika ada yang berubah
+  {program} batch <target> <file.json|->      Jalankan [{{""tool"": …, ""args"": {{…}}}}, …] berurutan lalu simpan sekali
+  {program} view <target> [--frame N] [--layer N] [--frames] [--count N]  Tampilkan sebagai gambar di terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]  Buat proyek kosong
+  {program} vfx-list [--json]                 Daftar VFX saya
+
+Target: proyek .chickxel · PNG atau gambar lain (disimpan sebagai .chickxel di sebelahnya) · file VFX JSON (.json, dibuat jika belum ada) · vfx:<nama atau ID> (VFX saya)
+Umum: --out <jalur> simpan di tempat lain · --dry-run jangan simpan · --images <folder> tempat hasil gambar · --json keluaran JSON
+Contoh: {program} call hero.chickxel get_image '{{""scale"":8}}'","View and edit without the window (the same tools as AI chat and MCP)
+  {program} tools [tool] [--json]             List the tools; give a tool name to see its arguments
+  {program} call <target> <tool> [JSON|@file|-]  Run one tool and save if anything changed
+  {program} batch <target> <file.json|->        Run [{{""tool"": …, ""args"": {{…}}}}, …] in order and save once
+  {program} view <target> [--frame N] [--layer N] [--frames] [--count N]   Show it as a picture in the terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   Create an empty project
+  {program} vfx-list [--json]                  List my VFX
+
+Targets: .chickxel project · PNG or other image (saved as .chickxel next to it) · VFX JSON file (.json, created if missing) · vfx:<name or ID> (my VFX)
+Common: --out <path> save elsewhere · --dry-run don't save · --images <folder> where image results go · --json JSON output
+Example: {program} call hero.chickxel get_image '{{""scale"":8}}'"
+UiStrings.Headless_CallArgs,call memerlukan target dan nama alat (JSON argumen opsional).,call needs a target and a tool name (argument JSON is optional).
+UiStrings.Headless_BatchArgs,batch memerlukan target dan file berisi panggilan.,batch needs a target and a file with the calls.
+UiStrings.Headless_BatchShape,"Daftar panggilan harus berupa array objek {""tool"": nama, ""args"": {…}}.","The call list must be an array of {""tool"": name, ""args"": {…}} objects."
+UiStrings.Headless_ViewArgs,view memerlukan satu target.,view needs one target.
+UiStrings.Headless_NewArgs,new memerlukan jalur file yang akan dibuat.,new needs the path of the file to create.
+UiStrings.Headless_NoTool,Alat tidak dikenal: {name},Unknown tool: {name}
+UiStrings.Headless_NoTarget,File tidak ditemukan: {path},File not found: {path}
+UiStrings.Headless_NotVfx,Tidak dapat membaca ini sebagai VFX JSON: {path},Couldn't read this as VFX JSON: {path}
+UiStrings.Headless_NoVfxAsset,Tidak ditemukan di VFX saya: {name},Not found in my VFX: {name}
+UiStrings.Headless_NoVfx,Anda belum punya VFX.,You have no VFX yet.
+UiStrings.Headless_BadArgs,Argumen alat harus berupa objek JSON: {error},Tool arguments must be a JSON object: {error}
+UiStrings.Headless_NeedsValue,{option} memerlukan nilai yang valid.,{option} needs a valid value.
+UiStrings.Headless_UnknownOption,Opsi tidak dikenal: {option},Unknown option: {option}
+UiStrings.Headless_BadSize,Ukuran harus 1 sampai {max}: {width}×{height},Size must be 1 to {max}: {width}×{height}
+UiStrings.Headless_BadFrame,Frame harus dari 0 sampai kurang dari {count}: {frame},Frame must be from 0 to less than {count}: {frame}
+UiStrings.Headless_BadLayer,Layer harus dari 0 sampai kurang dari {count}: {layer},Layer must be from 0 to less than {count}: {layer}
+UiStrings.Headless_FileExists,File sudah ada: {path},The file already exists: {path}
+UiStrings.Headless_Created,Proyek baru {width}×{height},New project {width}×{height}
+UiStrings.Headless_SavedAtEnd,"Tanpa jendela, perubahan disimpan saat perintah selesai.","Without the window, changes are saved when the command ends."
+UiStrings.Headless_OneFile,"Tanpa jendela, hanya file target yang diedit. Jalankan perintah lain untuk file lain.","Without the window, only the target file is edited. Run another command for other files."
+UiStrings.Headless_NeedsWindow,Alat ini memerlukan jendela Chickxel (buka lalu hubungkan lewat MCP).,This tool needs the Chickxel window (open it and connect through MCP).
+UiStrings.Headless_VfxOnly,Alat VFX hanya bekerja pada target VFX (file .json atau vfx:nama).,VFX tools only work on a VFX target (.json file or vfx:name).
+UiStrings.Headless_ProjectOnly,Alat ini hanya bekerja pada target proyek (.chickxel atau gambar).,This tool only works on a project target (.chickxel or an image).
+UiStrings.Headless_Saved,Disimpan: {path},Saved: {path}
+UiStrings.Headless_NotSaved,Tidak disimpan karena terjadi galat.,Not saved because of the error.
+UiStrings.Headless_Image,Gambar: {path},Image: {path}
+UiStrings.Headless_NoColorView,Terminal ini tidak bisa menampilkan warna. Gunakan call <target> get_image untuk mendapatkan PNG.,This terminal can't show colors. Use call <target> get_image to get a PNG.
+UiStrings.Headless_ViewProject,{name} · {width}×{height} · frame {frame}/{frames} · {layers} layer,{name} · {width}×{height} · frame {frame}/{frames} · {layers} layers
+UiStrings.Headless_ViewVfx,{name} · {emitters} emitter · {frames} frame dalam {seconds} dtk,{name} · {emitters} emitters · {frames} frames over {seconds}s
+UiStrings.Terminal_TipView,"Tampilkan gambar, proyek, atau VFX di terminal","Show an image, project or VFX in the terminal"
+UiStrings.Terminal_TipCall,Edit tanpa jendela dengan alat AI,Edit without the window using the AI tools
+UiStrings.Terminal_TipTools,Daftar alat yang bisa dipakai,List the tools you can use
+UiStrings.Terminal_Target,target,target
+UiStrings.Terminal_Links,Tautan,Links
+UiStrings.Terminal_LinkSite,Situs web,Website
+UiStrings.Terminal_LinkDiscord,Discord,Discord
+UiStrings.Terminal_LinkStore,Toko aset,Asset store
+UiStrings.Terminal_Hints,"Seret file ke terminal untuk mengetik jalurnya.
+Minta AI Anda untuk ""mengeditnya dengan chickxel call"" agar bekerja tanpa jendela.","Drag a file into the terminal to type its path.
+Ask your AI to ""edit it with chickxel call"" to work without the window."
+UiStrings.Headless_HelpTools,"Penggunaan: {program} tools [alat|kata] [--json]
+
+Daftar alat AI yang bisa dipakai tanpa jendela (alat yang sama dengan obrolan AI dan MCP). Alat yang hanya bekerja dengan jendela tidak disertakan.
+  tools                  semua alat dengan deskripsi satu baris
+  tools draw_pixels      deskripsi dan argumen alat tersebut (JSON schema)
+  tools layer            hanya alat yang namanya mengandung kata itu
+  --json                 JSON dengan bentuk MCP tools/list","Usage: {program} tools [tool|word] [--json]
+
+List the AI tools you can use without the window (the same tools as the AI chat and MCP). Window-only tools are left out.
+  tools                  every tool with a one-line description
+  tools draw_pixels      that tool's description and arguments (JSON schema)
+  tools layer            only tools whose name contains the word
+  --json                 JSON in the shape of MCP tools/list"
+UiStrings.Headless_HelpCall,"Penggunaan: {program} call <target> <alat> [argumen] [--out <jalur>] [--dry-run] [--images <folder>] [--json]
+
+Jalankan satu alat. Jika target berubah, target disimpan di akhir.
+  argumen           teks JSON, @file (JSON dalam file), - atau @- (input standar). Bawaan: tanpa argumen
+  --out <jalur>     simpan di tempat lain  --dry-run   jangan simpan
+  --images <folder>  tempat hasil gambar (PNG) (bawaan: folder sementara)
+  --json            hasil alat sebagai JSON mentah
+Contoh:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+Lihat argumen alat dengan {program} tools <alat>.","Usage: {program} call <target> <tool> [args] [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run one tool. If the target changed, it is saved at the end.
+  args              JSON text, @file (JSON in a file), - or @- (standard input). Default: no arguments
+  --out <path>      save somewhere else   --dry-run   don't save
+  --images <folder> where image results (PNG) go (default: temp folder)
+  --json            the tool result as raw JSON
+Examples:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+See a tool's arguments with {program} tools <tool>."
+UiStrings.Headless_HelpBatch,"Penggunaan: {program} batch <target> <file.json|-> [--out <jalur>] [--dry-run] [--images <folder>] [--json]
+
+Jalankan beberapa alat berurutan dan simpan sekali jika semuanya berhasil. Jika satu gagal, proses berhenti di sana dan tidak ada yang disimpan.
+Bentuk file:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]","Usage: {program} batch <target> <file.json|-> [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run several tools in order and save once if they all succeed. If one fails, it stops there and nothing is saved.
+File shape:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]"
+UiStrings.Headless_HelpView,"Penggunaan: {program} view <target> [--frame N] [--layer N] [--frames] [--count N]
+
+Gambar ditampilkan di terminal dengan setengah blok (terminal tanpa warna hanya menampilkan info).
+  --frame N    frame N (dari 0)          --layer N   hanya layer itu
+  --frames     semua frame berdampingan
+  --count N    VFX: strip berisi N sel (1–16, bawaan 6)","Usage: {program} view <target> [--frame N] [--layer N] [--frames] [--count N]
+
+Draw the picture in the terminal with half blocks (terminals without color get the info only).
+  --frame N    frame N (from 0)          --layer N   only that layer
+  --frames     every frame side by side
+  --count N    VFX: a strip of N cells (1–16, default 6)"
+UiStrings.Headless_HelpNew,"Penggunaan: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Buat proyek kosong. File yang sudah ada tidak pernah ditimpa. Tanpa ekstensi, .chickxel ditambahkan.","Usage: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Create an empty project. An existing file is never overwritten. Without an extension, .chickxel is added."
+UiStrings.Headless_HelpVfxList,"Penggunaan: {program} vfx-list [--json]
+
+Daftar VFX Anda (pustaka aset). Gunakan vfx:<ID> di awal baris sebagai target call, batch, dan view.","Usage: {program} vfx-list [--json]
+
+List your VFX (asset library). Use the vfx:<ID> at the start of a line as the target of call, batch and view."
+UiStrings.Headless_HelpTargets,"Target:
+  hero.chickxel     sebuah proyek
+  hero.png          sebuah gambar (disimpan di sebelahnya sebagai hero.chickxel)
+  fire.json         file VFX JSON (dibuat jika belum ada)
+  vfx:<nama|ID>     salah satu VFX Anda (VFX yang diterima disimpan sebagai salinan baru)","Targets:
+  hero.chickxel     a project
+  hero.png          an image (saved beside it as hero.chickxel)
+  fire.json         a VFX JSON file (created if missing)
+  vfx:<name|ID>     one of your VFX (received VFX are saved as a new copy)"
+UiStrings.Headless_ToolsHint,{count} alat · argumen: tools {example} · cari berdasarkan nama: tools layer,{count} tools · arguments: tools {example} · search by name: tools layer
+UiStrings.Terminal_GroupExport,Ekspor dan konversi,Export and convert
+UiStrings.Terminal_GroupEdit,Lihat dan edit tanpa jendela,View and edit without the window
+UiStrings.Terminal_GroupTerminal,Terminal,Terminal
+UiStrings.Terminal_TipBatch,Jalankan beberapa alat berurutan dan simpan sekali,Run several tools in order and save once
+UiStrings.Terminal_TipNew,Buat proyek kosong,Create an empty project
+UiStrings.Terminal_TipToolsFind,Daftar alat; beri nama atau kata untuk menyaring,List tools; give a name or word to narrow it down
+UiStrings.Terminal_TipVfxList,Daftar VFX Anda dan nama targetnya (vfx:ID),List your VFX and their target names (vfx:ID)
+UiStrings.Terminal_TipHelpCommand,Penggunaan lengkap satu perintah (/help call),Full usage of one command (/help call)
+UiStrings.Terminal_TipHelpAll,Seluruh bantuan baris perintah (termasuk catatan per OS),The whole command-line help (incl. per-OS notes)
+UiStrings.Terminal_TipClear,Bersihkan layar dan tampilkan layar awal,Clear the screen and show the start screen
+UiStrings.Terminal_TipQuit,Keluar,Quit
+UiStrings.Terminal_HelpOutside,"Di luar layar ini, gunakan perintah yang sama tanpa /: chickxel call hero.chickxel get_image","Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image"
+UiStrings.Terminal_Command,perintah,command

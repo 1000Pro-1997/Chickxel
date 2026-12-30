@@ -9316,3 +9316,171 @@ UiStrings.AnimFx_Trail,轨迹长度,"Trail length"
 UiStrings.AnimFx_Inner,带起点,"Band start"
 UiStrings.AnimFx_Dither,旧的部分间隔绘制,"Dither the old part"
 UiStrings.AnimFx_Pixel,按图像像素绘制,"Paint in picture pixels"
+UiStrings.Terminal_Usage,"用法：{program} tui [--preview]
+使用 --preview 输出主屏幕。","Usage: {program} tui [--preview]
+Use --preview to print the home screen."
+UiStrings.Terminal_Subtitle,像素画终端,Pixel art terminal
+UiStrings.Terminal_Input,文件或文件夹路径（留空取消）,File or folder path (blank to cancel)
+UiStrings.Terminal_Format,格式（png、gif 等 / 留空使用已保存的设置）,"Format (png, gif, etc. / blank for saved settings)"
+UiStrings.Terminal_Preset,预设名称或 JSON 路径（留空取消）,Preset name or JSON path (blank to cancel)
+UiStrings.Terminal_Output,输出文件夹（留空使用默认）,Output folder (blank for default)
+UiStrings.Terminal_Done,完成。,Done.
+UiStrings.Terminal_CheckOutput,请查看上方的结果。,See the result above.
+UiStrings.Terminal_Tips,入门,Getting started
+UiStrings.Terminal_TipExport,将项目导出为 PNG、GIF 或精灵图,"Export projects to PNG, GIF or sprite sheets"
+UiStrings.Terminal_TipPixelate,用预设将图像转换为像素画,Turn images into pixel art with a preset
+UiStrings.Terminal_TipPresets,列出可用的预设,List the presets you can use
+UiStrings.Terminal_TipHelp,显示所有命令和选项,Show every command and option
+UiStrings.Terminal_Footer,/help 帮助 · /clear 清屏 · /quit 退出,/help for help · /clear to clear · /quit to exit
+UiStrings.Terminal_Unknown,未知命令：{command} — 输入 /help 查看命令。,Unknown command: {command} — type /help to see the commands.
+UiStrings.Terminal_FilePlaceholder,文件,file
+UiStrings.Headless_Usage,"无需窗口即可查看和编辑（与 AI 聊天和 MCP 使用相同的工具）
+  {program} tools [工具] [--json]             列出工具；指定工具名可查看其参数
+  {program} call <目标> <工具> [JSON|@file|-]    运行一个工具，有更改时保存
+  {program} batch <目标> <file.json|->          按顺序运行 [{{""tool"": …, ""args"": {{…}}}}, …] 并只保存一次
+  {program} view <目标> [--frame N] [--layer N] [--frames] [--count N]     在终端中以图片显示
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   创建空项目
+  {program} vfx-list [--json]                  列出我的 VFX
+
+目标：.chickxel 项目 · PNG 或其他图像（在旁边另存为 .chickxel）· VFX JSON 文件（.json，不存在则创建）· vfx:<名称或 ID>（我的 VFX）
+通用：--out <路径> 保存到其他位置 · --dry-run 不保存 · --images <文件夹> 图像结果的位置 · --json JSON 输出
+示例：{program} call hero.chickxel get_image '{{""scale"":8}}'","View and edit without the window (the same tools as AI chat and MCP)
+  {program} tools [tool] [--json]             List the tools; give a tool name to see its arguments
+  {program} call <target> <tool> [JSON|@file|-]  Run one tool and save if anything changed
+  {program} batch <target> <file.json|->        Run [{{""tool"": …, ""args"": {{…}}}}, …] in order and save once
+  {program} view <target> [--frame N] [--layer N] [--frames] [--count N]   Show it as a picture in the terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   Create an empty project
+  {program} vfx-list [--json]                  List my VFX
+
+Targets: .chickxel project · PNG or other image (saved as .chickxel next to it) · VFX JSON file (.json, created if missing) · vfx:<name or ID> (my VFX)
+Common: --out <path> save elsewhere · --dry-run don't save · --images <folder> where image results go · --json JSON output
+Example: {program} call hero.chickxel get_image '{{""scale"":8}}'"
+UiStrings.Headless_CallArgs,call 需要目标和工具名（参数 JSON 可选）。,call needs a target and a tool name (argument JSON is optional).
+UiStrings.Headless_BatchArgs,batch 需要目标和包含调用的文件。,batch needs a target and a file with the calls.
+UiStrings.Headless_BatchShape,"调用列表必须是 {""tool"": 名称, ""args"": {…}} 对象的数组。","The call list must be an array of {""tool"": name, ""args"": {…}} objects."
+UiStrings.Headless_ViewArgs,view 需要一个目标。,view needs one target.
+UiStrings.Headless_NewArgs,new 需要要创建的文件路径。,new needs the path of the file to create.
+UiStrings.Headless_NoTool,未知工具：{name},Unknown tool: {name}
+UiStrings.Headless_NoTarget,找不到文件：{path},File not found: {path}
+UiStrings.Headless_NotVfx,无法作为 VFX JSON 读取：{path},Couldn't read this as VFX JSON: {path}
+UiStrings.Headless_NoVfxAsset,在我的 VFX 中找不到：{name},Not found in my VFX: {name}
+UiStrings.Headless_NoVfx,你还没有 VFX。,You have no VFX yet.
+UiStrings.Headless_BadArgs,工具参数必须是 JSON 对象：{error},Tool arguments must be a JSON object: {error}
+UiStrings.Headless_NeedsValue,{option} 需要有效的值。,{option} needs a valid value.
+UiStrings.Headless_UnknownOption,未知选项：{option},Unknown option: {option}
+UiStrings.Headless_BadSize,尺寸必须为 1 到 {max}:{width}×{height},Size must be 1 to {max}: {width}×{height}
+UiStrings.Headless_BadFrame,帧必须大于等于 0 且小于 {count}:{frame},Frame must be from 0 to less than {count}: {frame}
+UiStrings.Headless_BadLayer,图层必须大于等于 0 且小于 {count}:{layer},Layer must be from 0 to less than {count}: {layer}
+UiStrings.Headless_FileExists,文件已存在：{path},The file already exists: {path}
+UiStrings.Headless_Created,新项目 {width}×{height},New project {width}×{height}
+UiStrings.Headless_SavedAtEnd,无窗口时，更改会在命令结束时保存。,"Without the window, changes are saved when the command ends."
+UiStrings.Headless_OneFile,无窗口时只编辑目标文件。其他文件请另行运行命令。,"Without the window, only the target file is edited. Run another command for other files."
+UiStrings.Headless_NeedsWindow,此工具需要 Chickxel 窗口（请打开窗口并通过 MCP 连接）。,This tool needs the Chickxel window (open it and connect through MCP).
+UiStrings.Headless_VfxOnly,VFX 工具只能用于 VFX 目标（.json 文件或 vfx:名称）。,VFX tools only work on a VFX target (.json file or vfx:name).
+UiStrings.Headless_ProjectOnly,此工具只能用于项目目标（.chickxel 或图像）。,This tool only works on a project target (.chickxel or an image).
+UiStrings.Headless_Saved,已保存：{path},Saved: {path}
+UiStrings.Headless_NotSaved,因出错未保存。,Not saved because of the error.
+UiStrings.Headless_Image,图像：{path},Image: {path}
+UiStrings.Headless_NoColorView,此终端无法显示颜色。请使用 call <目标> get_image 获取 PNG。,This terminal can't show colors. Use call <target> get_image to get a PNG.
+UiStrings.Headless_ViewProject,{name} · {width}×{height} · 帧 {frame}/{frames} · {layers} 个图层,{name} · {width}×{height} · frame {frame}/{frames} · {layers} layers
+UiStrings.Headless_ViewVfx,{name} · {emitters} 个发射器 · {seconds} 秒内 {frames} 帧,{name} · {emitters} emitters · {frames} frames over {seconds}s
+UiStrings.Terminal_TipView,在终端中显示图像、项目或 VFX,"Show an image, project or VFX in the terminal"
+UiStrings.Terminal_TipCall,使用 AI 工具无需窗口即可编辑,Edit without the window using the AI tools
+UiStrings.Terminal_TipTools,列出可用的工具,List the tools you can use
+UiStrings.Terminal_Target,目标,target
+UiStrings.Terminal_Links,链接,Links
+UiStrings.Terminal_LinkSite,官网,Website
+UiStrings.Terminal_LinkDiscord,Discord,Discord
+UiStrings.Terminal_LinkStore,资源商店,Asset store
+UiStrings.Terminal_Hints,"将文件拖入终端即可输入其路径。
+让你的 AI“用 chickxel call 编辑”，即可无需窗口工作。","Drag a file into the terminal to type its path.
+Ask your AI to ""edit it with chickxel call"" to work without the window."
+UiStrings.Headless_HelpTools,"用法：{program} tools [工具|关键词] [--json]
+
+列出无需窗口即可使用的 AI 工具（与 AI 聊天和 MCP 相同的工具）。仅限窗口的工具不包括在内。
+  tools                  所有工具及一行说明
+  tools draw_pixels      该工具的说明和参数（JSON 架构）
+  tools layer            仅列出名称包含该关键词的工具
+  --json                 MCP tools/list 格式的 JSON","Usage: {program} tools [tool|word] [--json]
+
+List the AI tools you can use without the window (the same tools as the AI chat and MCP). Window-only tools are left out.
+  tools                  every tool with a one-line description
+  tools draw_pixels      that tool's description and arguments (JSON schema)
+  tools layer            only tools whose name contains the word
+  --json                 JSON in the shape of MCP tools/list"
+UiStrings.Headless_HelpCall,"用法：{program} call <目标> <工具> [参数] [--out <路径>] [--dry-run] [--images <文件夹>] [--json]
+
+运行一个工具。如果目标有更改，会在结束时保存。
+  参数               JSON 文本、@file（文件中的 JSON）、- 或 @-（标准输入）。默认：无参数
+  --out <路径>       保存到其他位置        --dry-run   不保存
+  --images <文件夹>  图像结果（PNG）的位置（默认：临时文件夹）
+  --json             以原始 JSON 输出工具结果
+示例：
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+用 {program} tools <工具> 查看工具的参数。","Usage: {program} call <target> <tool> [args] [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run one tool. If the target changed, it is saved at the end.
+  args              JSON text, @file (JSON in a file), - or @- (standard input). Default: no arguments
+  --out <path>      save somewhere else   --dry-run   don't save
+  --images <folder> where image results (PNG) go (default: temp folder)
+  --json            the tool result as raw JSON
+Examples:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+See a tool's arguments with {program} tools <tool>."
+UiStrings.Headless_HelpBatch,"用法：{program} batch <目标> <file.json|-> [--out <路径>] [--dry-run] [--images <文件夹>] [--json]
+
+按顺序运行多个工具，全部成功后保存一次。任一工具失败则在该处停止，不保存任何内容。
+文件格式：
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]","Usage: {program} batch <target> <file.json|-> [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run several tools in order and save once if they all succeed. If one fails, it stops there and nothing is saved.
+File shape:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]"
+UiStrings.Headless_HelpView,"用法：{program} view <目标> [--frame N] [--layer N] [--frames] [--count N]
+
+用半块字符在终端中绘制图片（不支持颜色的终端只显示信息）。
+  --frame N    第 N 帧（从 0 开始）      --layer N   仅该图层
+  --frames     所有帧并排显示
+  --count N    VFX：N 格的条带（1–16，默认 6）","Usage: {program} view <target> [--frame N] [--layer N] [--frames] [--count N]
+
+Draw the picture in the terminal with half blocks (terminals without color get the info only).
+  --frame N    frame N (from 0)          --layer N   only that layer
+  --frames     every frame side by side
+  --count N    VFX: a strip of N cells (1–16, default 6)"
+UiStrings.Headless_HelpNew,"用法：{program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+创建空项目。不会覆盖已有文件。没有扩展名时会添加 .chickxel。","Usage: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Create an empty project. An existing file is never overwritten. Without an extension, .chickxel is added."
+UiStrings.Headless_HelpVfxList,"用法：{program} vfx-list [--json]
+
+列出你的 VFX（资源库）。可将行首的 vfx:<ID> 用作 call、batch 和 view 的目标。","Usage: {program} vfx-list [--json]
+
+List your VFX (asset library). Use the vfx:<ID> at the start of a line as the target of call, batch and view."
+UiStrings.Headless_HelpTargets,"目标：
+  hero.chickxel     项目
+  hero.png          图像（在旁边另存为 hero.chickxel）
+  fire.json         VFX JSON 文件（不存在则创建）
+  vfx:<名称|ID>     你的某个 VFX（收到的 VFX 会另存为新副本）","Targets:
+  hero.chickxel     a project
+  hero.png          an image (saved beside it as hero.chickxel)
+  fire.json         a VFX JSON file (created if missing)
+  vfx:<name|ID>     one of your VFX (received VFX are saved as a new copy)"
+UiStrings.Headless_ToolsHint,{count} 个工具 · 参数：tools {example} · 按名称搜索：tools layer,{count} tools · arguments: tools {example} · search by name: tools layer
+UiStrings.Terminal_GroupExport,导出和转换,Export and convert
+UiStrings.Terminal_GroupEdit,无需窗口查看和编辑,View and edit without the window
+UiStrings.Terminal_GroupTerminal,终端,Terminal
+UiStrings.Terminal_TipBatch,按顺序运行多个工具并保存一次,Run several tools in order and save once
+UiStrings.Terminal_TipNew,创建空项目,Create an empty project
+UiStrings.Terminal_TipToolsFind,列出工具；提供名称或关键词可缩小范围,List tools; give a name or word to narrow it down
+UiStrings.Terminal_TipVfxList,列出你的 VFX 及其目标名称（vfx:ID）,List your VFX and their target names (vfx:ID)
+UiStrings.Terminal_TipHelpCommand,某个命令的完整用法（/help call）,Full usage of one command (/help call)
+UiStrings.Terminal_TipHelpAll,完整的命令行帮助（含各操作系统的说明）,The whole command-line help (incl. per-OS notes)
+UiStrings.Terminal_TipClear,清屏并显示开始屏幕,Clear the screen and show the start screen
+UiStrings.Terminal_TipQuit,退出,Quit
+UiStrings.Terminal_HelpOutside,在此界面之外，使用不带 / 的相同命令：chickxel call hero.chickxel get_image,"Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image"
+UiStrings.Terminal_Command,命令,command

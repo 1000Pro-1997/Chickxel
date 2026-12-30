@@ -2,6 +2,22 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.177 (2026-12-30)
+
+### Gunakan Chickxel dari terminal dengan perintah `chickxel`
+- Setelah Chickxel dibuka sekali, perintah `chickxel` bisa dipakai di terminal baru (PowerShell, cmd, terminal macOS dan Linux), termasuk aplikasi yang diunduh sebagai ZIP.
+- Mengetik `chickxel` saja membuka layar terminal: anak ayam dan logo, perintah untuk memulai, tautan ke situs web, Discord, GitHub, dan toko aset, serta kotak input di bawah.
+- `/export` dan `/pixelate` menanyakan berkas dan format langkah demi langkah. `/help` menampilkan semua perintah per kelompok, dan `/help call` menampilkan cara pakai lengkap satu perintah.
+- Teks mengikuti bahasa yang dipilih di Chickxel.
+
+![Layar awal Chickxel di terminal](https://1000pro-1997.github.io/Chickxel/assets/changelog/terminal-home.png)
+
+### Lihat dan sunting proyek dan VFX tanpa jendela
+- `chickxel call <berkas> <alat>` menjalankan salah satu dari 87 alat penyuntingan obrolan AI dan MCP tanpa jendela: menggambar dan mengisi, layer dan frame, efek, tilemap, preset dan emitter VFX. Perubahan disimpan.
+- `chickxel batch` menjalankan beberapa alat berurutan dan menyimpan sekali; jika satu gagal, tidak ada yang disimpan. `chickxel view` menggambar gambar, frame, atau pratinjau VFX di terminal dengan blok.
+- Agen AI seperti Claude Code atau Codex dapat melihat keadaan saat ini dan menyuntingnya tanpa membuka Chickxel. `chickxel tools` mencantumkan alat dan argumennya, dan `--json` memberi hasil dalam JSON.
+- Target berupa proyek .chickxel, gambar seperti PNG (disimpan di sebelahnya sebagai .chickxel), berkas JSON VFX, dan VFX Anda (`vfx:<nama>`, didaftar dengan `chickxel vfx-list`). `chickxel new` membuat proyek kosong.
+
 ## v1.14.176 (2026-12-28)
 
 ### VFX: buat efek partikel untuk mesin game

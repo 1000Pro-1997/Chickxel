@@ -9323,3 +9323,171 @@ UiStrings.AnimFx_Trail,"Độ dài vệt","Trail length"
 UiStrings.AnimFx_Inner,"Điểm bắt đầu dải","Band start"
 UiStrings.AnimFx_Dither,"Làm thưa phần cũ","Dither the old part"
 UiStrings.AnimFx_Pixel,"Tô theo điểm ảnh của hình","Paint in picture pixels"
+UiStrings.Terminal_Usage,"Cách dùng: {program} tui [--preview]
+Dùng --preview để in màn hình chính.","Usage: {program} tui [--preview]
+Use --preview to print the home screen."
+UiStrings.Terminal_Subtitle,Terminal pixel art,Pixel art terminal
+UiStrings.Terminal_Input,Đường dẫn tệp hoặc thư mục (để trống để hủy),File or folder path (blank to cancel)
+UiStrings.Terminal_Format,"Định dạng (png, gif, v.v. / để trống để dùng cài đặt đã lưu)","Format (png, gif, etc. / blank for saved settings)"
+UiStrings.Terminal_Preset,Tên thiết lập sẵn hoặc đường dẫn JSON (để trống để hủy),Preset name or JSON path (blank to cancel)
+UiStrings.Terminal_Output,Thư mục xuất (để trống để dùng mặc định),Output folder (blank for default)
+UiStrings.Terminal_Done,Xong.,Done.
+UiStrings.Terminal_CheckOutput,Xem kết quả ở trên.,See the result above.
+UiStrings.Terminal_Tips,Bắt đầu,Getting started
+UiStrings.Terminal_TipExport,"Xuất dự án ra PNG, GIF hoặc sprite sheet","Export projects to PNG, GIF or sprite sheets"
+UiStrings.Terminal_TipPixelate,Biến ảnh thành pixel art bằng thiết lập sẵn,Turn images into pixel art with a preset
+UiStrings.Terminal_TipPresets,Liệt kê các thiết lập sẵn có thể dùng,List the presets you can use
+UiStrings.Terminal_TipHelp,Hiện mọi lệnh và tùy chọn,Show every command and option
+UiStrings.Terminal_Footer,/help trợ giúp · /clear xóa màn hình · /quit thoát,/help for help · /clear to clear · /quit to exit
+UiStrings.Terminal_Unknown,Lệnh không xác định: {command} — gõ /help để xem các lệnh.,Unknown command: {command} — type /help to see the commands.
+UiStrings.Terminal_FilePlaceholder,tệp,file
+UiStrings.Headless_Usage,"Xem và chỉnh sửa không cần cửa sổ (cùng công cụ với chat AI và MCP)
+  {program} tools [công cụ] [--json]          Liệt kê công cụ; nhập tên công cụ để xem đối số
+  {program} call <đích> <công cụ> [JSON|@tệp|-]  Chạy một công cụ và lưu nếu có thay đổi
+  {program} batch <đích> <tệp.json|->         Chạy [{{""tool"": …, ""args"": {{…}}}}, …] theo thứ tự và lưu một lần
+  {program} view <đích> [--frame N] [--layer N] [--frames] [--count N]  Hiển thị dưới dạng ảnh trong terminal
+  {program} new <tệp.chickxel> [--size 32x32] [--background #RRGGBB]  Tạo dự án trống
+  {program} vfx-list [--json]                 Liệt kê VFX của tôi
+
+Đích: dự án .chickxel · PNG hoặc ảnh khác (lưu thành .chickxel bên cạnh) · tệp VFX JSON (.json, tạo mới nếu chưa có) · vfx:<tên hoặc ID> (VFX của tôi)
+Chung: --out <đường dẫn> lưu chỗ khác · --dry-run không lưu · --images <thư mục> nơi lưu ảnh kết quả · --json xuất JSON
+Ví dụ: {program} call hero.chickxel get_image '{{""scale"":8}}'","View and edit without the window (the same tools as AI chat and MCP)
+  {program} tools [tool] [--json]             List the tools; give a tool name to see its arguments
+  {program} call <target> <tool> [JSON|@file|-]  Run one tool and save if anything changed
+  {program} batch <target> <file.json|->        Run [{{""tool"": …, ""args"": {{…}}}}, …] in order and save once
+  {program} view <target> [--frame N] [--layer N] [--frames] [--count N]   Show it as a picture in the terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   Create an empty project
+  {program} vfx-list [--json]                  List my VFX
+
+Targets: .chickxel project · PNG or other image (saved as .chickxel next to it) · VFX JSON file (.json, created if missing) · vfx:<name or ID> (my VFX)
+Common: --out <path> save elsewhere · --dry-run don't save · --images <folder> where image results go · --json JSON output
+Example: {program} call hero.chickxel get_image '{{""scale"":8}}'"
+UiStrings.Headless_CallArgs,call cần một đích và tên công cụ (JSON đối số là tùy chọn).,call needs a target and a tool name (argument JSON is optional).
+UiStrings.Headless_BatchArgs,batch cần một đích và một tệp chứa các lệnh gọi.,batch needs a target and a file with the calls.
+UiStrings.Headless_BatchShape,"Danh sách lệnh gọi phải là mảng các đối tượng {""tool"": tên, ""args"": {…}}.","The call list must be an array of {""tool"": name, ""args"": {…}} objects."
+UiStrings.Headless_ViewArgs,view cần một đích.,view needs one target.
+UiStrings.Headless_NewArgs,new cần đường dẫn của tệp cần tạo.,new needs the path of the file to create.
+UiStrings.Headless_NoTool,Công cụ không xác định: {name},Unknown tool: {name}
+UiStrings.Headless_NoTarget,Không tìm thấy tệp: {path},File not found: {path}
+UiStrings.Headless_NotVfx,Không thể đọc tệp này dưới dạng VFX JSON: {path},Couldn't read this as VFX JSON: {path}
+UiStrings.Headless_NoVfxAsset,Không tìm thấy trong VFX của tôi: {name},Not found in my VFX: {name}
+UiStrings.Headless_NoVfx,Bạn chưa có VFX nào.,You have no VFX yet.
+UiStrings.Headless_BadArgs,Đối số công cụ phải là đối tượng JSON: {error},Tool arguments must be a JSON object: {error}
+UiStrings.Headless_NeedsValue,{option} cần một giá trị hợp lệ.,{option} needs a valid value.
+UiStrings.Headless_UnknownOption,Tùy chọn không xác định: {option},Unknown option: {option}
+UiStrings.Headless_BadSize,Kích thước phải từ 1 đến {max}: {width}×{height},Size must be 1 to {max}: {width}×{height}
+UiStrings.Headless_BadFrame,Khung hình phải từ 0 đến nhỏ hơn {count}: {frame},Frame must be from 0 to less than {count}: {frame}
+UiStrings.Headless_BadLayer,Lớp phải từ 0 đến nhỏ hơn {count}: {layer},Layer must be from 0 to less than {count}: {layer}
+UiStrings.Headless_FileExists,Tệp đã tồn tại: {path},The file already exists: {path}
+UiStrings.Headless_Created,Dự án mới {width}×{height},New project {width}×{height}
+UiStrings.Headless_SavedAtEnd,"Khi không có cửa sổ, thay đổi được lưu khi lệnh kết thúc.","Without the window, changes are saved when the command ends."
+UiStrings.Headless_OneFile,"Khi không có cửa sổ, chỉ tệp đích được chỉnh sửa. Hãy chạy lệnh khác cho các tệp khác.","Without the window, only the target file is edited. Run another command for other files."
+UiStrings.Headless_NeedsWindow,Công cụ này cần cửa sổ Chickxel (mở cửa sổ và kết nối qua MCP).,This tool needs the Chickxel window (open it and connect through MCP).
+UiStrings.Headless_VfxOnly,Công cụ VFX chỉ chạy trên đích VFX (tệp .json hoặc vfx:tên).,VFX tools only work on a VFX target (.json file or vfx:name).
+UiStrings.Headless_ProjectOnly,Công cụ này chỉ chạy trên đích là dự án (.chickxel hoặc ảnh).,This tool only works on a project target (.chickxel or an image).
+UiStrings.Headless_Saved,Đã lưu: {path},Saved: {path}
+UiStrings.Headless_NotSaved,Chưa lưu do có lỗi.,Not saved because of the error.
+UiStrings.Headless_Image,Ảnh: {path},Image: {path}
+UiStrings.Headless_NoColorView,Terminal này không hiện được màu. Dùng call <đích> get_image để lấy PNG.,This terminal can't show colors. Use call <target> get_image to get a PNG.
+UiStrings.Headless_ViewProject,{name} · {width}×{height} · khung hình {frame}/{frames} · {layers} lớp,{name} · {width}×{height} · frame {frame}/{frames} · {layers} layers
+UiStrings.Headless_ViewVfx,{name} · {emitters} bộ phát · {frames} khung hình trong {seconds} giây,{name} · {emitters} emitters · {frames} frames over {seconds}s
+UiStrings.Terminal_TipView,"Hiện ảnh, dự án hoặc VFX trong terminal","Show an image, project or VFX in the terminal"
+UiStrings.Terminal_TipCall,Chỉnh sửa không cần cửa sổ bằng công cụ AI,Edit without the window using the AI tools
+UiStrings.Terminal_TipTools,Liệt kê các công cụ có thể dùng,List the tools you can use
+UiStrings.Terminal_Target,đích,target
+UiStrings.Terminal_Links,Liên kết,Links
+UiStrings.Terminal_LinkSite,Trang web,Website
+UiStrings.Terminal_LinkDiscord,Discord,Discord
+UiStrings.Terminal_LinkStore,Cửa hàng tài nguyên,Asset store
+UiStrings.Terminal_Hints,"Kéo tệp vào terminal để nhập đường dẫn của nó.
+Hãy bảo AI ""chỉnh sửa bằng chickxel call"" để làm việc không cần cửa sổ.","Drag a file into the terminal to type its path.
+Ask your AI to ""edit it with chickxel call"" to work without the window."
+UiStrings.Headless_HelpTools,"Cách dùng: {program} tools [công cụ|từ] [--json]
+
+Liệt kê các công cụ AI dùng được không cần cửa sổ (cùng công cụ với chat AI và MCP). Công cụ chỉ chạy với cửa sổ được bỏ qua.
+  tools                  mọi công cụ kèm mô tả một dòng
+  tools draw_pixels      mô tả và đối số của công cụ đó (JSON schema)
+  tools layer            chỉ công cụ có tên chứa từ đó
+  --json                 JSON theo dạng tools/list của MCP","Usage: {program} tools [tool|word] [--json]
+
+List the AI tools you can use without the window (the same tools as the AI chat and MCP). Window-only tools are left out.
+  tools                  every tool with a one-line description
+  tools draw_pixels      that tool's description and arguments (JSON schema)
+  tools layer            only tools whose name contains the word
+  --json                 JSON in the shape of MCP tools/list"
+UiStrings.Headless_HelpCall,"Cách dùng: {program} call <đích> <công cụ> [đối số] [--out <đường dẫn>] [--dry-run] [--images <thư mục>] [--json]
+
+Chạy một công cụ. Nếu đích thay đổi, đích được lưu khi kết thúc.
+  đối số            văn bản JSON, @tệp (JSON trong tệp), - hoặc @- (đầu vào chuẩn). Mặc định: không có đối số
+  --out <đường dẫn>  lưu chỗ khác          --dry-run   không lưu
+  --images <thư mục>  nơi lưu ảnh kết quả (PNG) (mặc định: thư mục tạm)
+  --json            kết quả của công cụ dạng JSON thô
+Ví dụ:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+Xem đối số của công cụ bằng {program} tools <công cụ>.","Usage: {program} call <target> <tool> [args] [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run one tool. If the target changed, it is saved at the end.
+  args              JSON text, @file (JSON in a file), - or @- (standard input). Default: no arguments
+  --out <path>      save somewhere else   --dry-run   don't save
+  --images <folder> where image results (PNG) go (default: temp folder)
+  --json            the tool result as raw JSON
+Examples:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+See a tool's arguments with {program} tools <tool>."
+UiStrings.Headless_HelpBatch,"Cách dùng: {program} batch <đích> <tệp.json|-> [--out <đường dẫn>] [--dry-run] [--images <thư mục>] [--json]
+
+Chạy nhiều công cụ theo thứ tự và lưu một lần nếu tất cả thành công. Nếu một công cụ lỗi, dừng tại đó và không lưu gì.
+Dạng tệp:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]","Usage: {program} batch <target> <file.json|-> [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run several tools in order and save once if they all succeed. If one fails, it stops there and nothing is saved.
+File shape:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]"
+UiStrings.Headless_HelpView,"Cách dùng: {program} view <đích> [--frame N] [--layer N] [--frames] [--count N]
+
+Vẽ ảnh trong terminal bằng nửa khối (terminal không có màu chỉ hiện thông tin).
+  --frame N    khung hình N (từ 0)       --layer N   chỉ lớp đó
+  --frames     mọi khung hình xếp cạnh nhau
+  --count N    VFX: dải gồm N ô (1–16, mặc định 6)","Usage: {program} view <target> [--frame N] [--layer N] [--frames] [--count N]
+
+Draw the picture in the terminal with half blocks (terminals without color get the info only).
+  --frame N    frame N (from 0)          --layer N   only that layer
+  --frames     every frame side by side
+  --count N    VFX: a strip of N cells (1–16, default 6)"
+UiStrings.Headless_HelpNew,"Cách dùng: {program} new <tệp.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Tạo dự án trống. Tệp đã có không bao giờ bị ghi đè. Nếu không có phần mở rộng, .chickxel sẽ được thêm.","Usage: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Create an empty project. An existing file is never overwritten. Without an extension, .chickxel is added."
+UiStrings.Headless_HelpVfxList,"Cách dùng: {program} vfx-list [--json]
+
+Liệt kê VFX của bạn (thư viện tài nguyên). Dùng vfx:<ID> ở đầu dòng làm đích cho call, batch và view.","Usage: {program} vfx-list [--json]
+
+List your VFX (asset library). Use the vfx:<ID> at the start of a line as the target of call, batch and view."
+UiStrings.Headless_HelpTargets,"Đích:
+  hero.chickxel     một dự án
+  hero.png          một ảnh (lưu bên cạnh thành hero.chickxel)
+  fire.json         một tệp VFX JSON (tạo mới nếu chưa có)
+  vfx:<tên|ID>      một VFX của bạn (VFX nhận được lưu thành bản sao mới)","Targets:
+  hero.chickxel     a project
+  hero.png          an image (saved beside it as hero.chickxel)
+  fire.json         a VFX JSON file (created if missing)
+  vfx:<name|ID>     one of your VFX (received VFX are saved as a new copy)"
+UiStrings.Headless_ToolsHint,{count} công cụ · đối số: tools {example} · tìm theo tên: tools layer,{count} tools · arguments: tools {example} · search by name: tools layer
+UiStrings.Terminal_GroupExport,Xuất và chuyển đổi,Export and convert
+UiStrings.Terminal_GroupEdit,Xem và chỉnh sửa không cần cửa sổ,View and edit without the window
+UiStrings.Terminal_GroupTerminal,Terminal,Terminal
+UiStrings.Terminal_TipBatch,Chạy nhiều công cụ theo thứ tự và lưu một lần,Run several tools in order and save once
+UiStrings.Terminal_TipNew,Tạo dự án trống,Create an empty project
+UiStrings.Terminal_TipToolsFind,Liệt kê công cụ; nhập tên hoặc từ để lọc,List tools; give a name or word to narrow it down
+UiStrings.Terminal_TipVfxList,Liệt kê VFX của bạn và tên đích của chúng (vfx:ID),List your VFX and their target names (vfx:ID)
+UiStrings.Terminal_TipHelpCommand,Cách dùng đầy đủ của một lệnh (/help call),Full usage of one command (/help call)
+UiStrings.Terminal_TipHelpAll,Toàn bộ trợ giúp dòng lệnh (gồm ghi chú theo hệ điều hành),The whole command-line help (incl. per-OS notes)
+UiStrings.Terminal_TipClear,Xóa màn hình và hiện màn hình bắt đầu,Clear the screen and show the start screen
+UiStrings.Terminal_TipQuit,Thoát,Quit
+UiStrings.Terminal_HelpOutside,"Ngoài màn hình này, dùng cùng lệnh nhưng bỏ /: chickxel call hero.chickxel get_image","Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image"
+UiStrings.Terminal_Command,lệnh,command

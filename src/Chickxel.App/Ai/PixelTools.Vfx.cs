@@ -152,8 +152,8 @@ public sealed partial class PixelTools
 
     // ───────────── 실행 ─────────────
 
-    private VfxWorkspace RequireVfx()
-        => _host is MainForm { CurrentVfxWorkspace: { } workspace } ? workspace : throw new ToolError(UiStrings.Ai_Vfx_Closed);
+    private IVfxTarget RequireVfx()
+        => _host is IVfxHost { Vfx: { } target } ? target : throw new ToolError(UiStrings.Ai_Vfx_Closed);
 
     private static JsonObject GetVfxGuide() => TextResult(VfxGuide());
 
@@ -297,7 +297,7 @@ public sealed partial class PixelTools
     }
 
     /// <summary>JSON을 읽어(없는 그림 데이터는 지금 효과에서) 실행 취소 한 단계로 적용하고, 맞춘 값과 미리보기 띠를 돌려준다.</summary>
-    private static JsonObject ApplyVfx(VfxWorkspace ws, JsonObject json)
+    private static JsonObject ApplyVfx(IVfxTarget ws, JsonObject json)
     {
         var warnings = new List<string>();
         var fx = VfxJson.Read(json, warnings, texturesFrom: ws.Current);
@@ -313,7 +313,7 @@ public sealed partial class PixelTools
     /// 효과를 처음부터 돌려 <paramref name="seconds"/>(null = 자동 — 한 바퀴 또는 끝날 때까지, 움직임이 있으면 적어도 그 한 바퀴) 동안 고르게 떠 낸 <paramref name="frames"/>장을
     /// 어두운 바탕 위에 가로로 늘어놓아 크게 그린 그림과 글. 효과 자리는 탭 미리보기의 움직임 길을 따라가고, 대상 그림(잔상)은 미리보기의 것.
     /// </summary>
-    private static JsonObject VfxStrip(VfxWorkspace ws, int frames, double? seconds, string text)
+    private static JsonObject VfxStrip(IVfxTarget ws, int frames, double? seconds, string text)
     {
         var fx = ws.Current;
         var motion = ws.PreviewMotion;

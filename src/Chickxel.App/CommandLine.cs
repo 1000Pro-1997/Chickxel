@@ -18,7 +18,7 @@ internal static class CommandLine
     /// <summary>프리셋 파일로 받는 가장 큰 크기(설정 JSON 하나 — 기존 팔레트 색을 담아도 한참 작다).</summary>
     private const long MaxPresetFileBytes = 4 * 1024 * 1024;
 
-    public static bool IsCommand(string[] args) => CliArguments.IsCommand(args);
+    public static bool IsCommand(string[] args) => args is [TerminalHome.Name, ..] || HeadlessCommands.IsCommand(args) || CliArguments.IsCommand(args);
 
     /// <summary>명령을 돌리고 종료 코드를 돌려준다(0 성공, 1 실패·건너뜀, 2 쓰는 법 오류).</summary>
     public static int Run(string[] args)
@@ -26,13 +26,6 @@ internal static class CommandLine
         // 표준 출력을 처음 쓰기 전에: 창 프로그램이라 터미널에서 띄워도 콘솔이 붙어 있지 않다.
         if (OperatingSystem.IsWindows()) AttachParentConsole();
         Program.ApplyLanguage();
-        using var cancel = new CancellationTokenSource();
-        Console.CancelKeyPress += (_, e) =>
-        {
-            // Ctrl+C: 하던 파일까지만 멈추고 결과를 알린 뒤 끝낸다.
-            e.Cancel = true;
-            cancel.Cancel();
-        };
         var host = new CliHost
         {
             Program = Path.GetFileName(Environment.ProcessPath) ?? "Chickxel",
@@ -43,12 +36,48 @@ internal static class CommandLine
             FindPreset = name => FindPreset(name) is { } p ? new PixelatePresetSpec(p.Name, p.StartSettings(), p.Options()) : null,
             SavePreset = SavePreset,
         };
+        // 콘솔 창(cmd·PowerShell)은 한국어면 코드 페이지 949라 블록·선 문자(병아리·워드마크·그림 보기)가 ?로 나온다 — 도는 동안만 UTF-8로.
+        var restoreEncoding = UseUtf8Console();
         TextWriter output = Writer(StdOutput, Console.Out, Console.OpenStandardOutput), error = Writer(StdError, Console.Error, Console.OpenStandardError);
-        int code = CliRunner.Run(args, host, output, error, cancel.Token);
-        output.Flush();
-        error.Flush();
-        Chickxel.Core.Edit.RenderDiskCache.Shared.DeleteFolder();
-        return code;
+        try
+        {
+            return args is [TerminalHome.Name, ..]
+                ? TerminalHome.Run(args, host, Console.In, output, error, RunCommand)
+                : RunCommand(args);
+        }
+        finally
+        {
+            output.Flush();
+            error.Flush();
+            restoreEncoding();
+            Chickxel.Core.Edit.RenderDiskCache.Shared.DeleteFolder();
+        }
+
+        int RunCommand(string[] command)
+        {
+            using var cancel = new CancellationTokenSource();
+            void Cancel(object? sender, ConsoleCancelEventArgs e)
+            {
+                // Ctrl+C: 하던 파일까지만 멈추고 결과를 알린 뒤 끝낸다.
+                e.Cancel = true;
+                cancel.Cancel();
+            }
+            Console.CancelKeyPress += Cancel;
+            try
+            {
+                if (HeadlessCommands.IsCommand(command)) return HeadlessCommands.Run(command, host.Program, output, error);
+                int code = CliRunner.Run(command, host, output, error, cancel.Token);
+                if (command is ["--help" or "-h" or "help"])
+                {
+                    output.WriteLine();
+                    output.WriteLine(HeadlessCommands.Usage(host.Program));
+                    output.WriteLine();
+                    output.WriteLine(UiStrings.FormatTerminal_Usage(program: host.Program));
+                }
+                return code;
+            }
+            finally { Console.CancelKeyPress -= Cancel; }
+        }
     }
 
     // ───────────── 픽셀로 정리 ─────────────
@@ -154,7 +183,7 @@ internal static class CommandLine
     private const int AttachParent = -1, StdOutput = -11, StdError = -12;
     /// <summary>GetFileType: 콘솔 같은 글자 장치.</summary>
     private const uint FileTypeChar = 2;
-    private const uint GenericWrite = 0x40000000, ShareReadWrite = 0x3, OpenExisting = 3;
+    private const uint GenericRead = 0x80000000, GenericWrite = 0x40000000, ShareReadWrite = 0x3, OpenExisting = 3;
 
     [DllImport("kernel32.dll", SetLastError = true)]
     private static extern bool AttachConsole(int processId);
@@ -167,6 +196,49 @@ internal static class CommandLine
 
     [DllImport("kernel32.dll")]
     private static extern uint GetFileType(IntPtr handle);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool GetConsoleMode(IntPtr handle, out uint mode);
+
+    [DllImport("kernel32.dll")]
+    private static extern bool SetConsoleMode(IntPtr handle, uint mode);
+
+    /// <summary>표준 출력이 Windows 콘솔이면 출력 인코딩을 UTF-8로 바꾸고, 되돌리는 일을 돌려준다(파이프·파일·다른 OS는 그대로).</summary>
+    private static Action UseUtf8Console()
+    {
+        if (!OperatingSystem.IsWindows() || GetFileType(GetStdHandle(StdOutput)) != FileTypeChar) return static () => { };
+        try
+        {
+            var previous = Console.OutputEncoding;
+            if (previous.CodePage == 65001) return static () => { };
+            Console.OutputEncoding = new System.Text.UTF8Encoding(false);
+            return () =>
+            {
+                try { Console.OutputEncoding = previous; }
+                catch (IOException) { }
+            };
+        }
+        catch (IOException) { return static () => { }; }
+    }
+
+    internal static bool TryEnableTerminalColor(out Action restore)
+    {
+        restore = static () => { };
+        // FORCE_COLOR: 파이프로 받아도 색을 쓴다(다른 터미널 도구와 같은 관례). 콘솔이면 색 처리도 켠다.
+        bool forced = Environment.GetEnvironmentVariable("FORCE_COLOR") is { Length: > 0 } force && force != "0";
+        if (!forced && (Console.IsOutputRedirected || Environment.GetEnvironmentVariable("NO_COLOR") is not null
+            || Environment.GetEnvironmentVariable("TERM") == "dumb"))
+            return false;
+        if (!OperatingSystem.IsWindows()) return true;
+
+        const uint virtualTerminalProcessing = 0x0004;
+        var output = GetStdHandle(StdOutput);
+        if (!GetConsoleMode(output, out uint mode)) return forced;
+        if ((mode & virtualTerminalProcessing) != 0) return true;
+        if (!SetConsoleMode(output, mode | virtualTerminalProcessing)) return forced;
+        restore = () => SetConsoleMode(output, mode);
+        return true;
+    }
 
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern IntPtr CreateFileW(string name, uint access, uint share, IntPtr security, uint creation, uint flags, IntPtr template);
@@ -205,7 +277,7 @@ internal static class CommandLine
            || new[] { "LC_ALL", "LC_CTYPE", "LANG" }.Select(Environment.GetEnvironmentVariable).FirstOrDefault(v => !string.IsNullOrEmpty(v)) is { } locale
            && (locale.Contains("UTF-8", StringComparison.OrdinalIgnoreCase) || locale.Contains("utf8", StringComparison.OrdinalIgnoreCase));
 
-    private static IntPtr OpenConsoleOutput() => CreateFileW("CONOUT$", GenericWrite, ShareReadWrite, IntPtr.Zero, OpenExisting, 0, IntPtr.Zero);
+    private static IntPtr OpenConsoleOutput() => CreateFileW("CONOUT$", GenericRead | GenericWrite, ShareReadWrite, IntPtr.Zero, OpenExisting, 0, IntPtr.Zero);
 
     /// <summary>쓸 수 있는 핸들인지(없음·잘못됨·종류를 알 수 없음이 아님).</summary>
     private static bool IsUsable(IntPtr handle) => handle != IntPtr.Zero && handle != new IntPtr(-1) && GetFileType(handle) != 0;

@@ -9316,3 +9316,171 @@ UiStrings.AnimFx_Trail,"Largo de la estela","Trail length"
 UiStrings.AnimFx_Inner,"Inicio de la franja","Band start"
 UiStrings.AnimFx_Dither,"Tramar la parte antigua","Dither the old part"
 UiStrings.AnimFx_Pixel,"Pintar en píxeles de la imagen","Paint in picture pixels"
+UiStrings.Terminal_Usage,"Uso: {program} tui [--preview]
+Usa --preview para imprimir la pantalla de inicio.","Usage: {program} tui [--preview]
+Use --preview to print the home screen."
+UiStrings.Terminal_Subtitle,Terminal de pixel art,Pixel art terminal
+UiStrings.Terminal_Input,Ruta de archivo o carpeta (vacío para cancelar),File or folder path (blank to cancel)
+UiStrings.Terminal_Format,"Formato (png, gif, etc. / vacío para la configuración guardada)","Format (png, gif, etc. / blank for saved settings)"
+UiStrings.Terminal_Preset,Nombre del preset o ruta JSON (vacío para cancelar),Preset name or JSON path (blank to cancel)
+UiStrings.Terminal_Output,Carpeta de salida (vacío para la predeterminada),Output folder (blank for default)
+UiStrings.Terminal_Done,Listo.,Done.
+UiStrings.Terminal_CheckOutput,Mira el resultado arriba.,See the result above.
+UiStrings.Terminal_Tips,Primeros pasos,Getting started
+UiStrings.Terminal_TipExport,"Exportar proyectos a PNG, GIF u hojas de sprites","Export projects to PNG, GIF or sprite sheets"
+UiStrings.Terminal_TipPixelate,Convertir imágenes en pixel art con un preset,Turn images into pixel art with a preset
+UiStrings.Terminal_TipPresets,Listar los presets disponibles,List the presets you can use
+UiStrings.Terminal_TipHelp,Mostrar todos los comandos y opciones,Show every command and option
+UiStrings.Terminal_Footer,/help ayuda · /clear limpiar · /quit salir,/help for help · /clear to clear · /quit to exit
+UiStrings.Terminal_Unknown,Comando desconocido: {command} — escribe /help para ver los comandos.,Unknown command: {command} — type /help to see the commands.
+UiStrings.Terminal_FilePlaceholder,archivo,file
+UiStrings.Headless_Usage,"Ver y editar sin la ventana (las mismas herramientas que el chat de IA y MCP)
+  {program} tools [herramienta] [--json]      Lista las herramientas; indica una para ver sus argumentos
+  {program} call <destino> <herramienta> [JSON|@file|-]  Ejecuta una herramienta y guarda si algo cambió
+  {program} batch <destino> <file.json|->       Ejecuta [{{""tool"": …, ""args"": {{…}}}}, …] en orden y guarda una vez
+  {program} view <destino> [--frame N] [--layer N] [--frames] [--count N]  Lo muestra como imagen en la terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   Crea un proyecto vacío
+  {program} vfx-list [--json]                  Lista mis VFX
+
+Destinos: proyecto .chickxel · PNG u otra imagen (se guarda como .chickxel al lado) · archivo JSON de VFX (.json, se crea si no existe) · vfx:<nombre o ID> (mis VFX)
+Comunes: --out <ruta> guardar en otro sitio · --dry-run no guardar · --images <carpeta> dónde van las imágenes resultantes · --json salida JSON
+Ejemplo: {program} call hero.chickxel get_image '{{""scale"":8}}'","View and edit without the window (the same tools as AI chat and MCP)
+  {program} tools [tool] [--json]             List the tools; give a tool name to see its arguments
+  {program} call <target> <tool> [JSON|@file|-]  Run one tool and save if anything changed
+  {program} batch <target> <file.json|->        Run [{{""tool"": …, ""args"": {{…}}}}, …] in order and save once
+  {program} view <target> [--frame N] [--layer N] [--frames] [--count N]   Show it as a picture in the terminal
+  {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]   Create an empty project
+  {program} vfx-list [--json]                  List my VFX
+
+Targets: .chickxel project · PNG or other image (saved as .chickxel next to it) · VFX JSON file (.json, created if missing) · vfx:<name or ID> (my VFX)
+Common: --out <path> save elsewhere · --dry-run don't save · --images <folder> where image results go · --json JSON output
+Example: {program} call hero.chickxel get_image '{{""scale"":8}}'"
+UiStrings.Headless_CallArgs,call necesita un destino y un nombre de herramienta (el JSON de argumentos es opcional).,call needs a target and a tool name (argument JSON is optional).
+UiStrings.Headless_BatchArgs,batch necesita un destino y un archivo con las llamadas.,batch needs a target and a file with the calls.
+UiStrings.Headless_BatchShape,"La lista de llamadas debe ser un array de objetos {""tool"": nombre, ""args"": {…}}.","The call list must be an array of {""tool"": name, ""args"": {…}} objects."
+UiStrings.Headless_ViewArgs,view necesita un destino.,view needs one target.
+UiStrings.Headless_NewArgs,new necesita la ruta del archivo que se va a crear.,new needs the path of the file to create.
+UiStrings.Headless_NoTool,Herramienta desconocida: {name},Unknown tool: {name}
+UiStrings.Headless_NoTarget,No se encontró el archivo: {path},File not found: {path}
+UiStrings.Headless_NotVfx,No se pudo leer como JSON de VFX: {path},Couldn't read this as VFX JSON: {path}
+UiStrings.Headless_NoVfxAsset,No está en mis VFX: {name},Not found in my VFX: {name}
+UiStrings.Headless_NoVfx,Todavía no tienes VFX.,You have no VFX yet.
+UiStrings.Headless_BadArgs,Los argumentos de la herramienta deben ser un objeto JSON: {error},Tool arguments must be a JSON object: {error}
+UiStrings.Headless_NeedsValue,{option} necesita un valor válido.,{option} needs a valid value.
+UiStrings.Headless_UnknownOption,Opción desconocida: {option},Unknown option: {option}
+UiStrings.Headless_BadSize,El tamaño debe estar entre 1 y {max}: {width}×{height},Size must be 1 to {max}: {width}×{height}
+UiStrings.Headless_BadFrame,El frame debe ser de 0 a menos de {count}: {frame},Frame must be from 0 to less than {count}: {frame}
+UiStrings.Headless_BadLayer,La capa debe ser de 0 a menos de {count}: {layer},Layer must be from 0 to less than {count}: {layer}
+UiStrings.Headless_FileExists,El archivo ya existe: {path},The file already exists: {path}
+UiStrings.Headless_Created,Nuevo proyecto {width}×{height},New project {width}×{height}
+UiStrings.Headless_SavedAtEnd,"Sin la ventana, los cambios se guardan cuando termina el comando.","Without the window, changes are saved when the command ends."
+UiStrings.Headless_OneFile,"Sin la ventana, solo se edita el archivo de destino. Ejecuta otro comando para otros archivos.","Without the window, only the target file is edited. Run another command for other files."
+UiStrings.Headless_NeedsWindow,Esta herramienta necesita la ventana de Chickxel (ábrela y conéctate mediante MCP).,This tool needs the Chickxel window (open it and connect through MCP).
+UiStrings.Headless_VfxOnly,Las herramientas de VFX solo funcionan con un destino VFX (archivo .json o vfx:nombre).,VFX tools only work on a VFX target (.json file or vfx:name).
+UiStrings.Headless_ProjectOnly,Esta herramienta solo funciona con un destino de proyecto (.chickxel o una imagen).,This tool only works on a project target (.chickxel or an image).
+UiStrings.Headless_Saved,Guardado: {path},Saved: {path}
+UiStrings.Headless_NotSaved,No se guardó debido al error.,Not saved because of the error.
+UiStrings.Headless_Image,Imagen: {path},Image: {path}
+UiStrings.Headless_NoColorView,Esta terminal no puede mostrar colores. Usa call <destino> get_image para obtener un PNG.,This terminal can't show colors. Use call <target> get_image to get a PNG.
+UiStrings.Headless_ViewProject,{name} · {width}×{height} · frame {frame}/{frames} · {layers} capas,{name} · {width}×{height} · frame {frame}/{frames} · {layers} layers
+UiStrings.Headless_ViewVfx,{name} · {emitters} emisores · {frames} frames en {seconds} s,{name} · {emitters} emitters · {frames} frames over {seconds}s
+UiStrings.Terminal_TipView,"Mostrar una imagen, proyecto o VFX en la terminal","Show an image, project or VFX in the terminal"
+UiStrings.Terminal_TipCall,Editar sin la ventana con las herramientas de IA,Edit without the window using the AI tools
+UiStrings.Terminal_TipTools,Listar las herramientas disponibles,List the tools you can use
+UiStrings.Terminal_Target,destino,target
+UiStrings.Terminal_Links,Enlaces,Links
+UiStrings.Terminal_LinkSite,Sitio web,Website
+UiStrings.Terminal_LinkDiscord,Discord,Discord
+UiStrings.Terminal_LinkStore,Tienda de recursos,Asset store
+UiStrings.Terminal_Hints,"Arrastra un archivo a la terminal para escribir su ruta.
+Pide a tu IA que «lo edite con chickxel call» para trabajar sin la ventana.","Drag a file into the terminal to type its path.
+Ask your AI to ""edit it with chickxel call"" to work without the window."
+UiStrings.Headless_HelpTools,"Uso: {program} tools [herramienta|palabra] [--json]
+
+Lista las herramientas de IA que puedes usar sin la ventana (las mismas que el chat de IA y MCP). Se omiten las que solo funcionan con la ventana.
+  tools                  todas las herramientas con una descripción de una línea
+  tools draw_pixels      descripción y argumentos de esa herramienta (esquema JSON)
+  tools layer            solo herramientas cuyo nombre contiene la palabra
+  --json                 JSON con la forma de tools/list de MCP","Usage: {program} tools [tool|word] [--json]
+
+List the AI tools you can use without the window (the same tools as the AI chat and MCP). Window-only tools are left out.
+  tools                  every tool with a one-line description
+  tools draw_pixels      that tool's description and arguments (JSON schema)
+  tools layer            only tools whose name contains the word
+  --json                 JSON in the shape of MCP tools/list"
+UiStrings.Headless_HelpCall,"Uso: {program} call <destino> <herramienta> [args] [--out <ruta>] [--dry-run] [--images <carpeta>] [--json]
+
+Ejecuta una herramienta. Si el destino cambió, se guarda al final.
+  args                texto JSON, @file (JSON en un archivo), - o @- (entrada estándar). Predeterminado: sin argumentos
+  --out <ruta>        guardar en otro sitio  --dry-run   no guardar
+  --images <carpeta>  dónde van las imágenes resultantes (PNG) (predeterminado: carpeta temporal)
+  --json              el resultado de la herramienta como JSON sin procesar
+Ejemplos:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+Consulta los argumentos de una herramienta con {program} tools <herramienta>.","Usage: {program} call <target> <tool> [args] [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run one tool. If the target changed, it is saved at the end.
+  args              JSON text, @file (JSON in a file), - or @- (standard input). Default: no arguments
+  --out <path>      save somewhere else   --dry-run   don't save
+  --images <folder> where image results (PNG) go (default: temp folder)
+  --json            the tool result as raw JSON
+Examples:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{""x"":3,""y"":4,""color"":""#FF8A2A""}}'
+  {program} call fire.json load_vfx_preset '{{""id"":""fire""}}'
+See a tool's arguments with {program} tools <tool>."
+UiStrings.Headless_HelpBatch,"Uso: {program} batch <destino> <file.json|-> [--out <ruta>] [--dry-run] [--images <carpeta>] [--json]
+
+Ejecuta varias herramientas en orden y guarda una vez si todas funcionan. Si una falla, se detiene ahí y no se guarda nada.
+Formato del archivo:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]","Usage: {program} batch <target> <file.json|-> [--out <path>] [--dry-run] [--images <folder>] [--json]
+
+Run several tools in order and save once if they all succeed. If one fails, it stops there and nothing is saved.
+File shape:
+  [{{""tool"": ""add_frame""}}, {{""tool"": ""fill"", ""args"": {{""x"": 0, ""y"": 0, ""color"": ""#FFD84A""}}}}]"
+UiStrings.Headless_HelpView,"Uso: {program} view <destino> [--frame N] [--layer N] [--frames] [--count N]
+
+Dibuja la imagen en la terminal con medios bloques (las terminales sin color solo muestran la información).
+  --frame N    frame N (desde 0)         --layer N   solo esa capa
+  --frames     todos los frames uno al lado del otro
+  --count N    VFX: una tira de N celdas (1–16, predeterminado 6)","Usage: {program} view <target> [--frame N] [--layer N] [--frames] [--count N]
+
+Draw the picture in the terminal with half blocks (terminals without color get the info only).
+  --frame N    frame N (from 0)          --layer N   only that layer
+  --frames     every frame side by side
+  --count N    VFX: a strip of N cells (1–16, default 6)"
+UiStrings.Headless_HelpNew,"Uso: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Crea un proyecto vacío. Nunca se sobrescribe un archivo existente. Sin extensión, se añade .chickxel.","Usage: {program} new <file.chickxel> [--size 32x32] [--background #RRGGBB]
+
+Create an empty project. An existing file is never overwritten. Without an extension, .chickxel is added."
+UiStrings.Headless_HelpVfxList,"Uso: {program} vfx-list [--json]
+
+Lista tus VFX (biblioteca de recursos). Usa el vfx:<ID> del inicio de cada línea como destino de call, batch y view.","Usage: {program} vfx-list [--json]
+
+List your VFX (asset library). Use the vfx:<ID> at the start of a line as the target of call, batch and view."
+UiStrings.Headless_HelpTargets,"Destinos:
+  hero.chickxel     un proyecto
+  hero.png          una imagen (se guarda al lado como hero.chickxel)
+  fire.json         un archivo JSON de VFX (se crea si no existe)
+  vfx:<nombre|ID>   uno de tus VFX (los VFX recibidos se guardan como copia nueva)","Targets:
+  hero.chickxel     a project
+  hero.png          an image (saved beside it as hero.chickxel)
+  fire.json         a VFX JSON file (created if missing)
+  vfx:<name|ID>     one of your VFX (received VFX are saved as a new copy)"
+UiStrings.Headless_ToolsHint,{count} herramientas · argumentos: tools {example} · buscar por nombre: tools layer,{count} tools · arguments: tools {example} · search by name: tools layer
+UiStrings.Terminal_GroupExport,Exportar y convertir,Export and convert
+UiStrings.Terminal_GroupEdit,Ver y editar sin la ventana,View and edit without the window
+UiStrings.Terminal_GroupTerminal,Terminal,Terminal
+UiStrings.Terminal_TipBatch,Ejecutar varias herramientas en orden y guardar una vez,Run several tools in order and save once
+UiStrings.Terminal_TipNew,Crear un proyecto vacío,Create an empty project
+UiStrings.Terminal_TipToolsFind,Listar herramientas; indica un nombre o palabra para filtrar,List tools; give a name or word to narrow it down
+UiStrings.Terminal_TipVfxList,Listar tus VFX y sus nombres de destino (vfx:ID),List your VFX and their target names (vfx:ID)
+UiStrings.Terminal_TipHelpCommand,Uso completo de un comando (/help call),Full usage of one command (/help call)
+UiStrings.Terminal_TipHelpAll,Toda la ayuda de la línea de comandos (incl. notas por sistema operativo),The whole command-line help (incl. per-OS notes)
+UiStrings.Terminal_TipClear,Limpiar la pantalla y mostrar la pantalla de inicio,Clear the screen and show the start screen
+UiStrings.Terminal_TipQuit,Salir,Quit
+UiStrings.Terminal_HelpOutside,"Fuera de esta pantalla, usa los mismos comandos sin /: chickxel call hero.chickxel get_image","Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image"
+UiStrings.Terminal_Command,comando,command

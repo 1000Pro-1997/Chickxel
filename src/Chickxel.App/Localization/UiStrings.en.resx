@@ -7120,4 +7120,126 @@ Turn it on for your own projects that export elsewhere, such as into a Unity pro
   <data name="AnimFx_Inner" xml:space="preserve"><value>Band start</value></data>
   <data name="AnimFx_Dither" xml:space="preserve"><value>Dither the old part</value></data>
   <data name="AnimFx_Pixel" xml:space="preserve"><value>Paint in picture pixels</value></data>
+  <data name="Terminal_Usage" xml:space="preserve"><value>Usage: {program} tui [--preview]
+Use --preview to print the home screen.</value></data>
+  <data name="Terminal_Subtitle" xml:space="preserve"><value>Pixel art terminal</value></data>
+  <data name="Terminal_Input" xml:space="preserve"><value>File or folder path (blank to cancel)</value></data>
+  <data name="Terminal_Format" xml:space="preserve"><value>Format (png, gif, etc. / blank for saved settings)</value></data>
+  <data name="Terminal_Preset" xml:space="preserve"><value>Preset name or JSON path (blank to cancel)</value></data>
+  <data name="Terminal_Output" xml:space="preserve"><value>Output folder (blank for default)</value></data>
+  <data name="Terminal_Done" xml:space="preserve"><value>Done.</value></data>
+  <data name="Terminal_CheckOutput" xml:space="preserve"><value>See the result above.</value></data>
+  <data name="Terminal_Tips" xml:space="preserve"><value>Getting started</value></data>
+  <data name="Terminal_TipExport" xml:space="preserve"><value>Export projects to PNG, GIF or sprite sheets</value></data>
+  <data name="Terminal_TipPixelate" xml:space="preserve"><value>Turn images into pixel art with a preset</value></data>
+  <data name="Terminal_TipPresets" xml:space="preserve"><value>List the presets you can use</value></data>
+  <data name="Terminal_TipHelp" xml:space="preserve"><value>Show every command and option</value></data>
+  <data name="Terminal_Footer" xml:space="preserve"><value>/help for help · /clear to clear · /quit to exit</value></data>
+  <data name="Terminal_Unknown" xml:space="preserve"><value>Unknown command: {command} — type /help to see the commands.</value></data>
+  <data name="Terminal_FilePlaceholder" xml:space="preserve"><value>file</value></data>
+  <data name="Headless_Usage" xml:space="preserve"><value>View and edit without the window (the same tools as AI chat and MCP)
+  {program} tools [tool] [--json]             List the tools; give a tool name to see its arguments
+  {program} call &lt;target&gt; &lt;tool&gt; [JSON|@file|-]  Run one tool and save if anything changed
+  {program} batch &lt;target&gt; &lt;file.json|-&gt;        Run [{{"tool": …, "args": {{…}}}}, …] in order and save once
+  {program} view &lt;target&gt; [--frame N] [--layer N] [--frames] [--count N]   Show it as a picture in the terminal
+  {program} new &lt;file.chickxel&gt; [--size 32x32] [--background #RRGGBB]   Create an empty project
+  {program} vfx-list [--json]                  List my VFX
+
+Targets: .chickxel project · PNG or other image (saved as .chickxel next to it) · VFX JSON file (.json, created if missing) · vfx:&lt;name or ID&gt; (my VFX)
+Common: --out &lt;path&gt; save elsewhere · --dry-run don't save · --images &lt;folder&gt; where image results go · --json JSON output
+Example: {program} call hero.chickxel get_image '{{"scale":8}}'</value></data>
+  <data name="Headless_CallArgs" xml:space="preserve"><value>call needs a target and a tool name (argument JSON is optional).</value></data>
+  <data name="Headless_BatchArgs" xml:space="preserve"><value>batch needs a target and a file with the calls.</value></data>
+  <data name="Headless_BatchShape" xml:space="preserve"><value>The call list must be an array of {"tool": name, "args": {…}} objects.</value></data>
+  <data name="Headless_ViewArgs" xml:space="preserve"><value>view needs one target.</value></data>
+  <data name="Headless_NewArgs" xml:space="preserve"><value>new needs the path of the file to create.</value></data>
+  <data name="Headless_NoTool" xml:space="preserve"><value>Unknown tool: {name}</value></data>
+  <data name="Headless_NoTarget" xml:space="preserve"><value>File not found: {path}</value></data>
+  <data name="Headless_NotVfx" xml:space="preserve"><value>Couldn't read this as VFX JSON: {path}</value></data>
+  <data name="Headless_NoVfxAsset" xml:space="preserve"><value>Not found in my VFX: {name}</value></data>
+  <data name="Headless_NoVfx" xml:space="preserve"><value>You have no VFX yet.</value></data>
+  <data name="Headless_BadArgs" xml:space="preserve"><value>Tool arguments must be a JSON object: {error}</value></data>
+  <data name="Headless_NeedsValue" xml:space="preserve"><value>{option} needs a valid value.</value></data>
+  <data name="Headless_UnknownOption" xml:space="preserve"><value>Unknown option: {option}</value></data>
+  <data name="Headless_BadSize" xml:space="preserve"><value>Size must be 1 to {max}: {width}×{height}</value></data>
+  <data name="Headless_BadFrame" xml:space="preserve"><value>Frame must be from 0 to less than {count}: {frame}</value></data>
+  <data name="Headless_BadLayer" xml:space="preserve"><value>Layer must be from 0 to less than {count}: {layer}</value></data>
+  <data name="Headless_FileExists" xml:space="preserve"><value>The file already exists: {path}</value></data>
+  <data name="Headless_Created" xml:space="preserve"><value>New project {width}×{height}</value></data>
+  <data name="Headless_SavedAtEnd" xml:space="preserve"><value>Without the window, changes are saved when the command ends.</value></data>
+  <data name="Headless_OneFile" xml:space="preserve"><value>Without the window, only the target file is edited. Run another command for other files.</value></data>
+  <data name="Headless_NeedsWindow" xml:space="preserve"><value>This tool needs the Chickxel window (open it and connect through MCP).</value></data>
+  <data name="Headless_VfxOnly" xml:space="preserve"><value>VFX tools only work on a VFX target (.json file or vfx:name).</value></data>
+  <data name="Headless_ProjectOnly" xml:space="preserve"><value>This tool only works on a project target (.chickxel or an image).</value></data>
+  <data name="Headless_Saved" xml:space="preserve"><value>Saved: {path}</value></data>
+  <data name="Headless_NotSaved" xml:space="preserve"><value>Not saved because of the error.</value></data>
+  <data name="Headless_Image" xml:space="preserve"><value>Image: {path}</value></data>
+  <data name="Headless_NoColorView" xml:space="preserve"><value>This terminal can't show colors. Use call &lt;target&gt; get_image to get a PNG.</value></data>
+  <data name="Headless_ViewProject" xml:space="preserve"><value>{name} · {width}×{height} · frame {frame}/{frames} · {layers} layers</value></data>
+  <data name="Headless_ViewVfx" xml:space="preserve"><value>{name} · {emitters} emitters · {frames} frames over {seconds}s</value></data>
+  <data name="Terminal_TipView" xml:space="preserve"><value>Show an image, project or VFX in the terminal</value></data>
+  <data name="Terminal_TipCall" xml:space="preserve"><value>Edit without the window using the AI tools</value></data>
+  <data name="Terminal_TipTools" xml:space="preserve"><value>List the tools you can use</value></data>
+  <data name="Terminal_Target" xml:space="preserve"><value>target</value></data>
+  <data name="Terminal_Links" xml:space="preserve"><value>Links</value></data>
+  <data name="Terminal_LinkSite" xml:space="preserve"><value>Website</value></data>
+  <data name="Terminal_LinkDiscord" xml:space="preserve"><value>Discord</value></data>
+  <data name="Terminal_LinkStore" xml:space="preserve"><value>Asset store</value></data>
+  <data name="Terminal_Hints" xml:space="preserve"><value>Drag a file into the terminal to type its path.
+Ask your AI to "edit it with chickxel call" to work without the window.</value></data>
+  <data name="Headless_HelpTools" xml:space="preserve"><value>Usage: {program} tools [tool|word] [--json]
+
+List the AI tools you can use without the window (the same tools as the AI chat and MCP). Window-only tools are left out.
+  tools                  every tool with a one-line description
+  tools draw_pixels      that tool's description and arguments (JSON schema)
+  tools layer            only tools whose name contains the word
+  --json                 JSON in the shape of MCP tools/list</value></data>
+  <data name="Headless_HelpCall" xml:space="preserve"><value>Usage: {program} call &lt;target&gt; &lt;tool&gt; [args] [--out &lt;path&gt;] [--dry-run] [--images &lt;folder&gt;] [--json]
+
+Run one tool. If the target changed, it is saved at the end.
+  args              JSON text, @file (JSON in a file), - or @- (standard input). Default: no arguments
+  --out &lt;path&gt;      save somewhere else   --dry-run   don't save
+  --images &lt;folder&gt; where image results (PNG) go (default: temp folder)
+  --json            the tool result as raw JSON
+Examples:
+  {program} call hero.chickxel get_document
+  {program} call hero.chickxel fill '{{"x":3,"y":4,"color":"#FF8A2A"}}'
+  {program} call fire.json load_vfx_preset '{{"id":"fire"}}'
+See a tool's arguments with {program} tools &lt;tool&gt;.</value></data>
+  <data name="Headless_HelpBatch" xml:space="preserve"><value>Usage: {program} batch &lt;target&gt; &lt;file.json|-&gt; [--out &lt;path&gt;] [--dry-run] [--images &lt;folder&gt;] [--json]
+
+Run several tools in order and save once if they all succeed. If one fails, it stops there and nothing is saved.
+File shape:
+  [{{"tool": "add_frame"}}, {{"tool": "fill", "args": {{"x": 0, "y": 0, "color": "#FFD84A"}}}}]</value></data>
+  <data name="Headless_HelpView" xml:space="preserve"><value>Usage: {program} view &lt;target&gt; [--frame N] [--layer N] [--frames] [--count N]
+
+Draw the picture in the terminal with half blocks (terminals without color get the info only).
+  --frame N    frame N (from 0)          --layer N   only that layer
+  --frames     every frame side by side
+  --count N    VFX: a strip of N cells (1–16, default 6)</value></data>
+  <data name="Headless_HelpNew" xml:space="preserve"><value>Usage: {program} new &lt;file.chickxel&gt; [--size 32x32] [--background #RRGGBB]
+
+Create an empty project. An existing file is never overwritten. Without an extension, .chickxel is added.</value></data>
+  <data name="Headless_HelpVfxList" xml:space="preserve"><value>Usage: {program} vfx-list [--json]
+
+List your VFX (asset library). Use the vfx:&lt;ID&gt; at the start of a line as the target of call, batch and view.</value></data>
+  <data name="Headless_HelpTargets" xml:space="preserve"><value>Targets:
+  hero.chickxel     a project
+  hero.png          an image (saved beside it as hero.chickxel)
+  fire.json         a VFX JSON file (created if missing)
+  vfx:&lt;name|ID&gt;     one of your VFX (received VFX are saved as a new copy)</value></data>
+  <data name="Headless_ToolsHint" xml:space="preserve"><value>{count} tools · arguments: tools {example} · search by name: tools layer</value></data>
+  <data name="Terminal_GroupExport" xml:space="preserve"><value>Export and convert</value></data>
+  <data name="Terminal_GroupEdit" xml:space="preserve"><value>View and edit without the window</value></data>
+  <data name="Terminal_GroupTerminal" xml:space="preserve"><value>Terminal</value></data>
+  <data name="Terminal_TipBatch" xml:space="preserve"><value>Run several tools in order and save once</value></data>
+  <data name="Terminal_TipNew" xml:space="preserve"><value>Create an empty project</value></data>
+  <data name="Terminal_TipToolsFind" xml:space="preserve"><value>List tools; give a name or word to narrow it down</value></data>
+  <data name="Terminal_TipVfxList" xml:space="preserve"><value>List your VFX and their target names (vfx:ID)</value></data>
+  <data name="Terminal_TipHelpCommand" xml:space="preserve"><value>Full usage of one command (/help call)</value></data>
+  <data name="Terminal_TipHelpAll" xml:space="preserve"><value>The whole command-line help (incl. per-OS notes)</value></data>
+  <data name="Terminal_TipClear" xml:space="preserve"><value>Clear the screen and show the start screen</value></data>
+  <data name="Terminal_TipQuit" xml:space="preserve"><value>Quit</value></data>
+  <data name="Terminal_HelpOutside" xml:space="preserve"><value>Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image</value></data>
+  <data name="Terminal_Command" xml:space="preserve"><value>command</value></data>
 </root>

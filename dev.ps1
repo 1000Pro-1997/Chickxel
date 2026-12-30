@@ -1,12 +1,29 @@
-param(
-    [ValidateSet('start', 'restart', 'stop', 'close', 'status')]
-    [string]$Action = 'start'
-)
-
 $ErrorActionPreference = 'Stop'
+$command = @($args)
+if ($command.Count -gt 1 -and $command[0] -eq '-Action') {
+    $command = @($command | Select-Object -Skip 1)
+}
+if ($command.Count -eq 0) { $command = @('tui') }
+$Action = $command[0]
 $root = $PSScriptRoot
 $project = Join-Path $root 'src\Chickxel.App\Chickxel.App.csproj'
 $exe = Join-Path $root 'src\Chickxel.App\bin\Debug\net10.0\Chickxel.App.exe'
+$cli = Join-Path (Split-Path -Parent $exe) 'Chickxel.App.dll'
+
+if ($Action -in 'tui', 'export', 'pixelate', 'tools', 'call', 'batch', 'view', 'new', 'vfx-list', 'help', '--help', '-h', '--version') {
+    $buildOutput = & dotnet build $project -c Debug --nologo -v q
+    if ($LASTEXITCODE -ne 0) {
+        $buildOutput | ForEach-Object { [Console]::Error.WriteLine($_) }
+        exit $LASTEXITCODE
+    }
+    & dotnet $cli @command
+    exit $LASTEXITCODE
+}
+
+if ($Action -notin 'start', 'restart', 'stop', 'close', 'status') {
+    [Console]::Error.WriteLine('Usage: chickxel [tui | export | pixelate | tools | call | batch | view | new | vfx-list | start | restart | stop | close | status]')
+    exit 2
+}
 
 function Get-DevProcesses {
     @(Get-Process -Name 'Chickxel.App' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe })

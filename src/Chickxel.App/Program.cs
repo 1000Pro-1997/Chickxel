@@ -109,6 +109,8 @@ public sealed class App : Application
                     Dispatcher.UIThread.Post(main.Close);
                 });
             desktop.MainWindow = main;
+            // ZIP으로 받은 앱도 첫 실행 뒤 새 터미널에서 chickxel 명령을 쓸 수 있게 한다.
+            _ = Task.Run(TerminalRegistration.Register);
             // 끝날 때(OS가 끌 때 포함) 백그라운드에서 쓰던 설정·대화를 마저 쓴다 — 끄기를 오래 붙잡지 않게 잠깐만 기다린다.
             desktop.ShutdownRequested += (_, _) => FlushPending();
             desktop.Exit += (_, _) => FlushPending();
