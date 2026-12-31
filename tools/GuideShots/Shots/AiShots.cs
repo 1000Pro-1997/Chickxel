@@ -1205,13 +1205,14 @@ internal static class AiShots
         var step = (Panel)row.GetVisualParent()!;
         var snapshot = step.Children[0];
         var insert = row.Children[1];
+        var markup = row.Children[2];
         var bubble = (Control)LastActions(chat, Claude).GetVisualParent()!;
-        // ① 결과 그림 ② 이 단계 되돌리기 ③ 새 레이어로 넣기.
-        k.Save(w, crop: Union(w, 10, bubble, step), titleBar: false, marks: [snapshot, button, insert]);
+        // ① 결과 그림 ② 이 단계 되돌리기 ③ 새 레이어로 넣기 ④ 이미지 수정.
+        k.Save(w, crop: Union(w, 10, bubble, step), titleBar: false, marks: [snapshot, button, insert, markup]);
         k.Click(button, settleMs: 400);
         chat.Main.Title = MainTitle;
-        // ④ 다시 적용(누른 뒤 — 캔버스의 외곽선도 사라짐).
-        Composite(k, "ai-undo-2", chat.Main, [(chat.Window, ChatAt)], [button], firstNumber: 4);
+        // ⑤ 다시 적용(누른 뒤 — 캔버스의 외곽선도 사라짐).
+        Composite(k, "ai-undo-2", chat.Main, [(chat.Window, ChatAt)], [button], firstNumber: 5);
     }
 
     [Shot("ai-edit-last")]

@@ -191,6 +191,11 @@ internal static class ScreenAssetShots
             // 6: 브러시 칸 — 기본 브러시(내 브러시) 하나를 고른 모습
             ShotKit.Get<TabStrip>(w, "_filter").SelectedIndex = 3;
             ShotKit.Pump(400);
+            // 기본 브러시는 이제 공식 패키지로 받은 브러시라 내 브러시 모음이 비어 있다 — 첫 공식 브러시를 내 브러시로 복사해 고른다.
+            if (shapeCtx.Brushes.Presets.Count == 0)
+                typeof(AssetManagerWindow).Assembly.GetType("Chickxel.App.BrushActions")!.GetMethod("Add", Any)!.Invoke(null, [shapeCtx, OfficialBrushes.Items[0].Brush]);
+            ShotKit.Call(w, "Refresh");
+            ShotKit.Pump(300);
             var brush = shapeCtx.Brushes.Presets[0];
             ShotKit.Set(w, "_selectKey", "brush:" + brush.Id);
             ShotKit.Call(w, "Refresh");
