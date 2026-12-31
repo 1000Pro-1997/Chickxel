@@ -1,6 +1,7 @@
 using Point = System.Drawing.Point;
 using Rectangle = System.Drawing.Rectangle;
 using Avalonia;
+using System.Text.Json.Nodes;
 using Avalonia.Controls;
 using Chickxel.App;
 using Chickxel.Core.Animation;
@@ -35,6 +36,147 @@ internal static class ChangelogClips
             }
         rec.Save("docs/assets/changelog/anim-vfx", ClipFormat.Gif);
     }
+
+    /// <summary>
+    /// 부모 밖으로 끌어내기(<c>layer-drag-out.gif</c>): 기사 병아리 문서(<see cref="ChickDocument"/>)의 타임라인에서 Character의 자식 Helmet을 골라
+    /// 위로 끌어 부모 행(Character) 가운데를 지나면 한 단계 바깥(맨 위 단계, Gear와 Character 사이)으로 나오는 것을 보인다(틈 테두리가 들여쓰기 없이 바뀜).
+    /// 영역은 레이어 이름 칸과 프레임 몇 칸, 그 위 캔버스 조금.
+    /// </summary>
+    [Shot("clip-changelog-layer-drag-out")]
+    public static void LayerDragOut(ShotKit k)
+    {
+        var path = ChickDocument(k);
+        App.Settings.BottomHeight = 300;
+        App.Settings.ShowPivot = false;
+        var m = k.Main(path, null, 1500, 860);
+        ShotKit.Call(m, "SetLeftPanes", false, false, false);
+        k.Settle(400);
+        // 열 때 화면 맞추기가 끝난 뒤 배율을 줄여 병아리 전체가 타임라인 바로 위에 들어오게.
+        ToolFileHelp.Canvas(m).SetZoom(12);
+        k.Settle(400);
+        var grid = TimelineGrid(m);
+        var p = ToolFileHelp.Ctx(m).Project!;
+        Avalonia.Point Row(string name, double dy = 0)
+        {
+            int y = (int)ShotKit.Call(grid, "LayerY", p.IndexOf(p.Layers.First(l => l.Name == name)))!;
+            return grid.TranslatePoint(new Avalonia.Point(130, y + 18 + dy), m)!.Value;
+        }
+        var g = ShotKit.Bounds(grid, m);
+        // 타임라인(레이어 이름 칸 + 프레임 몇 칸)과 그 위 캔버스의 병아리 전체.
+        var top = ToolFileHelp.At(m, 0, 0).Y - 16;
+        var right = Math.Max(g.X + 560, ToolFileHelp.At(m, p.Width, 0).X + 16);
+        var crop = new Rect(g.X, top, right - g.X, g.Bottom - top).Intersect(new Rect(m.ClientSize));
+        using var rec = new ClipRecorder(k, m, crop, frameMs: 40);
+        // Helmet을 미리 골라 둔다(고른 이름을 눌러 끌어야 순서 바꾸기 — 녹화 중에 누르면 두 번 누르기로 이름 바꾸기가 될 수 있음).
+        var helmet = Row("Helmet");
+        k.Click(m, helmet, settleMs: 800);
+        k.Hover(m, helmet + new Vector(160, 60), 600);
+        rec.Place(helmet + new Vector(160, 60));
+        rec.Hold(700);
+        // 같은 x로 위로 끈다: 부모 행 가운데를 지나면 한 단계 바깥으로.
+        rec.Move(helmet, 700);
+        rec.Hold(200);
+        var character = Row("Character");
+        rec.Down();
+        rec.Hold(250);
+        rec.Move(helmet + new Vector(0, -10), 200, ease: false);
+        rec.Move(character + new Vector(0, -4), 900, ease: false);
+        rec.Hold(500);
+        rec.Move(character + new Vector(0, -14), 500, ease: false);
+        rec.Hold(1000);
+        rec.Up();
+        rec.Hold(400);
+        var helmetLayer = p.Layers.First(l => l.Name == "Helmet");
+        if (helmetLayer.Parent is not null) throw new InvalidOperationException("helmet still has parent " + helmetLayer.Parent.Name);
+        rec.Move(Row("Helmet") + new Vector(160, 40), 600);
+        rec.Hold(1800);
+        rec.Save("docs/assets/changelog/layer-drag-out", ClipFormat.Gif);
+    }
+
+    /// <summary>
+    /// 캔버스 모습 아래 "이미지 수정"(<c>chat-edit-image.gif</c>): 병아리 그림(<c>chick-original</c>)을 열고 대본 AI 차례(빨간 목도리 그리기 — <see cref="AiChat"/>)가 끝난 채팅에서
+    /// 결과 그림 아래 단추 줄(이 단계 되돌리기 · 새 레이어로 넣기 · 이미지 수정)의 "이미지 수정"을 눌러 그림 표시 창을 열고, 목도리 둘레에 선을 긋고 댓글을 단다.
+    /// 영역은 메인 창 가운데(채팅 창과 그림 표시 창이 놓이는 자리).
+    /// </summary>
+    [Shot("clip-changelog-chat-edit-image")]
+    public static void ChatEditImage(ShotKit k)
+    {
+        var chick = Path.Combine(k.WorkDir, "chick.png");
+        File.Copy(Path.Combine(ShotKit.Root, "docs", "assets", "mascot", "chick-original.png"), chick, overwrite: true);
+        App.Settings.FilesVisible = false;
+        const int mainW = 1000, mainH = 760, chatW = 430, chatH = 600, markW = 600, markH = 600;
+        var m = k.Main(chick, null, mainW, mainH);
+        var chat = AiChat.Open(k, m, AiChat.Claude, chatW, chatH);
+        JsonObject Line(int x1, int y1, int x2, int y2, string color)
+            => new() { ["shape"] = "line", ["x1"] = x1, ["y1"] = y1, ["x2"] = x2, ["y2"] = y2, ["color"] = color };
+        chat.Send(AiChat.Claude, "Give the chick a red scarf", new Script()
+            .Think(380)
+            .Tool("get_image", seconds: 2)
+            .Tool("add_layer", new JsonObject { ["name"] = "Scarf" })
+            .Tool("draw_shape", Line(1, 8, 12, 8, "#E53935"))
+            .Tool("draw_shape", Line(2, 9, 11, 9, "#B71C1C"))
+            .Tool("draw_shape", Line(9, 10, 9, 11, "#E53935"))
+            .Text("I added a **Scarf** layer and drew a red scarf around the chick's neck, with a short tail hanging on the right.")
+            .Done(0.024, 14200));
+        var edit = ShotKit.All<Button>(chat.Messages(AiChat.Claude)).Last(b => b.IsEffectivelyVisible && ShotKit.All<TextBlock>(b).Any(t => t.Text == Chickxel.App.Localization.UiStrings.Chat_ImageMarkup_Open));
+        edit.BringIntoView();
+        k.Settle(300);
+
+        // 채팅 창과 그림 표시 창이 메인 창 가운데에 놓이므로(ClipRecorder) 둘을 함께 담는 가운데 띠.
+        int cropW = Math.Max(chatW, markW) + 60;
+        var crop = new Rect((mainW - cropW) / 2.0, 0, cropW, mainH);
+        using var rec = new ClipRecorder(k, m, crop, frameMs: 40);
+        rec.Place(new Avalonia.Point(crop.Right - 30, crop.Y + 200));
+        rec.Hold(900);
+        rec.Move(rec.At(edit), 800);
+        rec.Hold(500);
+        rec.PressAndRelease(rec.At(edit), 0, pressMs: 150);
+        k.Settle(300);
+        var d = k.Windows.Last(x => x.GetType().Name == "ImageMarkupWindow");
+        d.Width = markW;
+        d.Height = markH;
+        k.Settle(400);
+        rec.Hold(900);
+
+        var board = ShotKit.Get<Control>(d, "_board");
+        var tools = ShotKit.Get<Avalonia.Controls.Primitives.ToggleButton[]>(d, "_tools");
+        // 그림 기준 0~1 자리 → 메인 창 좌표.
+        Avalonia.Point At(double x, double y)
+        {
+            var area = (Rect)ShotKit.Call(board, "ImageArea", board.Bounds.Size)!;
+            return rec.BoundsOf(board).TopLeft + new Vector(area.X + x * area.Width, area.Y + y * area.Height);
+        }
+        // 그리기: 목도리(그림 8~11줄) 둘레를 감싸는 타원.
+        rec.Cursor = ClipCursor.Cross;
+        double cx = 0.5, cy = 0.73, rx = 0.47, ry = 0.17;
+        var ring = Enumerable.Range(0, 49).Select(i =>
+        {
+            double t = i / 48.0 * 2 * Math.PI;
+            return At(cx - rx * Math.Cos(t), cy - ry * Math.Sin(t));
+        }).ToList();
+        rec.Move(ring[0], 900);
+        rec.Down();
+        rec.Trace(ring.Skip(1).ToList(), 1300);
+        rec.Up();
+        rec.Hold(500);
+        // 댓글: 목도리 끝에 번호 표시와 글.
+        rec.Cursor = ClipCursor.Arrow;
+        rec.Click(rec.At(tools[1]), 800, afterMs: 400);
+        var commentAt = At(0.82, 0.88);
+        rec.Click(commentAt, 800, afterMs: 400);
+        rec.Type("Make the scarf longer", 70);
+        rec.Hold(300);
+        rec.Key(Avalonia.Input.Key.Enter, afterMs: 600);
+        // 번호 표시에 올리면 댓글 글이 풍선으로 보인다.
+        rec.Move(commentAt + new Vector(60, 60), 500);
+        rec.Hold(300);
+        rec.Move(commentAt, 600);
+        rec.Hold(2600);
+        rec.Save("docs/assets/changelog/chat-edit-image", ClipFormat.Gif);
+        d.Close();
+    }
+
+    private static Control TimelineGrid(MainForm m) => ShotKit.Get<Control>(ShotKit.Get<Control>(m, "_timeline"), "_grid");
 
     /// <summary>무대 배율(정수 배 — 픽셀이 또렷하게)과 움직임·효과 범위 둘레에 둘 여백(장면 픽셀).</summary>
     private const int StageZoom = 8, StageMargin = 3;
