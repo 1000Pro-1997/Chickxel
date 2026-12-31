@@ -31,6 +31,7 @@
 <tr><td>{{screen.page-trash}}</td><td>{{screen.page-trash.d}}</td></tr>
 <tr><td>{{screen.page-lospec}}</td><td>{{screen.page-lospec.d}}</td></tr>
 <tr><td>{{screen.page-convert}}</td><td>{{screen.page-convert.d}}</td></tr>
+<tr><td>{{screen.page-indexed}}</td><td>{{screen.page-indexed.d}}</td></tr>
 <tr><td>{{screen.page-play-test}}</td><td>{{screen.page-play-test.d}}</td></tr>
 <tr><td>{{screen.page-play-names}}</td><td>{{screen.page-play-names.d}}</td></tr>
 </tbody>
@@ -84,6 +85,17 @@
 <li>{{screen-top-bar.mb-account}}</li>
 <li>{{screen-top-bar.mb-update}}</li>
 </ul>
+<div class="table-wrap"><table>
+<thead><tr><th>{{screen-top-bar.mb-th-tab}}</th><th>{{screen-top-bar.mb-th-does}}</th></tr></thead>
+<tbody>
+<tr><td>{{screen-top-bar.mb-tab-draw}}</td><td>{{screen-top-bar.mb-draw}}</td></tr>
+<tr><td>{{screen-top-bar.mb-tab-anim}}</td><td>{{screen-top-bar.mb-anim}}</td></tr>
+<tr><td>{{screen-top-bar.mb-tab-vfx}}</td><td>{{screen-top-bar.mb-vfx}}</td></tr>
+<tr><td>{{screen-top-bar.mb-tab-maker}}</td><td>{{screen-top-bar.mb-maker}}</td></tr>
+<tr><td>{{screen-top-bar.mb-tab-off}}</td><td>{{screen-top-bar.mb-off}}</td></tr>
+</tbody>
+</table></div>
+<p>{{screen-top-bar.mb-window}}</p>
 
 <h3 id="screen-workspaces">{{screen-workspaces.1}}</h3>
 <figure class="shot"><img src="{{root}}assets/guide/screen-workspaces.png" alt="{{screen-workspaces.alt}}" width="1144" height="112" loading="lazy"><figcaption>{{screen-workspaces.cap}}</figcaption></figure>
@@ -406,6 +418,7 @@
 <li>{{screen-palette.3}}</li>
 <li>{{screen-palette.5}}</li>
 <li>{{screen-palette.header}}</li>
+<li>{{screen-palette.doc-section}}</li>
 </ul>
 <h4>{{screen-palette.swatches}}</h4>
 <ul>
@@ -479,6 +492,73 @@
 <figure class="shot"><img src="{{root}}assets/guide/screen-palette-compare-dither.png" alt="{{screen-palette.cmp.alt}}" width="784" height="272" loading="lazy"><figcaption>{{screen-palette.cmp}}</figcaption></figure>
 <p>{{screen-palette.cmp-body}}</p>
 <p>{{screen-palette.dither}}</p>
+
+<h3 id="screen-palette-indexed">{{screen-palette-indexed.1}}</h3>
+<p>{{screen-palette-indexed.intro}}</p>
+<h4>{{screen-palette-indexed.h-mode}}</h4>
+<ul>
+<li>{{screen-palette-indexed.mode-limit}}</li>
+<li>{{screen-palette-indexed.mode-snap}}</li>
+<li>{{screen-palette-indexed.mode-stroke}}</li>
+<li>{{screen-palette-indexed.mode-edit}}</li>
+<li>{{screen-palette-indexed.mode-outside}}</li>
+</ul>
+<p>{{screen-palette-indexed.snap-note}}</p>
+<h4>{{screen-palette-indexed.h-section}}</h4>
+<ul>
+<li>{{screen-palette-indexed.sec-shown}}</li>
+<li>{{screen-palette-indexed.sec-click}}</li>
+<li>{{screen-palette-indexed.sec-edit}}</li>
+<li>{{screen-palette-indexed.sec-drag}}</li>
+<li>{{screen-palette-indexed.sec-undo}}</li>
+</ul>
+<h4>{{screen-palette-indexed.h-menu}}</h4>
+<p>{{screen-palette-indexed.menu-intro}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{screen-palette.th-item}}</th><th>{{screen-palette.th-does}}</th></tr></thead>
+<tbody>
+<tr><td>{{screen-palette-indexed.m-add}}</td><td>{{screen-palette-indexed.m-add.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.m-edit}}</td><td>{{screen-palette-indexed.m-edit.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.m-remove}}</td><td>{{screen-palette-indexed.m-remove.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.m-sort}}</td><td>{{screen-palette-indexed.m-sort.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.m-cleanup}}</td><td>{{screen-palette-indexed.m-cleanup.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.m-from}}</td><td>{{screen-palette-indexed.m-from.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.m-copy}}</td><td>{{screen-palette-indexed.m-copy.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.m-mode}}</td><td>{{screen-palette-indexed.m-mode.d}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{screen-palette-indexed.h-convert}}</h4>
+<p>{{screen-palette-indexed.convert-intro}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{screen-palette-indexed.th-source}}</th><th>{{screen-palette-indexed.th-colors}}</th></tr></thead>
+<tbody>
+<tr><td>{{screen-palette-indexed.src-exact}}</td><td>{{screen-palette-indexed.src-exact.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.src-reduce}}</td><td>{{screen-palette-indexed.src-reduce.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.src-doc}}</td><td>{{screen-palette-indexed.src-doc.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.src-app}}</td><td>{{screen-palette-indexed.src-app.d}}</td></tr>
+</tbody>
+</table></div>
+<p>{{screen-palette-indexed.convert-dither}}</p>
+<p>{{screen-palette-indexed.convert-rgb}}</p>
+<h4>{{screen-palette-indexed.h-cleanup}}</h4>
+<p>{{screen-palette-indexed.cleanup-intro}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{screen-palette.th-item}}</th><th>{{screen-palette.th-does}}</th></tr></thead>
+<tbody>
+<tr><td>{{screen-palette-indexed.c-unused}}</td><td>{{screen-palette-indexed.c-unused.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.c-merge}}</td><td>{{screen-palette-indexed.c-merge.d}}</td></tr>
+<tr><td>{{screen-palette-indexed.c-sort}}</td><td>{{screen-palette-indexed.c-sort.d}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{screen-palette-indexed.h-files}}</h4>
+<ul>
+<li>{{screen-palette-indexed.f-png}}</li>
+<li>{{screen-palette-indexed.f-snap}}</li>
+<li>{{screen-palette-indexed.f-rgba}}</li>
+<li>{{screen-palette-indexed.f-gif}}</li>
+<li>{{screen-palette-indexed.f-open}}</li>
+<li>{{screen-palette-indexed.f-ai}}</li>
+</ul>
 
 <h3 id="screen-color-picker">{{screen-color-picker.1}}</h3>
 <figure class="shot"><img src="{{root}}assets/guide/screen-color-picker.png" alt="{{screen-color-picker.13.alt}}" width="249" height="333" loading="lazy"><figcaption>{{screen-color-picker.14}}</figcaption></figure>

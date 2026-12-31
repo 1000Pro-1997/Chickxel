@@ -10,6 +10,10 @@
 <tr><td>{{export.p-import}}</td><td>{{export.p-import.d}}</td></tr>
 <tr><td>{{export.p-gif}}</td><td>{{export.p-gif.d}}</td></tr>
 <tr><td>{{export.p-gallery}}</td><td>{{export.p-gallery.d}}</td></tr>
+<tr><td>{{export.p-batch}}</td><td>{{export.p-batch.d}}</td></tr>
+<tr><td>{{export.p-cli}}</td><td>{{export.p-cli.d}}</td></tr>
+<tr><td>{{export.p-terminal}}</td><td>{{export.p-terminal.d}}</td></tr>
+<tr><td>{{export.p-tilemap}}</td><td>{{export.p-tilemap.d}}</td></tr>
 </tbody>
 </table></div>
 
@@ -98,6 +102,7 @@
 <li>{{screen-export.files-2}}</li>
 <li>{{screen-export.files-3}}</li>
 <li>{{screen-export.files-local}}</li>
+<li>{{screen-export.files-indexed}}</li>
 </ul>
 <h4>{{screen-export.tint.h}}</h4>
 <figure class="shot"><img src="{{root}}assets/guide/screen-export-tint.png" alt="{{screen-export.tint-ex.alt}}" width="289" height="73" loading="lazy"><figcaption>{{screen-export.tint-ex}}</figcaption></figure>
@@ -121,6 +126,7 @@
 <tr><td>{{UiStrings.Export_EngineUnity}}</td><td>{{screen-export.engine-unity}}</td></tr>
 <tr><td>{{UiStrings.Export_EngineGodot}}</td><td>{{screen-export.engine-godot}}</td></tr>
 <tr><td class="nolink">{{UiStrings.Export_EngineJson}}</td><td>{{screen-export.engine-json}}</td></tr>
+<tr><td class="nolink">{{UiStrings.Export_EngineTiled}}</td><td>{{screen-export.engine-tiled}}</td></tr>
 </tbody>
 </table></div>
 <h4>{{screen-export.unity-assets}}</h4>
@@ -218,6 +224,7 @@
 <p>{{screen-gallery.multi-list}}</p>
 <h4>{{screen-gallery.anim-title}}</h4>
 <p>{{screen-gallery.anim}}</p>
+<p>{{screen-gallery.anim-share}}</p>
 <h4>{{screen-gallery.share}}</h4>
 <p>{{screen-gallery.share-body}}</p>
 <h4>{{screen-gallery.download}}</h4>
@@ -231,5 +238,196 @@
 <li>{{screen-gallery.daily}}</li>
 <li>{{screen-gallery.xp}}</li>
 <li>{{screen-gallery.cards}}</li>
+</ul>
+
+<h3 id="screen-batch-export">{{screen-batch-export.1}}</h3>
+<figure class="shot"><img src="{{root}}assets/guide/screen-batch-export.png" alt="{{screen-batch-export.alt}}" width="674" height="688" loading="lazy"><figcaption>{{screen-batch-export.cap}}</figcaption></figure>
+<p>{{screen-batch-export.intro}}</p>
+<ul class="marks">
+<li>{{screen-batch-export.m-folder}}</li>
+<li>{{screen-batch-export.m-files}}</li>
+<li>{{screen-batch-export.m-options}}</li>
+<li>{{screen-batch-export.m-progress}}</li>
+<li>{{screen-batch-export.m-run}}</li>
+</ul>
+<h4>{{screen-batch-export.h-state}}</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>{{screen-batch-export.th-state}}</th><th>{{screen-batch-export.th-means}}</th></tr></thead>
+<tbody>
+<tr><td>{{screen-batch-export.s-rows}}</td><td>{{screen-batch-export.s-rows.d}}</td></tr>
+<tr><td>{{UiStrings.BatchExport_NoRows}}</td><td>{{screen-batch-export.s-norows.d}}</td></tr>
+<tr><td>{{UiStrings.BatchExport_Unreadable}}</td><td>{{screen-batch-export.s-unreadable.d}}</td></tr>
+<tr><td>{{screen-batch-export.s-done}}</td><td>{{screen-batch-export.s-done.d}}</td></tr>
+<tr><td>{{UiStrings.BatchExport_Nothing}}</td><td>{{screen-batch-export.s-nothing.d}}</td></tr>
+<tr><td>{{UiStrings.BatchExport_Failed}}</td><td>{{screen-batch-export.s-failed.d}}</td></tr>
+<tr><td>{{UiStrings.BatchExport_Cancelled}}</td><td>{{screen-batch-export.s-cancelled.d}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{screen-batch-export.h-options}}</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>{{screen-batch-export.th-setting}}</th><th>{{screen-batch-export.th-does}}</th></tr></thead>
+<tbody>
+<tr><td>{{UiStrings.BatchExport_OnSave}}</td><td>{{screen-batch-export.o-onsave}}</td></tr>
+<tr><td>{{UiStrings.BatchExport_Outside}}</td><td>{{screen-batch-export.o-outside}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{screen-batch-export.h-notes}}</h4>
+<ul>
+<li>{{screen-batch-export.n-unsaved}}</li>
+<li>{{screen-batch-export.n-readonly}}</li>
+<li>{{screen-batch-export.n-same}}</li>
+<li>{{screen-batch-export.n-tilemap}}</li>
+</ul>
+
+<h3 id="export-cli">{{export-cli.1}}</h3>
+<p>{{export-cli.intro}}</p>
+<pre><code>Chickxel.exe export hero.chickxel
+Chickxel.exe export Sprites --recursive --out build/sprites --format png --scale 2
+Chickxel.exe export hero.chickxel --format gif --tag walk --out out
+Chickxel.exe pixelate art --preset quick --out pixel</code></pre>
+<p>{{export-cli.help}}</p>
+<div class="note">{{export-cli.typo}}</div>
+<h4>{{export-cli.h-modes}}</h4>
+<p>{{export-cli.modes}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>--format</th><th>{{export-cli.th-makes}}</th></tr></thead>
+<tbody>
+<tr><td><code>sheet</code></td><td>{{export-cli.f-sheet}}</td></tr>
+<tr><td><code>png</code> <code>jpg</code> <code>tga</code> <code>bmp</code></td><td>{{export-cli.f-image}}</td></tr>
+<tr><td><code>atlas</code></td><td>{{export-cli.f-atlas}}</td></tr>
+<tr><td><code>frames</code></td><td>{{export-cli.f-frames}}</td></tr>
+<tr><td><code>gif</code> <code>apng</code></td><td>{{export-cli.f-anim}}</td></tr>
+<tr><td><code>json</code></td><td>{{export-cli.f-json}}</td></tr>
+<tr><td><code>unity</code></td><td>{{export-cli.f-unity}}</td></tr>
+<tr><td><code>godot</code> <code>godot-scene</code></td><td>{{export-cli.f-godot}}</td></tr>
+<tr><td><code>mp4</code></td><td>{{export-cli.f-mp4}}</td></tr>
+</tbody>
+</table></div>
+<p>{{export-cli.f-notes}}</p>
+<h4>{{export-cli.h-options}}</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>{{export-cli.th-option}}</th><th>{{export-cli.th-does}}</th></tr></thead>
+<tbody>
+<tr><td><code>-o, --out &lt;folder&gt;</code></td><td>{{export-cli.o-out}}</td></tr>
+<tr><td><code>-f, --format &lt;name&gt;</code></td><td>{{export-cli.o-format}}</td></tr>
+<tr><td><code>--scale &lt;N&gt;</code></td><td>{{export-cli.o-scale}}</td></tr>
+<tr><td><code>--tag &lt;name&gt;</code></td><td>{{export-cli.o-tag}}</td></tr>
+<tr><td><code>--frames &lt;a-b&gt;</code></td><td>{{export-cli.o-frames}}</td></tr>
+<tr><td><code>-r, --recursive</code></td><td>{{export-cli.o-recursive}}</td></tr>
+<tr><td><code>--on-save</code></td><td>{{export-cli.o-onsave}}</td></tr>
+<tr><td><code>--allow-outside</code></td><td>{{export-cli.o-outside}}</td></tr>
+<tr><td><code>--dry-run</code></td><td>{{export-cli.o-dryrun}}</td></tr>
+<tr><td><code>-q, --quiet</code></td><td>{{export-cli.o-quiet}}</td></tr>
+<tr><td><code>--json</code></td><td>{{export-cli.o-json}}</td></tr>
+<tr><td><code>--log &lt;file&gt;</code></td><td>{{export-cli.o-log}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{export-cli.h-outside}}</h4>
+<p>{{export-cli.outside}}</p>
+<h4>{{export-cli.h-exit}}</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>{{export-cli.th-code}}</th><th>{{export-cli.th-means}}</th></tr></thead>
+<tbody>
+<tr><td><code>0</code></td><td>{{export-cli.e-0}}</td></tr>
+<tr><td><code>1</code></td><td>{{export-cli.e-1}}</td></tr>
+<tr><td><code>2</code></td><td>{{export-cli.e-2}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{export-cli.h-json}}</h4>
+<p>{{export-cli.json-intro}}</p>
+<pre><code>Chickxel.exe export Sprites -r --dry-run --json &gt; plan.json</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th>{{export-cli.th-field}}</th><th>{{export-cli.th-means}}</th></tr></thead>
+<tbody>
+<tr><td><code>command</code> · <code>dryRun</code> · <code>exitCode</code> · <code>cancelled</code></td><td>{{export-cli.j-top}}</td></tr>
+<tr><td><code>summary</code></td><td>{{export-cli.j-summary}}</td></tr>
+<tr><td><code>missing[]</code></td><td>{{export-cli.j-missing}}</td></tr>
+<tr><td><code>items[]</code></td><td>{{export-cli.j-items}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{export-cli.h-tilemap}}</h4>
+<p>{{export-cli.tilemap}}</p>
+<h4>{{export-cli.h-pixelate}}</h4>
+<p>{{export-cli.pixelate}}</p>
+<pre><code>Chickxel.exe pixelate --list-presets
+Chickxel.exe pixelate art --preset quick --out pixel
+Chickxel.exe pixelate boss.png --preset quick --export-preset my-preset.json
+Chickxel.exe pixelate boss.png --preset my-preset.json --format chickxel</code></pre>
+<ul>
+<li>{{export-cli.p-list}}</li>
+<li>{{export-cli.p-file}}</li>
+<li>{{export-cli.p-out}}</li>
+</ul>
+<h4>{{export-cli.h-repeat}}</h4>
+<p>{{export-cli.repeat}}</p>
+<h4>{{export-cli.h-os}}</h4>
+<p>{{export-cli.os-intro}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{export-cli.th-where}}</th><th>{{export-cli.th-how}}</th></tr></thead>
+<tbody>
+<tr><td>{{export-cli.os-batch}}</td><td>{{export-cli.os-batch.d}}</td></tr>
+<tr><td>{{export-cli.os-cmd}}</td><td>{{export-cli.os-cmd.d}}<br><code>start /wait "" Chickxel.exe export art</code><br><code>start /wait /b "" Chickxel.exe export art &gt; out.txt</code></td></tr>
+<tr><td>PowerShell</td><td>{{export-cli.os-ps.d}}<br><code>.\Chickxel.exe export art | Out-Host; $LASTEXITCODE</code><br><code>.\Chickxel.exe export art | Out-File out.txt</code><br><code>$p = Start-Process .\Chickxel.exe -ArgumentList 'export','art' -Wait -PassThru -NoNewWindow; $p.ExitCode</code></td></tr>
+<tr><td>{{export-cli.os-noterm}}</td><td>{{export-cli.os-noterm.d}}</td></tr>
+<tr><td>macOS</td><td><code>/Applications/Chickxel.app/Contents/MacOS/Chickxel.App export art</code></td></tr>
+<tr><td>Linux</td><td><code>./Chickxel export art</code></td></tr>
+</tbody>
+</table></div>
+<h4>{{export-cli.h-ci}}</h4>
+<p>{{export-cli.ci}}</p>
+<pre><code>Chickxel.exe export Sprites -r --out build --format png --json &gt; result.json</code></pre>
+
+<h3 id="export-terminal">{{export-terminal.1}}</h3>
+<p>{{export-terminal.intro}}</p>
+<h4>{{export-terminal.h-register}}</h4>
+<p>{{export-terminal.register}}</p>
+<h4>{{export-terminal.h-home}}</h4>
+<p>{{export-terminal.home}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{export-terminal.th-command}}</th><th>{{export-terminal.th-does}}</th></tr></thead>
+<tbody>
+<tr><td><code>/export [file]</code> · <code>/pixelate [file]</code></td><td>{{export-terminal.c-export}}</td></tr>
+<tr><td><code>/presets</code></td><td>{{export-terminal.c-presets}}</td></tr>
+<tr><td><code>/view</code> · <code>/call</code> · <code>/batch</code> · <code>/new</code> · <code>/tools</code> · <code>/vfx-list</code></td><td>{{export-terminal.c-edit}}</td></tr>
+<tr><td><code>/help</code></td><td>{{export-terminal.c-help}}</td></tr>
+<tr><td><code>/clear</code></td><td>{{export-terminal.c-clear}}</td></tr>
+<tr><td><code>/quit</code></td><td>{{export-terminal.c-quit}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{export-terminal.h-edit}}</h4>
+<p>{{export-terminal.edit}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{export-terminal.th-command}}</th><th>{{export-terminal.th-does}}</th></tr></thead>
+<tbody>
+<tr><td><code>chickxel tools [tool|word] [--json]</code></td><td>{{export-terminal.e-tools}}</td></tr>
+<tr><td><code>chickxel call &lt;target&gt; &lt;tool&gt; [args]</code></td><td>{{export-terminal.e-call}}</td></tr>
+<tr><td><code>chickxel batch &lt;target&gt; &lt;calls.json&gt;</code></td><td>{{export-terminal.e-batch}}</td></tr>
+<tr><td><code>chickxel view &lt;target&gt;</code></td><td>{{export-terminal.e-view}}</td></tr>
+<tr><td><code>chickxel new &lt;file&gt; [--size 32x32]</code></td><td>{{export-terminal.e-new}}</td></tr>
+<tr><td><code>chickxel vfx-list [--json]</code></td><td>{{export-terminal.e-vfx}}</td></tr>
+</tbody>
+</table></div>
+<pre><code>chickxel tools layer
+chickxel call hero.chickxel get_document
+chickxel call hero.chickxel fill '{"x":3,"y":4,"color":"#FF8A2A"}'
+chickxel view hero.chickxel --frames
+chickxel call --help</code></pre>
+<p>{{export-terminal.help}}</p>
+<h4>{{export-terminal.h-targets}}</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>{{export-terminal.th-target}}</th><th>{{export-terminal.th-means}}</th></tr></thead>
+<tbody>
+<tr><td><code>hero.chickxel</code></td><td>{{export-terminal.t-project}}</td></tr>
+<tr><td><code>hero.png</code></td><td>{{export-terminal.t-image}}</td></tr>
+<tr><td><code>fire.json</code></td><td>{{export-terminal.t-json}}</td></tr>
+<tr><td><code>vfx:&lt;name|ID&gt;</code></td><td>{{export-terminal.t-vfx}}</td></tr>
+</tbody>
+</table></div>
+<p>{{export-terminal.common}}</p>
+<h4>{{export-terminal.h-notes}}</h4>
+<ul>
+<li>{{export-terminal.n-window}}</li>
+<li>{{export-terminal.n-save}}</li>
+<li>{{export-terminal.n-exit}}</li>
 </ul>
 </section>
