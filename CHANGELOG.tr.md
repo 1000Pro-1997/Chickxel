@@ -2,6 +2,28 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.178 (2027-01-01)
+
+### İç içe katmanları sürükleyerek gruptan çıkarın
+- Bir katmanı grubunun sonunun altına ya da grubun üstüne sürüklemek artık onu gruptan çıkarır; sürüklemeye devam etmek daha fazla düzey çıkarır.
+- Sola sürüklemek hâlâ bir düzey çıkarır ve artık işaretçi her üst öğenin bloğunun dışındayken devam eder.
+
+![Bir katmanı grubundan sürükleyerek çıkarma](https://1000pro-1997.github.io/Chickxel/assets/changelog/layer-drag-out.gif)
+
+### Yapay zekâ sohbeti anlık görüntülerinin altında **Görüntüyü düzenle** düğmesi
+- Yapay zekâ sohbetindeki tuval anlık görüntüleri ve bitmiş resimlerde, Görüntü ekle'nin yanında artık bir **Görüntüyü düzenle** düğmesi var.
+- Resmi işaretlemek için açar: üzerine çizin ya da yorum ekleyin, sonra yapay zekâdan o kısımları değiştirmesini isteyin (resme tıklamakla aynı).
+
+![Yapay zekâ sohbetinde bitmiş bir resmi düzenleme](https://1000pro-1997.github.io/Chickxel/assets/changelog/chat-edit-image.gif)
+
+### F1 kılavuzu Endonezce, Vietnamca ve Tayca, güncellenmiş kılavuz
+- F1 kılavuzu ve web sitesi kılavuzu artık Endonezce, Vietnamca ve Tayca da var.
+- Yeni ve güncellenen sayfalar: VFX bölümü, bölgeler, karışım modları ve kırpma, kurtarma, Aseprite ve PSD dosyaları, hızlandırılmış kayıt, dizinlenmiş renk, toplu dışa aktarma, terminal ve CLI, fırça ve şekil kalemi setleri.
+- Bölge aracında ve Varlık Yöneticisi'nde F1 doğru sayfayı açar.
+
+### Alınan fırçalar fırça listesinde görünür
+- Mağazadan alınan fırçalar, panel açıldıktan sonra yüklenmeyi bitirdiğinde fırça listesi artık boş kalmaz.
+
 ## v1.14.177 (2026-12-30)
 
 ### `chickxel` komutuyla Chickxel'i terminalden kullanın

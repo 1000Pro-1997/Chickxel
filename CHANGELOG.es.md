@@ -2,6 +2,28 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.178 (2027-01-01)
+
+### Arrastra capas anidadas fuera de su grupo
+- Al arrastrar una capa por debajo del final de su grupo, o por encima de él, sale del grupo; si sigues arrastrando, sale más niveles.
+- Arrastrar a la izquierda sigue sacándola un nivel, y ahora continúa mientras el puntero esté fuera del bloque de cada padre.
+
+![Arrastrar una capa fuera de su grupo](https://1000pro-1997.github.io/Chickxel/assets/changelog/layer-drag-out.gif)
+
+### Botón **Editar imagen** bajo las capturas del chat de IA
+- Las capturas del lienzo y las imágenes terminadas del chat de IA tienen ahora un botón **Editar imagen** junto a Insertar imagen.
+- Abre la imagen para marcarla: dibuja o añade comentarios y pide a la IA que cambie esas partes (igual que al hacer clic en la imagen).
+
+![Editar una imagen terminada en el chat de IA](https://1000pro-1997.github.io/Chickxel/assets/changelog/chat-edit-image.gif)
+
+### Guía F1 en indonesio, vietnamita y tailandés, y guía actualizada
+- La guía F1 y la guía del sitio web ya están también en indonesio, vietnamita y tailandés.
+- Páginas nuevas y actualizadas: capítulo de VFX, regiones, modos de fusión y recorte, recuperación, archivos Aseprite y PSD, timelapse, color indexado, exportación por lotes, la terminal y la CLI, y los conjuntos de pinceles y plumas de forma.
+- F1 en la herramienta de región y en el Administrador de recursos abre la página correcta.
+
+### Los pinceles recibidos aparecen en la lista
+- Los pinceles recibidos de la tienda ya no dejan vacía la lista de pinceles cuando terminan de cargarse después de abrir el panel.
+
 ## v1.14.177 (2026-12-30)
 
 ### Usa Chickxel desde la terminal con el comando `chickxel`

@@ -2,6 +2,28 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.178 (2027-01-01)
+
+### Seret layer bersarang keluar dari grupnya
+- Menyeret layer ke bawah melewati akhir grupnya, atau ke atasnya, kini mengeluarkannya dari grup; terus menyeret mengeluarkannya lebih banyak tingkat.
+- Menyeret ke kiri tetap mengeluarkannya satu tingkat, dan kini terus berlanjut selama penunjuk berada di luar blok setiap induk.
+
+![Menyeret layer keluar dari grupnya](https://1000pro-1997.github.io/Chickxel/assets/changelog/layer-drag-out.gif)
+
+### Tombol **Edit gambar** di bawah snapshot obrolan AI
+- Snapshot kanvas dan gambar jadi di obrolan AI kini punya tombol **Edit gambar** di samping Sisipkan gambar.
+- Tombol ini membuka gambar untuk ditandai: gambar di atasnya atau tambahkan komentar, lalu minta AI mengubah bagian itu (sama seperti mengeklik gambar).
+
+![Mengedit gambar jadi di obrolan AI](https://1000pro-1997.github.io/Chickxel/assets/changelog/chat-edit-image.gif)
+
+### Panduan F1 dalam bahasa Indonesia, Vietnam, dan Thai, serta panduan yang diperbarui
+- Panduan F1 dan panduan di situs web kini juga tersedia dalam bahasa Indonesia, Vietnam, dan Thai.
+- Halaman baru dan yang diperbarui: bab VFX, region, mode campuran dan kliping, pemulihan, file Aseprite dan PSD, timelapse, warna terindeks, ekspor sekaligus, terminal dan CLI, serta set kuas dan pena bentuk.
+- F1 pada alat region dan Pengelola Aset membuka halaman yang tepat.
+
+### Kuas yang diterima muncul di daftar kuas
+- Kuas yang diterima dari toko tidak lagi membuat daftar kuas kosong saat selesai dimuat setelah panel dibuka.
+
 ## v1.14.177 (2026-12-30)
 
 ### Gunakan Chickxel dari terminal dengan perintah `chickxel`

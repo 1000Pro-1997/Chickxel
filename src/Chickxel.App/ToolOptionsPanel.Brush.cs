@@ -306,6 +306,7 @@ public sealed partial class ToolOptionsPanel
             _smudgeStrengthRow));
 
         _ctx.BrushesChanged += (_, _) => RefreshBrushList();
+        _ctx.InstalledBrushesChanged += (_, _) => RefreshBrushList();
         _ctx.ReceivedBrushCopied += copy => ShowStatus(UiStrings.FormatBrush_ReceivedCopied(name: copy.Name));
         RefreshBrushList();
     }

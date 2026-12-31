@@ -2,6 +2,28 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.178 (2027-01-01)
+
+### Kéo lớp lồng nhau ra khỏi nhóm
+- Kéo một lớp xuống quá cuối nhóm của nó, hoặc lên trên nhóm, giờ sẽ đưa lớp ra khỏi nhóm; kéo tiếp sẽ ra thêm nhiều cấp.
+- Kéo sang trái vẫn đưa ra một cấp, và giờ tiếp tục khi con trỏ còn ở ngoài khối của từng lớp cha.
+
+![Kéo một lớp ra khỏi nhóm](https://1000pro-1997.github.io/Chickxel/assets/changelog/layer-drag-out.gif)
+
+### Nút **Sửa hình ảnh** dưới ảnh chụp trong trò chuyện AI
+- Ảnh chụp canvas và hình đã xong trong trò chuyện AI giờ có nút **Sửa hình ảnh** bên cạnh Chèn hình ảnh.
+- Nút này mở hình để đánh dấu: vẽ lên hoặc thêm bình luận, rồi nhờ AI sửa những phần đó (giống như bấm vào hình).
+
+![Sửa hình đã xong trong trò chuyện AI](https://1000pro-1997.github.io/Chickxel/assets/changelog/chat-edit-image.gif)
+
+### Hướng dẫn F1 bằng tiếng Indonesia, tiếng Việt và tiếng Thái, nội dung được cập nhật
+- Hướng dẫn F1 và hướng dẫn trên trang web giờ có cả tiếng Indonesia, tiếng Việt và tiếng Thái.
+- Trang mới và được cập nhật: chương VFX, vùng, chế độ hòa trộn và cắt lớp, khôi phục, tệp Aseprite và PSD, timelapse, màu chỉ mục, xuất hàng loạt, terminal và CLI, bộ cọ và bút hình.
+- Nhấn F1 ở công cụ vùng và Trình quản lý tài nguyên sẽ mở đúng trang.
+
+### Cọ đã nhận hiện trong danh sách cọ
+- Cọ nhận từ cửa hàng không còn để danh sách cọ trống khi tải xong sau lúc mở bảng.
+
 ## v1.14.177 (2026-12-30)
 
 ### Dùng Chickxel trong terminal bằng lệnh `chickxel`

@@ -109,7 +109,7 @@ public sealed partial class AssetManagerWindow
         icon.VerticalAlignment = VerticalAlignment.Center;
         var left = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { icon, _updateStatus, _updateAll, _updateProgressRow } };
         _updateBar.Child = new DockPanel { Children = { right, left } };
-        return _updateBar.HelpAt("screen-asset-manager-store", anchor: "Updates tab");
+        return _updateBar.HelpAt("screen-asset-manager-store", anchor: "Update all skips assets you changed");
     }
 
     /// <summary>업데이트 줄을 지금 상태(알고 있는 목록, 확인·설치 중, 이 창의 설치)에 맞춘다. 모두 업데이트하는 동안 상태 글은 진행이 쓴다.</summary>
@@ -232,7 +232,7 @@ public sealed partial class AssetManagerWindow
             update.HorizontalAlignment = HorizontalAlignment.Left;
             section.Children.Add(update);
         }
-        _detail.Children.Add(section.HelpAt("screen-asset-manager-store", anchor: "Check for updates downloads"));
+        _detail.Children.Add(section.HelpAt("screen-asset-manager-store", anchor: "downloads the online list and checks right away"));
     }
 
     /// <summary>진행 막대 + 퍼센트 + 취소 단추(하나씩 업데이트하는 동안 상세에 보임).</summary>

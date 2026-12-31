@@ -2,6 +2,28 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.178 (2027-01-01)
+
+### Faire glisser les calques imbriqués hors de leur groupe
+- Faire glisser un calque sous la fin de son groupe, ou au-dessus, le sort du groupe ; en continuant, il sort d'autres niveaux.
+- Faire glisser vers la gauche le sort toujours d'un niveau, et continue maintenant tant que le pointeur est hors du bloc de chaque parent.
+
+![Faire glisser un calque hors de son groupe](https://1000pro-1997.github.io/Chickxel/assets/changelog/layer-drag-out.gif)
+
+### Bouton **Modifier l'image** sous les captures du chat IA
+- Les captures du canevas et les images terminées du chat IA ont maintenant un bouton **Modifier l'image** à côté d'Insérer l'image.
+- Il ouvre l'image pour l'annoter : dessinez ou ajoutez des commentaires, puis demandez à l'IA de modifier ces parties (comme en cliquant sur l'image).
+
+![Modifier une image terminée dans le chat IA](https://1000pro-1997.github.io/Chickxel/assets/changelog/chat-edit-image.gif)
+
+### Guide F1 en indonésien, vietnamien et thaï, et guide mis à jour
+- Le guide F1 et le guide du site existent maintenant aussi en indonésien, vietnamien et thaï.
+- Pages nouvelles et mises à jour : chapitre VFX, régions, modes de fusion et masques d'écrêtage, récupération, fichiers Aseprite et PSD, timelapse, couleurs indexées, export par lot, le terminal et la CLI, et les jeux de pinceaux et de stylos de forme.
+- F1 sur l'outil Région et dans le Gestionnaire de ressources ouvre la bonne page.
+
+### Les pinceaux reçus apparaissent dans la liste
+- Les pinceaux reçus de la boutique ne laissent plus la liste des pinceaux vide lorsqu'ils finissent de se charger après l'ouverture du panneau.
+
 ## v1.14.177 (2026-12-30)
 
 ### Utiliser Chickxel dans le terminal avec la commande `chickxel`

@@ -130,7 +130,7 @@ public sealed partial class AssetManagerWindow : DialogBase
             _restoreGradients.HelpAt(HelpPage, anchor: "Import from File"),
             _newSetFromCanvas.HelpAt("screen-asset-manager-shapes", anchor: "New set from canvas"), _restoreSets.HelpAt("screen-asset-manager-shapes", anchor: "New set from canvas"),
             _newBrush, _restoreBrushes, _restoreVfx,
-            browseStore.HelpAt("screen-asset-manager-store", anchor: "The online list is downloaded"),
+            browseStore.HelpAt("screen-asset-manager-store", anchor: "at the end of the Asset Manager toolbar"),
         ]);
         ShowToolbarFor();
         foreach (var child in toolbar.Children) child.Margin = new Thickness(0, 0, 8, 0);

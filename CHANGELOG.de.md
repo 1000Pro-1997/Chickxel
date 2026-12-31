@@ -2,6 +2,28 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.178 (2027-01-01)
+
+### Verschachtelte Ebenen aus ihrer Gruppe ziehen
+- Zieht man eine Ebene unter das Ende ihrer Gruppe oder darüber, wird sie aus der Gruppe genommen; weiteres Ziehen holt sie weitere Stufen heraus.
+- Ziehen nach links holt sie weiterhin eine Stufe heraus und macht jetzt weiter, solange der Zeiger außerhalb des Blocks des jeweiligen Elternteils ist.
+
+![Eine Ebene aus ihrer Gruppe ziehen](https://1000pro-1997.github.io/Chickxel/assets/changelog/layer-drag-out.gif)
+
+### Schaltfläche **Bild bearbeiten** unter Schnappschüssen im KI-Chat
+- Leinwand-Schnappschüsse und fertige Bilder im KI-Chat haben jetzt neben Bild einfügen eine Schaltfläche **Bild bearbeiten**.
+- Sie öffnet das Bild zum Markieren: darauf zeichnen oder Kommentare hinzufügen und die KI bitten, diese Stellen zu ändern (wie ein Klick auf das Bild).
+
+![Ein fertiges Bild im KI-Chat bearbeiten](https://1000pro-1997.github.io/Chickxel/assets/changelog/chat-edit-image.gif)
+
+### F1-Anleitung auf Indonesisch, Vietnamesisch und Thai, und aktualisierte Anleitung
+- Die F1-Anleitung und die Anleitung auf der Website gibt es jetzt auch auf Indonesisch, Vietnamesisch und Thai.
+- Neue und aktualisierte Seiten: ein VFX-Kapitel, Regionen, Mischmodi und Schnittmasken, Wiederherstellung, Aseprite- und PSD-Dateien, Zeitraffer, indizierte Farben, Stapelexport, das Terminal und die CLI sowie die Pinsel- und Formstift-Sets.
+- F1 im Regionswerkzeug und im Asset-Manager öffnet die passende Seite.
+
+### Erhaltene Pinsel erscheinen in der Pinselliste
+- Aus dem Store erhaltene Pinsel lassen die Pinselliste nicht mehr leer, wenn sie erst nach dem Öffnen des Bedienfelds fertig geladen sind.
+
 ## v1.14.177 (2026-12-30)
 
 ### Chickxel im Terminal mit dem Befehl `chickxel`

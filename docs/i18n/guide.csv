@@ -1,24 +1,24 @@
-key,ko,en,ja,zh-Hans,zh-Hant,es,fr,de,pt,ru,tr
-#name,한국어,English,日本語,简体中文,繁體中文,Español,Français,Deutsch,Português,Русский,Türkçe
-head.2,사용 가이드 — Chickxel,Guide — Chickxel,ガイド — Chickxel,使用指南 — Chickxel,使用指南 — Chickxel,Guía — Chickxel,Guide — Chickxel,Anleitung — Chickxel,Guia — Chickxel,Руководство — Chickxel,Kılavuz — Chickxel
-head.3.content,Chickxel은 Unity 2D 게임을 위한 무료 픽셀 아트 편집기입니다. 프레임·레이어·자식 레이어·스킨을 그리고 저장할 때 PNG 스프라이트 시트와 Unity .meta를 함께 내보냅니다. Windows·macOS·Linux.,"Chickxel is a free pixel art editor for Unity 2D games. Draw frames, layers, child layers and skins, and export a PNG sprite sheet with Unity .meta every time you save. Windows, macOS and Linux.",Chickxelは、Unity 2Dゲーム向けの無料ピクセルアートエディターです。フレーム、レイヤー、子レイヤー、スキンを描き、保存するたびにPNGスプライトシートとUnityの.metaを書き出します。Windows・macOS・Linux対応。,Chickxel 是一款面向 Unity 2D 游戏的免费像素画编辑器。可绘制帧、图层、子图层和皮肤，每次保存时都会导出 PNG 精灵表及 Unity .meta 文件。支持 Windows、macOS 和 Linux。,Chickxel 是一款專為 Unity 2D 遊戲打造的免費像素藝術編輯器。繪製影格、圖層、子圖層與造型，每次儲存時都會匯出 PNG 精靈圖表與 Unity .meta。支援 Windows、macOS 與 Linux。,"Chickxel es un editor de pixel art gratuito para juegos 2D de Unity. Dibuja frames, capas, capas hijas y skins, y exporta un sprite sheet PNG con el .meta de Unity cada vez que guardas. Windows, macOS y Linux.","Chickxel est un éditeur de pixel art gratuit pour les jeux Unity 2D. Dessinez des frames, des layers, des layers enfants et des skins, et exportez une sprite sheet PNG avec son .meta Unity à chaque enregistrement. Windows, macOS et Linux.","Chickxel ist ein kostenloser Pixel-Art-Editor für Unity-2D-Spiele. Zeichne Frames, Ebenen, Unterebenen und Skins und exportiere bei jedem Speichern ein PNG-Spritesheet mit Unity-.meta. Windows, macOS und Linux.","Chickxel é um editor de pixel art gratuito para jogos 2D na Unity. Desenhe frames, layers, layers filhas e skins, e exporte uma sprite sheet PNG com o .meta da Unity sempre que salvar. Windows, macOS e Linux.","Chickxel — бесплатный редактор пиксель-арта для 2D-игр на Unity. Рисуйте кадры, слои, дочерние слои и скины и экспортируйте спрайт-лист PNG с файлом Unity .meta при каждом сохранении. Windows, macOS и Linux.","Chickxel, Unity 2D oyunları için ücretsiz bir piksel sanatı düzenleyicisidir. Kareler, katmanlar, alt katmanlar ve kaplamalar çizin; her kaydettiğinizde Unity .meta ile birlikte bir PNG sprite sayfası dışa aktarın. Windows, macOS ve Linux."
-head.4.content,사용 가이드 — Chickxel,Guide — Chickxel,ガイド — Chickxel,使用指南 — Chickxel,使用指南 — Chickxel,Guía — Chickxel,Guide — Chickxel,Anleitung — Chickxel,Guia — Chickxel,Руководство — Chickxel,Kılavuz — Chickxel
-head.5.content,Chickxel은 Unity 2D 게임을 위한 무료 픽셀 아트 편집기입니다. 프레임·레이어·자식 레이어·스킨을 그리고 저장할 때 PNG 스프라이트 시트와 Unity .meta를 함께 내보냅니다. Windows·macOS·Linux.,"Chickxel is a free pixel art editor for Unity 2D games. Draw frames, layers, child layers and skins, and export a PNG sprite sheet with Unity .meta every time you save. Windows, macOS and Linux.",Chickxelは、Unity 2Dゲーム向けの無料ピクセルアートエディターです。フレーム、レイヤー、子レイヤー、スキンを描き、保存するたびにPNGスプライトシートとUnityの.metaを書き出します。Windows・macOS・Linux対応。,Chickxel 是一款面向 Unity 2D 游戏的免费像素画编辑器。可绘制帧、图层、子图层和皮肤，每次保存时都会导出 PNG 精灵表及 Unity .meta 文件。支持 Windows、macOS 和 Linux。,Chickxel 是一款專為 Unity 2D 遊戲打造的免費像素藝術編輯器。繪製影格、圖層、子圖層與造型，每次儲存時都會匯出 PNG 精靈圖表與 Unity .meta。支援 Windows、macOS 與 Linux。,"Chickxel es un editor de pixel art gratuito para juegos 2D de Unity. Dibuja frames, capas, capas hijas y skins, y exporta un sprite sheet PNG con el .meta de Unity cada vez que guardas. Windows, macOS y Linux.","Chickxel est un éditeur de pixel art gratuit pour les jeux Unity 2D. Dessinez des frames, des layers, des layers enfants et des skins, et exportez une sprite sheet PNG avec son .meta Unity à chaque enregistrement. Windows, macOS et Linux.","Chickxel ist ein kostenloser Pixel-Art-Editor für Unity-2D-Spiele. Zeichne Frames, Ebenen, Unterebenen und Skins und exportiere bei jedem Speichern ein PNG-Spritesheet mit Unity-.meta. Windows, macOS und Linux.","Chickxel é um editor de pixel art gratuito para jogos 2D na Unity. Desenhe frames, layers, layers filhas e skins, e exporte uma sprite sheet PNG com o .meta da Unity sempre que salvar. Windows, macOS e Linux.","Chickxel — бесплатный редактор пиксель-арта для 2D-игр на Unity. Рисуйте кадры, слои, дочерние слои и скины и экспортируйте спрайт-лист PNG с файлом Unity .meta при каждом сохранении. Windows, macOS и Linux.","Chickxel, Unity 2D oyunları için ücretsiz bir piksel sanatı düzenleyicisidir. Kareler, katmanlar, alt katmanlar ve kaplamalar çizin; her kaydettiğinizde Unity .meta ile birlikte bir PNG sprite sayfası dışa aktarın. Windows, macOS ve Linux."
-head.6.content,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg
-nav.main,주 메뉴,Main menu,メインメニュー,主菜单,主選單,Menú principal,Menu principal,Hauptmenü,Menu principal,Главное меню,Ana menü
-nav.home,홈,Home,ホーム,首页,首頁,Inicio,Accueil,Startseite,Início,Главная,Ana sayfa
-nav.gallery,갤러리,Gallery,ギャラリー,作品库,作品集,Galería,Galerie,Galerie,Galeria,Галерея,Galeri
-nav.assets,에셋,Assets,アセット,素材,素材,Recursos,Ressources,Assets,Assets,Ассеты,Varlıklar
-nav.guide,가이드,Guide,ガイド,使用指南,使用指南,Guía,Guide,Anleitung,Guia,Руководство,Kılavuz
-nav.account,계정,Account,アカウント,账户,帳號,Cuenta,Compte,Konto,Conta,Аккаунт,Hesap
-nav.me,내 계정,My account,マイアカウント,我的账户,我的帳號,Mi cuenta,Mon compte,Mein Konto,Minha conta,Мой аккаунт,Hesabım
-nav.coffee,칙셀 마을,Chickxel Village,Chickxel村,Chickxel 村,Chickxel 村,Aldea Chickxel,Village Chickxel,Chickxel-Dorf,Vila Chickxel,Деревня Chickxel,Chickxel Köyü
-nav.admin,관리,Admin,管理,管理,管理,Administración,Administration,Verwaltung,Admin,Администрирование,Yönetici
-nav.login,로그인,Sign in,ログイン,登录,登入,Iniciar sesión,Se connecter,Anmelden,Entrar,Войти,Giriş yap
-nav.logout,로그아웃,Sign out,ログアウト,退出登录,登出,Cerrar sesión,Se déconnecter,Abmelden,Sair,Выйти,Çıkış yap
-manual.1,사용 가이드,Guide,ガイド,使用指南,使用指南,Guía,Guide,Anleitung,Guia,Руководство,Kılavuz
-manual.0,"<a href=""#guide-home"">가이드 첫 화면</a>","<a href=""#guide-home"">Guide home</a>","<a href=""#guide-home"">ガイドのトップ</a>","<a href=""#guide-home"">指南首页</a>","<a href=""#guide-home"">指南首頁</a>","<a href=""#guide-home"">Inicio de la guía</a>","<a href=""#guide-home"">Accueil du guide</a>","<a href=""#guide-home"">Startseite der Anleitung</a>","<a href=""#guide-home"">Início do guia</a>","<a href=""#guide-home"">Начало руководства</a>","<a href=""#guide-home"">Kılavuz ana sayfası</a>"
-manual.2,빠른 작업,Quick tasks,クイックタスク,快速任务,快速操作,Tareas rápidas,Tâches rapides,Schnellstart,Tarefas rápidas,Быстрые задачи,Hızlı görevler
+key,ko,en,ja,zh-Hans,zh-Hant,es,fr,de,pt,ru,tr,id,vi,th
+#name,한국어,English,日本語,简体中文,繁體中文,Español,Français,Deutsch,Português,Русский,Türkçe,Bahasa Indonesia,Tiếng Việt,ไทย
+head.2,사용 가이드 — Chickxel,Guide — Chickxel,ガイド — Chickxel,使用指南 — Chickxel,使用指南 — Chickxel,Guía — Chickxel,Guide — Chickxel,Anleitung — Chickxel,Guia — Chickxel,Руководство — Chickxel,Kılavuz — Chickxel,Panduan — Chickxel,Hướng dẫn — Chickxel,คู่มือ — Chickxel
+head.3.content,Chickxel은 Unity 2D 게임을 위한 무료 픽셀 아트 편집기입니다. 프레임·레이어·자식 레이어·스킨을 그리고 저장할 때 PNG 스프라이트 시트와 Unity .meta를 함께 내보냅니다. Windows·macOS·Linux.,"Chickxel is a free pixel art editor for Unity 2D games. Draw frames, layers, child layers and skins, and export a PNG sprite sheet with Unity .meta every time you save. Windows, macOS and Linux.",Chickxelは、Unity 2Dゲーム向けの無料ピクセルアートエディターです。フレーム、レイヤー、子レイヤー、スキンを描き、保存するたびにPNGスプライトシートとUnityの.metaを書き出します。Windows・macOS・Linux対応。,Chickxel 是一款面向 Unity 2D 游戏的免费像素画编辑器。可绘制帧、图层、子图层和皮肤，每次保存时都会导出 PNG 精灵表及 Unity .meta 文件。支持 Windows、macOS 和 Linux。,Chickxel 是一款專為 Unity 2D 遊戲打造的免費像素藝術編輯器。繪製影格、圖層、子圖層與造型，每次儲存時都會匯出 PNG 精靈圖表與 Unity .meta。支援 Windows、macOS 與 Linux。,"Chickxel es un editor de pixel art gratuito para juegos 2D de Unity. Dibuja frames, capas, capas hijas y skins, y exporta un sprite sheet PNG con el .meta de Unity cada vez que guardas. Windows, macOS y Linux.","Chickxel est un éditeur de pixel art gratuit pour les jeux Unity 2D. Dessinez des frames, des layers, des layers enfants et des skins, et exportez une sprite sheet PNG avec son .meta Unity à chaque enregistrement. Windows, macOS et Linux.","Chickxel ist ein kostenloser Pixel-Art-Editor für Unity-2D-Spiele. Zeichne Frames, Ebenen, Unterebenen und Skins und exportiere bei jedem Speichern ein PNG-Spritesheet mit Unity-.meta. Windows, macOS und Linux.","Chickxel é um editor de pixel art gratuito para jogos 2D na Unity. Desenhe frames, layers, layers filhas e skins, e exporte uma sprite sheet PNG com o .meta da Unity sempre que salvar. Windows, macOS e Linux.","Chickxel — бесплатный редактор пиксель-арта для 2D-игр на Unity. Рисуйте кадры, слои, дочерние слои и скины и экспортируйте спрайт-лист PNG с файлом Unity .meta при каждом сохранении. Windows, macOS и Linux.","Chickxel, Unity 2D oyunları için ücretsiz bir piksel sanatı düzenleyicisidir. Kareler, katmanlar, alt katmanlar ve kaplamalar çizin; her kaydettiğinizde Unity .meta ile birlikte bir PNG sprite sayfası dışa aktarın. Windows, macOS ve Linux.","Chickxel adalah editor pixel art gratis untuk game 2D Unity. Gambar frame, layer, layer anak, dan skin, lalu ekspor sprite sheet PNG beserta .meta Unity setiap kali Anda menyimpan. Windows, macOS, dan Linux.","Chickxel là trình vẽ pixel art miễn phí cho game 2D Unity. Vẽ khung hình, lớp, lớp con và skin, rồi xuất sprite sheet PNG kèm tệp .meta của Unity mỗi lần lưu. Windows, macOS và Linux.","Chickxel คือโปรแกรมแก้ไขพิกเซลอาร์ตฟรีสำหรับเกม Unity 2D วาดเฟรม เลเยอร์ เลเยอร์ลูก และสกิน แล้วส่งออกสไปรต์ชีต PNG พร้อม Unity .meta ทุกครั้งที่บันทึก รองรับ Windows, macOS และ Linux"
+head.4.content,사용 가이드 — Chickxel,Guide — Chickxel,ガイド — Chickxel,使用指南 — Chickxel,使用指南 — Chickxel,Guía — Chickxel,Guide — Chickxel,Anleitung — Chickxel,Guia — Chickxel,Руководство — Chickxel,Kılavuz — Chickxel,Panduan — Chickxel,Hướng dẫn — Chickxel,คู่มือ — Chickxel
+head.5.content,Chickxel은 Unity 2D 게임을 위한 무료 픽셀 아트 편집기입니다. 프레임·레이어·자식 레이어·스킨을 그리고 저장할 때 PNG 스프라이트 시트와 Unity .meta를 함께 내보냅니다. Windows·macOS·Linux.,"Chickxel is a free pixel art editor for Unity 2D games. Draw frames, layers, child layers and skins, and export a PNG sprite sheet with Unity .meta every time you save. Windows, macOS and Linux.",Chickxelは、Unity 2Dゲーム向けの無料ピクセルアートエディターです。フレーム、レイヤー、子レイヤー、スキンを描き、保存するたびにPNGスプライトシートとUnityの.metaを書き出します。Windows・macOS・Linux対応。,Chickxel 是一款面向 Unity 2D 游戏的免费像素画编辑器。可绘制帧、图层、子图层和皮肤，每次保存时都会导出 PNG 精灵表及 Unity .meta 文件。支持 Windows、macOS 和 Linux。,Chickxel 是一款專為 Unity 2D 遊戲打造的免費像素藝術編輯器。繪製影格、圖層、子圖層與造型，每次儲存時都會匯出 PNG 精靈圖表與 Unity .meta。支援 Windows、macOS 與 Linux。,"Chickxel es un editor de pixel art gratuito para juegos 2D de Unity. Dibuja frames, capas, capas hijas y skins, y exporta un sprite sheet PNG con el .meta de Unity cada vez que guardas. Windows, macOS y Linux.","Chickxel est un éditeur de pixel art gratuit pour les jeux Unity 2D. Dessinez des frames, des layers, des layers enfants et des skins, et exportez une sprite sheet PNG avec son .meta Unity à chaque enregistrement. Windows, macOS et Linux.","Chickxel ist ein kostenloser Pixel-Art-Editor für Unity-2D-Spiele. Zeichne Frames, Ebenen, Unterebenen und Skins und exportiere bei jedem Speichern ein PNG-Spritesheet mit Unity-.meta. Windows, macOS und Linux.","Chickxel é um editor de pixel art gratuito para jogos 2D na Unity. Desenhe frames, layers, layers filhas e skins, e exporte uma sprite sheet PNG com o .meta da Unity sempre que salvar. Windows, macOS e Linux.","Chickxel — бесплатный редактор пиксель-арта для 2D-игр на Unity. Рисуйте кадры, слои, дочерние слои и скины и экспортируйте спрайт-лист PNG с файлом Unity .meta при каждом сохранении. Windows, macOS и Linux.","Chickxel, Unity 2D oyunları için ücretsiz bir piksel sanatı düzenleyicisidir. Kareler, katmanlar, alt katmanlar ve kaplamalar çizin; her kaydettiğinizde Unity .meta ile birlikte bir PNG sprite sayfası dışa aktarın. Windows, macOS ve Linux.","Chickxel adalah editor pixel art gratis untuk game 2D Unity. Gambar frame, layer, layer anak, dan skin, lalu ekspor sprite sheet PNG beserta .meta Unity setiap kali Anda menyimpan. Windows, macOS, dan Linux.","Chickxel là trình vẽ pixel art miễn phí cho game 2D Unity. Vẽ khung hình, lớp, lớp con và skin, rồi xuất sprite sheet PNG kèm tệp .meta của Unity mỗi lần lưu. Windows, macOS và Linux.","Chickxel คือโปรแกรมแก้ไขพิกเซลอาร์ตฟรีสำหรับเกม Unity 2D วาดเฟรม เลเยอร์ เลเยอร์ลูก และสกิน แล้วส่งออกสไปรต์ชีต PNG พร้อม Unity .meta ทุกครั้งที่บันทึก รองรับ Windows, macOS และ Linux"
+head.6.content,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg,https://chickxel.com/assets/hero.jpg
+nav.main,주 메뉴,Main menu,メインメニュー,主菜单,主選單,Menú principal,Menu principal,Hauptmenü,Menu principal,Главное меню,Ana menü,Menu utama,Menu chính,เมนูหลัก
+nav.home,홈,Home,ホーム,首页,首頁,Inicio,Accueil,Startseite,Início,Главная,Ana sayfa,Beranda,Trang chủ,หน้าแรก
+nav.gallery,갤러리,Gallery,ギャラリー,作品库,作品集,Galería,Galerie,Galerie,Galeria,Галерея,Galeri,Galeri,Thư viện ảnh,แกลเลอรี
+nav.assets,에셋,Assets,アセット,素材,素材,Recursos,Ressources,Assets,Assets,Ассеты,Varlıklar,Aset,Tài nguyên,แอสเซท
+nav.guide,가이드,Guide,ガイド,使用指南,使用指南,Guía,Guide,Anleitung,Guia,Руководство,Kılavuz,Panduan,Hướng dẫn,คู่มือ
+nav.account,계정,Account,アカウント,账户,帳號,Cuenta,Compte,Konto,Conta,Аккаунт,Hesap,Akun,Tài khoản,บัญชี
+nav.me,내 계정,My account,マイアカウント,我的账户,我的帳號,Mi cuenta,Mon compte,Mein Konto,Minha conta,Мой аккаунт,Hesabım,Akun saya,Tài khoản của tôi,บัญชีของฉัน
+nav.coffee,칙셀 마을,Chickxel Village,Chickxel村,Chickxel 村,Chickxel 村,Aldea Chickxel,Village Chickxel,Chickxel-Dorf,Vila Chickxel,Деревня Chickxel,Chickxel Köyü,Desa Chickxel,Làng Chickxel,หมู่บ้าน Chickxel
+nav.admin,관리,Admin,管理,管理,管理,Administración,Administration,Verwaltung,Admin,Администрирование,Yönetici,Admin,Quản trị,ผู้ดูแลระบบ
+nav.login,로그인,Sign in,ログイン,登录,登入,Iniciar sesión,Se connecter,Anmelden,Entrar,Войти,Giriş yap,Masuk,Đăng nhập,ลงชื่อเข้าใช้
+nav.logout,로그아웃,Sign out,ログアウト,退出登录,登出,Cerrar sesión,Se déconnecter,Abmelden,Sair,Выйти,Çıkış yap,Keluar,Đăng xuất,ออกจากระบบ
+manual.1,사용 가이드,Guide,ガイド,使用指南,使用指南,Guía,Guide,Anleitung,Guia,Руководство,Kılavuz,Panduan,Hướng dẫn,คู่มือ
+manual.0,"<a href=""#guide-home"">가이드 첫 화면</a>","<a href=""#guide-home"">Guide home</a>","<a href=""#guide-home"">ガイドのトップ</a>","<a href=""#guide-home"">指南首页</a>","<a href=""#guide-home"">指南首頁</a>","<a href=""#guide-home"">Inicio de la guía</a>","<a href=""#guide-home"">Accueil du guide</a>","<a href=""#guide-home"">Startseite der Anleitung</a>","<a href=""#guide-home"">Início do guia</a>","<a href=""#guide-home"">Начало руководства</a>","<a href=""#guide-home"">Kılavuz ana sayfası</a>","<a href=""#guide-home"">Beranda panduan</a>","<a href=""#guide-home"">Trang đầu hướng dẫn</a>","<a href=""#guide-home"">หน้าแรกของคู่มือ</a>"
+manual.2,빠른 작업,Quick tasks,クイックタスク,快速任务,快速操作,Tareas rápidas,Tâches rapides,Schnellstart,Tarefas rápidas,Быстрые задачи,Hızlı görevler,Tugas cepat,Việc làm nhanh,งานด่วน
 manual.3,"<a href=""#featured-common"">공통 기능</a>
 ","<a href=""#featured-common"">Common controls</a>
 ","<a href=""#featured-common"">共通の操作</a>
@@ -30,7 +30,8 @@ manual.3,"<a href=""#featured-common"">공통 기능</a>
 ","<a href=""#featured-common"">Controles comuns</a>
 ","<a href=""#featured-common"">Общие элементы управления</a>
 ","<a href=""#featured-common"">Ortak kontroller</a>
-"
+","<a href=""#featured-common"">Kontrol umum</a>","<a href=""#featured-common"">Điều khiển chung</a>
+","<a href=""#featured-common"">การควบคุมทั่วไป</a>"
 manual.5,"<a href=""#featured-ai-draw"">AI로 그리기</a>
 ","<a href=""#featured-ai-draw"">Drawing with AI</a>
 ","<a href=""#featured-ai-draw"">AIで描画</a>
@@ -42,7 +43,8 @@ manual.5,"<a href=""#featured-ai-draw"">AI로 그리기</a>
 ","<a href=""#featured-ai-draw"">Desenhar com IA</a>
 ","<a href=""#featured-ai-draw"">Рисование с ИИ</a>
 ","<a href=""#featured-ai-draw"">AI ile çizim</a>
-"
+","<a href=""#featured-ai-draw"">Menggambar dengan AI</a>","<a href=""#featured-ai-draw"">Vẽ bằng AI</a>
+","<a href=""#featured-ai-draw"">การวาดด้วย AI</a>"
 manual.6,"<a href=""#featured-pixelate"">픽셀로 정리</a>
 ","<a href=""#featured-pixelate"">Pixelate</a>
 ","<a href=""#featured-pixelate"">ピクセル化</a>
@@ -54,7 +56,8 @@ manual.6,"<a href=""#featured-pixelate"">픽셀로 정리</a>
 ","<a href=""#featured-pixelate"">Pixelizar</a>
 ","<a href=""#featured-pixelate"">Pixelate</a>
 ","<a href=""#featured-pixelate"">Piksele Dönüştür</a>
-"
+","<a href=""#featured-pixelate"">Pikselkan</a>","<a href=""#featured-pixelate"">Pixel hóa</a>
+","<a href=""#featured-pixelate"">แปลงภาพเป็นพิกเซล</a>"
 manual.9,"<a href=""#featured-anim"">애니메이션 효과</a>
 ","<a href=""#featured-anim"">Animation effects</a>
 ","<a href=""#featured-anim"">アニメーションエフェクト</a>
@@ -66,7 +69,8 @@ manual.9,"<a href=""#featured-anim"">애니메이션 효과</a>
 ","<a href=""#featured-anim"">Effects de animação</a>
 ","<a href=""#featured-anim"">Эффекты анимации</a>
 ","<a href=""#featured-anim"">Animasyon efektleri</a>
-"
+","<a href=""#featured-anim"">Efek animasi</a>","<a href=""#featured-anim"">Hiệu ứng hoạt ảnh</a>
+","<a href=""#featured-anim"">เอฟเฟกต์แอนิเมชัน</a>"
 manual.12,"<a href=""#featured-palettes"">팔레트 사용</a>
 ","<a href=""#featured-palettes"">Using palettes</a>
 ","<a href=""#featured-palettes"">パレットの使い方</a>
@@ -78,7 +82,8 @@ manual.12,"<a href=""#featured-palettes"">팔레트 사용</a>
 ","<a href=""#featured-palettes"">Usar palettes</a>
 ","<a href=""#featured-palettes"">Работа с палитрами</a>
 ","<a href=""#featured-palettes"">Paletleri kullanma</a>
-"
+","<a href=""#featured-palettes"">Menggunakan palet</a>","<a href=""#featured-palettes"">Dùng bảng màu</a>
+","<a href=""#featured-palettes"">การใช้จานสี</a>"
 manual.15,"<a href=""#featured-skin-set"">스킨 설정</a>
 ","<a href=""#featured-skin-set"">Skins</a>
 ","<a href=""#featured-skin-set"">スキン</a>
@@ -90,7 +95,8 @@ manual.15,"<a href=""#featured-skin-set"">스킨 설정</a>
 ","<a href=""#featured-skin-set"">Skins</a>
 ","<a href=""#featured-skin-set"">Скины</a>
 ","<a href=""#featured-skin-set"">Kaplamalar</a>
-"
+","<a href=""#featured-skin-set"">Skin</a>","<a href=""#featured-skin-set"">Skin</a>
+","<a href=""#featured-skin-set"">สกิน</a>"
 manual.18,"<a href=""#featured-unity"">유니티 연동</a>
 ","<a href=""#featured-unity"">Unity integration</a>
 ","<a href=""#featured-unity"">Unity 連携</a>
@@ -102,7 +108,8 @@ manual.18,"<a href=""#featured-unity"">유니티 연동</a>
 ","<a href=""#featured-unity"">Integração com Unity</a>
 ","<a href=""#featured-unity"">Интеграция с Unity</a>
 ","<a href=""#featured-unity"">Unity entegrasyonu</a>
-"
+","<a href=""#featured-unity"">Integrasi Unity</a>","<a href=""#featured-unity"">Tích hợp Unity</a>
+","<a href=""#featured-unity"">การเชื่อมต่อกับ Unity</a>"
 manual.20,"<a href=""#featured-export"">내보내기</a>
 ","<a href=""#featured-export"">Export</a>
 ","<a href=""#featured-export"">エクスポート</a>
@@ -114,8 +121,9 @@ manual.20,"<a href=""#featured-export"">내보내기</a>
 ","<a href=""#featured-export"">Exportar</a>
 ","<a href=""#featured-export"">Экспорт</a>
 ","<a href=""#featured-export"">Dışa aktarma</a>
-"
-manual.21,기능별 설명,Feature reference,機能別リファレンス,功能说明,功能說明,Referencia de funciones,Référence des fonctionnalités,Funktionsreferenz,Referência de recursos,Описание функций,Özellik başvurusu
+","<a href=""#featured-export"">Ekspor</a>","<a href=""#featured-export"">Xuất</a>
+","<a href=""#featured-export"">การส่งออก</a>"
+manual.21,기능별 설명,Feature reference,機能別リファレンス,功能说明,功能說明,Referencia de funciones,Référence des fonctionnalités,Funktionsreferenz,Referência de recursos,Описание функций,Özellik başvurusu,Referensi fitur,Tra cứu tính năng,ข้อมูลอ้างอิงฟีเจอร์
 manual.22,"<a href=""#start"">시작하기</a>
 ","<a href=""#start"">Getting started</a>
 ","<a href=""#start"">はじめに</a>
@@ -127,7 +135,8 @@ manual.22,"<a href=""#start"">시작하기</a>
 ","<a href=""#start"">Primeiros passos</a>
 ","<a href=""#start"">Начало работы</a>
 ","<a href=""#start"">Başlarken</a>
-"
+","<a href=""#start"">Memulai</a>","<a href=""#start"">Bắt đầu</a>
+","<a href=""#start"">เริ่มต้นใช้งาน</a>"
 manual.28,"<a href=""#screen"">화면 구성</a>
 ","<a href=""#screen"">Screen layout</a>
 ","<a href=""#screen"">画面構成</a>
@@ -139,7 +148,8 @@ manual.28,"<a href=""#screen"">화면 구성</a>
 ","<a href=""#screen"">Layout da tela</a>
 ","<a href=""#screen"">Интерфейс</a>
 ","<a href=""#screen"">Ekran düzeni</a>
-"
+","<a href=""#screen"">Tata letak layar</a>","<a href=""#screen"">Bố cục màn hình</a>
+","<a href=""#screen"">เลย์เอาต์หน้าจอ</a>"
 manual.timeline,"<a href=""#timeline"">타임라인</a>
 ","<a href=""#timeline"">Timeline</a>
 ","<a href=""#timeline"">タイムライン</a>
@@ -151,7 +161,8 @@ manual.timeline,"<a href=""#timeline"">타임라인</a>
 ","<a href=""#timeline"">Timeline</a>
 ","<a href=""#timeline"">Таймлайн</a>
 ","<a href=""#timeline"">Zaman çizelgesi</a>
-"
+","<a href=""#timeline"">Timeline</a>","<a href=""#timeline"">Dòng thời gian</a>
+","<a href=""#timeline"">ไทม์ไลน์</a>"
 manual.effects,"<a href=""#effects"">레이어 효과</a>
 ","<a href=""#effects"">Layer effects</a>
 ","<a href=""#effects"">レイヤーエフェクト</a>
@@ -163,7 +174,8 @@ manual.effects,"<a href=""#effects"">레이어 효과</a>
 ","<a href=""#effects"">Effects de layer</a>
 ","<a href=""#effects"">Эффекты слоя</a>
 ","<a href=""#effects"">Katman efektleri</a>
-"
+","<a href=""#effects"">Efek layer</a>","<a href=""#effects"">Hiệu ứng lớp</a>
+","<a href=""#effects"">เอฟเฟกต์เลเยอร์</a>"
 manual.scripts,"<a href=""#scripts"">스크립트 효과 만들기</a>
 ","<a href=""#scripts"">Making script effects</a>
 ","<a href=""#scripts"">スクリプトエフェクトの作成</a>
@@ -175,7 +187,8 @@ manual.scripts,"<a href=""#scripts"">스크립트 효과 만들기</a>
 ","<a href=""#scripts"">Criando effects de script</a>
 ","<a href=""#scripts"">Создание скриптовых эффектов</a>
 ","<a href=""#scripts"">Betik efektleri oluşturma</a>
-"
+","<a href=""#scripts"">Membuat efek skrip</a>","<a href=""#scripts"">Tạo hiệu ứng script</a>
+","<a href=""#scripts"">การสร้างเอฟเฟกต์สคริปต์</a>"
 manual.vfx,"<a href=""#vfx"">VFX 만들기</a>
 ","<a href=""#vfx"">Making VFX</a>
 ","<a href=""#vfx"">VFX の作成</a>
@@ -187,7 +200,8 @@ manual.vfx,"<a href=""#vfx"">VFX 만들기</a>
 ","<a href=""#vfx"">Criando VFX</a>
 ","<a href=""#vfx"">Создание VFX</a>
 ","<a href=""#vfx"">VFX oluşturma</a>
-"
+","<a href=""#vfx"">Membuat VFX</a>","<a href=""#vfx"">Tạo VFX</a>
+","<a href=""#vfx"">การสร้าง VFX</a>"
 manual.assets,"<a href=""#assets"">에셋 관리자</a>
 ","<a href=""#assets"">Asset manager</a>
 ","<a href=""#assets"">アセットマネージャー</a>
@@ -199,7 +213,8 @@ manual.assets,"<a href=""#assets"">에셋 관리자</a>
 ","<a href=""#assets"">Gerenciador de assets</a>
 ","<a href=""#assets"">Менеджер ассетов</a>
 ","<a href=""#assets"">Varlık Yöneticisi</a>
-"
+","<a href=""#assets"">Manajer aset</a>","<a href=""#assets"">Trình quản lý tài nguyên</a>
+","<a href=""#assets"">ตัวจัดการแอสเซท</a>"
 manual.47,"<a href=""#tools"">도구</a>
 ","<a href=""#tools"">Tools</a>
 ","<a href=""#tools"">ツール</a>
@@ -211,7 +226,8 @@ manual.47,"<a href=""#tools"">도구</a>
 ","<a href=""#tools"">Ferramentas</a>
 ","<a href=""#tools"">Инструменты</a>
 ","<a href=""#tools"">Araçlar</a>
-"
+","<a href=""#tools"">Alat</a>","<a href=""#tools"">Công cụ</a>
+","<a href=""#tools"">เครื่องมือ</a>"
 manual.57,"<a href=""#files"">파일 · 저장</a>
 ","<a href=""#files"">Files and saving</a>
 ","<a href=""#files"">ファイルと保存</a>
@@ -223,7 +239,8 @@ manual.57,"<a href=""#files"">파일 · 저장</a>
 ","<a href=""#files"">Arquivos e salvamento</a>
 ","<a href=""#files"">Файлы и сохранение</a>
 ","<a href=""#files"">Dosyalar ve kaydetme</a>
-"
+","<a href=""#files"">File dan penyimpanan</a>","<a href=""#files"">Tệp và lưu</a>
+","<a href=""#files"">ไฟล์และการบันทึก</a>"
 manual.export,"<a href=""#export"">내보내기와 공유</a>
 ","<a href=""#export"">Export and sharing</a>
 ","<a href=""#export"">エクスポートと共有</a>
@@ -235,7 +252,8 @@ manual.export,"<a href=""#export"">내보내기와 공유</a>
 ","<a href=""#export"">Exportação e compartilhamento</a>
 ","<a href=""#export"">Экспорт и публикация</a>
 ","<a href=""#export"">Dışa aktarma ve paylaşma</a>
-"
+","<a href=""#export"">Ekspor dan berbagi</a>","<a href=""#export"">Xuất và chia sẻ</a>
+","<a href=""#export"">การส่งออกและการแชร์</a>"
 manual.animation,"<a href=""#animation"">애니메이션 탭</a>
 ","<a href=""#animation"">Animation tab</a>
 ","<a href=""#animation"">アニメーションタブ</a>
@@ -247,7 +265,8 @@ manual.animation,"<a href=""#animation"">애니메이션 탭</a>
 ","<a href=""#animation"">Aba Animação</a>
 ","<a href=""#animation"">Вкладка «Анимация»</a>
 ","<a href=""#animation"">Animasyon sekmesi</a>
-"
+","<a href=""#animation"">Tab Animasi</a>","<a href=""#animation"">Thẻ Hoạt ảnh</a>
+","<a href=""#animation"">แท็บแอนิเมชัน</a>"
 manual.model,"<a href=""#model"">3D 모델 가져오기</a>
 ","<a href=""#model"">Importing 3D models</a>
 ","<a href=""#model"">3D モデルの読み込み</a>
@@ -259,7 +278,8 @@ manual.model,"<a href=""#model"">3D 모델 가져오기</a>
 ","<a href=""#model"">Importando modelos 3D</a>
 ","<a href=""#model"">Импорт 3D-моделей</a>
 ","<a href=""#model"">3D modelleri içe aktarma</a>
-"
+","<a href=""#model"">Mengimpor model 3D</a>","<a href=""#model"">Nhập mô hình 3D</a>
+","<a href=""#model"">การนำเข้าโมเดล 3D</a>"
 manual.71,"<a href=""#pixelate"">AI 그림 픽셀로 정리</a>
 ","<a href=""#pixelate"">Pixelate AI images</a>
 ","<a href=""#pixelate"">AI 画像のピクセル化</a>
@@ -271,7 +291,8 @@ manual.71,"<a href=""#pixelate"">AI 그림 픽셀로 정리</a>
 ","<a href=""#pixelate"">Pixelizar imagens de IA</a>
 ","<a href=""#pixelate"">Пикселизация AI-изображений</a>
 ","<a href=""#pixelate"">AI görsellerini piksele dönüştürme</a>
-"
+","<a href=""#pixelate"">Pikselkan gambar AI</a>","<a href=""#pixelate"">Pixel hóa ảnh AI</a>
+","<a href=""#pixelate"">แปลงภาพ AI เป็นพิกเซล</a>"
 manual.80,"<a href=""#parts"">레이어 나무 · 스킨</a>
 ","<a href=""#parts"">Layer tree · skins</a>
 ","<a href=""#parts"">レイヤーツリー · スキン</a>
@@ -283,7 +304,8 @@ manual.80,"<a href=""#parts"">레이어 나무 · 스킨</a>
 ","<a href=""#parts"">Árvore de layers · skins</a>
 ","<a href=""#parts"">Дерево слоёв · скины</a>
 ","<a href=""#parts"">Katman ağacı · kaplamalar</a>
-"
+","<a href=""#parts"">Pohon layer · skin</a>","<a href=""#parts"">Cây lớp · skin</a>
+","<a href=""#parts"">โครงสร้างเลเยอร์ · สกิน</a>"
 manual.tilemap,"<a href=""#tilemap"">타일맵 레이어</a>
 ","<a href=""#tilemap"">Tilemap layers</a>
 ","<a href=""#tilemap"">タイルマップレイヤー</a>
@@ -295,7 +317,8 @@ manual.tilemap,"<a href=""#tilemap"">타일맵 레이어</a>
 ","<a href=""#tilemap"">Layers de tilemap</a>
 ","<a href=""#tilemap"">Слои тайлмапа</a>
 ","<a href=""#tilemap"">Karo haritası katmanları</a>
-"
+","<a href=""#tilemap"">Layer tilemap</a>","<a href=""#tilemap"">Lớp tilemap</a>
+","<a href=""#tilemap"">เลเยอร์ไทล์แมป</a>"
 manual.94,"<a href=""#ai"">AI 채팅 (Claude · Codex)</a>
 ","<a href=""#ai"">AI chat (Claude · Codex)</a>
 ","<a href=""#ai"">AI チャット(Claude · Codex)</a>
@@ -307,7 +330,8 @@ manual.94,"<a href=""#ai"">AI 채팅 (Claude · Codex)</a>
 ","<a href=""#ai"">Chat de IA (Claude · Codex)</a>
 ","<a href=""#ai"">AI-чат (Claude · Codex)</a>
 ","<a href=""#ai"">AI sohbeti (Claude · Codex)</a>
-"
+","<a href=""#ai"">Obrolan AI (Claude · Codex)</a>","<a href=""#ai"">Trò chuyện AI (Claude · Codex)</a>
+","<a href=""#ai"">แชต AI (Claude · Codex)</a>"
 manual.112,"<a href=""#shortcuts"">단축키</a>
 ","<a href=""#shortcuts"">Shortcuts</a>
 ","<a href=""#shortcuts"">ショートカット</a>
@@ -319,7 +343,8 @@ manual.112,"<a href=""#shortcuts"">단축키</a>
 ","<a href=""#shortcuts"">Atalhos</a>
 ","<a href=""#shortcuts"">Горячие клавиши</a>
 ","<a href=""#shortcuts"">Kısayollar</a>
-"
+","<a href=""#shortcuts"">Pintasan</a>","<a href=""#shortcuts"">Phím tắt</a>
+","<a href=""#shortcuts"">ปุ่มลัด</a>"
 manual.120,"<a href=""#language"">언어</a>
 ","<a href=""#language"">Language</a>
 ","<a href=""#language"">言語 (Language)</a>
@@ -331,21 +356,22 @@ manual.120,"<a href=""#language"">언어</a>
 ","<a href=""#language"">Idioma (Language)</a>
 ","<a href=""#language"">Язык (Language)</a>
 ","<a href=""#language"">Dil</a>
-"
-guide-home.1,Chickxel 사용 가이드,Chickxel guide,Chickxel ガイド,Chickxel 使用指南,Chickxel 使用指南,Guía de Chickxel,Guide de Chickxel,Chickxel-Handbuch,Guia do Chickxel,Руководство по Chickxel,Chickxel kılavuzu
-guide-home.2,처음부터 끝까지 읽지 않아도 됩니다. 처음 쓰는 흐름을 따라가거나 지금 하려는 작업을 골라 필요한 쪽만 확인하세요.,"You don't need to read from start to finish. Follow the first-time path, or choose the task you want to do and read only what you need.",最初から最後まで読む必要はありません。初めての方向けの手順に沿って進めるか、やりたい作業を選んで必要な部分だけ読んでください。,无需从头读到尾。可以按照首次使用流程进行，也可以选择当前要做的任务，只阅读需要的部分。,不必從頭讀到尾。可以依照初次使用流程操作，或挑選你現在要做的工作，只看需要的部分。,No hace falta leerla de principio a fin. Sigue la ruta para principiantes o elige la tarea que quieres hacer y lee solo lo que necesites.,"Inutile de tout lire du début à la fin. Suivez le parcours de première utilisation, ou choisissez la tâche que vous voulez réaliser et lisez uniquement ce dont vous avez besoin.","Du musst nicht alles von Anfang bis Ende lesen. Folge dem Einstieg für Neulinge oder wähle die gewünschte Aufgabe und lies nur, was du brauchst.",Você não precisa ler do começo ao fim. Siga o caminho para iniciantes ou escolha a tarefa que deseja fazer e leia só o que precisar.,"Читать всё подряд не обязательно. Пройдите путь для новичков или выберите нужную задачу и прочитайте только то, что требуется.",Baştan sona okumanız gerekmez. İlk kullanım yolunu izleyin ya da yapmak istediğiniz görevi seçip yalnızca ihtiyacınız olanı okuyun.
-guide-home.3,처음 쓰는 흐름,First-time path,初めての方向けの手順,首次使用流程,初次使用流程,Ruta para principiantes,Parcours de première utilisation,Einstieg für Neulinge,Caminho para iniciantes,Первые шаги,İlk kullanım yolu
-guide-home.4,"<a href=""#start-install""><strong>설치하고 실행하기</strong></a><span>운영체제에 맞는 파일과 첫 실행 경고를 확인합니다.</span>","<a href=""#start-install""><strong>Install and launch</strong></a><span>Choose the right download for your operating system and handle the first-launch warning.</span>","<a href=""#start-install""><strong>インストールと起動</strong></a><span>OS に合ったダウンロードファイルを選び、初回起動時の警告に対処します。</span>","<a href=""#start-install""><strong>安装并启动</strong></a><span>根据操作系统选择合适的下载文件，并处理首次启动时的警告。</span>","<a href=""#start-install""><strong>安裝與啟動</strong></a><span>選擇適合你作業系統的下載檔，並處理首次啟動時的警告。</span>","<a href=""#start-install""><strong>Instalar y abrir</strong></a><span>Elige la descarga adecuada para tu sistema operativo y resuelve la advertencia del primer inicio.</span>","<a href=""#start-install""><strong>Installer et lancer</strong></a><span>Choisissez le téléchargement adapté à votre système d'exploitation et gérez l'avertissement du premier lancement.</span>","<a href=""#start-install""><strong>Installieren und starten</strong></a><span>Wähle den passenden Download für dein Betriebssystem und behandle die Warnung beim ersten Start.</span>","<a href=""#start-install""><strong>Instalar e abrir</strong></a><span>Escolha o download certo para o seu sistema operacional e saiba lidar com o aviso na primeira execução.</span>","<a href=""#start-install""><strong>Установка и запуск</strong></a><span>Выберите загрузку для своей операционной системы и разберитесь с предупреждением при первом запуске.</span>","<a href=""#start-install""><strong>Kurun ve başlatın</strong></a><span>İşletim sisteminize uygun indirmeyi seçin ve ilk açılış uyarısını geçin.</span>"
-guide-home.5,"<a href=""#screen""><strong>화면 익히기</strong></a><span>캔버스·도구 막대·타임라인이 있는 곳을 확인합니다.</span>","<a href=""#screen""><strong>Learn the screen</strong></a><span>Find the canvas, toolbar, timeline, and other main areas.</span>","<a href=""#screen""><strong>画面を知る</strong></a><span>キャンバス、ツールバー、タイムラインなど主な領域の場所を確認します。</span>","<a href=""#screen""><strong>熟悉界面</strong></a><span>找到画布、工具栏、时间轴等主要区域。</span>","<a href=""#screen""><strong>認識畫面</strong></a><span>找到畫布、工具列、時間軸等主要區域。</span>","<a href=""#screen""><strong>Conocer la pantalla</strong></a><span>Ubica el canvas, la barra de herramientas, la timeline y las demás áreas principales.</span>","<a href=""#screen""><strong>Découvrir l'écran</strong></a><span>Repérez le canvas, la barre d'outils, la timeline et les autres zones principales.</span>","<a href=""#screen""><strong>Die Oberfläche kennenlernen</strong></a><span>Finde Canvas, Werkzeugleiste, Timeline und die anderen Hauptbereiche.</span>","<a href=""#screen""><strong>Conhecer a tela</strong></a><span>Encontre o canvas, a barra de ferramentas, a timeline e as outras áreas principais.</span>","<a href=""#screen""><strong>Знакомство с интерфейсом</strong></a><span>Где находятся холст, панель инструментов, таймлайн и другие основные области.</span>","<a href=""#screen""><strong>Ekranı tanıyın</strong></a><span>Tuvali, araç çubuğunu, zaman çizelgesini ve diğer ana alanları bulun.</span>"
-guide-home.6,"<a href=""#tools-basics""><strong>그림 그리기</strong></a><span>기본색·보조색, 브러시, 선택 영역의 기본 조작을 익힙니다.</span>","<a href=""#tools-basics""><strong>Draw an image</strong></a><span>Learn the basic controls for colors, brushes, and selections.</span>","<a href=""#tools-basics""><strong>絵を描く</strong></a><span>色、ブラシ、選択範囲の基本操作を覚えます。</span>","<a href=""#tools-basics""><strong>绘制图像</strong></a><span>学习颜色、画笔和选区的基本操作。</span>","<a href=""#tools-basics""><strong>繪製圖像</strong></a><span>學習顏色、筆刷與選取範圍的基本操作。</span>","<a href=""#tools-basics""><strong>Dibujar una imagen</strong></a><span>Aprende los controles básicos de colores, pinceles y selecciones.</span>","<a href=""#tools-basics""><strong>Dessiner une image</strong></a><span>Apprenez les commandes de base pour les couleurs, les pinceaux et les sélections.</span>","<a href=""#tools-basics""><strong>Ein Bild zeichnen</strong></a><span>Lerne die Grundlagen zu Farben, Pinseln und Auswahlen.</span>","<a href=""#tools-basics""><strong>Desenhar uma imagem</strong></a><span>Aprenda os controles básicos de cores, pincéis e seleções.</span>","<a href=""#tools-basics""><strong>Рисование</strong></a><span>Основы работы с цветами, кистями и выделением.</span>","<a href=""#tools-basics""><strong>Bir resim çizin</strong></a><span>Renkler, fırçalar ve seçimler için temel kontrolleri öğrenin.</span>"
-guide-home.7,"<a href=""#files-save""><strong>저장하고 내보내기</strong></a><span>프로젝트를 저장하고 <a href=""#export"">시트·GIF로 내보냅니다</a>.</span>","<a href=""#files-save""><strong>Save and export</strong></a><span>Save your project and <a href=""#export"">export sheets and GIFs</a>.</span>","<a href=""#files-save""><strong>保存とエクスポート</strong></a><span>プロジェクトを保存し、<a href=""#export"">シートや GIF をエクスポート</a>します。</span>","<a href=""#files-save""><strong>保存与导出</strong></a><span>保存项目，并<a href=""#export"">导出精灵表和 GIF</a>。</span>","<a href=""#files-save""><strong>儲存與匯出</strong></a><span>儲存專案，並<a href=""#export"">匯出為圖表與 GIF</a>。</span>","<a href=""#files-save""><strong>Guardar y exportar</strong></a><span>Guarda tu proyecto y <a href=""#export"">exporta hojas y GIF</a>.</span>","<a href=""#files-save""><strong>Enregistrer et exporter</strong></a><span>Enregistrez votre projet et <a href=""#export"">exportez des planches et des GIF</a>.</span>","<a href=""#files-save""><strong>Speichern und exportieren</strong></a><span>Speichern Sie Ihr Projekt und <a href=""#export"">exportieren Sie Sheets und GIFs</a>.</span>","<a href=""#files-save""><strong>Salvar e exportar</strong></a><span>Salve seu projeto e <a href=""#export"">exporte sheets e GIFs</a>.</span>","<a href=""#files-save""><strong>Сохранение и экспорт</strong></a><span>Сохраните проект и <a href=""#export"">экспортируйте листы и GIF</a>.</span>","<a href=""#files-save""><strong>Kaydedin ve dışa aktarın</strong></a><span>Projenizi kaydedin ve <a href=""#export"">sayfaları ve GIF'leri dışa aktarın</a>.</span>"
-guide-home.8,하려는 작업으로 찾기,Find a task,やりたい作業から探す,按任务查找,依工作尋找,Buscar por tarea,Trouver une tâche,Aufgabe finden,Encontre uma tarefa,Найти по задаче,Bir görev bulun
-guide-home.9,"<a href=""#featured-pixelate-convert""><strong>이미지를 픽셀 아트로 바꾸기</strong></a>","<a href=""#featured-pixelate-convert""><strong>Turn an image into pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>画像をピクセルアートに</strong></a>","<a href=""#featured-pixelate-convert""><strong>将图像转为像素画</strong></a>","<a href=""#featured-pixelate-convert""><strong>將圖像轉成像素藝術</strong></a>","<a href=""#featured-pixelate-convert""><strong>Convertir una imagen en pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>Convertir une image en pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>Bild in Pixel-Art umwandeln</strong></a>","<a href=""#featured-pixelate-convert""><strong>Transformar uma imagem em pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>Изображение в пиксель-арт</strong></a>","<a href=""#featured-pixelate-convert""><strong>Bir görseli piksel sanatına dönüştürün</strong></a>"
-guide-home.10,"<a href=""#featured-ai-draw""><strong>AI로 그림 그리기</strong></a>","<a href=""#featured-ai-draw""><strong>Draw with AI</strong></a>","<a href=""#featured-ai-draw""><strong>AI で描く</strong></a>","<a href=""#featured-ai-draw""><strong>用 AI 绘制</strong></a>","<a href=""#featured-ai-draw""><strong>用 AI 繪圖</strong></a>","<a href=""#featured-ai-draw""><strong>Dibujar con IA</strong></a>","<a href=""#featured-ai-draw""><strong>Dessiner avec l'IA</strong></a>","<a href=""#featured-ai-draw""><strong>Mit KI zeichnen</strong></a>","<a href=""#featured-ai-draw""><strong>Desenhar com IA</strong></a>","<a href=""#featured-ai-draw""><strong>Рисование с ИИ</strong></a>","<a href=""#featured-ai-draw""><strong>AI ile çizin</strong></a>"
-guide-home.11,"<a href=""#featured-effects""><strong>레이어 효과로 애니메이션 만들기</strong></a>","<a href=""#featured-effects""><strong>Animate with layer effects</strong></a>","<a href=""#featured-effects""><strong>レイヤーエフェクトでアニメーションを作る</strong></a>","<a href=""#featured-effects""><strong>用图层效果制作动画</strong></a>","<a href=""#featured-effects""><strong>用圖層效果製作動畫</strong></a>","<a href=""#featured-effects""><strong>Animar con efectos de capa</strong></a>","<a href=""#featured-effects""><strong>Animer avec les effets de calque</strong></a>","<a href=""#featured-effects""><strong>Mit Ebeneneffekten animieren</strong></a>","<a href=""#featured-effects""><strong>Animar com efeitos de layer</strong></a>","<a href=""#featured-effects""><strong>Анимация с эффектами слоя</strong></a>","<a href=""#featured-effects""><strong>Katman efektleriyle canlandırın</strong></a>"
-guide-home.12,"<a href=""#featured-skins""><strong>스킨 바꿔 끼우기</strong></a>","<a href=""#featured-skins""><strong>Switch skins</strong></a>","<a href=""#featured-skins""><strong>スキンを切り替える</strong></a>","<a href=""#featured-skins""><strong>切换皮肤</strong></a>","<a href=""#featured-skins""><strong>切換外觀</strong></a>","<a href=""#featured-skins""><strong>Cambiar skins</strong></a>","<a href=""#featured-skins""><strong>Changer de skin</strong></a>","<a href=""#featured-skins""><strong>Skins wechseln</strong></a>","<a href=""#featured-skins""><strong>Trocar skins</strong></a>","<a href=""#featured-skins""><strong>Переключение скинов</strong></a>","<a href=""#featured-skins""><strong>Kaplamaları değiştirin</strong></a>"
-guide-home.13,"<a href=""#featured-export""><strong>스프라이트 시트 내보내기</strong></a>","<a href=""#featured-export""><strong>Export a sprite sheet</strong></a>","<a href=""#featured-export""><strong>スプライトシートをエクスポートする</strong></a>","<a href=""#featured-export""><strong>导出精灵表</strong></a>","<a href=""#featured-export""><strong>匯出 Sprite 圖表</strong></a>","<a href=""#featured-export""><strong>Exportar una hoja de sprites</strong></a>","<a href=""#featured-export""><strong>Exporter une planche de sprites</strong></a>","<a href=""#featured-export""><strong>Sprite-Sheet exportieren</strong></a>","<a href=""#featured-export""><strong>Exportar uma sprite sheet</strong></a>","<a href=""#featured-export""><strong>Экспорт спрайт-листа</strong></a>","<a href=""#featured-export""><strong>Sprite sayfası dışa aktarın</strong></a>"
-guide-home.14,앱에서 {{key:도움말/대상 도움말}}을 누르고 궁금한 단추나 칸을 누르면 그 설명이 바로 열립니다. 기능 이름을 알면 왼쪽 검색에 입력하세요.,"In the app, press {{key:도움말/대상 도움말}} and click any button or field to open its explanation. If you know the feature name, type it in the search box on the left.",アプリで {{key:도움말/대상 도움말}} を押し、知りたいボタンや入力欄をクリックすると、その説明が開きます。機能名がわかっている場合は、左の検索ボックスに入力してください。,在应用中按 {{key:도움말/대상 도움말}}，然后点击任意按钮或输入框即可打开其说明。如果知道功能名称，可在左侧搜索框中输入。,在應用程式中按下 {{key:도움말/대상 도움말}}，再點選任一按鈕或欄位，即可開啟其說明。若知道功能名稱，請在左側搜尋框輸入。,"En la app, pulsa {{key:도움말/대상 도움말}} y haz clic en cualquier botón o campo para abrir su explicación. Si conoces el nombre de la función, escríbelo en el cuadro de búsqueda de la izquierda.","Dans l'app, appuyez sur {{key:도움말/대상 도움말}} puis cliquez sur un bouton ou un champ pour afficher son explication. Si vous connaissez le nom de la fonction, saisissez-le dans la zone de recherche à gauche.","Drücken Sie in der App {{key:도움말/대상 도움말}} und klicken Sie auf eine beliebige Schaltfläche oder ein Feld, um die zugehörige Erklärung zu öffnen. Wenn Sie den Namen der Funktion kennen, geben Sie ihn links in das Suchfeld ein.","No app, pressione {{key:도움말/대상 도움말}} e clique em qualquer botão ou campo para abrir a explicação dele. Se você souber o nome do recurso, digite-o na caixa de pesquisa à esquerda.","В приложении нажмите {{key:도움말/대상 도움말}} и щёлкните любую кнопку или поле, чтобы открыть его описание. Если знаете название функции, введите его в поле поиска слева.",Uygulamada {{key:도움말/대상 도움말}} tuşuna basın ve açıklamasını açmak için herhangi bir düğmeye veya alana tıklayın. Özelliğin adını biliyorsanız soldaki arama kutusuna yazın.
+","<a href=""#language"">Bahasa</a>","<a href=""#language"">Ngôn ngữ</a>
+","<a href=""#language"">ภาษา</a>"
+guide-home.1,Chickxel 사용 가이드,Chickxel guide,Chickxel ガイド,Chickxel 使用指南,Chickxel 使用指南,Guía de Chickxel,Guide de Chickxel,Chickxel-Handbuch,Guia do Chickxel,Руководство по Chickxel,Chickxel kılavuzu,Panduan Chickxel,Hướng dẫn Chickxel,คู่มือ Chickxel
+guide-home.2,처음부터 끝까지 읽지 않아도 됩니다. 처음 쓰는 흐름을 따라가거나 지금 하려는 작업을 골라 필요한 쪽만 확인하세요.,"You don't need to read from start to finish. Follow the first-time path, or choose the task you want to do and read only what you need.",最初から最後まで読む必要はありません。初めての方向けの手順に沿って進めるか、やりたい作業を選んで必要な部分だけ読んでください。,无需从头读到尾。可以按照首次使用流程进行，也可以选择当前要做的任务，只阅读需要的部分。,不必從頭讀到尾。可以依照初次使用流程操作，或挑選你現在要做的工作，只看需要的部分。,No hace falta leerla de principio a fin. Sigue la ruta para principiantes o elige la tarea que quieres hacer y lee solo lo que necesites.,"Inutile de tout lire du début à la fin. Suivez le parcours de première utilisation, ou choisissez la tâche que vous voulez réaliser et lisez uniquement ce dont vous avez besoin.","Du musst nicht alles von Anfang bis Ende lesen. Folge dem Einstieg für Neulinge oder wähle die gewünschte Aufgabe und lies nur, was du brauchst.",Você não precisa ler do começo ao fim. Siga o caminho para iniciantes ou escolha a tarefa que deseja fazer e leia só o que precisar.,"Читать всё подряд не обязательно. Пройдите путь для новичков или выберите нужную задачу и прочитайте только то, что требуется.",Baştan sona okumanız gerekmez. İlk kullanım yolunu izleyin ya da yapmak istediğiniz görevi seçip yalnızca ihtiyacınız olanı okuyun.,"Anda tidak perlu membaca dari awal sampai akhir. Ikuti jalur untuk pemula, atau pilih tugas yang ingin Anda lakukan dan baca hanya yang diperlukan.","Bạn không cần đọc từ đầu đến cuối. Hãy theo lộ trình cho người mới, hoặc chọn việc bạn muốn làm và chỉ đọc phần cần thiết.",ไม่จำเป็นต้องอ่านตั้งแต่ต้นจนจบ ทำตามเส้นทางสำหรับผู้ใช้ครั้งแรก หรือเลือกงานที่ต้องการทำแล้วอ่านเฉพาะส่วนที่จำเป็น
+guide-home.3,처음 쓰는 흐름,First-time path,初めての方向けの手順,首次使用流程,初次使用流程,Ruta para principiantes,Parcours de première utilisation,Einstieg für Neulinge,Caminho para iniciantes,Первые шаги,İlk kullanım yolu,Jalur untuk pemula,Lộ trình cho người mới,เส้นทางสำหรับผู้ใช้ครั้งแรก
+guide-home.4,"<a href=""#start-install""><strong>설치하고 실행하기</strong></a><span>운영체제에 맞는 파일과 첫 실행 경고를 확인합니다.</span>","<a href=""#start-install""><strong>Install and launch</strong></a><span>Choose the right download for your operating system and handle the first-launch warning.</span>","<a href=""#start-install""><strong>インストールと起動</strong></a><span>OS に合ったダウンロードファイルを選び、初回起動時の警告に対処します。</span>","<a href=""#start-install""><strong>安装并启动</strong></a><span>根据操作系统选择合适的下载文件，并处理首次启动时的警告。</span>","<a href=""#start-install""><strong>安裝與啟動</strong></a><span>選擇適合你作業系統的下載檔，並處理首次啟動時的警告。</span>","<a href=""#start-install""><strong>Instalar y abrir</strong></a><span>Elige la descarga adecuada para tu sistema operativo y resuelve la advertencia del primer inicio.</span>","<a href=""#start-install""><strong>Installer et lancer</strong></a><span>Choisissez le téléchargement adapté à votre système d'exploitation et gérez l'avertissement du premier lancement.</span>","<a href=""#start-install""><strong>Installieren und starten</strong></a><span>Wähle den passenden Download für dein Betriebssystem und behandle die Warnung beim ersten Start.</span>","<a href=""#start-install""><strong>Instalar e abrir</strong></a><span>Escolha o download certo para o seu sistema operacional e saiba lidar com o aviso na primeira execução.</span>","<a href=""#start-install""><strong>Установка и запуск</strong></a><span>Выберите загрузку для своей операционной системы и разберитесь с предупреждением при первом запуске.</span>","<a href=""#start-install""><strong>Kurun ve başlatın</strong></a><span>İşletim sisteminize uygun indirmeyi seçin ve ilk açılış uyarısını geçin.</span>","<a href=""#start-install""><strong>Pasang dan jalankan</strong></a><span>Pilih unduhan yang tepat untuk sistem operasi Anda dan tangani peringatan saat pertama kali dijalankan.</span>","<a href=""#start-install""><strong>Cài đặt và khởi chạy</strong></a><span>Chọn bản tải phù hợp với hệ điều hành và xử lý cảnh báo khi mở lần đầu.</span>","<a href=""#start-install""><strong>ติดตั้งและเปิดโปรแกรม</strong></a><span>เลือกไฟล์ดาวน์โหลดให้ตรงกับระบบปฏิบัติการ และจัดการคำเตือนเมื่อเปิดครั้งแรก</span>"
+guide-home.5,"<a href=""#screen""><strong>화면 익히기</strong></a><span>캔버스·도구 막대·타임라인이 있는 곳을 확인합니다.</span>","<a href=""#screen""><strong>Learn the screen</strong></a><span>Find the canvas, toolbar, timeline, and other main areas.</span>","<a href=""#screen""><strong>画面を知る</strong></a><span>キャンバス、ツールバー、タイムラインなど主な領域の場所を確認します。</span>","<a href=""#screen""><strong>熟悉界面</strong></a><span>找到画布、工具栏、时间轴等主要区域。</span>","<a href=""#screen""><strong>認識畫面</strong></a><span>找到畫布、工具列、時間軸等主要區域。</span>","<a href=""#screen""><strong>Conocer la pantalla</strong></a><span>Ubica el canvas, la barra de herramientas, la timeline y las demás áreas principales.</span>","<a href=""#screen""><strong>Découvrir l'écran</strong></a><span>Repérez le canvas, la barre d'outils, la timeline et les autres zones principales.</span>","<a href=""#screen""><strong>Die Oberfläche kennenlernen</strong></a><span>Finde Canvas, Werkzeugleiste, Timeline und die anderen Hauptbereiche.</span>","<a href=""#screen""><strong>Conhecer a tela</strong></a><span>Encontre o canvas, a barra de ferramentas, a timeline e as outras áreas principais.</span>","<a href=""#screen""><strong>Знакомство с интерфейсом</strong></a><span>Где находятся холст, панель инструментов, таймлайн и другие основные области.</span>","<a href=""#screen""><strong>Ekranı tanıyın</strong></a><span>Tuvali, araç çubuğunu, zaman çizelgesini ve diğer ana alanları bulun.</span>","<a href=""#screen""><strong>Kenali layar</strong></a><span>Temukan kanvas, bilah alat, timeline, dan area utama lainnya.</span>","<a href=""#screen""><strong>Làm quen màn hình</strong></a><span>Tìm canvas, thanh công cụ, dòng thời gian và các khu vực chính khác.</span>","<a href=""#screen""><strong>ทำความรู้จักหน้าจอ</strong></a><span>ดูตำแหน่งของแคนวาส แถบเครื่องมือ ไทม์ไลน์ และพื้นที่หลักอื่นๆ</span>"
+guide-home.6,"<a href=""#tools-basics""><strong>그림 그리기</strong></a><span>기본색·보조색, 브러시, 선택 영역의 기본 조작을 익힙니다.</span>","<a href=""#tools-basics""><strong>Draw an image</strong></a><span>Learn the basic controls for colors, brushes, and selections.</span>","<a href=""#tools-basics""><strong>絵を描く</strong></a><span>色、ブラシ、選択範囲の基本操作を覚えます。</span>","<a href=""#tools-basics""><strong>绘制图像</strong></a><span>学习颜色、画笔和选区的基本操作。</span>","<a href=""#tools-basics""><strong>繪製圖像</strong></a><span>學習顏色、筆刷與選取範圍的基本操作。</span>","<a href=""#tools-basics""><strong>Dibujar una imagen</strong></a><span>Aprende los controles básicos de colores, pinceles y selecciones.</span>","<a href=""#tools-basics""><strong>Dessiner une image</strong></a><span>Apprenez les commandes de base pour les couleurs, les pinceaux et les sélections.</span>","<a href=""#tools-basics""><strong>Ein Bild zeichnen</strong></a><span>Lerne die Grundlagen zu Farben, Pinseln und Auswahlen.</span>","<a href=""#tools-basics""><strong>Desenhar uma imagem</strong></a><span>Aprenda os controles básicos de cores, pincéis e seleções.</span>","<a href=""#tools-basics""><strong>Рисование</strong></a><span>Основы работы с цветами, кистями и выделением.</span>","<a href=""#tools-basics""><strong>Bir resim çizin</strong></a><span>Renkler, fırçalar ve seçimler için temel kontrolleri öğrenin.</span>","<a href=""#tools-basics""><strong>Gambar sebuah citra</strong></a><span>Pelajari kontrol dasar untuk warna, kuas, dan seleksi.</span>","<a href=""#tools-basics""><strong>Vẽ một hình</strong></a><span>Học thao tác cơ bản với màu, cọ và vùng chọn.</span>","<a href=""#tools-basics""><strong>วาดภาพ</strong></a><span>เรียนรู้การควบคุมพื้นฐานของสี แปรง และพื้นที่เลือก</span>"
+guide-home.7,"<a href=""#files-save""><strong>저장하고 내보내기</strong></a><span>프로젝트를 저장하고 <a href=""#export"">시트·GIF로 내보냅니다</a>.</span>","<a href=""#files-save""><strong>Save and export</strong></a><span>Save your project and <a href=""#export"">export sheets and GIFs</a>.</span>","<a href=""#files-save""><strong>保存とエクスポート</strong></a><span>プロジェクトを保存し、<a href=""#export"">シートや GIF をエクスポート</a>します。</span>","<a href=""#files-save""><strong>保存与导出</strong></a><span>保存项目，并<a href=""#export"">导出精灵表和 GIF</a>。</span>","<a href=""#files-save""><strong>儲存與匯出</strong></a><span>儲存專案，並<a href=""#export"">匯出為圖表與 GIF</a>。</span>","<a href=""#files-save""><strong>Guardar y exportar</strong></a><span>Guarda tu proyecto y <a href=""#export"">exporta hojas y GIF</a>.</span>","<a href=""#files-save""><strong>Enregistrer et exporter</strong></a><span>Enregistrez votre projet et <a href=""#export"">exportez des planches et des GIF</a>.</span>","<a href=""#files-save""><strong>Speichern und exportieren</strong></a><span>Speichern Sie Ihr Projekt und <a href=""#export"">exportieren Sie Sheets und GIFs</a>.</span>","<a href=""#files-save""><strong>Salvar e exportar</strong></a><span>Salve seu projeto e <a href=""#export"">exporte sheets e GIFs</a>.</span>","<a href=""#files-save""><strong>Сохранение и экспорт</strong></a><span>Сохраните проект и <a href=""#export"">экспортируйте листы и GIF</a>.</span>","<a href=""#files-save""><strong>Kaydedin ve dışa aktarın</strong></a><span>Projenizi kaydedin ve <a href=""#export"">sayfaları ve GIF'leri dışa aktarın</a>.</span>","<a href=""#files-save""><strong>Simpan dan ekspor</strong></a><span>Simpan proyek Anda dan <a href=""#export"">ekspor sheet serta GIF</a>.</span>","<a href=""#files-save""><strong>Lưu và xuất</strong></a><span>Lưu dự án và <a href=""#export"">xuất sheet cùng GIF</a>.</span>","<a href=""#files-save""><strong>บันทึกและส่งออก</strong></a><span>บันทึกโปรเจกต์และ<a href=""#export"">ส่งออกชีตและ GIF</a></span>"
+guide-home.8,하려는 작업으로 찾기,Find a task,やりたい作業から探す,按任务查找,依工作尋找,Buscar por tarea,Trouver une tâche,Aufgabe finden,Encontre uma tarefa,Найти по задаче,Bir görev bulun,Cari tugas,Tìm một việc,ค้นหางาน
+guide-home.9,"<a href=""#featured-pixelate-convert""><strong>이미지를 픽셀 아트로 바꾸기</strong></a>","<a href=""#featured-pixelate-convert""><strong>Turn an image into pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>画像をピクセルアートに</strong></a>","<a href=""#featured-pixelate-convert""><strong>将图像转为像素画</strong></a>","<a href=""#featured-pixelate-convert""><strong>將圖像轉成像素藝術</strong></a>","<a href=""#featured-pixelate-convert""><strong>Convertir una imagen en pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>Convertir une image en pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>Bild in Pixel-Art umwandeln</strong></a>","<a href=""#featured-pixelate-convert""><strong>Transformar uma imagem em pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>Изображение в пиксель-арт</strong></a>","<a href=""#featured-pixelate-convert""><strong>Bir görseli piksel sanatına dönüştürün</strong></a>","<a href=""#featured-pixelate-convert""><strong>Ubah gambar menjadi pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>Biến ảnh thành pixel art</strong></a>","<a href=""#featured-pixelate-convert""><strong>เปลี่ยนรูปภาพเป็นพิกเซลอาร์ต</strong></a>"
+guide-home.10,"<a href=""#featured-ai-draw""><strong>AI로 그림 그리기</strong></a>","<a href=""#featured-ai-draw""><strong>Draw with AI</strong></a>","<a href=""#featured-ai-draw""><strong>AI で描く</strong></a>","<a href=""#featured-ai-draw""><strong>用 AI 绘制</strong></a>","<a href=""#featured-ai-draw""><strong>用 AI 繪圖</strong></a>","<a href=""#featured-ai-draw""><strong>Dibujar con IA</strong></a>","<a href=""#featured-ai-draw""><strong>Dessiner avec l'IA</strong></a>","<a href=""#featured-ai-draw""><strong>Mit KI zeichnen</strong></a>","<a href=""#featured-ai-draw""><strong>Desenhar com IA</strong></a>","<a href=""#featured-ai-draw""><strong>Рисование с ИИ</strong></a>","<a href=""#featured-ai-draw""><strong>AI ile çizin</strong></a>","<a href=""#featured-ai-draw""><strong>Menggambar dengan AI</strong></a>","<a href=""#featured-ai-draw""><strong>Vẽ cùng AI</strong></a>","<a href=""#featured-ai-draw""><strong>วาดด้วย AI</strong></a>"
+guide-home.11,"<a href=""#featured-effects""><strong>레이어 효과로 애니메이션 만들기</strong></a>","<a href=""#featured-effects""><strong>Animate with layer effects</strong></a>","<a href=""#featured-effects""><strong>レイヤーエフェクトでアニメーションを作る</strong></a>","<a href=""#featured-effects""><strong>用图层效果制作动画</strong></a>","<a href=""#featured-effects""><strong>用圖層效果製作動畫</strong></a>","<a href=""#featured-effects""><strong>Animar con efectos de capa</strong></a>","<a href=""#featured-effects""><strong>Animer avec les effets de calque</strong></a>","<a href=""#featured-effects""><strong>Mit Ebeneneffekten animieren</strong></a>","<a href=""#featured-effects""><strong>Animar com efeitos de layer</strong></a>","<a href=""#featured-effects""><strong>Анимация с эффектами слоя</strong></a>","<a href=""#featured-effects""><strong>Katman efektleriyle canlandırın</strong></a>","<a href=""#featured-effects""><strong>Animasikan dengan efek layer</strong></a>","<a href=""#featured-effects""><strong>Tạo hoạt ảnh bằng hiệu ứng lớp</strong></a>","<a href=""#featured-effects""><strong>ทำแอนิเมชันด้วยเอฟเฟกต์เลเยอร์</strong></a>"
+guide-home.12,"<a href=""#featured-skins""><strong>스킨 바꿔 끼우기</strong></a>","<a href=""#featured-skins""><strong>Switch skins</strong></a>","<a href=""#featured-skins""><strong>スキンを切り替える</strong></a>","<a href=""#featured-skins""><strong>切换皮肤</strong></a>","<a href=""#featured-skins""><strong>切換外觀</strong></a>","<a href=""#featured-skins""><strong>Cambiar skins</strong></a>","<a href=""#featured-skins""><strong>Changer de skin</strong></a>","<a href=""#featured-skins""><strong>Skins wechseln</strong></a>","<a href=""#featured-skins""><strong>Trocar skins</strong></a>","<a href=""#featured-skins""><strong>Переключение скинов</strong></a>","<a href=""#featured-skins""><strong>Kaplamaları değiştirin</strong></a>","<a href=""#featured-skins""><strong>Ganti skin</strong></a>","<a href=""#featured-skins""><strong>Đổi skin</strong></a>","<a href=""#featured-skins""><strong>สลับสกิน</strong></a>"
+guide-home.13,"<a href=""#featured-export""><strong>스프라이트 시트 내보내기</strong></a>","<a href=""#featured-export""><strong>Export a sprite sheet</strong></a>","<a href=""#featured-export""><strong>スプライトシートをエクスポートする</strong></a>","<a href=""#featured-export""><strong>导出精灵表</strong></a>","<a href=""#featured-export""><strong>匯出 Sprite 圖表</strong></a>","<a href=""#featured-export""><strong>Exportar una hoja de sprites</strong></a>","<a href=""#featured-export""><strong>Exporter une planche de sprites</strong></a>","<a href=""#featured-export""><strong>Sprite-Sheet exportieren</strong></a>","<a href=""#featured-export""><strong>Exportar uma sprite sheet</strong></a>","<a href=""#featured-export""><strong>Экспорт спрайт-листа</strong></a>","<a href=""#featured-export""><strong>Sprite sayfası dışa aktarın</strong></a>","<a href=""#featured-export""><strong>Ekspor sprite sheet</strong></a>","<a href=""#featured-export""><strong>Xuất sprite sheet</strong></a>","<a href=""#featured-export""><strong>ส่งออกสไปรต์ชีต</strong></a>"
+guide-home.14,앱에서 {{key:도움말/대상 도움말}}을 누르고 궁금한 단추나 칸을 누르면 그 설명이 바로 열립니다. 기능 이름을 알면 왼쪽 검색에 입력하세요.,"In the app, press {{key:도움말/대상 도움말}} and click any button or field to open its explanation. If you know the feature name, type it in the search box on the left.",アプリで {{key:도움말/대상 도움말}} を押し、知りたいボタンや入力欄をクリックすると、その説明が開きます。機能名がわかっている場合は、左の検索ボックスに入力してください。,在应用中按 {{key:도움말/대상 도움말}}，然后点击任意按钮或输入框即可打开其说明。如果知道功能名称，可在左侧搜索框中输入。,在應用程式中按下 {{key:도움말/대상 도움말}}，再點選任一按鈕或欄位，即可開啟其說明。若知道功能名稱，請在左側搜尋框輸入。,"En la app, pulsa {{key:도움말/대상 도움말}} y haz clic en cualquier botón o campo para abrir su explicación. Si conoces el nombre de la función, escríbelo en el cuadro de búsqueda de la izquierda.","Dans l'app, appuyez sur {{key:도움말/대상 도움말}} puis cliquez sur un bouton ou un champ pour afficher son explication. Si vous connaissez le nom de la fonction, saisissez-le dans la zone de recherche à gauche.","Drücken Sie in der App {{key:도움말/대상 도움말}} und klicken Sie auf eine beliebige Schaltfläche oder ein Feld, um die zugehörige Erklärung zu öffnen. Wenn Sie den Namen der Funktion kennen, geben Sie ihn links in das Suchfeld ein.","No app, pressione {{key:도움말/대상 도움말}} e clique em qualquer botão ou campo para abrir a explicação dele. Se você souber o nome do recurso, digite-o na caixa de pesquisa à esquerda.","В приложении нажмите {{key:도움말/대상 도움말}} и щёлкните любую кнопку или поле, чтобы открыть его описание. Если знаете название функции, введите его в поле поиска слева.",Uygulamada {{key:도움말/대상 도움말}} tuşuna basın ve açıklamasını açmak için herhangi bir düğmeye veya alana tıklayın. Özelliğin adını biliyorsanız soldaki arama kutusuna yazın.,"Di aplikasi, tekan {{key:도움말/대상 도움말}} lalu klik tombol atau kotak apa pun untuk membuka penjelasannya. Jika Anda tahu nama fiturnya, ketik di kotak pencarian di sebelah kiri.","Trong ứng dụng, nhấn {{key:도움말/대상 도움말}} rồi nhấp vào nút hoặc ô bất kỳ để mở phần giải thích của nó. Nếu biết tên tính năng, hãy gõ vào ô tìm kiếm ở bên trái.",ในแอป กด {{key:도움말/대상 도움말}} แล้วคลิกปุ่มหรือช่องใดก็ได้เพื่อเปิดคำอธิบายของสิ่งนั้น ถ้ารู้ชื่อฟีเจอร์อยู่แล้ว ให้พิมพ์ในช่องค้นหาทางด้านซ้าย
 language-fix.6,"
 <span><strong>Chickxel</strong> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/LICENSE"">소스 공개 라이선스</a> · © 2026 천성훈 (1000Pro-1997) · 문의 <a href=""mailto:chickxel@chickxel.com"">chickxel@chickxel.com</a></span>
 <span><a href=""https://github.com/1000Pro-1997/Chickxel"">GitHub</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/releases"">릴리스</a> · <a href=""https://discord.gg/Avw7aUVxqr"" target=""_blank"" rel=""noopener"">Discord</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/issues"">문제 신고</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/THIRD-PARTY-NOTICES.md"">오픈 소스 고지</a></span>
@@ -379,9 +405,18 @@ language-fix.6,"
 ","
 <span><strong>Chickxel</strong> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/LICENSE"">Kaynağı erişilebilir lisans</a> · © 2026 천성훈 (1000Pro-1997) · İletişim <a href=""mailto:chickxel@chickxel.com"">chickxel@chickxel.com</a></span>
 <span><a href=""https://github.com/1000Pro-1997/Chickxel"">GitHub</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/releases"">Sürümler</a> · <a href=""https://discord.gg/Avw7aUVxqr"" target=""_blank"" rel=""noopener"">Discord</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/issues"">Sorun bildir</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/THIRD-PARTY-NOTICES.md"">Açık kaynak bildirimleri</a></span>
+","
+<span><strong>Chickxel</strong> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/LICENSE"">Lisensi source-available</a> · © 2026 천성훈 (1000Pro-1997) · Kontak <a href=""mailto:chickxel@chickxel.com"">chickxel@chickxel.com</a></span>
+<span><a href=""https://github.com/1000Pro-1997/Chickxel"">GitHub</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/releases"">Rilis</a> · <a href=""https://discord.gg/Avw7aUVxqr"" target=""_blank"" rel=""noopener"">Discord</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/issues"">Laporkan masalah</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/THIRD-PARTY-NOTICES.md"">Pemberitahuan open source</a></span>
+","
+<span><strong>Chickxel</strong> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/LICENSE"">Giấy phép công khai mã nguồn</a> · © 2026 천성훈 (1000Pro-1997) · Liên hệ <a href=""mailto:chickxel@chickxel.com"">chickxel@chickxel.com</a></span>
+<span><a href=""https://github.com/1000Pro-1997/Chickxel"">GitHub</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/releases"">Bản phát hành</a> · <a href=""https://discord.gg/Avw7aUVxqr"" target=""_blank"" rel=""noopener"">Discord</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/issues"">Báo lỗi</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/THIRD-PARTY-NOTICES.md"">Thông báo mã nguồn mở</a></span>
+","
+<span><strong>Chickxel</strong> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/LICENSE"">สัญญาอนุญาตแบบเปิดซอร์สโค้ด (Source-available)</a> · © 2026 천성훈 (1000Pro-1997) · ติดต่อ <a href=""mailto:chickxel@chickxel.com"">chickxel@chickxel.com</a></span>
+<span><a href=""https://github.com/1000Pro-1997/Chickxel"">GitHub</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/releases"">รุ่นที่เผยแพร่</a> · <a href=""https://discord.gg/Avw7aUVxqr"" target=""_blank"" rel=""noopener"">Discord</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/issues"">แจ้งปัญหา</a> · <a href=""https://github.com/1000Pro-1997/Chickxel/blob/main/THIRD-PARTY-NOTICES.md"">ประกาศซอฟต์แวร์โอเพนซอร์ส</a></span>
 "
-manual.glossary,"<a href=""#glossary"">용어 모음</a>","<a href=""#glossary"">Glossary</a>","<a href=""#glossary"">用語集</a>","<a href=""#glossary"">术语表</a>","<a href=""#glossary"">詞彙表</a>","<a href=""#glossary"">Glosario</a>","<a href=""#glossary"">Glossaire</a>","<a href=""#glossary"">Glossar</a>","<a href=""#glossary"">Glossário</a>","<a href=""#glossary"">Глоссарий</a>","<a href=""#glossary"">Sözlük</a>"
-glossary.1,용어 모음,Glossary,用語集,术语表,詞彙表,Glosario,Glossaire,Glossar,Glossário,Глоссарий,Sözlük
-glossary.2,가이드에 나오는 Chickxel 용어와 뜻입니다. 용어를 누르면 자세히 설명하는 쪽으로 갑니다. 가이드 본문에서도 쪽마다 용어가 처음 나오는 곳에 같은 링크가 걸려 있습니다.,"Chickxel terms used in this guide and what they mean. Click a term to open the page that explains it. In the guide text, the first mention of a term on each page links to the same place.",このガイドで使われる Chickxel の用語とその意味です。用語をクリックすると、詳しく説明しているページが開きます。ガイド本文でも、各ページで用語が最初に出てくる箇所に同じリンクがあります。,本指南中使用的 Chickxel 术语及其含义。点击术语可打开详细说明的页面。在指南正文中，每页首次出现的术语也链接到同一位置。,本指南中使用的 Chickxel 術語及其意義。點選術語即可開啟詳細說明的頁面。在指南內文中，每頁第一次出現的術語也會連結到相同位置。,"Términos de Chickxel usados en esta guía y su significado. Haz clic en un término para abrir la página que lo explica. En el texto de la guía, la primera mención de un término en cada página enlaza al mismo lugar.","Les termes Chickxel utilisés dans ce guide et leur signification. Cliquez sur un terme pour ouvrir la page qui l'explique. Dans le texte du guide, la première occurrence d'un terme sur chaque page renvoie au même endroit.","Die in dieser Anleitung verwendeten Chickxel-Begriffe und ihre Bedeutung. Klicken Sie auf einen Begriff, um die Seite zu öffnen, die ihn erklärt. Im Anleitungstext verweist die erste Erwähnung eines Begriffs auf jeder Seite auf dieselbe Stelle.","Termos do Chickxel usados neste guia e o que significam. Clique em um termo para abrir a página que o explica. No texto do guia, a primeira menção de um termo em cada página leva ao mesmo lugar.","Термины Chickxel, встречающиеся в руководстве, и их значение. Щёлкните термин, чтобы открыть страницу с его описанием. В тексте руководства первое упоминание термина на каждой странице ведёт туда же.",Bu kılavuzda kullanılan Chickxel terimleri ve anlamları. Bir terime tıklayarak onu açıklayan sayfayı açın. Kılavuz metninde bir terimin her sayfadaki ilk geçişi aynı yere bağlantı verir.
-glossary.3,용어,Term,用語,术语,術語,Término,Terme,Begriff,Termo,Термин,Terim
-glossary.4,뜻,Meaning,意味,含义,意義,Significado,Signification,Bedeutung,Significado,Значение,Anlamı
+manual.glossary,"<a href=""#glossary"">용어 모음</a>","<a href=""#glossary"">Glossary</a>","<a href=""#glossary"">用語集</a>","<a href=""#glossary"">术语表</a>","<a href=""#glossary"">詞彙表</a>","<a href=""#glossary"">Glosario</a>","<a href=""#glossary"">Glossaire</a>","<a href=""#glossary"">Glossar</a>","<a href=""#glossary"">Glossário</a>","<a href=""#glossary"">Глоссарий</a>","<a href=""#glossary"">Sözlük</a>","<a href=""#glossary"">Daftar istilah</a>","<a href=""#glossary"">Bảng thuật ngữ</a>","<a href=""#glossary"">อภิธานศัพท์</a>"
+glossary.1,용어 모음,Glossary,用語集,术语表,詞彙表,Glosario,Glossaire,Glossar,Glossário,Глоссарий,Sözlük,Daftar istilah,Bảng thuật ngữ,อภิธานศัพท์
+glossary.2,가이드에 나오는 Chickxel 용어와 뜻입니다. 용어를 누르면 자세히 설명하는 쪽으로 갑니다. 가이드 본문에서도 쪽마다 용어가 처음 나오는 곳에 같은 링크가 걸려 있습니다.,"Chickxel terms used in this guide and what they mean. Click a term to open the page that explains it. In the guide text, the first mention of a term on each page links to the same place.",このガイドで使われる Chickxel の用語とその意味です。用語をクリックすると、詳しく説明しているページが開きます。ガイド本文でも、各ページで用語が最初に出てくる箇所に同じリンクがあります。,本指南中使用的 Chickxel 术语及其含义。点击术语可打开详细说明的页面。在指南正文中，每页首次出现的术语也链接到同一位置。,本指南中使用的 Chickxel 術語及其意義。點選術語即可開啟詳細說明的頁面。在指南內文中，每頁第一次出現的術語也會連結到相同位置。,"Términos de Chickxel usados en esta guía y su significado. Haz clic en un término para abrir la página que lo explica. En el texto de la guía, la primera mención de un término en cada página enlaza al mismo lugar.","Les termes Chickxel utilisés dans ce guide et leur signification. Cliquez sur un terme pour ouvrir la page qui l'explique. Dans le texte du guide, la première occurrence d'un terme sur chaque page renvoie au même endroit.","Die in dieser Anleitung verwendeten Chickxel-Begriffe und ihre Bedeutung. Klicken Sie auf einen Begriff, um die Seite zu öffnen, die ihn erklärt. Im Anleitungstext verweist die erste Erwähnung eines Begriffs auf jeder Seite auf dieselbe Stelle.","Termos do Chickxel usados neste guia e o que significam. Clique em um termo para abrir a página que o explica. No texto do guia, a primeira menção de um termo em cada página leva ao mesmo lugar.","Термины Chickxel, встречающиеся в руководстве, и их значение. Щёлкните термин, чтобы открыть страницу с его описанием. В тексте руководства первое упоминание термина на каждой странице ведёт туда же.",Bu kılavuzda kullanılan Chickxel terimleri ve anlamları. Bir terime tıklayarak onu açıklayan sayfayı açın. Kılavuz metninde bir terimin her sayfadaki ilk geçişi aynı yere bağlantı verir.,"Istilah Chickxel yang dipakai dalam panduan ini beserta artinya. Klik sebuah istilah untuk membuka halaman yang menjelaskannya. Dalam teks panduan, penyebutan pertama suatu istilah di setiap halaman juga menautkan ke tempat yang sama.","Các thuật ngữ Chickxel dùng trong hướng dẫn này và ý nghĩa của chúng. Nhấp vào thuật ngữ để mở trang giải thích. Trong phần nội dung, lần đầu thuật ngữ xuất hiện trên mỗi trang cũng liên kết đến đó.",คำศัพท์ของ Chickxel ที่ใช้ในคู่มือนี้พร้อมความหมาย คลิกคำศัพท์เพื่อเปิดหน้าที่อธิบายคำนั้น ในเนื้อหาคู่มือ คำศัพท์ที่ปรากฏครั้งแรกในแต่ละหน้าจะลิงก์ไปยังที่เดียวกัน
+glossary.3,용어,Term,用語,术语,術語,Término,Terme,Begriff,Termo,Термин,Terim,Istilah,Thuật ngữ,คำศัพท์
+glossary.4,뜻,Meaning,意味,含义,意義,Significado,Signification,Bedeutung,Significado,Значение,Anlamı,Arti,Ý nghĩa,ความหมาย

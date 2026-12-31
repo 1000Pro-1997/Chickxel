@@ -46,9 +46,13 @@ public sealed partial class EditorContext
         set
         {
             _installedBrushes = value;
+            InstalledBrushesChanged?.Invoke(this, EventArgs.Empty);
             OptionsChanged();
         }
     }
+
+    /// <summary>받은 브러시 목록이 바뀜(저장소가 바뀔 때 — 도구 설정의 브러시 목록이 다시 그린다. 내 모음이 아니라 저장하지 않음).</summary>
+    public event EventHandler? InstalledBrushesChanged;
 
     /// <summary>고르는 목록의 브러시: 내 브러시, 그다음 받은 브러시.</summary>
     public IEnumerable<BrushPreset> AllBrushes => _brushes.Presets.Concat(_installedBrushes);

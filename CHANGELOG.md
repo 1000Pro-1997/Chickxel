@@ -2,6 +2,28 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.178 (2027-01-01)
+
+### Drag nested layers out of their group
+- Dragging a layer down past the end of its group, or up above it, now moves it out of the group; dragging further moves it out more levels.
+- Dragging left still moves it out one level, and now keeps going while the pointer is outside each parent's block.
+
+![Dragging a layer out of its group](https://1000pro-1997.github.io/Chickxel/assets/changelog/layer-drag-out.gif)
+
+### **Edit image** button under AI chat snapshots
+- Canvas snapshots and finished pictures in the AI chat now have an **Edit image** button beside Insert image.
+- It opens the picture for markup: draw on it or add comments, then ask the AI to change those parts (the same as clicking the picture).
+
+![Editing a finished picture in the AI chat](https://1000pro-1997.github.io/Chickxel/assets/changelog/chat-edit-image.gif)
+
+### F1 guide in Indonesian, Vietnamese and Thai, and updated guide
+- The F1 guide and the website guide are now in Indonesian, Vietnamese and Thai too.
+- New and updated pages: a VFX chapter, regions, blend modes and clipping, recovery, Aseprite and PSD files, timelapse, indexed color, batch export, the terminal and the CLI, and the brush and shape pen sets.
+- F1 on the region tool and the Asset Manager opens the right page.
+
+### Received brushes show up in the brush list
+- Brushes received from the store no longer leave the brush list empty when they finish loading after the panel opens.
+
 ## v1.14.177 (2026-12-30)
 
 ### Use Chickxel from the terminal with the `chickxel` command

@@ -35,7 +35,7 @@ internal readonly record struct HelpTarget(string PageId, string? Shot = null, s
         ToolKind.Pivot => "tools-pivot",
         ToolKind.Slice => "tools-nine-slice",
         // 영역 도구의 가이드 쪽은 아직 없다(도움말 대기) — 그때까지 같은 "스프라이트 설정" 도구인 피벗 쪽을 연다
-        ToolKind.Region => "tools-pivot",
+        ToolKind.Region => "screen-regions",
         _ => throw new ArgumentOutOfRangeException(nameof(tool)),
     };
 }
