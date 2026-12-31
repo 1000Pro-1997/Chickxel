@@ -517,9 +517,10 @@ internal static class FilesShots
         MenuShot(k, m, 1, "편집/환경 설정", "files-settings", 1);
         Preferences(k, w =>
         {
-            // ②~⑦ 일반 탭: 실행취소 횟수, 실행취소 기록, 자동 저장, 앱 휴지통 보관, Discord 활동 상태.
-            // 샷은 Discord에 보내지 않게 설정을 꺼 두므로 체크만 기본값(켬)으로 보인다(창은 확인 없이 닫힘).
+            // ②~⑩ 일반 탭(가이드 표 순서): 탭, 실행취소 횟수, 실행취소 기록, 타임랩스, 자동 저장, 복구 저장, 앱 휴지통 보관, Discord 활동 상태, 사용 통계.
+            // 샷은 Discord·사용 통계에 보내지 않게 설정을 꺼 두므로 체크만 기본값(켬)으로 보인다(창은 확인 없이 닫힘).
             ShotKit.Get<CheckBox>(w, "_discord").IsChecked = true;
+            ShotKit.Get<CheckBox>(w, "_usageStats").IsChecked = true;
             var undo = ShotKit.Get<Control>(w, "_undo");
             var historyOn = ShotKit.Get<Control>(w, "_historyOn");
             var clear = Button(w, UiStrings.S_PreferencesDialog_PreferencesDialog_A127858673);
@@ -527,17 +528,21 @@ internal static class FilesShots
             var delay = ShotKit.Get<Control>(w, "_autoSaveDelay");
             var trash = ShotKit.Get<Control>(w, "_trash");
             var history = Union(w, historyOn, ShotKit.Get<Control>(w, "_historyMb"), clear);
+            var recovery = Union(w, ShotKit.Get<Control>(w, "_recoveryOn"), ShotKit.Get<Control>(w, "_recoveryDays"));
             SaveWindow(k, w, "files-settings-2",
             [
                 TabHeader(w, UiStrings.S_PreferencesDialog_PreferencesDialog_2626F2C3C7),
                 RowUpTo(undo, w),
                 new Rect(history.X - 10, history.Y, history.Width + 10, history.Height),
+                Lead(ShotKit.Get<Control>(w, "_recordTimelapse"), w),
                 Union(w, autoSave, delay).Inflate(new Thickness(10, 0, 0, 0)),
+                new Rect(recovery.X - 10, recovery.Y, recovery.Width + 10, recovery.Height),
                 Lead(trash, w),
                 Lead(ShotKit.Get<Control>(w, "_discord"), w),
+                Lead(ShotKit.Get<Control>(w, "_usageStats"), w),
             ], 2);
 
-            // ⑧~⑪ 단축키 탭: 바꾸기·추가·없음·기본값, 검색("save"), JSON 내보내기·불러오기(글 순서).
+            // ⑪~⑭ 단축키 탭: 바꾸기·추가·없음·기본값, 검색("save"), JSON 내보내기·불러오기(글 순서).
             PrefsTab(w, 1);
             var search = ShotKit.Get<TextBox>(w, "_search");
             search.Text = "save";
@@ -553,16 +558,16 @@ internal static class FilesShots
                 rowButtons,
                 Lead(search, w, 14),
                 Union(w, export, import),
-            ], 8);
+            ], 11);
 
-            // ⑫ 다른 명령이 쓰는 키(Ctrl+S)를 저장한 내용으로 되돌리기에 주면 묻는 창.
+            // ⑮ 다른 명령이 쓰는 키(Ctrl+S)를 저장한 내용으로 되돌리기에 주면 묻는 창.
             var commands = ShotKit.Get<IReadOnlyList<ShortcutCommand>>(w, "_commands");
             var revert = commands.First(c => c.Id == "파일/저장한 내용으로 되돌리기");
             var ctrlS = commands.First(c => c.Id == "파일/저장(+ 시트 내보내기)").Defaults.ToList();
             k.Dialog(() => ShotKit.Call(w, "SetKeys", revert.Id, ctrlS), ask =>
-                k.Save(ask, name: "files-settings-4", marks: [Button(ask, UiStrings.S_Ui_MessageDialog_76C4BD0F9B)], firstNumber: 12));
+                k.Save(ask, name: "files-settings-4", marks: [Button(ask, UiStrings.S_Ui_MessageDialog_76C4BD0F9B)], firstNumber: 15));
 
-            // ⑬~⑯ AI 상태 탭의 알림 묶음: 탭 머리, 알림 켜기, 소리와 미리 보기, 보고 있을 때도 알림.
+            // ⑯~⑲ AI 상태 탭의 알림 묶음: 탭 머리, 알림 켜기, 소리와 미리 보기, 보고 있을 때도 알림.
             PrefsTab(w, 2);
             var preview = Button(w, UiStrings.Notify_Preview);
             SaveWindow(k, w, "files-settings-5",
@@ -571,7 +576,18 @@ internal static class FilesShots
                 Lead(ShotKit.Get<Control>(w, "_notify"), w),
                 RowUpTo(preview, w),
                 Lead(ShotKit.Get<Control>(w, "_notifyWhenActive"), w),
-            ], 13);
+            ], 16);
+
+            // ⑳~㉓ 성능 탭: 탭 머리, 메모리, 동시 계산, 디스크 캐시 묶음.
+            PrefsTab(w, 6);
+            Rect Group(string name) => ShotKit.Bounds(ShotKit.Get<Control>(w, name).FindAncestorOfType<GroupBox>()!, w);
+            SaveWindow(k, w, "files-settings-6",
+            [
+                TabHeader(w, UiStrings.Prefs_Perf_Tab),
+                Group("_releaseMemory"),
+                Group("_workersAuto"),
+                Group("_diskCache"),
+            ], 20);
         });
     }
 
