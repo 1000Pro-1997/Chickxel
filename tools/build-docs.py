@@ -410,7 +410,9 @@ def link_terms(text: str, terms: dict[str, dict[str, dict[str, str]]], lang: str
     if not alias_to:
         return text
     # 낱말 경계: 한국어는 한글, 터키어는 터키 글자(ç ğ ı ö ş ü …)도 낱말 글자로 본다 — "katmanı" 안의 "katman"을 잇지 않게.
-    word = r"0-9A-Za-z" + ("가-힣" if lang == "ko" else "") + ("ÇçĞğİıÖöŞşÜüÂâÎîÛû" if lang == "tr" else "")
+    # 베트남어는 성조 붙은 라틴 글자(à ạ ơ ư đ …)도 낱말 글자. 타이어는 띄어쓰기가 없어 일본어·중국어처럼 경계를 보지 않는다.
+    word = (r"0-9A-Za-z" + ("가-힣" if lang == "ko" else "") + ("ÇçĞğİıÖöŞşÜüÂâÎîÛû" if lang == "tr" else "")
+            + ("\u00C0-\u024F\u1E00-\u1EFF" if lang == "vi" else ""))
     alternatives = "|".join(re.escape(a) for a in sorted(alias_to, key=len, reverse=True))
     pattern = re.compile(rf"(?<![{word}])(?:{alternatives})" + ("" if lang == "ko" else rf"(?![{word}])"))
 
