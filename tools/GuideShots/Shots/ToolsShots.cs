@@ -416,36 +416,61 @@ internal static class ToolsShots
     }
 
     /// <summary>
-    /// 브러시 도구 설정(가늘어지는 펜 — 시작·끝 가늘게 줄이 보임): ① 브러시 목록 ② 브러시 관리 ③ 브러시 제작 ④ 획 미리보기 ⑤ 도장 ⑥ 굵기 변화 ⑦ 흔들림 ⑧ 색·불투명도.
-    /// 2 = 도장 묶음에서 커스텀 모양을 고른 모습(⑨ 모양 칸 ⑩ 모양 줄 ⑪ 붓 모양 제작).
+    /// 브러시 도구 설정(받은 기본 브러시 "가늘어지는 펜" — 받은 브러시 안내와 시작·끝 가늘게 줄이 보임):
+    /// 1 = 위쪽 ① 브러시 목록 ② 브러시 관리 ③ 브러시 제작 ④ 받은 브러시 안내 ⑤ 획 미리보기 ⑥ 엔진 ⑦ 도장 ⑧ 이중 브러시,
+    /// 3 = 아래쪽 ⑨ 굵기 변화 ⑩ 흔들림 ⑪ 색·불투명도 ⑫ 겹쳐 칠하기 ⑬ 입력 연결(점점 → 크기 연결 하나),
+    /// 2 = 도장 묶음에서 커스텀 모양을 고른 모습(⑭ 모양 칸 ⑮ 모양 줄 ⑯ 붓 모양 제작 ⑰ 추가 모양),
+    /// demo = 각도 줄의 정보박스를 연 모습(설명 글 + 움직이는 예시).
     /// </summary>
     [Shot("tools-brush-tool")]
     public static void BrushTool(ShotKit k)
     {
         App.Settings.RightWidth = 330;
-        var m = k.Main(ToolFileHelp.Sample(k), height: 1500);
+        var m = k.Main(ToolFileHelp.Sample(k), height: 2600);
         var ctx = ToolFileHelp.Ctx(m);
         ctx.Tool = ToolKind.Brush;
-        ctx.BrushPresetId = ctx.AllBrushes.First(p => p.Name == UiStrings.Brush_DefaultTaper).Id;
+        ctx.BrushPresetId = ctx.AllBrushes.First(p => p.Id.EndsWith("tapered-pen", StringComparison.Ordinal) || p.Name == UiStrings.Brush_DefaultTaper).Id;
+        // 받은 브러시가 도구 설정을 만든 뒤에 들어오면 목록이 비어 있으므로 다시 채운다(받은 브러시 목록이 바뀌어도 BrushesChanged가 오지 않음).
+        ShotKit.Call(ToolFileHelp.Options(m), "RefreshBrushList");
         k.Settle(400);
         var list = Opt<Control>(m, "_brushList");
         var presetBox = Opt<Control>(m, "_brushPresetBox");
         var manage = ShotKit.All<Button>(presetBox).First(b => ShotKit.All<TextBlock>(b).Any(t => t.Text == UiStrings.Brush_Manage));
         var make = ShotKit.All<Button>(presetBox).First(b => ShotKit.All<TextBlock>(b).Any(t => t.Text == UiStrings.Brush_Make));
-        var colorBox = Opt<Control>(m, "_brushColorBox");
-        k.Save(m, crop: ToolFileHelp.Clamp(OptionsUpTo(m, colorBox), m), marks:
+        var dualBox = Opt<Control>(m, "_brushDualBox");
+        k.Save(m, crop: ToolFileHelp.Clamp(OptionsUpTo(m, dualBox), m), marks:
         [
             Lead(Row(m, list), 4, 2),
             Lead(Fit(m, manage), 4, 2),
             Lead(Fit(m, make), 4, 2),
+            Lead(m, Opt<Control>(m, "_brushReadOnly"), 4, 0),
             Lead(m, Opt<Control>(m, "_brushPreviewView"), 4, 2),
+            Opt<Control>(m, "_brushEngineBox"),
             Opt<Control>(m, "_brushTipBox"),
-            Opt<Control>(m, "_brushDynamicsBox"),
-            Opt<Control>(m, "_brushJitterBox"),
-            colorBox,
+            dualBox,
         ]);
 
-        // 2: 도장 묶음 — 커스텀 모양(별).
+        // 3: 아래쪽 묶음 — 입력 연결에 점점 → 크기 연결 하나(받은 브러시라 "이름 사본"으로 복사됨).
+        ctx.EditBrushPreset(p => p with
+        {
+            Dynamics = new BrushList<BrushDynamic>([new BrushDynamic { Input = BrushInputKind.Fade, Target = BrushTarget.Size, Min = 0, Max = 100, Length = 80 }]),
+        });
+        k.Settle(500);
+        var dynamicsBox = Opt<Control>(m, "_brushDynamicsBox");
+        var linkBox = Opt<Control>(m, "_brushLinkBox");
+        var lower = R(m, dynamicsBox).Union(R(m, linkBox));
+        var options = ToolFileHelp.OptionsRect(m);
+        k.Save(m, "tools-brush-tool-3", crop: ToolFileHelp.Clamp(new Rect(options.X, lower.Y - 10, options.Width, lower.Height + 20), m), marks:
+        [
+            dynamicsBox,
+            Opt<Control>(m, "_brushJitterBox"),
+            Opt<Control>(m, "_brushColorBox"),
+            Opt<Control>(m, "_brushBuildUpBox"),
+            linkBox,
+        ], firstNumber: 9);
+        ctx.EditBrushPreset(p => p with { Dynamics = new BrushList<BrushDynamic>([]) });
+
+        // 2: 도장 묶음 — 커스텀 모양(별)과 추가 모양 줄.
         ctx.EditBrushPreset(p => p with { Tip = StarTip(), Size = 10, Spacing = 6 });
         k.Settle(400);
         var tipBox = Opt<Control>(m, "_brushTipBox");
@@ -454,7 +479,38 @@ internal static class ToolsShots
             Lead(m, Opt<Control>(m, "_brushShape"), 4, 2),
             Lead(m, Opt<Control>(m, "_brushTipRow"), 4, 2),
             Lead(m, ShotKit.All<Button>(Opt<Control>(m, "_brushTipRow")).First(b => ShotKit.All<TextBlock>(b).Any(t => t.Text == UiStrings.BrushTip_OpenMaker)), 4, 2),
-        ], firstNumber: 9);
+            Lead(m, Opt<Control>(m, "_brushExtraTipsRow"), 4, 2),
+        ], firstNumber: 14);
+
+        // demo: 둥근 모양으로 돌려 각도 줄의 정보박스를 연다(설명 글 + 0.8초마다 값이 바뀌는 예시 획).
+        ctx.EditBrushPreset(p => p with { Tip = null, Shape = BrushShape.Circle, Size = 6, Spacing = 1 });
+        k.Settle(400);
+        var angle = Opt<Control>(m, "_brushAngle");
+        Control? row = angle;
+        while (row is not null && (row is not Panel p || !p.Children.OfType<InfoBadge>().Any())) row = row.Parent as Control;
+        var badge = ((Panel)row!).Children.OfType<InfoBadge>().First();
+        ToolTip.SetPlacement(badge, PlacementMode.BottomEdgeAlignedRight);
+        ToolTip.SetVerticalOffset(badge, 6);
+        ToolTip.SetIsOpen(badge, true);
+        k.Settle(600);
+        var tip = (Control)ToolTip.GetTip(badge)!;
+        var popup = PopupRect(tip.FindAncestorOfType<ToolTip>() ?? tip, m);
+        var crop = popup.Union(Lead(Row(m, angle), 8, 0)).Inflate(10);
+        k.Save(m, "tools-brush-tool-demo", crop: ToolFileHelp.Clamp(crop, m));
+        ToolTip.SetIsOpen(badge, false);
+    }
+
+    /// <summary>팝업(풍선) 안 컨트롤의 메인 창 좌표 사각형.</summary>
+    private static Rect PopupRect(Control c, Window top)
+    {
+        var host = TopLevel.GetTopLevel(c)!;
+        if (ReferenceEquals(host, top)) return ShotKit.Bounds(c, top);
+        var r = ShotKit.Bounds(c, host);
+        var impl = host.PlatformImpl!;
+        var pos = (PixelPoint)impl.GetType().GetProperty("Position", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public
+            | System.Reflection.BindingFlags.NonPublic)!.GetValue(impl)!;
+        var d = pos - top.Position;
+        return r.Translate(new Vector(d.X, d.Y));
     }
 
     /// <summary>문지르기 설정: ① 방식 ② 크기 ③ 세기(섞어 문지르기에서만).</summary>
@@ -618,6 +674,23 @@ internal static class ToolsShots
             R(m, close),
             R(m, timeline).Deflate(5),
         ], firstNumber: 12);
+
+        // 2: 세트를 고치는 동안 맨 왼쪽 칸(파일 브라우저 자리)의 모양 펜 세트 목록: ⑰ 세트 목록 ⑱ 새 세트 ⑲ 기능 제작에서 보기.
+        var side = ShotKit.Get<Control>(m, "_shapeSide");
+        if (!side.IsEffectivelyVisible) throw new InvalidOperationException("shape set side panel is not shown");
+        var sideList = ShotKit.All<ListBox>(side).First();
+        var maker = ShotKit.All<Button>(side).First(b => ShotKit.All<TextBlock>(b).Any(x => x.Text == UiStrings.ShapeSide_OpenMaker));
+        var newSet = ((Panel)maker.Parent!).Children.OfType<Button>().First(b => !ReferenceEquals(b, maker));
+        var sideRect = R(m, side);
+        var listRect = R(m, sideList);
+        var used = ShotKit.All<ListBoxItem>(sideList).Where(i => i.IsEffectivelyVisible).Select(i => R(m, i)).DefaultIfEmpty(listRect).Aggregate((a, b) => a.Union(b));
+        var sideCrop = new Rect(sideRect.X, sideRect.Y, sideRect.Width + 8, sideRect.Height);
+        k.Save(m, "tools-shape-pen-canvas-2", crop: ToolFileHelp.Clamp(sideCrop, m), marks:
+        [
+            Lead(new Rect(listRect.X, listRect.Y, listRect.Width, Math.Min(listRect.Height, used.Bottom - listRect.Y + 4)), 0, 0),
+            R(m, newSet),
+            R(m, maker),
+        ], firstNumber: 17);
     }
 
     /// <summary>
