@@ -148,8 +148,7 @@ internal static class AnimationShots
     // ───────────── 그림 넣기 ─────────────
 
     /// <summary>
-    /// 가져오기 칸(열린 문서 탭)과 계층 위 '그림 넣기' 메뉴: ① 파일 ② 애니메이션 ③ 열린 문서 ④ 넣기 ⑤ 새로 고침 ⑥ 그림 넣기
-    /// (머리 탭의 넷째 '최근 사용'은 가이드 글을 고칠 때 번호를 더한다).
+    /// 가져오기 칸(열린 문서 탭)과 계층 위 '그림 넣기' 메뉴: ① 머리 탭 넷(파일 · 애니메이션 · 열린 문서 · 최근 사용 — 탭이 작아 한 번호로 묶고 글은 표로) ② 넣기 ③ 새로 고침 ④ 그림 넣기.
     /// </summary>
     [Shot("animation-add")]
     public static void Add(ShotKit k)
@@ -158,7 +157,6 @@ internal static class AnimationShots
         var importPane = (DockPanel)ShotKit.Get<Control>(ed, "_importPane");
         // 머리 탭(그림만): 파일 · 애니메이션 · 열린 문서 · 최근 사용
         var kinds = ShotKit.All<Chickxel.App.TabStrip>(importPane).First();
-        var tabs = ((Panel)kinds.Child!).Children;
         kinds.SelectedIndex = 2;
         var docList = ShotKit.Get<ListBox>(ed, "_docList");
         docList.SelectedIndex = 0;
@@ -172,7 +170,7 @@ internal static class AnimationShots
         var area = Union(main, importPane, hierarchyPane);
         k.Save(main, "animation-add", crop: area, marks:
         [
-            tabs[0], tabs[1], tabs[2], addDoc, refresh, add,
+            ShotKit.Bounds(kinds, main).Inflate(1), addDoc, refresh, add,
         ]);
     }
 
@@ -657,9 +655,9 @@ internal static class AnimationShots
     // ───────────── 재생 줄 ─────────────
 
     /// <summary>
-    /// 재생 줄과 시계 풍선: ① 애니메이션 고르기 ② 새 애니메이션 ③ 애니메이션 메뉴 ④ 처음·앞 키·재생·다음 키·끝 ⑤ 반복 ⑥ 부드럽게 ⑦ 프레임 ⑧ 시계
-    /// ⑨ 그래프 ⑩ 넓히기 ⑪ 창으로 떼기 ⑫ 풍선.
-    /// 둘째 그림 = 인스펙터 위 미리보기 칸: ⑬ 볼 애니메이션 ⑭ 재생/멈춤·재생 설정 ⑮ FPS ⑯ 배율 ⑰ 배경 ⑱ 나눔 단추 ⑲ 접기 단추.
+    /// 재생 줄과 시계 풍선: ① 애니메이션 고르기 ② 새 애니메이션 ③ 애니메이션 메뉴 ④ 녹화 ⑤ 처음·앞 키·재생·다음 키·끝 ⑥ 반복 ⑦ 부드럽게 ⑧ 프레임 ⑨ 시계
+    /// ⑩ 이벤트 마커·소리 ⑪ 그래프 ⑫ 넓히기 ⑬ 창으로 떼기 ⑭ 풍선.
+    /// 둘째 그림 = 인스펙터 위 미리보기 칸: ⑮ 볼 애니메이션 ⑯ 재생/멈춤·재생 설정 ⑰ FPS ⑱ 배율 ⑲ 배경 ⑳ 나눔 단추 ㉑ 접기 단추.
     /// </summary>
     [Shot("animation-playback")]
     public static void Playback(ShotKit k)
@@ -667,7 +665,8 @@ internal static class AnimationShots
         var (main, ed, _) = Open(k, files: false);
         var bottom = ShotKit.Get<DockPanel>(ed, "_bottom");
         var transport = (WrapPanel)bottom.Children[0];
-        // 0 = 애니메이션 줄(고르기 상자 · 새 애니메이션 · 메뉴), 1 = 나눔, 2~6 = 처음·앞 키·재생·다음 키·끝, 7 반복, 8 부드럽게, 9 나눔, 10·11 프레임, 12 시계
+        // 0 = 애니메이션 줄(고르기 상자 · 새 애니메이션 · 메뉴), 1 = 나눔, 2 = 녹화, 3~7 = 처음·앞 키·재생·다음 키·끝, 8 반복, 9 부드럽게, 10 나눔, 11·12 프레임, 13 시계,
+        // 14 나눔, 15 = 이벤트 마커 더하기·소리 들려주기
         var c = transport.Children.Cast<Control>().ToList();
         var actions = ((Panel)c[0]).Children.Cast<Control>().ToList();
         var timing = ShotKit.Get<Control>(ed, "_timing");
@@ -682,17 +681,19 @@ internal static class AnimationShots
             (Control)ShotKit.Get<Control>(preview, "_background").Parent!,
             ((Panel)fold.Parent!).Children[1],
             fold,
-        ], firstNumber: 13);
+        ], firstNumber: 15);
         k.Click(timing);
         k.Settle(300);
         var popup = ShotKit.OpenPopups.LastOrDefault()?.Child as Control;
         var marks = new List<Mark>
         {
             actions[0], actions[1], actions[2],
-            Union(main, c[2], c[6]).Inflate(2),
-            c[7], c[8],
-            Union(main, c[10], c[11]).Inflate(2),
+            ShotKit.Get<Control>(ed, "_record"),
+            Union(main, c[3], c[7]).Inflate(2),
+            c[8], c[9],
+            Union(main, c[11], c[12]).Inflate(2),
             timing,
+            c[15],
             ShotKit.Get<Control>(ed, "_graph"),
             ShotKit.Get<Control>(ed, "_wide"),
             ShotKit.Get<Control>(ed, "_popOut"),
@@ -713,22 +714,7 @@ internal static class AnimationShots
     public static void Effects(ShotKit k)
     {
         var (main, ed, scene) = Open(k, frame: 12, files: false, settings: () => App.Settings.AnimEffectsVisible = true);
-        var weapon = Obj(scene, "Weapon");
-        // 칼 궤적은 무기 끝(피벗에서 가장 먼 픽셀)에 붙인다: 피벗을 손잡이 끝(그림 오른쪽 아래)으로 옮기고 그림은 제자리에 둔다
-        var sword = weapon.Frames[0];
-        float dx = sword.Width - 2 - weapon.PivotX, dy = sword.Height - 2 - weapon.PivotY;
-        weapon.PivotX += dx;
-        weapon.PivotY += dy;
-        weapon.Values[AnimProperty.PositionX] = weapon.BaseValue(AnimProperty.PositionX) + dx;
-        weapon.Values[AnimProperty.PositionY] = weapon.BaseValue(AnimProperty.PositionY) + dy;
-        // 기본 칼 궤적 VFX를 그림 앞에(늑대 옷 위에서도 보이게), 칼끝에
-        var tip = AnimWeaponTip.Offset(weapon);
-        var fx = new AnimEffect
-        {
-            Kind = AnimEffectKind.Vfx, ObjectId = weapon.Id, From = 8, To = 15, Front = true, OffsetX = tip.X, OffsetY = tip.Y,
-            Vfx = Chickxel.Core.Vfx.VfxPresets.All.First(p => p.Id == "sword-trail").Create(),
-        };
-        scene.Action.Effects.Add(fx);
+        var fx = AddSwordTrail(scene);
         ShotKit.Get<HashSet<string>>(ed, "Collapsed").Add(Obj(scene, "Character").Id);
         ShotKit.Call(ed, "RefreshAll");
         ShotKit.Call(ed, "SelectEffect", fx);
@@ -756,6 +742,120 @@ internal static class AnimationShots
             trailRect,
             ShotKit.Get<Control>(ed, "_vfxEffectPanel"),
         ]);
+    }
+
+    /// <summary>Weapon에 기본 칼 궤적 VFX(8~15 프레임, 그림 앞, 칼끝)를 효과로 넣는다.</summary>
+    private static AnimEffect AddSwordTrail(AnimScene scene)
+    {
+        var weapon = Obj(scene, "Weapon");
+        // 칼 궤적은 무기 끝(피벗에서 가장 먼 픽셀)에 붙인다: 피벗을 손잡이 끝(그림 오른쪽 아래)으로 옮기고 그림은 제자리에 둔다
+        var sword = weapon.Frames[0];
+        float dx = sword.Width - 2 - weapon.PivotX, dy = sword.Height - 2 - weapon.PivotY;
+        weapon.PivotX += dx;
+        weapon.PivotY += dy;
+        weapon.Values[AnimProperty.PositionX] = weapon.BaseValue(AnimProperty.PositionX) + dx;
+        weapon.Values[AnimProperty.PositionY] = weapon.BaseValue(AnimProperty.PositionY) + dy;
+        // 기본 칼 궤적 VFX를 그림 앞에(늑대 옷 위에서도 보이게), 칼끝에
+        var tip = AnimWeaponTip.Offset(weapon);
+        var fx = new AnimEffect
+        {
+            Kind = AnimEffectKind.Vfx, ObjectId = weapon.Id, From = 8, To = 15, Front = true, OffsetX = tip.X, OffsetY = tip.Y,
+            Vfx = Chickxel.Core.Vfx.VfxPresets.All.First(p => p.Id == "sword-trail").Create(),
+        };
+        scene.Action.Effects.Add(fx);
+        return fx;
+    }
+
+    // ───────────── 이벤트·소리 마커 ─────────────
+
+    /// <summary>
+    /// 타임라인 맨 위 이벤트 줄: 6 프레임 소리 마커(swing.wav), 12 프레임 이벤트 Hit(정수 10 — 고름), 20 프레임 이름 없는 이벤트(흐림).
+    /// ① 이벤트 줄 ② 이벤트 마커 ③ 소리 마커 ④ 내보내지 않는 마커. 둘째 그림 = 인스펙터의 이벤트 마커 묶음 ⑤.
+    /// </summary>
+    [Shot("animation-markers")]
+    public static void Markers(ShotKit k)
+    {
+        var (main, ed, scene) = Open(k, select: null, files: false, timeline: 280);
+        var sound = Path.Combine(k.WorkDir, "swing.wav");
+        File.WriteAllBytes(sound, SilentWav());
+        var swing = new AnimEvent { Frame = 6, Kind = AnimEventKind.Sound, Sound = sound };
+        var hit = new AnimEvent { Frame = 12, Kind = AnimEventKind.Event, Name = "Hit", ValueKind = AnimEventValueKind.Int, Int = 10 };
+        var blank = new AnimEvent { Frame = 20, Kind = AnimEventKind.Event };
+        foreach (var e in new[] { swing, hit, blank }) scene.Action.AddEvent(e);
+        ShotKit.Call(ed, "RefreshAll");
+        var select = ed.GetType().GetMethod("SelectEvents", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public,
+            [typeof(IEnumerable<string>)])!;
+        select.Invoke(ed, [(IEnumerable<string>)new List<string> { hit.Id }]);
+        ShotKit.Call(ed, "SetFrame", 12);
+        var timeline = Timeline(ed);
+        timeline.InvalidateVisual();
+        k.Settle(400);
+        var t = ShotKit.Bounds(timeline, main);
+        double frameWidth = ShotKit.Get<double>(timeline, "_frameWidth");
+        double KeyX(int frame) => t.X + 170 + (frame + 0.5) * frameWidth;
+        double rowY = t.Y + 22;
+        Rect Marker(int frame, double width) => new(KeyX(frame) - 10, rowY + 1, width, 18);
+        var bottom = ShotKit.Bounds(ShotKit.Get<Control>(ed, "_bottom"), main);
+        k.Save(main, "animation-markers", crop: bottom, marks:
+        [
+            new Rect(t.X + 1, rowY, t.Width - 2, 20),
+            Marker(12, 44),
+            Marker(6, 72),
+            Marker(20, 20),
+        ]);
+        var panel = ShotKit.Get<Control>(ed, "_eventPanel");
+        k.SaveControl(panel, "animation-markers-2", marks: [panel], firstNumber: 5);
+    }
+
+    /// <summary>소리 없는 짧은 WAV(PCM 8 kHz 16비트 모노 0.1초).</summary>
+    private static byte[] SilentWav()
+    {
+        const int rate = 8000, samples = 800;
+        using var ms = new MemoryStream();
+        using var w = new BinaryWriter(ms);
+        w.Write("RIFF"u8.ToArray()); w.Write(36 + samples * 2); w.Write("WAVE"u8.ToArray());
+        w.Write("fmt "u8.ToArray()); w.Write(16); w.Write((short)1); w.Write((short)1); w.Write(rate); w.Write(rate * 2); w.Write((short)2); w.Write((short)16);
+        w.Write("data"u8.ToArray()); w.Write(samples * 2); w.Write(new byte[samples * 2]);
+        w.Flush();
+        return ms.ToArray();
+    }
+
+    // ───────────── 엔진 파일 열기 ─────────────
+
+    /// <summary>
+    /// 단추 줄의 엔진 파일 열기 메뉴와 파일 칸의 엔진 파일 타일(wolf.prefab · wolf.anim · wolf.tscn): ① 엔진 파일 열기 ② 메뉴 ③ 엔진 파일.
+    /// </summary>
+    [Shot("animation-engine-import")]
+    public static void EngineImport(ShotKit k)
+    {
+        foreach (var name in new[] { "wolf.prefab", "wolf.anim", "wolf.tscn" })
+            File.WriteAllText(Path.Combine(k.WorkDir, name), name.EndsWith(".tscn", StringComparison.Ordinal) ? "[gd_scene format=3]\n" : "%YAML 1.1\n");
+        var (main, ed, _) = Open(k, height: 700);
+        var importPane = ShotKit.Get<Control>(ed, "_importPane");
+        k.Settle(600);
+        // 파일 이름 찾기로 엔진 파일 셋만 남긴다(병아리·늑대 문서가 표시 상자 안에 끼지 않게)
+        if (ShotKit.All<TextBox>(importPane).FirstOrDefault(t => t.IsEffectivelyVisible && t.Watermark is string w && w == UiStrings.S_FileBrowserPanel_FileBrowserPanel_0918E7E454) is { } search)
+        {
+            search.Text = "wolf.";
+            k.Settle(400);
+        }
+        var tiles = ShotKit.All<TextBlock>(importPane)
+            .Where(t => t.IsEffectivelyVisible && t.Text is "wolf.prefab" or "wolf.anim" or "wolf.tscn")
+            .Select(t => t.GetVisualAncestors().OfType<ListBoxItem>().FirstOrDefault() as Control ?? t)
+            .Distinct().ToList();
+        var button = ButtonWithText(Root(ed), UiStrings.Anim_OpenEngine);
+        k.Click(button);
+        k.Settle(300);
+        var marks = new List<Mark> { button };
+        var crop = ShotKit.Bounds(importPane, main).Union(ShotKit.Bounds(button, main).Inflate(8));
+        if (ShotKit.OpenPopups.LastOrDefault()?.Child is Control menu)
+        {
+            var r = ShotKit.Bounds(menu, main);
+            marks.Add(r);
+            crop = crop.Union(r.Inflate(8));
+        }
+        if (tiles.Count > 0) marks.Add(Union(main, [.. tiles]).Inflate(2));
+        k.Save(main, "animation-engine-import", crop: crop, marks: marks);
     }
 
     // ───────────── 내보내기 ─────────────
@@ -831,6 +931,23 @@ internal static class AnimationShots
             var groups = ShotKit.All<GroupBox>(d).Where(g => g.IsEffectivelyVisible).ToList();
             var ok = ShotKit.All<Button>(d).First(x => x.Content as string == UiStrings.Anim_UnitySourceExport);
             k.Save(d, "animation-export-3", marks: [groups[0], groups[1], groups[2], ok], firstNumber: 10);
+        });
+    }
+
+    /// <summary>내보내기 창의 Unity 줄 + 칼 궤적 VFX가 있는 장면: ⑭ VFX 묶음(방식 칸 · 정보박스 · 안내 줄).</summary>
+    [Shot("animation-export-vfx")]
+    public static void ExportVfx(ShotKit k)
+    {
+        var (main, ed, scene) = Open(k, frame: 12, files: false);
+        AddSwordTrail(scene);
+        ShotKit.Call(ed, "RefreshAll");
+        scene.Exports.Add(new AnimExportEntry { Kind = AnimExportKind.Unity, Name = "wolf" });
+        var dialog = (Window)Activator.CreateInstance(AppAssembly.GetType("Chickxel.App.AnimationExportDialog", throwOnError: true)!, ed)!;
+        var show = dialog.GetType().GetMethod("ShowDialog", [typeof(Visual)])!;
+        k.Dialog(() => show.Invoke(dialog, [main]), d =>
+        {
+            ShotKit.Pump(1200);
+            k.Save(d, "animation-export-4", marks: [ShotKit.Get<Control>(d, "_vfxGroup")], firstNumber: 14);
         });
     }
 }
