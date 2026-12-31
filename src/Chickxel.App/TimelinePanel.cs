@@ -14,7 +14,7 @@ namespace Chickxel.App;
 /// 우클릭 "태그 만들기"로 태그(애니메이션)로 묶는다. 재생은 미리보기에서(태그 안에서 반복).
 /// <para>
 /// 레이어는 나무다: 자식 레이어 행은 부모 행 아래에 깊이만큼 들여 써서 보이고(6단계부터는 이름 앞에 깊이 숫자), 자식이 있는 행은 ▾/▸로 접고 펼친다.
-/// 접힌 부모 행의 셀은 자식까지 합친 썸네일이다. 고른 머리글·이름을 끌면 순서가 바뀌고(형제 사이, 왼쪽으로 끌면 바깥 깊이로),
+/// 접힌 부모 행의 셀은 자식까지 합친 썸네일이다. 고른 머리글·이름을 끌면 순서가 바뀌고(형제 사이, 왼쪽으로 끌거나 부모 덩어리 밖으로 끌면 바깥 깊이로),
 /// Shift를 누른 채 다른 행에 놓으면 그 레이어의 맨 위 자식이 된다(자식째 옮김).
 /// </para>
 /// <para>
@@ -4593,7 +4593,7 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                 // 뜬 덩어리의 가운데가 나머지 행 맨 위 ~ 맨 아래 안에서 따라오고, 놓을 곳은 그 가운데로 정한다.
                 double liftTop = Math.Clamp(ContentY(pos.Y) - _liftGrab, -liftH / 2, restTotal - liftH / 2);
                 double probe = liftTop + liftH / 2;
-                _layerDrop = _nestMode ? NestTarget(p, rest, tops, probe) : GapTarget(p, rest, tops, probe, pos.X);
+                _layerDrop = _nestMode ? NestTarget(p, rest, tops, probe) : GapTarget(p, rest, tops, probe, pos.X, ContentY(pos.Y) - _liftGrab + liftH / 2, liftH);
                 // 놓을 곳에 옮기는 행을 끼운 차례(못 놓으면 맨 끝 — 나머지 행이 붙어 틈이 없음)
                 int at = _layerDrop?.InsertAt ?? rest.Count;
                 var sequence = new List<int>(_rowT.Count);
@@ -4630,22 +4630,27 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
         }
 
         /// <summary>
-        /// 끄는 중(Shift 없이) 놓을 곳: 같은 부모 안 순서 바꾸기만 — 깊이는 그대로이고 다른 부모 안으로는 들어가지 않는다(넣기는 Shift).
-        /// 누른 곳보다 왼쪽으로 <see cref="Indent"/>px 끌 때마다 한 단계 바깥 부모(조상)의 형제 사이로 나온다. 틈은 대상 부모의 형제 덩어리
+        /// 끄는 중(Shift 없이) 놓을 곳: 같은 부모 안 순서 바꾸기 — 다른 부모 안으로는 들어가지 않는다(넣기는 Shift).
+        /// 누른 곳보다 왼쪽으로 <see cref="Indent"/>px 끌 때마다, 또는 부모 덩어리 위·아래 밖으로 끌면 한 단계 바깥 부모(조상)의 형제 사이로 나온다. 틈은 대상 부모의 형제 덩어리
         /// (형제 + 보이는 자손 행) 사이 중 뜬 덩어리 가운데(<paramref name="probe"/>)가 지난 곳에 붙고, 다른 부모의 자식 행 위에서도 그 덩어리 앞뒤로 붙는다.
         /// 타일맵을 부모 아래로, 잠긴 부모는 null.
         /// </summary>
-        private LayerDrop? GapTarget(SpriteProject p, List<int> rest, List<double> tops, double probe, double x)
+        private LayerDrop? GapTarget(SpriteProject p, List<int> rest, List<double> tops, double probe, double x, double free, double liftH)
         {
             var first = _layerBlock[0];
             var chain = p.AncestorsOf(first).ToList(); // 가까운 부모부터
+            var restIndex = new Dictionary<Layer, int>();
+            for (int k = 0; k < rest.Count; k++) restIndex[p.Layers[_rowT.Count - 1 - rest[k]]] = k;
+            double Top(int k) => tops[k];
+            double Bottom(int k) => tops[k] + _rowT.Px(rest[k]);
+
             int outdent = Math.Clamp((int)Math.Floor((_press.X - x) / Indent), 0, chain.Count);
+            // 부모 덩어리(부모 행 + 보이는 자손 행) 밖으로 끌면 그 바깥 단계로 저절로 나온다. 화면 끝에 묶이지 않은 덩어리 가운데(free)로 보고,
+            // 위는 부모 행 가운데보다 위, 아래는 마지막 자손 행 바로 뒤(덩어리가 놓일 자연스러운 자리)보다 반 행 넘게 내려갔을 때.
+            while (outdent < chain.Count && OutsideOf(chain[outdent])) outdent++;
             Layer? parent = outdent < chain.Count ? chain[outdent] : null;
             int depth = parent is null ? 0 : DepthOf(parent) + 1;
             if (!CanDropInto(p, parent)) return null;
-
-            var restIndex = new Dictionary<Layer, int>();
-            for (int k = 0; k < rest.Count; k++) restIndex[p.Layers[_rowT.Count - 1 - rest[k]]] = k;
             // 형제를 화면 차례(위 → 아래)로, 덩어리마다 나머지 행의 첫·끝 칸
             var blocks = new List<(int From, int To)>();
             var siblings = (parent is null ? p.Layers.Where(l => l.Parent is null) : p.ChildrenOf(parent))
@@ -4658,14 +4663,21 @@ public sealed partial class TimelinePanel : UserControl, IHelpTargetSource
                     if (restIndex.TryGetValue(d, out int k)) { from = Math.Min(from, k); to = Math.Max(to, k); }
                 blocks.Add((from, to));
             }
-            double Top(int k) => tops[k];
-            double Bottom(int k) => tops[k] + _rowT.Px(rest[k]);
             int g = blocks.Count(b => (Top(b.From) + Bottom(b.To)) / 2 < probe);
             int insertAt;
             if (g < blocks.Count) insertAt = blocks[g].From;
             else if (blocks.Count > 0) insertAt = blocks[^1].To + 1;
             else insertAt = parent is not null && restIndex.TryGetValue(parent, out int pk) ? pk + 1 : 0;
             return new LayerDrop(parent, blocks.Count - g, insertAt, depth, null);
+
+            bool OutsideOf(Layer ancestor)
+            {
+                if (!restIndex.TryGetValue(ancestor, out int from)) return false;
+                int to = from;
+                foreach (var d in p.DescendantsOf(ancestor))
+                    if (restIndex.TryGetValue(d, out int k)) to = Math.Max(to, k);
+                return free < (Top(from) + Bottom(from)) / 2 || free > Bottom(to) + liftH / 2 + _rowT.Px(rest[to]) / 2.0;
+            }
         }
 
         /// <summary>

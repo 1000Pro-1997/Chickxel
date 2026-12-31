@@ -678,7 +678,7 @@ public sealed partial class ChatWindow
                     break;
                 case ChatItemKind.Snapshot:
                     if (item.Images is [var png, ..] && ChatHistoryViews.DecodeImage(png) is { } shot)
-                        AddItem(new StackPanel { Spacing = 4, Margin = new Thickness(2, 2, 0, 0), Children = { _w.SnapshotView(shot), _w.InsertImageButton(shot) } }.HelpAt("ai-undo"));
+                        AddItem(new StackPanel { Spacing = 4, Margin = new Thickness(2, 2, 0, 0), Children = { _w.SnapshotView(shot), ButtonRow(_w.InsertImageButton(shot), _w.MarkupButton(shot)) } }.HelpAt("ai-undo"));
                     break;
                 case ChatItemKind.AiDraw:
                     AddItem(_w.AiDrawCard(item.Images is [var drawn, ..] ? ChatHistoryViews.DecodeImage(drawn) : null, item.Text,
@@ -1073,7 +1073,7 @@ public sealed partial class ChatWindow
             button.Click += (_, _) => ToggleStep(step);
             _steps.Add(step);
             if (_userTurns.Count > 0) _userTurns[^1].Step = step;
-            panel.Children.Add(shot is null ? button : ButtonRow(button, _w.InsertImageButton(shot)));
+            panel.Children.Add(shot is null ? button : ButtonRow(button, _w.InsertImageButton(shot), _w.MarkupButton(shot)));
             AddItem(panel);
             RefreshStep(step);
         }

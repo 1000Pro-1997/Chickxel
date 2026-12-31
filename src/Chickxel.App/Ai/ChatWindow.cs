@@ -576,6 +576,10 @@ public sealed partial class ChatWindow : Window
     private void OpenImageMarkup(Bitmap bmp)
         => new ImageMarkupWindow(bmp, (text, attachments) => _conv.SendComposed(text, attachments)).Show(this);
 
+    /// <summary>그림 아래 "이미지 수정" 단추: 그림을 누른 것과 같이 표시·댓글로 고쳐 달라고 하는 창을 연다.</summary>
+    private Button MarkupButton(Bitmap bmp)
+        => Ui.Button(VectorIcon.Pencil, UiStrings.Chat_ImageMarkup_Open, (_, _) => OpenImageMarkup(bmp)).Tip(UiStrings.Chat_ImageMarkup_OpenTip);
+
     /// <summary>입력 줄의 "그림판": 흰 빈 그림(비율 고르기)에 그리기·댓글로 그려 보내는 창(보내면 보이는 탭의 대화로 — 차례가 돌면 대기 줄).</summary>
     private void OpenSketchPad()
         => ImageMarkupWindow.Sketch((text, attachments) => _conv.SendComposed(text, attachments)).Show(this);

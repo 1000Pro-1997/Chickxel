@@ -459,7 +459,7 @@ public sealed partial class ChatWindow
             buttons.Add(Ui.Button(VectorIcon.Sparkles, UiStrings.AiDraw_Convert, (_, _) => OpenAiDrawJob(jobId)).Tip(UiStrings.AiDraw_Convert_Tip));
         else if (image is not null) buttons.Add(InsertImageButton(image));
         if (image is not null)
-            buttons.Add(Ui.Button(VectorIcon.Pencil, UiStrings.Chat_ImageMarkup_Open, (_, _) => OpenImageMarkup(image)).Tip(UiStrings.Chat_ImageMarkup_OpenTip));
+            buttons.Add(MarkupButton(image));
         if (buttons.Count > 0) panel.Children.Add(ButtonRow([.. buttons]));
         return panel;
     }
