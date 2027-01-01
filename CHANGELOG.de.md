@@ -2,6 +2,17 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.179 (2027-01-02)
+
+### 20 neue offizielle Effekte im Store
+- Der Online-Store hat 20 neue offizielle Skript-Effekte: Schwindelsterne, Schlafende Zzz, Emote-Pop, Heilaura, Trefferfunke, Cartoon-Puff, Landestaub, Speedlines, Schildblase, Magischer Kreis, Seele entweicht, Neonschild, Pixel-Sortierung, Bewegungsunschärfe, Retro-Palette, Tag-Nacht-Zyklus, Laufende Ameisen, Abklingzeit-Uhr, Rankenwuchs und Im Wasser stehen.
+- Jeder hat eigene Einstellungen (Position, Größe, Tempo und Farben, die du in Verläufe umwandeln kannst) sowie Name, Beschreibung und Einstellungsnamen in jeder App-Sprache.
+- Sie lassen sich auch in der vorigen Version installieren und nutzen.
+
+### Skript-Effekte mit Zahlentabellen laufen schneller
+- Skript-Effekte, die Zahlen in Array-Literalen halten, etwa eine Farbtabelle oben (`const PALETTE = [0x1d2b53, …]`) oder `[x, y, -1]` in `render`, laufen jetzt auf dem schnellen Pfad statt im langsameren Interpreter, mit demselben Ergebnis.
+- Effekte wie Retro-Palette, Emote-Pop und Schwindelsterne zeichnen 30- bis 300-mal schneller.
+
 ## v1.14.178 (2027-01-01)
 
 ### Verschachtelte Ebenen aus ihrer Gruppe ziehen

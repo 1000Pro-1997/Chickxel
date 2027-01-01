@@ -2,6 +2,17 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.179 (2027-01-02)
+
+### 20 new official effects in the store
+- The online store has 20 new official script effects: Dizzy stars, Sleepy Zzz, Emote pop, Heal aura, Hit spark, Cartoon poof, Landing dust, Speed lines, Shield bubble, Magic circle, Soul rise, Neon sign, Pixel sort, Motion blur, Retro palette, Day-night cycle, Marching ants, Cooldown clock, Vine growth and Wading in water.
+- Each comes with its own settings (placement, size, speed, and colors you can turn into gradients) and with its name, description and setting names in every app language.
+- They also install and work in the previous version.
+
+### Script effects with number tables run faster
+- Script effects that keep numbers in array literals, such as a color table at the top (`const PALETTE = [0x1d2b53, …]`) or `[x, y, -1]` inside `render`, now run on the fast path instead of the slower interpreter, with the same result.
+- Effects such as Retro palette, Emote pop and Dizzy stars draw 30 to 300 times faster.
+
 ## v1.14.178 (2027-01-01)
 
 ### Drag nested layers out of their group

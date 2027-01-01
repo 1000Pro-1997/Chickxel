@@ -2,6 +2,17 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.179 (2027-01-02)
+
+### 20 efectos oficiales nuevos en la tienda
+- La tienda en línea tiene 20 efectos de script oficiales nuevos: Estrellas de mareo, Zzz dormido, Emote emergente, Aura de curación, Chispa de impacto, Puf de humo, Polvo de aterrizaje, Líneas de velocidad, Burbuja escudo, Círculo mágico, Alma que sale, Letrero de neón, Ordenar píxeles, Desenfoque de movimiento, Paleta retro, Ciclo día-noche, Hormigas en marcha, Reloj de recarga, Enredadera creciente y Metido en el agua.
+- Cada uno tiene sus propios ajustes (posición, tamaño, velocidad y colores que puedes convertir en degradados) y su nombre, descripción y ajustes en todos los idiomas de la app.
+- También se instalan y funcionan en la versión anterior.
+
+### Los efectos de script con tablas de números son más rápidos
+- Los efectos de script que guardan números en literales de arreglo, como una tabla de colores al principio (`const PALETTE = [0x1d2b53, …]`) o `[x, y, -1]` dentro de `render`, ahora usan la ruta rápida en lugar del intérprete lento, con el mismo resultado.
+- Efectos como Paleta retro, Emote emergente y Estrellas de mareo se dibujan de 30 a 300 veces más rápido.
+
 ## v1.14.178 (2027-01-01)
 
 ### Arrastra capas anidadas fuera de su grupo

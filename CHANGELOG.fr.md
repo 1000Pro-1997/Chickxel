@@ -2,6 +2,17 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.179 (2027-01-02)
+
+### 20 nouveaux effets officiels dans la boutique
+- La boutique en ligne propose 20 nouveaux effets de script officiels : Étoiles d'étourdissement, Zzz endormi, Émote surgissante, Aura de soin, Étincelle d'impact, Pouf de fumée, Poussière d'atterrissage, Lignes de vitesse, Bulle bouclier, Cercle magique, Âme qui s'envole, Enseigne néon, Tri de pixels, Flou de mouvement, Palette rétro, Cycle jour-nuit, Pointillés animés, Horloge de recharge, Lianes qui poussent et Les pieds dans l'eau.
+- Chacun a ses propres réglages (position, taille, vitesse et couleurs transformables en dégradés) ainsi que son nom, sa description et ses réglages dans toutes les langues de l'application.
+- Ils s'installent et fonctionnent aussi dans la version précédente.
+
+### Les effets de script avec des tables de nombres sont plus rapides
+- Les effets de script qui rangent des nombres dans des littéraux de tableau, comme une table de couleurs en haut (`const PALETTE = [0x1d2b53, …]`) ou `[x, y, -1]` dans `render`, passent désormais par le chemin rapide au lieu de l'interpréteur plus lent, avec le même résultat.
+- Des effets comme Palette rétro, Émote surgissante et Étoiles d'étourdissement se dessinent 30 à 300 fois plus vite.
+
 ## v1.14.178 (2027-01-01)
 
 ### Faire glisser les calques imbriqués hors de leur groupe

@@ -12,10 +12,11 @@ namespace CatalogBuilder;
 /// <c>--brushes &lt;폴더&gt;</c>는 같은 방식으로 공식 브러시 패키지(기본 브러시 여섯 가지 포함)만 쓴다(<see cref="LocalBrushes"/>).
 /// <c>--brush-tips &lt;폴더&gt;</c>는 같은 방식으로 공식 브러시 모양 패키지만 쓴다(<see cref="LocalBrushTips"/>).
 /// <c>--vfx &lt;폴더&gt;</c>는 같은 방식으로 공식 기본 VFX 패키지만 쓴다(<see cref="LocalVfx"/>).
+/// <c>--effects &lt;폴더&gt; [ID …]</c>는 같은 방식으로 앱에 넣지 않는 공식 스크립트 효과 패키지만 검사해 쓴다(<see cref="LocalEffects"/>).
 /// </summary>
 public static class Program
 {
-    private const string Usage = "usage: dotnet run --project tools/CatalogBuilder -- [--check | --shape-sets <output folder> | --gradients <output folder> | --brushes <output folder> | --brush-tips <output folder> | --vfx <output folder>]";
+    private const string Usage = "usage: dotnet run --project tools/CatalogBuilder -- [--check | --shape-sets <output folder> | --gradients <output folder> | --brushes <output folder> | --brush-tips <output folder> | --vfx <output folder> | --effects <output folder> [id ...]]";
 
     public static int Main(string[] args)
     {
@@ -24,6 +25,7 @@ public static class Program
         if (args is ["--brushes", var brushes]) return LocalBrushes.Write(Path.GetFullPath(brushes));
         if (args is ["--brush-tips", var tips]) return LocalBrushTips.Write(Path.GetFullPath(tips));
         if (args is ["--vfx", var vfx]) return LocalVfx.Write(Path.GetFullPath(vfx));
+        if (args is ["--effects", var effects, .. var ids]) return LocalEffects.Write(Path.GetFullPath(effects), ids);
         bool check = args.Contains("--check");
         if (args.Any(arg => arg != "--check"))
         {
@@ -96,7 +98,7 @@ public static class Program
     }
 
     /// <summary>저장소 루트: 지금 폴더, 없으면 실행 파일 위쪽에서 Chickxel.sln을 찾는다.</summary>
-    private static string RepoRoot()
+    internal static string RepoRoot()
     {
         foreach (var start in new[] { Environment.CurrentDirectory, AppContext.BaseDirectory })
             for (var dir = new DirectoryInfo(start); dir is not null; dir = dir.Parent)

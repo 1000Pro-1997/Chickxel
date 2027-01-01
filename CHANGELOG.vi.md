@@ -2,6 +2,17 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.179 (2027-01-02)
+
+### 20 hiệu ứng chính thức mới trong cửa hàng
+- Cửa hàng trực tuyến có 20 hiệu ứng script chính thức mới: Sao choáng váng, Ngủ khò Zzz, Biểu cảm bật lên, Hào quang hồi máu, Tia lửa va chạm, Khói bụp hoạt hình, Bụi tiếp đất, Vệt tốc độ, Bong bóng khiên, Vòng phép thuật, Hồn lìa khỏi xác, Biển hiệu neon, Sắp xếp điểm ảnh, Làm mờ chuyển động, Bảng màu cổ điển, Chu kỳ ngày đêm, Viền nét đứt chạy, Đồng hồ hồi chiêu, Dây leo mọc và Lội nước.
+- Mỗi hiệu ứng có thiết lập riêng (vị trí, kích thước, tốc độ và màu có thể đổi thành dải chuyển màu), cùng tên, mô tả và tên thiết lập bằng mọi ngôn ngữ của ứng dụng.
+- Có thể cài và dùng cả ở phiên bản trước.
+
+### Hiệu ứng script dùng bảng số chạy nhanh hơn
+- Hiệu ứng script lưu số trong literal mảng, như bảng màu ở đầu (`const PALETTE = [0x1d2b53, …]`) hay `[x, y, -1]` trong `render`, giờ chạy trên đường nhanh thay cho trình thông dịch chậm hơn, kết quả vẫn như cũ.
+- Các hiệu ứng như Bảng màu cổ điển, Biểu cảm bật lên và Sao choáng váng vẽ nhanh hơn 30 đến 300 lần.
+
 ## v1.14.178 (2027-01-01)
 
 ### Kéo lớp lồng nhau ra khỏi nhóm

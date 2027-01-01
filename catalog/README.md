@@ -90,3 +90,14 @@ node ../Chickxel-server/scripts/import-official.mjs --site https://chickxel.com 
 dotnet run --project tools/CatalogBuilder -- --gradients <폴더>
 chick up --catalog <폴더>
 ```
+
+## 공식 스크립트 효과 패키지 (앱에 넣지 않는 것)
+
+앱에 기본으로 넣는 공식 효과(`Scripting/Official/<ID>.js`, 위)와 겹치지 않는, 상점에만 올리는 공식 스크립트 효과(`tools/CatalogBuilder/Effects/<ID>.js` — 원문 하나 = 패키지 `chickxel.effects.<ID>` 하나, 선언은 한국어, `translations`에 앱의 다른 화면 언어 모두)도 같은 방식으로 올립니다. ID를 주면 그 효과만 씁니다.
+
+```
+dotnet run --project tools/CatalogBuilder -- --effects <폴더> [ID …]
+chick up --catalog <폴더>
+```
+
+쓰기 전에 효과 만들기의 검증과 같은 검사(설치와 같은 원문 검사, 이름·설명·태그, 모든 화면 언어 번역, 빠른 경로, 견본 병아리 20마리 × 미리보기 칸 실행, 설정을 하나씩 끝값·다른 항목으로 바꿔 실행, 옮긴 거리 알림)를 하고, 걸린 시간과 검토용 칸 띠 그림(`<폴더>/sheets/<ID>.png`)을 남깁니다. 원문을 고치면 `tools/CatalogBuilder/LocalEffects.cs`의 `Versions`에서 그 효과의 버전을 올려 다시 올립니다.

@@ -2,6 +2,17 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.179 (2027-01-02)
+
+### 20 novos efeitos oficiais na loja
+- A loja online tem 20 novos efeitos de script oficiais: Estrelas de tontura, Zzz dormindo, Emote saltitante, Aura de cura, Faísca de impacto, Puf de fumaça, Poeira de aterrissagem, Linhas de velocidade, Bolha de escudo, Círculo mágico, Alma saindo, Letreiro neon, Ordenação de pixels, Desfoque de movimento, Paleta retrô, Ciclo dia e noite, Formigas marchando, Relógio de recarga, Trepadeira crescendo e Dentro d'água.
+- Cada um tem suas próprias configurações (posição, tamanho, velocidade e cores que podem virar degradês) e nome, descrição e configurações em todos os idiomas do app.
+- Eles também podem ser instalados e usados na versão anterior.
+
+### Efeitos de script com tabelas de números ficaram mais rápidos
+- Efeitos de script que guardam números em literais de array, como uma tabela de cores no topo (`const PALETTE = [0x1d2b53, …]`) ou `[x, y, -1]` dentro de `render`, agora rodam no caminho rápido em vez do interpretador mais lento, com o mesmo resultado.
+- Efeitos como Paleta retrô, Emote saltitante e Estrelas de tontura desenham de 30 a 300 vezes mais rápido.
+
 ## v1.14.178 (2027-01-01)
 
 ### Arraste camadas aninhadas para fora do grupo

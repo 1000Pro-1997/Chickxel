@@ -2,6 +2,17 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.179 (2027-01-02)
+
+### Mağazada 20 yeni resmî efekt
+- Çevrimiçi mağazada 20 yeni resmî betik efekti var: Sersemlik yıldızları, Uykulu Zzz, Duygu simgesi, İyileşme aurası, Vuruş kıvılcımı, Çizgi film pufu, İniş tozu, Hız çizgileri, Kalkan balonu, Büyü çemberi, Ruh çıkışı, Neon tabela, Piksel sıralama, Hareket bulanıklığı, Retro palet, Gece-gündüz döngüsü, Yürüyen karıncalar, Bekleme saati, Büyüyen sarmaşık ve Suya girmiş.
+- Her birinin kendi ayarları (konum, boyut, hız ve gradyana çevrilebilen renkler) vardır; adı, açıklaması ve ayar adları uygulamanın tüm dillerinde görünür.
+- Önceki sürümde de kurulup kullanılabilirler.
+
+### Sayı tabloları kullanan betik efektleri hızlandı
+- Sayıları dizi değişmezlerinde tutan betik efektleri — örneğin en üstteki bir renk tablosu (`const PALETTE = [0x1d2b53, …]`) ya da `render` içindeki `[x, y, -1]` — artık yavaş yorumlayıcı yerine hızlı yolda çalışır; sonuç aynıdır.
+- Retro palet, Duygu simgesi ve Sersemlik yıldızları gibi efektler 30 ila 300 kat daha hızlı çizilir.
+
 ## v1.14.178 (2027-01-01)
 
 ### İç içe katmanları sürükleyerek gruptan çıkarın
