@@ -442,6 +442,32 @@ public class ScriptFastPathTests
             """
         },
         {
+            "number array literals", """
+            const PAL = [0, 0, 0, 255, 128, 64, -1.5, +2, 1e3, 0x1f];
+            const W = 3;
+            const MIX = [W * 2, Math.PI, -W];
+            const EMPTY = [];
+            """, """
+            const d = img.data;
+            const dirs = [1, 0, -1, 0, 0, 1, 0, -1];
+            const pick = (table, k) => table[k % table.length];
+            let t = 0;
+            for (let i = 0; i < d.length; i += 4) {
+              const k = (i / 4) % 4;
+              const local = [d[i], d[i + 1] * 0.5, k];
+              local[2] += dirs[k * 2];
+              local[0]++;
+              d[i] = PAL[(k * 2) % PAL.length] + local[0] * 0.25 + local[2];
+              d[i + 1] = pick(MIX, k) * 10 + local[1];
+              t += dirs.length + PAL.length + MIX.length + EMPTY.length + [].length;
+            }
+            d[3] = t % 256;
+            const z = [5, 6, s.n];
+            z.fill(2);
+            d[7] = z[0] + z[2] + [7, 8][1] + [s.n, ctx.hash(1, 2, 3)][0];
+            """
+        },
+        {
             "nested functions, lerp and extra arguments", "", """
             const d = img.data;
             const add = (a, b) => a + b;
@@ -563,6 +589,9 @@ public class ScriptFastPathTests
     [InlineData("const f = (x) => { if (x > 0) return 1; };\nd[0] = f(-1);")]
     [InlineData("const f = (x) => { if (x > 0) return 1; return; };\nd[0] = f(-1);")]
     [InlineData("for (let i = 0; i <= d.length; i++) d[i] = 255 - d[i];")]
+    [InlineData("const a = [1, 2];\na[2] = 5;\nd[0] = a.length;")]
+    [InlineData("const a = [1, -2];\nd[0] = a[5] + 1;")]
+    [InlineData("const a = [3, d[1]];\nd[0] = a[0.5];")]
     public void Spots_where_JS_could_differ_rerun_that_call_on_Jint(string body)
     {
         var program = Compiled(Script("const d = img.data;\n" + body));
@@ -588,6 +617,8 @@ public class ScriptFastPathTests
     [InlineData("const d = img.data;\nd[0] = later;\nconst later = 1;", 2, 8)]
     [InlineData("const d = img.data;\nd[0] = ctx.layerEffects(\"k\");", 2, 8)]
     [InlineData("const f = (n) => n < 1 ? 0 : f(n - 1);\nimg.data[0] = f(3);", 1, 30)]
+    [InlineData("const a = [1, true];\nimg.data[0] = a[0];", 1, 15)]
+    [InlineData("const a = [1, , 2];\nimg.data[0] = a[0];", 1, 11)]
     public void Unsupported_script_reports_why_and_where(string body, int line, int column)
     {
         var program = Program(Script(body));
@@ -658,6 +689,8 @@ public class ScriptFastPathTests
     [InlineData("const c = img.data.slice();\nimg.data[0] = 1;\nimg.data[1] = 2;")]
     [InlineData("const u = new Uint8Array(img.data);\nimg.data[0] = 1;\nimg.data[1] = 2;")]
     [InlineData("const a = new Float64Array(4);\na.fill(2);\nimg.data[0] = 1;\nimg.data[1] = 2;")]
+    [InlineData("const a = [1, 2, 3];\na.fill(2);\nimg.data[0] = 1;\nimg.data[1] = 2;")]
+    [InlineData("const a = [1, img.data[0]];\nimg.data[0] = a[1];\nimg.data[1] = 2;")]
     public void Typed_array_construction_and_fill_count_statements_like_Jint(string body)
     {
         var program = Compiled(Script(body));

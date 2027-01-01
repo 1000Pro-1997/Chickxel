@@ -21,7 +21,7 @@ internal delegate void FastRenderFn(double[] data, double[] ctx, double[] settin
 /// 허용(이 밖은 <see cref="FastUnsupportedException"/> → render 전체를 Jint로):
 /// </para>
 /// <list type="bullet">
-/// <item>맨 위: <c>effect({ … render … })</c> 하나(선언 객체 안에는 리터럴·배열·객체·함수만), <c>const</c>(숫자·참거짓 식, 함수, render에서 읽지 않는 리터럴 묶음), <c>function</c> 선언.</item>
+/// <item>맨 위: <c>effect({ … render … })</c> 하나(선언 객체 안에는 리터럴·배열·객체·함수만), <c>const</c>(숫자·참거짓 식, 숫자 배열 리터럴, 함수, render에서 읽지 않는 리터럴 묶음), <c>function</c> 선언.</item>
 /// <item>문장: <c>let</c>/<c>const</c>, <c>if</c>, <c>for</c>, <c>while</c>, <c>do … while</c>, 이름 없는 <c>break</c>/<c>continue</c>, <c>return</c>, 블록, 빈 문장, 식 문장.</item>
 /// <item>값: 숫자와 참거짓만 변수에 담는다. 숫자 연산·비교·비트 연산(ToInt32/ToUint32), <c>**</c>, 논리 연산, 조건식, 쉼표, 증감, 복합 대입.</item>
 /// <item>전역: <c>Math</c>의 상수와 abs, acos, asin, atan, atan2, ceil, clz32, cos, cosh, exp, floor, fround, hypot(인자 3개까지), imul, log, log10, log2,
@@ -31,6 +31,8 @@ internal delegate void FastRenderFn(double[] data, double[] ctx, double[] settin
 /// 색 목록·색 쌍 목록은 <c>s.키.length</c>만, 위치는 <c>s.키.anchor</c>(문자열 리터럴과 비교)·<c>s.키.x/y</c>), <c>ctx.t/progress/frame/step/span/rangeStart/rangeEnd/source/pivot/center</c>,
 /// <c>ctx.color</c>·<c>ctx.colorAt</c>·<c>ctx.pairColor</c> (키·쌍 칸은 문자열 리터럴, 범위는 <c>{ x, y, w, h }</c> 리터럴이나 숫자 객체), <c>ctx.gradientAt("슬롯", 위치[, x, y])</c>,
 /// <c>ctx.hasGradient("슬롯")</c>, <c>ctx.position("키")</c>, <c>ctx.hash</c>, <c>ctx.random</c>, <c>ctx.bayer2</c>, <c>ctx.bayer4</c>, <c>ctx.frameSource</c>, <c>ctx.matchPixels</c>(모드는 문자열 리터럴).</item>
+/// <item>숫자 배열: <c>new Float64Array(n | 배열)</c>·<c>Int32Array</c>·<c>Uint8Array</c>, <c>img.data.slice()</c>, 칸이 모두 숫자인 식인 배열 리터럴(맨 위 <c>const</c> 숫자 표도) —
+/// 칸 읽기·쓰기, <c>length</c>, <c>fill(v)</c>.</item>
 /// <item>함수: <c>const</c>에 묶은 화살표·<c>function</c>과 <c>function</c> 선언을 부르는 자리에 펼친다(재귀 불가, 함수를 돌려주기 불가).</item>
 /// </list>
 /// <para>
@@ -739,7 +741,7 @@ internal sealed class FastCompiler
             {
                 binding = new Binding { Alias = new Val { Kind = Kind.Func, Fn = ToFunc(name, d.Init) } };
             }
-            else if (_prologue && d.Init is ArrayExpression or ObjectExpression or StringLiteral or TemplateLiteral && IsInert(d.Init))
+            else if (_prologue && d.Init is ArrayExpression or ObjectExpression or StringLiteral or TemplateLiteral && IsInert(d.Init) && !IsNumberList(d.Init))
             {
                 binding = new Binding { Alias = new Val { Kind = Kind.Opaque, Name = name } };
             }
@@ -798,6 +800,8 @@ internal sealed class FastCompiler
                 return Assign(a);
             case NewExpression n:
                 return NewArray(n);
+            case ArrayExpression a:
+                return ArrayLiteral(a);
             case ConditionalExpression { Consequent: NullLiteral } or ConditionalExpression { Alternate: NullLiteral } when valueNeeded:
                 return NullableConditional((ConditionalExpression)node);
             case ConditionalExpression c:
@@ -816,7 +820,7 @@ internal sealed class FastCompiler
                 var last = s.Expressions[^1];
                 return WithPre(E.Block(typeof(void), [.. parts, Empty]), Expr(last, valueNeeded));
             }
-            case StringLiteral or NullLiteral or ArrayExpression or ObjectExpression or TemplateLiteral:
+            case StringLiteral or NullLiteral or ObjectExpression or TemplateLiteral:
                 throw ValueError(node);
             default:
                 throw Syntax(node);
@@ -1008,6 +1012,62 @@ internal sealed class FastCompiler
         return TypedResult(argument.Kind is Kind.Data or Kind.Typed ? argument.Pre : null, call, kind);
     }
 
+    /// <summary>
+    /// 숫자 배열 리터럴 <c>[a, -1, b * 2, …]</c>: 칸마다 숫자인 식을 왼쪽부터 계산해 만든 새 JS 배열(칸 종류 그대로 — <c>img.data.slice()</c> 사본과 같음).
+    /// 숫자 리터럴 칸은 상수 표에서 한 번에 복사하고, 식 칸은 계산한 값을 그 자리에 넣는다. 참거짓·문자열·객체·배열 칸, 빈칸, 펼치기는 Jint로
+    /// (칸 값의 종류가 JS와 달라지면 다시 읽을 때 갈림). 밖 읽기·쓰기는 다른 숫자 배열처럼 그 호출만 Jint로.
+    /// </summary>
+    private Val ArrayLiteral(ArrayExpression a)
+    {
+        var elements = a.Elements;
+        var constants = new double[elements.Count];
+        var slots = new List<int>();
+        var values = new List<E>();
+        for (int k = 0; k < elements.Count; k++)
+        {
+            var element = elements[k];
+            if (element is null or SpreadElement) throw Syntax(element ?? (Node)a);
+            if (NumberLiteral(element) is { } literal)
+            {
+                constants[k] = literal;
+                continue;
+            }
+            var value = Expr(element);
+            if (value.Kind != Kind.Num) throw ValueError(element);
+            slots.Add(k);
+            values.Add(value.Expr!);
+        }
+        var array = E.Variable(typeof(double[]), "array");
+        _hoisted.Add(array);
+        var items = new ParameterExpression[values.Count];
+        var parts = new List<E>();
+        for (int j = 0; j < values.Count; j++)
+        {
+            items[j] = E.Variable(typeof(double), "item");
+            parts.Add(E.Assign(items[j], values[j]));
+        }
+        parts.Add(E.Assign(array, E.Call(Op(nameof(JsOps.LiteralArray)), _budget, E.Constant(constants))));
+        for (int j = 0; j < values.Count; j++) parts.Add(E.Assign(E.ArrayAccess(array, E.Constant(slots[j])), items[j]));
+        return new Val
+        {
+            Kind = Kind.Typed, Expr = array, Name = JsOps.ArrayPlain.ToString(CultureInfo.InvariantCulture),
+            Pre = E.Block(typeof(void), items, parts),
+        };
+    }
+
+    // 숫자 리터럴(앞에 - 나 + 하나까지)의 값. 아니면 null
+    private static double? NumberLiteral(Node node) => node switch
+    {
+        NumericLiteral n => LiteralValue(n),
+        NonUpdateUnaryExpression { Operator: Acornima.Operator.UnaryNegation, Argument: NumericLiteral n } => -LiteralValue(n),
+        NonUpdateUnaryExpression { Operator: Acornima.Operator.UnaryPlus, Argument: NumericLiteral n } => LiteralValue(n),
+        _ => null,
+    };
+
+    // 칸이 모두 숫자 리터럴인 배열 리터럴(맨 위에서도 코드 없이 만드는 숫자 표 — render가 읽을 수 있게 숫자 배열로 둔다)
+    private static bool IsNumberList(Node node)
+        => node is ArrayExpression a && a.Elements.All(element => element is not null && NumberLiteral(element) is not null);
+
     private Val TypedResult(E? pre, E call, int kind)
     {
         var array = E.Variable(typeof(double[]), "array");
@@ -1029,12 +1089,16 @@ internal sealed class FastCompiler
             return TypedResult(null, E.Call(Op(nameof(JsOps.CopyArray)), _budget, _data, E.Constant(JsOps.ArrayPlain)), JsOps.ArrayPlain);
         }
         if (name != "fill" || c.Arguments.Count != 1 || c.Arguments[0] is SpreadElement) throw NameError(Describe(callee), callee);
-        var value = Number(Expr(c.Arguments[0]), c.Arguments[0]);
-        // Jint는 typed array fill 한 번을 문장 하나로 더 센다(배열 길이와 무관 — 측정)
+        var argument = Expr(c.Arguments[0]);
+        int kind = StoreKind(target);
+        // JS 배열(리터럴·img.data.slice())은 넣은 값의 종류를 그대로 담으므로 숫자만(참거짓을 넣으면 다시 읽을 때 갈림)
+        if (kind == JsOps.ArrayPlain && argument.Kind != Kind.Num) throw ValueError(c.Arguments[0]);
+        // Jint는 typed array fill 한 번을 문장 하나로 더 센다(배열 길이와 무관 — 측정). JS 배열의 fill은 세지 않는다
+        var fill = E.Call(Op(nameof(JsOps.Fill)), target.Expr!, Number(argument, c.Arguments[0]), E.Constant(kind));
         return new Val
         {
             Kind = Kind.Typed, Expr = target.Expr, Name = target.Name,
-            Pre = E.Block(typeof(void), Charge(c), E.Call(Op(nameof(JsOps.Fill)), target.Expr!, value, E.Constant(StoreKind(target)))),
+            Pre = kind == JsOps.ArrayPlain ? fill : E.Block(typeof(void), Charge(c), fill),
         };
     }
 

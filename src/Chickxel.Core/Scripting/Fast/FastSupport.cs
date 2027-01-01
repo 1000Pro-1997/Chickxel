@@ -589,6 +589,15 @@ internal static class JsOps
         return copy;
     }
 
+    /// <summary>숫자 배열 리터럴 <c>[1, -2, …]</c>: 상수 표의 새 사본(JS 배열 — 칸 종류 그대로). 식 칸은 컴파일한 코드가 사본에 넣는다.</summary>
+    public static double[] LiteralArray(FastBudget budget, double[] values)
+    {
+        budget.Allocate((long)values.Length * 8);
+        var array = budget.Rent(values.Length, clear: false);
+        Array.Copy(values, array, values.Length);
+        return array;
+    }
+
     /// <summary>typed array에 넣을 때의 값(Int32 = ToInt32, Uint8 = ToUint32의 아래 8비트, 그 밖은 그대로).</summary>
     public static double Store(double value, int kind) => kind switch
     {
