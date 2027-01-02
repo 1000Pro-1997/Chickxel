@@ -4,6 +4,7 @@ using Avalonia.Interactivity;
 using Chickxel.App;
 using Chickxel.App.Localization;
 using Chickxel.Core.IO;
+using Chickxel.Core.Localization;
 using Chickxel.Core.Model;
 using Chickxel.Core.Scene3D;
 
@@ -119,6 +120,83 @@ internal static class ModelShots
     {
         F<ComboBox>(w, "_preset").SelectedIndex = index;
         WaitPreview();
+    }
+
+    /// <summary>기본 제공 프리셋의 번호(목록 차례가 바뀌어도 같은 프리셋을 고르게 이름으로 찾음).</summary>
+    private static int PresetIndex(string name) => ModelPresets.BuiltIns.ToList().FindIndex(p => p.Name == name) is >= 0 and var i ? i
+        : throw new InvalidOperationException("no built-in preset " + name);
+
+    /// <summary>
+    /// 모델 없이 연 가져오기 창(3D > 3D 모델 열기…)에서 기본 동작 <paramref name="motion"/>을 고른 것처럼 마네킹으로 시작하고(메뉴 항목이 하는 일 그대로)
+    /// 8방향 걷기 시트 프리셋을 고른다.
+    /// </summary>
+    private static void OpenMannequinWalk8(ShotKit k, MainForm m, Action<Window> withWindow, string motion = "Walk")
+        => k.Dialog(() => new ModelImportDialog(null, null, k.WorkDir).ShowDialog(m), w =>
+        {
+            WaitPreview();
+            ShotKit.Call(w, "UseMotion", motion);
+            WaitPreview();
+            UsePreset(w, PresetIndex(CoreStrings.ModelPreset_Walk8));
+            WaitPreview();
+            withWindow(w);
+        }, settleMs: 1200);
+
+    /// <summary>마네킹 걷기를 8방향 걷기 시트 프리셋으로 그린 결과(64장 — 방향마다 태그 하나).</summary>
+    private static DecodedAnimation MannequinWalk8()
+    {
+        var walk8 = ModelPresets.BuiltIns[PresetIndex(CoreStrings.ModelPreset_Walk8)];
+        return ModelFrames.Render(MotionLibrary.MannequinWith("Walk"), walk8.Render, walk8.Frames with { Animation = 0 });
+    }
+
+    /// <summary>
+    /// 방향별 시트 움짤: <see cref="MannequinWalk8"/>의 여덟 방향을 4 × 2 칸에 함께 돌리고 칸 아래에 태그 이름을 적는다(3배, 두 바퀴).
+    /// <paramref name="name"/> = 저장소 루트 기준 파일 이름(확장자 없이).
+    /// </summary>
+    internal static void RecordDirections(ShotKit k, string name, ClipFormat format)
+    {
+        const int Scale = 3;
+        var anim = MannequinWalk8();
+        var tags = anim.Tags;
+        int count = tags[0].Count;
+        var cells = new List<Avalonia.Controls.Image>();
+        var grid = new Avalonia.Controls.Primitives.UniformGrid { Columns = 4, Rows = 2, Margin = new Thickness(12) };
+        foreach (var tag in tags)
+        {
+            var image = new Avalonia.Controls.Image { Width = anim.Width * Scale, Height = anim.Height * Scale, Stretch = Avalonia.Media.Stretch.Fill };
+            Avalonia.Media.RenderOptions.SetBitmapInterpolationMode(image, Avalonia.Media.Imaging.BitmapInterpolationMode.None);
+            cells.Add(image);
+            grid.Children.Add(new StackPanel
+            {
+                Margin = new Thickness(8, 4),
+                Children =
+                {
+                    image,
+                    new TextBlock
+                    {
+                        Text = tag.Name, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center, FontSize = 14,
+                        Foreground = new Avalonia.Media.SolidColorBrush(Avalonia.Media.Color.FromRgb(220, 220, 220)),
+                    },
+                },
+            });
+        }
+        var window = new Window
+        {
+            SizeToContent = SizeToContent.WidthAndHeight,
+            Background = new Avalonia.Media.SolidColorBrush(Avalonia.Media.Color.FromRgb(43, 43, 43)),
+            Content = grid,
+        };
+        window.Show();
+        ShotKit.Pump(300);
+        var bitmaps = anim.Images.Select(ImageUtil.ToBitmap).ToArray();
+        using var rec = new ClipRecorder(k, window, new Rect(window.ClientSize)) { Cursor = ClipCursor.None };
+        for (int loop = 0; loop < 2; loop++)
+            for (int f = 0; f < count; f++)
+            {
+                for (int d = 0; d < tags.Count; d++) cells[d].Source = bitmaps[tags[d].From + f];
+                rec.Hold(anim.DurationsMs[f]);
+            }
+        rec.Save(name, format);
+        window.Close();
     }
 
     // ───────────── 3D 모델 열기 ─────────────
@@ -546,11 +624,9 @@ internal static class ModelShots
         var chick = ModelSample.Chick(k.WorkDir);
         App.Settings.ShowPivot = false;
         var m = k.Main();
-        OpenImport(k, m, chick, w =>
-        {
-            UsePreset(w, 0);
-            SaveRows(k, w, "model-frames", [.. new[] { "_mode", "_turnFrames", "_clip", "_fps" }.Select(f => (Row(w, f), new[] { GridRow(w, f) }))]);
-        });
+        // 출력 상자의 프레임 줄 다섯: 마네킹 걷기 + 8방향 걷기 시트(애니메이션 줄들이 켜진 모습)
+        OpenMannequinWalk8(k, m, w =>
+            SaveRows(k, w, "model-frames", [.. new[] { "_mode", "_turnFrames", "_clip", "_directions", "_fps" }.Select(f => (Row(w, f), new[] { GridRow(w, f) }))]));
 
         var scene = ModelLoader.Load(chick);
         var top = ModelPresets.BuiltIns[0];
@@ -588,8 +664,12 @@ internal static class ModelShots
         var cropMain = new Rect(tb.X - 2, ShotKit.Bounds(tab, m).Y - 30, canvas.Right - tb.X + 2, 0);
         cropMain = cropMain.WithHeight(tb.Bottom - cropMain.Y);
         k.Save(m, "model-frames-3", crop: cropMain,
-            marks: [ShotKit.Bounds(tab, m).Inflate(new Thickness(4, 16, 30, 4)), new Rect(head0, head7)], firstNumber: 5);
+            marks: [ShotKit.Bounds(tab, m).Inflate(new Thickness(4, 16, 30, 4)), new Rect(head0, head7)], firstNumber: 6);
     }
+
+    /// <summary>방향별 시트 움짤(가이드): 마네킹 걷기를 8방향 걷기 시트 프리셋으로 그린 픽셀 결과, 방향마다 태그 이름.</summary>
+    [Shot("clip-model-directions")]
+    public static void DirectionsClip(ShotKit k) => RecordDirections(k, "docs/assets/guide/model-directions", ClipFormat.WebP);
 
     // ───────────── 애니메이션 불러오기 ─────────────
 
@@ -605,7 +685,7 @@ internal static class ModelShots
         ModelScene attached = null!;
         OpenImport(k, m, chick, w =>
         {
-            UsePreset(w, 3);
+            UsePreset(w, PresetIndex(CoreStrings.ModelPreset_Side));
             // '불러오기…'가 고른 파일에 하는 일(ModelImportDialog.ImportAnimations) 그대로 — 파일 고르기 창만 건너뜀.
             var scene = ShotKit.Get<ModelScene>(w, "_scene");
             int first = scene.Animations.Count;
@@ -641,9 +721,34 @@ internal static class ModelShots
             ShotKit.Pump(200);
         });
 
-        var side = ModelPresets.BuiltIns[3];
+        var side = ModelPresets.BuiltIns[PresetIndex(CoreStrings.ModelPreset_Side)];
         var walk = ModelFrames.Render(attached, side.Render, side.Frames with { Animation = 1, Fps = 10 });
         Compare.Save(k, "model-animation-2", 3, [.. walk.Images]);
+
+        // 기본 동작: 마네킹 걷기(8방향 걷기 시트)에서 기본 동작 메뉴를 연 모습 — ⑥ 기본 동작 단추 ⑦ 동작 목록 ⑧ 마네킹으로 시작.
+        OpenMannequinWalk8(k, m, w =>
+        {
+            var button = F<Control>(w, "_motions");
+            // 메뉴가 단추 아래로 다 펼쳐지게 창을 화면보다 길게 늘린다(애니메이션 줄이 창 아래쪽이라 — 창 아래가 모자라면 메뉴가 단추를 덮고 올라감).
+            w.SizeToContent = SizeToContent.Manual;
+            w.MaxHeight = double.PositiveInfinity;
+            w.Height = w.Bounds.Height + 640;
+            ShotKit.Pump(300);
+            ShotKit.Call(w, "MotionMenu");
+            ShotKit.Pump(600);
+            var menu = ShotKit.OpenPopups.LastOrDefault()?.Child as Control ?? throw new InvalidOperationException("motion menu did not open");
+            var list = ShotKit.Bounds(menu, w);
+            var mannequin = ShotKit.All<MenuItem>(menu).First(i => i.Header as string == UiStrings.Model_Mannequin);
+            var output = ShotKit.Bounds(F<Control>(w, "_outputBox"), w);
+            var crop = output.Union(list).Inflate(new Thickness(20, 20, 20, 16));
+            k.Save(w, "model-animation-3", crop: crop, marks:
+            [
+                Box(button, w, 2),
+                list.Inflate(2),
+                Box(mannequin, w, 1),
+            ], firstNumber: 6);
+            PopupMenus.CloseAll();
+        });
     }
 
     /// <summary>실제 그리기 결과를 나란히 놓은 그림(어두운 바탕 위 체커 칸, 최근접 정수 배 확대).</summary>

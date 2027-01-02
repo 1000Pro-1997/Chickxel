@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Text.Json.Nodes;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -5,6 +8,7 @@ using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 using Chickxel.App;
+using Chickxel.App.Ai;
 using Chickxel.Core.Assets;
 using Chickxel.Core.Edit;
 using Chickxel.Core.IO;
@@ -52,17 +56,20 @@ internal static class MakerPagesShots
     private static Control Group(Control c) => c.FindAncestorOfType<GroupBox>() ?? throw new InvalidOperationException("no group");
 
     /// <summary>
-    /// 브러시 쪽: 받은 "Tapered pen"을 복제해 고치고(올리기 권함), 시험 칸에 물결 둘(왼쪽 단추 = 기본색, 오른쪽 단추 = 색 맞바꿈)을 그은 모습.
-    /// ① 브러시 목록 ② 새 브러시·복제·가져오기·브러시 관리 ③ 시험 칸 ④ 다 지우기·안내 ⑤ 브러시 설정 ⑥ 이름·파일·올리기.
+    /// 브러시 쪽: 받은 "Tapered Pen"을 복제해 고치고(올리기 권함), 시험 칸에 물결 둘(왼쪽 단추 = 기본색, 오른쪽 단추 = 색 맞바꿈)을 그은 모습.
+    /// ① 브러시 목록 ② 새 브러시·복제·가져오기·브러시 관리 ③ 시험 칸 ④ 다 지우기·안내 ⑤ 브러시 설정 ⑥ 이름·파일·올리기 ⑦ AI.
+    /// 2 = 브러시 AI 칸(⑧ 대화·입력 ⑨ 첨부 단추 ⑩ AI가 고친 브러시로 그은 시험 칸 — 받은 Flat Pen을 고쳐 "Flat Pen copy"가 생기고 AI가 이름을 바꿈).
     /// </summary>
     [Shot("screen-brush-maker")]
     public static void BrushMaker(ShotKit k)
     {
         var (main, maker, view) = OpenPage(k, MakerPage.Brushes, "_brushMaker");
+        // 지난번에 열어 둔 AI 칸이 다시 열리면(실제 로그인 계정이 보임) 닫는다 — AI 칸은 2에서 대본 세션으로 연다
+        ShotKit.Get<ToggleButton>(view, "AiToggle").IsChecked = false;
         var ctx = Ctx(main);
         ctx.Primary = new Color32(0x3b, 0x8e, 0xea, 255);
         ctx.Secondary = new Color32(0xf2, 0x6d, 0x9b, 255);
-        var tapered = ctx.AllBrushes.First(p => p.Name == "Tapered pen");
+        var tapered = ctx.AllBrushes.First(p => p.Name == "Tapered Pen");
         ctx.BrushPresetId = tapered.Id;
         k.Settle(200);
         ShotKit.Call(view, "Duplicate");
@@ -85,7 +92,89 @@ internal static class MakerPagesShots
         var padTools = ((DockPanel)pad.Parent!).Children[0];
         var settings = ShotKit.All<ToolOptionsPanel>(view).Single();
         var share = Group(ShotKit.Get<Control>(view, "_publish"));
-        k.Save(maker, marks: [Group(list), listButtons, area, padTools, settings, share]);
+        var aiToggle = ShotKit.Get<ToggleButton>(view, "AiToggle");
+        k.Save(maker, marks: [Group(list), listButtons, area, padTools, settings, share, aiToggle]);
+
+        BrushAi(k, main, maker, view, aiToggle, ctx.AllBrushes.First(p => p.Name == "Flat Pen"), area);
+    }
+
+    private const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
+
+    /// <summary>2: 브러시 AI 칸을 대본 세션(CLI 없음)으로 열고, 받은 Flat Pen을 고른 채 흩날리는 나뭇잎 브러시를 부탁하는 한 차례(도구는 진짜로 실행).</summary>
+    private static void BrushAi(ShotKit k, MainForm main, EffectMakerWindow maker, Control view, ToggleButton aiToggle, BrushPreset received, Rect area)
+    {
+        var ctx = Ctx(main);
+        ctx.BrushPresetId = received.Id;
+        k.Settle(300);
+        var pad = ShotKit.Get<Control>(view, "_pad");
+        ShotKit.Call(pad, "Clear");
+        Ui.Wait((Task<McpServer?>)ShotKit.Call(main, "EnsureAiServerAsync", maker)!);
+        var mcp = ShotKit.Get<McpServer>(main, "_mcp");
+        ShotKit.Set(main, "_closeConfirmed", true);
+        Func<PixelImage?> Source(string method) => view.GetType().GetMethod(method, Any)!.CreateDelegate<Func<PixelImage?>>(view);
+        var panelType = typeof(EffectMakerWindow).Assembly.GetType("Chickxel.App.Ai.ToolAiPanel")!;
+        var panel = (Control)panelType.GetMethod("ForBrushMaker", Any)!.Invoke(null,
+            [mcp, App.Settings, (Action<AiProvider>)(_ => { }), (Action)(() => aiToggle.IsChecked = false), Source("CanvasImage"),
+                (Func<PixelImage?>)(() => BrushPreview.Render(ctx.BrushPreset, 160, 48))])!;
+        App.Settings.LastOpenChats?.Remove("BrushMakerChats");
+        var session = new ScriptSession(mcp.Tools)
+        {
+            ToolTiming = (id, elapsed) =>
+            {
+                var tools = ShotKit.Get<System.Collections.IDictionary>(ShotKit.Get<object>(panel, "_ai"), "_tools");
+                if (!tools.Contains(id)) return;
+                ShotKit.Set(tools[id]!, "Started", Stopwatch.GetTimestamp() - (long)(elapsed.TotalSeconds * Stopwatch.Frequency));
+            },
+        };
+        ShotKit.Call(panel, "ShowChatWithoutCli", session);
+        ShotKit.Set(view, "_aiPanel", panel);
+        ShotKit.Get<Decorator>(view, "_aiHost").Child = panel;
+        aiToggle.IsChecked = true;
+        // AI 칸이 열려도 시험 칸이 좁아지지 않게 창을 그만큼 넓힌다
+        maker.Width += 380;
+        k.Settle(600);
+
+        session.Next.Enqueue(new Script()
+            .Tool("get_brush_maker", seconds: 0.3)
+            .Tool("set_brush_maker", new JsonObject
+            {
+                ["brush"] = new JsonObject
+                {
+                    ["shape"] = "diamond", ["size"] = 6, ["roundness"] = 45, ["spacing"] = 9, ["count"] = 2, ["positionJitter"] = 7,
+                    ["sizeJitter"] = 45, ["angleJitter"] = 180, ["colorSource"] = "random", ["startTaper"] = 0, ["endTaper"] = 0,
+                },
+                ["name"] = "Falling leaves",
+            }, seconds: 0.6)
+            .Text("Done. The received **Flat Pen** stays as it is; I turned a copy of it into **Falling leaves**: small flat diamonds, two per spot, scattered and turned at random, each in one of your two colors.")
+            .Done(0.021, 16400));
+        var input = ShotKit.Get<Control>(panel, "_imageInput");
+        var box = (TextBox)input.GetType().GetProperty("Input")!.GetValue(input)!;
+        box.Text = "Make a brush that scatters small leaves";
+        box.CaretIndex = box.Text.Length;
+        ShotKit.Call(panel, "Send");
+        var sw = Stopwatch.StartNew();
+        while (session.Busy && sw.ElapsedMilliseconds < 10000) k.Settle(50);
+        k.Settle(400);
+        var messages = ShotKit.Get<StackPanel>(panel, "_messages");
+        if (messages.Children.OfType<TextBlock>().LastOrDefault() is { } end) end.Text = "$0.021 · 16.4s";
+        k.Settle(300);
+
+        // 창이 넓어져 시험 칸 자리가 바뀌었다 — 다시 셈
+        var bounds = ShotKit.Bounds(pad, maker);
+        double cell = Math.Max(1, Math.Floor(Math.Min(bounds.Width / 192, bounds.Height / 120)));
+        area = new Rect(bounds.X + Math.Floor((bounds.Width - cell * 192) / 2), bounds.Y + Math.Floor((bounds.Height - cell * 120) / 2), cell * 192, cell * 120);
+        Wave(k, maker, area, 0.5, MouseButton.Left);
+        k.Hover(maker, new Point(4, 4), 200);
+
+        var inputArea = (StackPanel)input.Parent!;
+        var attachRow = ((Panel)inputArea.Children[2]).Children[1];
+        var scroll = ShotKit.Get<Control>(panel, "_scroll");
+        k.Save(maker, "screen-brush-maker-2", marks:
+        [
+            Union(maker, scroll, input),
+            attachRow,
+            area,
+        ], firstNumber: 8);
     }
 
     /// <summary>시험 칸 가로로 물결 하나를 긋는다(<paramref name="row"/> = 칸 높이 비율).</summary>
@@ -115,10 +204,14 @@ internal static class MakerPagesShots
         var chicks = ctx.AllShapeSets.First(s => s.DisplayName == "Random Chickxel");
         ShotKit.Call(view, "Select", chicks.Id);
         k.Settle(200);
-        ShotKit.Call(view, "CopyToMine");
-        k.Settle(300);
         var tiles = ShotKit.Get<WrapPanel>(view, "_tiles");
-        k.Click((Control)tiles.Children[3], settleMs: 300);
+        k.Click((Control)tiles.Children[4], settleMs: 300);
+        // 받은 세트를 고치면(여기서는 다섯째 모양을 한 칸 앞으로) "Random Chickxel copy" 내 세트가 생기고, 저장하면 올리기를 권한다
+        ShotKit.Call(view, "MoveShape", -1);
+        k.Settle(300);
+        ShotKit.Call(view, "Save");
+        k.Settle(300);
+        tiles = ShotKit.Get<WrapPanel>(view, "_tiles");
         k.Hover(maker, new Point(4, 4), 200);
         FreezeNudge(k, view);
 

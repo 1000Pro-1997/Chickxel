@@ -14,6 +14,8 @@
     <!-- 장별로 나눠 찍는 동안 쓰는 따로 빌드 프로젝트(agents/)는 넣지 않는다. -->
     <Compile Remove="agents/**" />
     <None Remove="agents/**" />
+    <!-- 상점 공식 브러시 견본 그림(tools-brush-tool-store)이 상점에 올리는 브러시 값을 그대로 쓴다. -->
+    <Compile Include="..\CatalogBuilder\LocalBrushes.cs" Link="CatalogBuilder\LocalBrushes.cs" />
   </ItemGroup>
 
   <ItemGroup>

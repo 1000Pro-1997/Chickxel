@@ -74,7 +74,7 @@
 <li>{{model-import.s4}}</li>
 </ol>
 <h4>{{model-import.parts-title}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/model-import.png" alt="{{model-import.alt}}" width="1192" height="872" loading="lazy"><figcaption>{{model-import.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/model-import.png" alt="{{model-import.alt}}" width="1192" height="878" loading="lazy"><figcaption>{{model-import.caption}}</figcaption></figure>
 <ul class="marks">
 <li>{{model-import.m1}}</li>
 <li>{{model-import.m2}}</li>
@@ -99,13 +99,14 @@
 <p>{{model-import.controls-free}}</p>
 <p>{{model-import.controls-snap}}</p>
 <h4>{{model-import.presets-title}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/model-import-2.png" alt="{{model-import.alt2}}" width="493" height="317" loading="lazy"><figcaption>{{model-import.caption2}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/model-import-2.png" alt="{{model-import.alt2}}" width="521" height="354" loading="lazy"><figcaption>{{model-import.caption2}}</figcaption></figure>
 <p>{{model-import.presets}}</p>
 <p>{{model-import.save}}</p>
 <div class="table-wrap"><table>
 <thead><tr><th>{{model-import.h-preset}}</th><th>{{model-import.h-values}}</th><th>{{model-import.h-use}}</th></tr></thead>
 <tbody>
 <tr><td>{{CoreStrings.ModelPreset_TopDown8}}</td><td>{{model-import.top}}</td><td>{{model-import.top-use}}</td></tr>
+<tr><td>{{CoreStrings.ModelPreset_Walk8}}</td><td>{{model-import.walk8}}</td><td>{{model-import.walk8-use}}</td></tr>
 <tr><td>{{CoreStrings.ModelPreset_Overhead8}}</td><td>{{model-import.over}}</td><td>{{model-import.over-use}}</td></tr>
 <tr><td>{{CoreStrings.ModelPreset_Isometric4}}</td><td>{{model-import.iso}}</td><td>{{model-import.iso-use}}</td></tr>
 <tr><td>{{CoreStrings.ModelPreset_Side}}</td><td>{{model-import.side}}</td><td>{{model-import.side-use}}</td></tr>
@@ -116,7 +117,7 @@
 </tbody>
 </table></div>
 <h4>{{model-import.tab-title}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/model-import-3.png" alt="{{model-import.alt3}}" width="625" height="48" loading="lazy"><figcaption>{{model-import.caption3}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/model-import-3.png" alt="{{model-import.alt3}}" width="657" height="48" loading="lazy"><figcaption>{{model-import.caption3}}</figcaption></figure>
 <ul class="marks">
 <li>{{model-import.tab-save}}</li>
 <li>{{model-import.tab-layer}}</li>
@@ -265,7 +266,7 @@
 
 <h3 id="model-frames">{{model-frames.1}}</h3>
 <p>{{model-frames.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/model-frames.png" alt="{{model-frames.alt}}" width="406" height="230" loading="lazy"><figcaption>{{model-frames.caption}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/model-frames.png" alt="{{model-frames.alt}}" width="502" height="288" loading="lazy"><figcaption>{{model-frames.caption}}</figcaption></figure>
 <div class="table-wrap"><table>
 <thead><tr><th>{{model-frames.h-mode}}</th><th>{{model-frames.h-makes}}</th></tr></thead>
 <tbody>
@@ -278,19 +279,49 @@
 <figure class="shot"><img src="{{root}}assets/guide/model-frames-2.png" alt="{{model-frames.alt2}}" width="1268" height="176" loading="lazy"><figcaption>{{model-frames.caption2}}</figcaption></figure>
 <p>{{model-frames.turn-result}}</p>
 <h4>{{model-frames.result-title}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/model-frames-3.png" alt="{{model-frames.alt3}}" width="803" height="836" loading="lazy"><figcaption>{{model-frames.caption3}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/model-frames-3.png" alt="{{model-frames.alt3}}" width="803" height="837" loading="lazy"><figcaption>{{model-frames.caption3}}</figcaption></figure>
 <p>{{model-frames.result}}</p>
+<h4>{{model-frames.dirs-title}}</h4>
+<figure class="clip"><img src="{{root}}assets/guide/model-directions.webp" alt="{{model-frames.dirs-alt}}" width="856" height="462" loading="lazy"></figure>
+<p>{{model-frames.dirs}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{model-pixel.h-box}}</th><th>{{model-pixel.h-does}}</th></tr></thead>
+<tbody>
+<tr><td>{{UiStrings.Model_Directions}}</td><td>{{model-frames.d-count}}</td></tr>
+<tr><td>{{UiStrings.Model_InPlace}}</td><td>{{model-frames.d-inplace}}</td></tr>
+<tr><td>{{UiStrings.Model_CycleFrames}}</td><td>{{model-frames.d-cycle}}</td></tr>
+</tbody>
+</table></div>
+<h4>{{model-frames.tags-title}}</h4>
+<p>{{model-frames.tags}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{model-frames.h-tag}}</th><th>{{model-frames.h-faces}}</th></tr></thead>
+<tbody>
+<tr><td><code>walk_down</code></td><td>{{model-frames.f-down}}</td></tr>
+<tr><td><code>walk_down_left</code></td><td>{{model-frames.f-down-left}}</td></tr>
+<tr><td><code>walk_left</code></td><td>{{model-frames.f-left}}</td></tr>
+<tr><td><code>walk_up_left</code></td><td>{{model-frames.f-up-left}}</td></tr>
+<tr><td><code>walk_up</code></td><td>{{model-frames.f-up}}</td></tr>
+<tr><td><code>walk_up_right</code></td><td>{{model-frames.f-up-right}}</td></tr>
+<tr><td><code>walk_right</code></td><td>{{model-frames.f-right}}</td></tr>
+<tr><td><code>walk_down_right</code></td><td>{{model-frames.f-down-right}}</td></tr>
+</tbody>
+</table></div>
+<p>{{model-frames.tags-front}}</p>
+<p>{{model-frames.tags-use}}</p>
 <h4>{{model-frames.notes-title}}</h4>
 <ul>
 <li>{{model-frames.free}}</li>
 <li>{{model-frames.steady}}</li>
 <li>{{model-frames.pixelate}}</li>
 <li>{{model-frames.anim-only}}</li>
+<li>{{model-frames.toolarge}}</li>
 </ul>
 
 <h3 id="model-animation">{{model-animation.1}}</h3>
 <p>{{model-animation.intro}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/model-animation.png" alt="{{model-animation.alt}}" width="1192" height="982" loading="lazy"><figcaption>{{model-animation.caption}}</figcaption></figure>
+<h4>{{model-animation.file-title}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/model-animation.png" alt="{{model-animation.alt}}" width="1192" height="988" loading="lazy"><figcaption>{{model-animation.caption}}</figcaption></figure>
 <p>{{model-animation.how}}</p>
 <ul>
 <li>{{model-animation.match}}</li>
@@ -308,6 +339,25 @@
 <li>{{model-animation.mx4}}</li>
 </ol>
 <p>{{model-animation.mx-error}}</p>
+<h4>{{UiStrings.Model_Motions}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/model-animation-3.png" alt="{{model-animation.motions-alt}}" width="696" height="894" loading="lazy"><figcaption>{{model-animation.motions-caption}}</figcaption></figure>
+<ul class="marks">
+<li>{{model-animation.motions}}</li>
+</ul>
+<p>{{model-animation.mannequin}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{model-animation.h-group}}</th><th>{{model-animation.h-motions}}</th></tr></thead>
+<tbody>
+<tr><td>{{model-animation.g-move-name}}</td><td>{{model-animation.g-move}}</td></tr>
+<tr><td>{{model-animation.g-jump-name}}</td><td>{{model-animation.g-jump}}</td></tr>
+<tr><td>{{model-animation.g-fight-name}}</td><td>{{model-animation.g-fight}}</td></tr>
+<tr><td>{{model-animation.g-other-name}}</td><td>{{model-animation.g-other}}</td></tr>
+</tbody>
+</table></div>
+<p>{{model-animation.repeat}}</p>
+<p>{{model-animation.skeleton}}</p>
+<p>{{model-animation.walk8}}</p>
+<p>{{model-animation.motions-keep}}</p>
 
 <h3 id="model-pixel3d">{{model-pixel3d.1}}</h3>
 <p>{{model-pixel3d.intro}}</p>

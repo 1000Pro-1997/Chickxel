@@ -97,6 +97,19 @@ internal static class ScreenAssetShots
     private static Rect PadLeft(Rect r, double dx) => new(r.X - dx, r.Y, r.Width + dx, r.Height);
 
     /// <summary>
+    /// 목록을 맨 위로. 브러시 칸은 맨 위 내 브러시 줄이 다른 줄보다 높아, 새로 고친 뒤 첫 줄이 위로 조금 밀려 이름이 가려진 채 놓인다(스크롤 위치는 0) —
+    /// 한 번 내렸다가 올려 줄을 다시 놓는다.
+    /// </summary>
+    private static void ListToTop(ListBox list)
+    {
+        var scroll = list.FindDescendantOfType<ScrollViewer>()!;
+        scroll.Offset = new Vector(0, 80);
+        ShotKit.Pump(200);
+        scroll.Offset = default;
+        ShotKit.Pump(300);
+    }
+
+    /// <summary>
     /// 1 = 에셋 관리자(① 업데이트 줄 ② 거르기·검색 ③ 가져오기·내보내기·올리기·상점 둘러보기 ④ 목록 ⑤ 상세), 2 = 홈페이지 "Chickxel에서 열기"로 뜨는 상점 패키지 창
     /// (⑥ 이름·미리보기·설명 ⑦ 정보 표 ⑧ 설치·홈페이지에서 보기),
     /// 4 = 모양 펜 칸에서 내 세트를 고르고 내보내기 메뉴를 연 모습(⑨ 캔버스에서 새 세트·기본 세트 되돌리기 ⑩ 내 세트 줄 ⑪ 기본 세트 줄 ⑫ 상세 ⑬ 단추 ⑭ 내보내기 메뉴),
@@ -193,13 +206,14 @@ internal static class ScreenAssetShots
             ShotKit.Pump(400);
             // 기본 브러시는 이제 공식 패키지로 받은 브러시라 내 브러시 모음이 비어 있다 — 첫 공식 브러시를 내 브러시로 복사해 고른다.
             if (shapeCtx.Brushes.Presets.Count == 0)
-                typeof(AssetManagerWindow).Assembly.GetType("Chickxel.App.BrushActions")!.GetMethod("Add", Any)!.Invoke(null, [shapeCtx, OfficialBrushes.Items[0].Brush]);
+                typeof(AssetManagerWindow).Assembly.GetType("Chickxel.App.BrushActions")!.GetMethod("Add", Any)!.Invoke(null, [shapeCtx, OfficialBrushes.Items[0].Brush with { Name = OfficialBrushes.Items[0].Name }]);
             ShotKit.Call(w, "Refresh");
             ShotKit.Pump(300);
             var brush = shapeCtx.Brushes.Presets[0];
             ShotKit.Set(w, "_selectKey", "brush:" + brush.Id);
             ShotKit.Call(w, "Refresh");
             ShotKit.Pump(800);
+            ListToTop(listBox);
             var brushRows = listBox.Items.OfType<ListBoxItem>().Where(r => r.Tag is BrushPreset && r.IsEffectivelyVisible && r.Bounds.Height > 0)
                 .Select(r => ShotKit.Bounds(r, w)).Aggregate((a, b) => a.Union(b)).Intersect(listRect.Deflate(2));
             var brushActions = (Control)detailPanel.Children[^1];
@@ -215,6 +229,7 @@ internal static class ScreenAssetShots
             ShotKit.Set(w, "_selectKey", "asset:" + AppAssets.Catalog.FromPackage(OfficialBrushTips.Prefix + "star")[0].Id);
             ShotKit.Call(w, "Refresh");
             ShotKit.Pump(800);
+            ListToTop(listBox);
             k.Save(w, "screen-asset-manager-7", marks:
             [
                 Union(w, [.. detailPanel.Children.Take(detailPanel.Children.Count - 1)]),
@@ -257,6 +272,48 @@ internal static class ScreenAssetShots
                 Group(UiStrings.Publish_Checks),
             ], firstNumber: 9);
         }, settleMs: 900);
+    }
+
+    /// <summary>
+    /// 상점 공식 브러시(앱에 든 기본 브러시 일곱을 뺀 <c>tools/CatalogBuilder/LocalBrushes.cs</c>의 브러시, 가이드 표 차례)의 견본 획:
+    /// 상점 카드 미리보기(<see cref="BrushPreview.Render"/> — 물결 획, 필압·속도가 가운데서 가장 큼)를 2배로 키운 칸 밑에 영어 이름.
+    /// </summary>
+    [Shot("tools-brush-tool-store")]
+    public static void StoreBrushes(ShotKit k)
+    {
+        var items = ((IEnumerable<OfficialBrushes.Item>)typeof(CatalogBuilder.LocalBrushes).GetProperty("Items", Any)!.GetValue(null)!)
+            .Where(i => !OfficialBrushes.Items.Contains(i)).ToList();
+        const int Zoom = 2, W = 88, H = 40;
+        var grid = new WrapPanel { Width = 5 * (W * Zoom + 20) };
+        foreach (var item in items)
+        {
+            var image = new Image { Source = ImageUtil.ToBitmap(BrushPreview.Render(item.Brush, W, H)), Width = W * Zoom, Height = H * Zoom };
+            Avalonia.Media.RenderOptions.SetBitmapInterpolationMode(image, Avalonia.Media.Imaging.BitmapInterpolationMode.None);
+            grid.Children.Add(new Border
+            {
+                Background = AppTheme.InputBrush,
+                BorderBrush = AppTheme.BorderBrush,
+                BorderThickness = new Thickness(1),
+                CornerRadius = new CornerRadius(4),
+                Padding = new Thickness(4, 4, 4, 6),
+                Margin = new Thickness(4),
+                Child = new StackPanel
+                {
+                    Spacing = 2,
+                    Children =
+                    {
+                        image,
+                        new TextBlock { Text = item.Name, Foreground = AppTheme.TextBrush, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center },
+                    },
+                },
+            });
+        }
+        var sheet = new Border { Background = AppTheme.PanelBrush, Padding = new Thickness(8), Child = grid };
+        k.Dialog(() => new Window { Content = sheet, SizeToContent = SizeToContent.WidthAndHeight, Background = AppTheme.PanelBrush }.Show(), w =>
+        {
+            ShotKit.Pump(300);
+            k.SaveControl(sheet, "tools-brush-tool-store", pad: 0);
+        }, settleMs: 300);
     }
 
     private const string PulseScript = """

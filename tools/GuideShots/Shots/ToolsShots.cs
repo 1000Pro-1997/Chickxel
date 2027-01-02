@@ -282,7 +282,7 @@ internal static class ToolsShots
         var hint = ShotKit.Get<TextBlock>(m, "_cbHint");
         k.Save(m, crop: new Rect(0, 0, m.ClientSize.Width, m.ClientSize.Height), marks: [primary, secondary, Lead(m, erase), Lead(TextRect(m, name).Union(TextRect(m, hint)), 14, 0)]);
 
-        // 2: 편집 메뉴의 외곽선·색 바꾸기·선 정리·뒤집기/회전·캔버스 크기.
+        // 2: 편집 메뉴의 외곽선·색 바꾸기·선 정리와 뼈 심어 움직이기(한 번호)·뒤집기/회전·캔버스 크기.
         var edit = ShotKit.Find<Menu>(m).Items.OfType<MenuItem>().ElementAt(1);
         k.Click(edit, settleMs: 400);
         Rect Item(string id) => Lead(ToolFileShotsMenus.InWindow(m, CommandItem(m, id)), 12, 4);
@@ -291,7 +291,7 @@ internal static class ToolsShots
         [
             Item("편집/외곽선 추가(기본색)").Union(Item("편집/외곽선 추가(대각 포함)")),
             Item("편집/색 바꾸기…"),
-            Item("편집/선 정리…"),
+            Item("편집/선 정리…").Union(Item("편집/뼈 심어 움직이기…")),
             Union(Item("편집/좌우 뒤집기(선택/셀)"), Item("편집/상하 뒤집기(선택/셀)"), Item("편집/90° 회전(선택/캔버스)"), Item("편집/-90° 회전(선택/캔버스)")),
             Item("편집/캔버스 크기…"),
         ], firstNumber: 5);

@@ -75,6 +75,8 @@ internal static class BrushTipMakerShots
         k.Settle(300);
         var tip = (Control)ShotKit.Call(maker, "ShowTipMaker")!;
         var aiToggle = ShotKit.Get<ToggleButton>(tip, "AiToggle");
+        // 지난번에 열어 둔 AI 칸이 다시 열리면(실제 로그인 계정이 보임) 닫는다 — AI 칸은 2에서 대본 세션으로 연다
+        aiToggle.IsChecked = false;
         k.Settle(300);
         ShotKit.Call(tip, "SetFromAi", Rows(Leaf), "Maple leaf");
         k.Settle(400);
@@ -93,7 +95,8 @@ internal static class BrushTipMakerShots
             Group(list),
             listButtons,
             canvas,
-            tools,
+            // ⑤ = 불투명도 줄(게이지·숫자·자주 쓰는 값)과 크기·되돌리기·다 지우기 줄
+            (Control)tools.Parent!,
             Group(ShotKit.Get<Control>(tip, "_stroke")),
             Group(ShotKit.Get<Control>(tip, "_name")),
             aiToggle,

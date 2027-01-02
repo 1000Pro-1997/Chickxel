@@ -37,6 +37,10 @@ internal static class ChangelogClips
         rec.Save("docs/assets/changelog/anim-vfx", ClipFormat.Gif);
     }
 
+    /// <summary>3D 가져오기의 방향별 시트(<c>model-directions.gif</c>): 기본 동작 걷기를 든 마네킹을 8방향 걷기 시트 프리셋으로 그린 여덟 방향과 태그 이름.</summary>
+    [Shot("clip-changelog-model-directions")]
+    public static void ModelDirections(ShotKit k) => ModelShots.RecordDirections(k, "docs/assets/changelog/model-directions", ClipFormat.Gif);
+
     /// <summary>
     /// 부모 밖으로 끌어내기(<c>layer-drag-out.gif</c>): 기사 병아리 문서(<see cref="ChickDocument"/>)의 타임라인에서 Character의 자식 Helmet을 골라
     /// 위로 끌어 부모 행(Character) 가운데를 지나면 한 단계 바깥(맨 위 단계, Gear와 Character 사이)으로 나오는 것을 보인다(틈 테두리가 들여쓰기 없이 바뀜).

@@ -47,6 +47,13 @@ kbd { display: inline-block; min-width: 1.7em; text-align: center; background: v
 pre { background: var(--soft); border: 1px solid var(--line-soft); border-radius: 14px; padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
 pre code { background: none; border: 0; padding: 0; }
 .icon { width: 1.1em; height: 1.1em; vertical-align: -.18em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* 글 안의 앱 아이콘({{icon:<VectorIcon>}}, tools/build-docs.py): 앱과 같은 선 굵기, 색은 앱 단추 색 뜻(Ui.ToneOf·Ui.ToneColor) */
+.inline-icon { stroke-width: 2.2; }
+.inline-icon.solid { fill: currentColor; stroke: none; }
+.inline-icon.tone-danger { color: #eb4040; }
+.inline-icon.tone-online { color: #38c4c4; }
+.inline-icon.tone-favorite { color: #f0c446; }
+.inline-icon.tone-create { color: #60c46e; }
 .wrap { width: min(var(--max), calc(100% - 64px)); margin: 0 auto; }
 .eyebrow { display: block; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 

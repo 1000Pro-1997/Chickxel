@@ -1011,7 +1011,16 @@ public sealed class HelpWindow : Window
                 pos += AddShortcut(inlines, keys, tb);
                 continue;
             }
-            if (r.Kbd) pos += AddKey(inlines, r.Keep ? r.T : OsKey(r.T), tb);
+            if (r.Icon is { } name)
+            {
+                // 글 안의 앱 아이콘(가이드의 {{icon:이름}}): 단추와 같은 아이콘·색 뜻(Ui.ToneOf). 글 줄의 글자 한 칸을 차지한다.
+                var icon = Enum.Parse<VectorIcon>(name);
+                var tone = Ui.ToneOf(icon);
+                var brush = tone != Ui.ButtonTone.None ? AppTheme.Brush(Ui.ToneColor(tone)) : r.Href is null ? fg : LinkBrush;
+                inlines.Add(Ui.InlineIcon(icon, brush, Math.Round(size * 1.1)));
+                pos += 1;
+            }
+            else if (r.Kbd) pos += AddKey(inlines, r.Keep ? r.T : OsKey(r.T), tb);
             else pos += AddHighlighted(inlines, r.T, _terms, tb, r.B, r.Code, r.Href is null ? null : LinkBrush);
             if (r.Href is { } href) (links ??= new()).Add((start, pos, href));
         }
@@ -1209,7 +1218,8 @@ internal sealed class HelpItem
 
 /// <summary>
 /// 글 조각: T = 글자, B = 굵게, Code·Kbd = 코드·키, Href = <c>#쪽id</c> 또는 바깥 주소,
-/// Cmd = 앱 명령 id(그 명령의 지금 단축키로 바꿔 그림), Keep = macOS에서도 키 이름을 그대로(⌘로 바꾸지 않음).
+/// Cmd = 앱 명령 id(그 명령의 지금 단축키로 바꿔 그림), Keep = macOS에서도 키 이름을 그대로(⌘로 바꾸지 않음),
+/// Icon = 글 안에 그리는 앱 아이콘(<see cref="VectorIcon"/> 이름, T는 빈 글자).
 /// </summary>
 internal sealed class HelpRun
 {
@@ -1220,4 +1230,5 @@ internal sealed class HelpRun
     public string? Cmd { get; set; }
     public bool Keep { get; set; }
     public string? Href { get; set; }
+    public string? Icon { get; set; }
 }

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Reflection;
 using Avalonia;
 using Avalonia.Headless;
@@ -20,6 +21,10 @@ public static class Program
 
     public static int Main(string[] args)
     {
+        // 날짜·시각·숫자를 영어 화면에 맞게 찍는다(한국어 Windows에서 "오전"처럼 나오지 않게) — 샷 프로세스(--only)마다 여기를 지난다.
+        var english = CultureInfo.GetCultureInfo("en-US");
+        CultureInfo.DefaultThreadCurrentCulture = english;
+        CultureInfo.CurrentCulture = english;
         var shots = typeof(Program).Assembly.GetTypes()
             .SelectMany(t => t.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static))
             .Select(m => (Method: m, Attr: m.GetCustomAttribute<ShotAttribute>()))

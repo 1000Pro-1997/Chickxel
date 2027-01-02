@@ -128,4 +128,33 @@ internal static class CommunityShots
                 [ShotKit.Get<Control>(w, "_list"), add, warning], firstNumber: 7);
         }, settleMs: 700);
     }
+
+    /// <summary>
+    /// 애니메이션 탭에서 연 갤러리에 올리기 창: 기사 병아리 공격 장면(<see cref="ChangelogClips.AttackScene"/>)을 앱처럼(<c>AnimationEditor.UploadToGallery</c>)
+    /// 키 사이를 이어 그린 프레임 문서로 만들어 연다. 앞 그림(①~⑨)에 이어 ⑩ 처음 줄(모든 프레임 GIF) ⑪ 애니메이션 파일 함께 올리기(켬).
+    /// </summary>
+    [Shot("screen-gallery-3")]
+    public static void GalleryAnimation(ShotKit k)
+    {
+        UseFakeAccount(signedIn: true);
+        var (main, ed, scene) = ChangelogClips.AttackScene(k);
+        var copy = scene.Clone();
+        int steps = Chickxel.Core.Animation.AnimFileExport.SmoothSteps(copy, copy.ActiveAction, CommunityRules.MaxArtFrames);
+        var frames = Chickxel.Core.Animation.AnimFileExport.Render(copy, copy.ActiveAction, null, CancellationToken.None, steps)!;
+        var name = (string)ShotKit.Call(ed, "ExportBaseName")!;
+        var project = Chickxel.Core.Model.SpriteProject.FromFrames(frames.Images, [.. Enumerable.Repeat(frames.FrameMs, frames.Images.Count)], name);
+        k.Dialog(() => GalleryUploadDialog.Run(project, 0, main, animation: copy), w =>
+        {
+            ShotKit.Pump(500);
+            var share = ShotKit.Get<CheckBox>(w, "_shareProject");
+            share.IsChecked = true;
+            // 올리는 사람이 적는 칸(예시)
+            ShotKit.Get<TextBox>(w, "_title").Text = "Knight chick attack";
+            ShotKit.Get<TextBox>(w, "_tags").Text = "knight, attack";
+            ShotKit.Pump(600);
+            var row = ShotKit.Get<StackPanel>(w, "_list").Children[0];
+            var shareRow = (Control)share.Parent!;
+            k.Save(w, "screen-gallery-3", marks: [row, shareRow], firstNumber: 10);
+        }, settleMs: 900);
+    }
 }

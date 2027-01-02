@@ -114,7 +114,7 @@ def parse(path: Path) -> Node:
 
 # ───────────── inline runs ─────────────
 
-INLINE_TAGS = {"strong", "b", "em", "i", "code", "kbd", "a", "span", "br", "small", "sup", "sub"}
+INLINE_TAGS = {"strong", "b", "em", "i", "code", "kbd", "a", "span", "br", "small", "sup", "sub", "svg"}
 
 
 class Runs:
@@ -140,10 +140,20 @@ class Runs:
         else:
             self.items.append(run)
 
+    def add_icon(self, name: str, style: dict):
+        """글 안의 앱 아이콘({{icon:<VectorIcon>}}): 글자 없는 조각 하나(앱이 그 아이콘을 글 줄 안에 그림)."""
+        run = {"t": "", "icon": name}
+        run.update(style)
+        self.items.append(run)
+
     def walk(self, node: Node, style: dict):
         for c in node.children:
             if isinstance(c, str):
                 self.add_text(c, style)
+                continue
+            if c.tag == "svg":
+                if name := c.attrs.get("data-icon"):
+                    self.add_icon(name, style)
                 continue
             s = dict(style)
             if c.tag in ("strong", "b"):
@@ -176,7 +186,7 @@ class Runs:
         if self.items:
             self.items[0]["t"] = self.items[0]["t"].lstrip(" ")
             self.items[-1]["t"] = self.items[-1]["t"].rstrip(" ")
-        return [r for r in self.items if r["t"]]
+        return [r for r in self.items if r["t"] or "icon" in r]
 
 
 def runs_of(node: Node, base: str, skip=lambda n: False) -> list[dict]:

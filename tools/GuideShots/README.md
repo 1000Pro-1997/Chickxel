@@ -29,4 +29,5 @@ dotnet run --project tools/GuideShots -- --list
 - `Shots/ClipShots.cs`: `clip-<파일 이름>` 샷이 움짤·영상 하나를 다시 녹화합니다(`clip-tools-pencil` → `docs/assets/guide/tools-pencil.webp`, `clip-feature-pivot` → `docs/assets/feature-pivot.mp4`·`.jpg` 등). 모두 다시 찍으려면 `-- clip-`. 가이드 움짤의 도구 장 캔버스는 12배, 홈페이지 기능 영상은 1280×656 창 + 제목 줄(1280×688)입니다. 앱 도움말의 숫자 칸 움짤(`screen-common-controls.webp`)만 한국어 화면(`ShotKit.UseLanguage`)이고 나머지는 영어 화면입니다.
 - `Shots/ChangelogClips.cs`: 업데이트 내역에만 쓰는 움짤. `clip-changelog-<파일 이름>` 샷이 `docs/assets/changelog/<파일 이름>.gif`를 다시 녹화합니다(`clip-changelog-anim-vfx` → `anim-vfx.gif` — 애니메이션 탭 무대에서 기사 병아리가 검을 휘두르는 공격 애니메이션과 그 VFX). 기사 병아리 장면은 마스코트 그림(`docs/assets/mascot/`의 기본 병아리와 기사 병아리 투구)과 코드로 그린 검으로 만듭니다.
 - `Sample/wolf.png`: 예시 그림(늑대귀 모험가). 열면 49×98 픽셀 그림으로 가져와집니다.
+- `Sample/chick-side.png`: 뼈 심어 움직이기 샷(`Shots/SpriteRigShots.cs` — 창·비교 그림, 움짤 `clip-tools-sprite-rig`, 업데이트 내역 움짤 `clip-changelog-sprite-rig`)의 예시 그림(오른쪽을 보는 옆모습 병아리 15×21). 두 발로 읽히게 폭보다 키가 크고, 먼 다리는 가까운 다리보다 어둡게 칠했습니다.
 - 그림 목록과 움짤 요청은 저장소 루트의 `가이드-이미지.md`에 있습니다.

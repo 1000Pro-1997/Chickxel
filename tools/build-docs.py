@@ -20,6 +20,10 @@ Sources (docs/i18n/):
                  {{MainStrings.Name}}  an app string (src/Chickxel.App/Localization or
                  {{UiStrings.Name}}    src/Chickxel.Core/Localization <Table>.resx / <Table>.<lang>.resx),
                                        so tool and menu names match the app
+                 {{icon:<VectorIcon>}} that app icon inline at text size (<svg> from the path data in
+                                       src/Chickxel.App/VectorIcons.cs, class tone-<tone> from Ui.ToneOf in Ui.cs:
+                                       Trash red, Globe/ExternalLink teal, Star yellow, Plus/FilePlus green); the app's
+                                       F1 guide draws the same icon (build-help.py carries it as an icon run)
                  {{toc:<section id>}}  <ol> of links to every <h3 id> in that <section class="doc"> (sidebar contents)
                  {{glossary}}          table of every glossary term (term.* rows) with its link and definition
                A line that is only {{include:<path>}} is replaced by docs/i18n/<path> (the guide keeps one file per
@@ -79,6 +83,75 @@ CHEVRON = '<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d
 
 _resx_cache: dict[tuple[str, str], dict[str, str]] = {}
 _shortcuts: dict[str, list[str]] | None = None
+_icons: dict[str, tuple[list[str], bool]] | None = None
+_tones: dict[str, str] | None = None
+VECTOR_ICONS = ROOT / "src" / "Chickxel.App" / "VectorIcons.cs"
+UI_CS = ROOT / "src" / "Chickxel.App" / "Ui.cs"
+
+
+def _switch_arms(source: str, head: str, path: Path) -> list[tuple[list[str], str]]:
+    """C# `<head> => icon switch { VectorIcon.A or VectorIcon.B => <값>, ... }`의 갈래들 → ([이름...], 값 글자)."""
+    m = re.search(re.escape(head) + r"\s*=>\s*icon switch\s*\{(.*?)\n\s*\};", source, re.S)
+    if m is None:
+        raise SystemExit(f"{path.relative_to(ROOT)}: `{head}` switch not found")
+    arms = []
+    for arm in re.finditer(r"((?:VectorIcon\.\w+\s*(?:or\s+)?)+)=>\s*(\[.*?\]|[\w.]+)\s*,", m.group(1), re.S):
+        arms.append((re.findall(r"VectorIcon\.(\w+)", arm.group(1)), arm.group(2)))
+    return arms
+
+
+def vector_icons() -> dict[str, tuple[list[str], bool]]:
+    """앱 아이콘(VectorIcons.Paths): 이름 → (SVG 경로들, 채우기만 하는 로고인지 — VectorIcons.Solid)."""
+    global _icons
+    if _icons is None:
+        source = VECTOR_ICONS.read_text(encoding="utf-8")
+
+        def num(x: float) -> str:
+            return f"{x:g}"
+
+        def circle(args: str) -> str:
+            cx, cy, r = (float(a) for a in args.split(","))
+            # VectorIcons.Circle과 같은 모양(반원 두 개)
+            return f"M{num(cx - r)} {num(cy)}a{num(r)} {num(r)} 0 1 0 {num(2 * r)} 0a{num(r)} {num(r)} 0 1 0 {num(-2 * r)} 0z"
+
+        solid_m = re.search(r"bool Solid\(VectorIcon icon\)\s*=>\s*icon is ([^;]+);", source)
+        solid = set(re.findall(r"VectorIcon\.(\w+)", solid_m.group(1))) if solid_m else set()
+        _icons = {}
+        for names, body in _switch_arms(source, "private static string[] Paths(VectorIcon icon)", VECTOR_ICONS):
+            items = re.findall(r'"([^"]*)"|Circle\(([^)]*)\)', body)
+            leftover = re.sub(r'"[^"]*"|Circle\([^)]*\)|[\s,\[\]]', "", body)
+            if leftover:
+                raise SystemExit(f"{VECTOR_ICONS.relative_to(ROOT)}: can't read the paths of {', '.join(names)}: {leftover[:40]}")
+            paths = [p if p else circle(c) for p, c in items]
+            for name in names:
+                _icons[name] = (paths, name in solid)
+    return _icons
+
+
+def icon_tones() -> dict[str, str]:
+    """Ui.ToneOf: 아이콘 이름 → 단추 색 뜻(danger·online·favorite·create). 없는 아이콘은 글자색."""
+    global _tones
+    if _tones is None:
+        source = UI_CS.read_text(encoding="utf-8")
+        _tones = {}
+        for names, tone in _switch_arms(source, "public static ButtonTone ToneOf(VectorIcon icon)", UI_CS):
+            for name in names:
+                _tones[name] = tone.removeprefix("ButtonTone.").lower()
+    return _tones
+
+
+def icon_html(name: str, where: str) -> str:
+    """{{icon:<VectorIcon>}}: 앱 아이콘을 글자 크기 <svg>로(색은 앱 단추 색 뜻대로, 둘레 글이 이름을 말하므로 화면 읽기에서는 숨김)."""
+    icons = vector_icons()
+    if name not in icons or not icons[name][0]:
+        raise SystemExit(f"{where}: unknown icon {{{{icon:{name}}}}} (not a VectorIcon with paths in "
+                         f"{VECTOR_ICONS.relative_to(ROOT)})")
+    paths, solid = icons[name]
+    classes = "icon inline-icon" + (" solid" if solid else "")
+    if (tone := icon_tones().get(name)) and tone != "none":
+        classes += f" tone-{tone}"
+    body = "".join(f'<path d="{html.escape(d)}"/>' for d in paths)
+    return f'<svg class="{classes}" viewBox="0 0 24 24" aria-hidden="true" data-icon="{name}">{body}</svg>'
 
 
 def shortcut_html(command: str, page: str) -> str:
@@ -289,6 +362,7 @@ def lang_menu(page: str, lang: str, langs: list[str]) -> str:
 def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: str, used: set[str], langs: list[str],
            guide_langs: list[str]) -> str:
     root = "" if lang == BASE_LANG else "../"
+    keys: list[str] = []  # 지금 펼치는 CSV 키(오류 알림에 씀)
 
     def value(key: str, depth: int) -> str:
         if key == "root":
@@ -309,6 +383,8 @@ def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: s
             return f"<!--toc:{key[len('toc:'):]}-->"
         if key.startswith("key:"):
             return shortcut_html(key[len("key:"):], page)
+        if key.startswith("icon:"):
+            return icon_html(key[len("icon:"):], f"{page} ({lang}" + (f", key {keys[-1]})" if keys else ", template)"))
         if key.startswith("selected:"):
             return " selected" if key[len("selected:"):] == lang else ""
         table, _, name = key.partition(".")
@@ -325,7 +401,13 @@ def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: s
             raise SystemExit(f"{page}: unknown key {{{{{key}}}}}")
         used.add(key)
         text = cell(strings[key], lang)
-        return expand(text, depth + 1) if depth < 2 else text
+        if depth >= 2:
+            return text
+        keys.append(key)
+        try:
+            return expand(text, depth + 1)
+        finally:
+            keys.pop()
 
     def expand(text: str, depth: int) -> str:
         return PLACEHOLDER.sub(lambda m: value(m.group(1), depth), text)
@@ -336,12 +418,14 @@ def render(template: str, strings: dict[str, dict[str, str]], lang: str, page: s
             names = term_names(t, lang)
             if not names:
                 raise SystemExit(f"{page}: glossary term {tid} has no name in {lang}")
-            rows.append((names[0].casefold(), names, t))
+            rows.append((names[0].casefold(), names, t, tid))
         out = []
-        for _, names, t in sorted(rows, key=lambda r: r[0]):
+        for _, names, t, tid in sorted(rows, key=lambda r: r[0]):
+            keys.append(f"term.{tid}.def")
             also = f' <span class="term-aka nolink">({html.escape(", ".join(names[1:]))})</span>' if len(names) > 1 else ""
             out.append(f'<tr><td><a href="#{t["to"][BASE_LANG]}">{html.escape(names[0])}</a>{also}</td>'
                        f'<td>{expand(cell(t["def"], lang), 1)}</td></tr>')
+            keys.pop()
         return "\n".join(out)
 
     terms = glossary_terms(strings, page)

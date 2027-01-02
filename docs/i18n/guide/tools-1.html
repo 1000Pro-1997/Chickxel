@@ -9,6 +9,7 @@
 <tr><td>{{tools.intro.color}}</td><td><a href="#tools-fill">{{MainStrings.Tool_Fill_Name}}</a> · <a href="#tools-lasso-fill">{{MainStrings.Tool_LassoFill_Name}}</a> · <a href="#tools-gradient">{{MainStrings.Tool_Gradient_Name}}</a> · <a href="#tools-gradient-effects">{{tools-gradient-effects.1}}</a> · <a href="#tools-picker">{{MainStrings.Tool_Picker_Name}}</a> · <a href="#tools-dodge">{{MainStrings.Tool_Dodge_Name}}</a> · <a href="#tools-smudge">{{MainStrings.Tool_Smudge_Name}}</a> · <a href="#tools-dither">{{MainStrings.Tool_Dither_Name}}</a> · <a href="#tools-replace-brush">{{MainStrings.Tool_ReplaceBrush_Name}}</a></td><td>{{tools.intro.color-use}}</td></tr>
 <tr><td>{{tools.intro.select}}</td><td><a href="#tools-select">{{tools.intro.select-tools}}</a> · <a href="#tools-select-wand">{{MainStrings.Tool_MagicWand_Name}}</a> · <a href="#tools-select-edit">{{tools-select-edit.1}}</a> · <a href="#tools-move">{{MainStrings.Tool_Move_Name}}</a> · <a href="#tools-transform">{{tools.intro.transform}}</a> · <a href="#tools-canvas-size">{{tools.intro.canvas-size}}</a> · <a href="#tools-canvas-size-ratio">{{tools-canvas-size-ratio.1}}</a> · <a href="#tools-layer-size">{{tools.intro.layer-size}}</a></td><td>{{tools.intro.select-use}}</td></tr>
 <tr><td>{{tools.intro.lines}}</td><td><a href="#tools-line-cleanup">{{UiStrings.LineArt_Title}}</a></td><td>{{tools.intro.lines-use}}</td></tr>
+<tr><td>{{tools.intro.motion}}</td><td><a href="#tools-sprite-rig">{{UiStrings.Rig_Title}}</a></td><td>{{tools.intro.motion-use}}</td></tr>
 <tr><td>{{tools.intro.unity}}</td><td><a href="#tools-pivot">{{MainStrings.Tool_Pivot_Name}}</a> · <a href="#tools-nine-slice">9-slice</a></td><td>{{tools.intro.unity-use}}</td></tr>
 </tbody>
 </table></div>
@@ -17,7 +18,7 @@
 <h3 id="tools-list">{{tools-list.1}}</h3>
 <figure class="shot"><img src="{{root}}assets/guide/tools-list.png" alt="{{tools-list.3.alt}}" width="1600" height="932" loading="lazy"><figcaption>{{tools-list.4}}</figcaption></figure>
 <p>{{tools-list.2}}</p>
-<figure class="shot"><img src="{{root}}assets/guide/tools-list-2.png" alt="{{tools-list.38.alt}}" width="104" height="556" loading="lazy"><figcaption>{{tools-list.39}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/tools-list-2.png" alt="{{tools-list.38.alt}}" width="104" height="597" loading="lazy"><figcaption>{{tools-list.39}}</figcaption></figure>
 <p>{{tools-list.intro-table}}</p>
 <div class="table-wrap"><table>
 <thead><tr><th>{{tools-list.5}}</th><th>{{tools-list.6}}</th><th>{{tools-list.7}}</th></tr></thead>
@@ -44,6 +45,7 @@
 <tr><td>⑬ <a href="#tools-replace-brush">{{MainStrings.Tool_ReplaceBrush_Name}}</a></td><td>{{key:도구/색 바꾸기 브러시}}</td><td>{{tools-list.34}}</td></tr>
 <tr><td>⑭ <a href="#tools-pivot">{{MainStrings.Tool_Pivot_Name}}</a></td><td>{{key:도구/피벗}}</td><td>{{tools-list.36}}</td></tr>
 <tr><td>⑮ <a href="#tools-nine-slice">9-slice</a></td><td>{{key:도구/9-slice}}</td><td>{{tools-list.37}}</td></tr>
+<tr><td>⑯ <a href="#screen-regions">{{MainStrings.Tool_Region_Name}}</a></td><td>{{tools-list.no-key}}</td><td>{{tools-list.region}}</td></tr>
 </tbody>
 </table></div>
 <p>{{tools-list.40}}</p>
@@ -87,7 +89,7 @@
 <li>{{tools-basics.locked}}</li>
 </ul>
 <h4>{{tools-basics.edit-menu}}</h4>
-<figure class="shot"><img src="{{root}}assets/guide/tools-basics-2.png" alt="{{tools-basics.8.alt}}" width="359" height="634" loading="lazy"><figcaption>{{tools-basics.9}}</figcaption></figure>
+<figure class="shot"><img src="{{root}}assets/guide/tools-basics-2.png" alt="{{tools-basics.8.alt}}" width="396" height="702" loading="lazy"><figcaption>{{tools-basics.9}}</figcaption></figure>
 <p>{{tools-basics.5}}</p>
 <div class="table-wrap"><table>
 <thead><tr><th>{{tools-basics.cmd-col}}</th><th>{{tools-basics.does-col}}</th></tr></thead>
@@ -95,6 +97,7 @@
 <tr><td>⑤ {{MainStrings.Menu_Edit_AddOutline_115}} ({{key:편집/외곽선 추가(기본색)}})<br>{{MainStrings.Menu_Edit_AddOutline_117}}</td><td>{{tools-basics.outline}}</td></tr>
 <tr><td>⑥ {{MainStrings.Menu_Edit_ReplaceColor_119}} ({{key:편집/색 바꾸기…}})</td><td>{{tools-basics.replace}}</td></tr>
 <tr><td>⑦ {{UiStrings.LineArt_Menu}}</td><td>{{tools-basics.lineart}}</td></tr>
+<tr><td>⑦ {{UiStrings.Rig_Menu}}</td><td>{{tools-basics.rig}}</td></tr>
 <tr><td>⑧ {{MainStrings.Menu_Edit_Flip_105}} ({{key:편집/좌우 뒤집기(선택/셀)}})<br>{{MainStrings.Menu_Edit_Flip_107}} ({{key:편집/상하 뒤집기(선택/셀)}})</td><td>{{tools-basics.flip}}</td></tr>
 <tr><td>⑧ {{MainStrings.Menu_Edit_Rotate_109}} ({{key:편집/90° 회전(선택/캔버스)}})<br>{{MainStrings.Menu_Edit_Rotate_111}} ({{key:편집/-90° 회전(선택/캔버스)}})</td><td>{{tools-basics.rotate}}</td></tr>
 <tr><td>⑨ {{MainStrings.Menu_Edit_BeginCanvasResize_121}} ({{key:편집/캔버스 크기…}})</td><td>{{tools-basics.canvas}}</td></tr>
@@ -282,6 +285,54 @@
 </tbody>
 </table></div>
 <p>{{tools-brush-tool.defaults-restore}}</p>
+<h4 id="tools-brush-store">{{tools-brush-tool.store-h}}</h4>
+<figure class="shot"><img src="{{root}}assets/guide/tools-brush-tool-store.png" alt="{{tools-brush-tool.store-alt}}" width="996" height="960" loading="lazy"><figcaption>{{tools-brush-tool.store-cap}}</figcaption></figure>
+<p>{{tools-brush-tool.store-intro}}</p>
+<div class="table-wrap"><table>
+<thead><tr><th>{{tools-brush-tool.th-brush}}</th><th>{{tools-brush-tool.th-use}}</th></tr></thead>
+<tbody>
+<tr><td>{{tools-brush-store.ink-liner}}</td><td>{{tools-brush-store.ink-liner.d}}</td></tr>
+<tr><td>{{tools-brush-store.marker}}</td><td>{{tools-brush-store.marker.d}}</td></tr>
+<tr><td>{{tools-brush-store.highlighter}}</td><td>{{tools-brush-store.highlighter.d}}</td></tr>
+<tr><td>{{tools-brush-store.chalk}}</td><td>{{tools-brush-store.chalk.d}}</td></tr>
+<tr><td>{{tools-brush-store.charcoal}}</td><td>{{tools-brush-store.charcoal.d}}</td></tr>
+<tr><td>{{tools-brush-store.airbrush}}</td><td>{{tools-brush-store.airbrush.d}}</td></tr>
+<tr><td>{{tools-brush-store.dither-25}}</td><td>{{tools-brush-store.dither-25.d}}</td></tr>
+<tr><td>{{tools-brush-store.dither-75}}</td><td>{{tools-brush-store.dither-75.d}}</td></tr>
+<tr><td>{{tools-brush-store.two-color-dither}}</td><td>{{tools-brush-store.two-color-dither.d}}</td></tr>
+<tr><td>{{tools-brush-store.grass-scatter}}</td><td>{{tools-brush-store.grass-scatter.d}}</td></tr>
+<tr><td>{{tools-brush-store.leaf-scatter}}</td><td>{{tools-brush-store.leaf-scatter.d}}</td></tr>
+<tr><td>{{tools-brush-store.snow-dots}}</td><td>{{tools-brush-store.snow-dots.d}}</td></tr>
+<tr><td>{{tools-brush-store.sparkles}}</td><td>{{tools-brush-store.sparkles.d}}</td></tr>
+<tr><td>{{tools-brush-store.confetti}}</td><td>{{tools-brush-store.confetti.d}}</td></tr>
+<tr><td>{{tools-brush-store.color-fade-line}}</td><td>{{tools-brush-store.color-fade-line.d}}</td></tr>
+<tr><td>{{tools-brush-store.grainy}}</td><td>{{tools-brush-store.grainy.d}}</td></tr>
+<tr><td>{{tools-brush-store.sponge}}</td><td>{{tools-brush-store.sponge.d}}</td></tr>
+<tr><td>{{tools-brush-store.calligraphy}}</td><td>{{tools-brush-store.calligraphy.d}}</td></tr>
+<tr><td>{{tools-brush-store.speed-brush}}</td><td>{{tools-brush-store.speed-brush.d}}</td></tr>
+<tr><td>{{tools-brush-store.fuzzy-fur}}</td><td>{{tools-brush-store.fuzzy-fur.d}}</td></tr>
+<tr><td>{{tools-brush-store.dry-bristle}}</td><td>{{tools-brush-store.dry-bristle.d}}</td></tr>
+<tr><td>{{tools-brush-store.ink-ribbon}}</td><td>{{tools-brush-store.ink-ribbon.d}}</td></tr>
+<tr><td>{{tools-brush-store.sketchy-pencil}}</td><td>{{tools-brush-store.sketchy-pencil.d}}</td></tr>
+<tr><td>{{tools-brush-store.sparks}}</td><td>{{tools-brush-store.sparks.d}}</td></tr>
+<tr><td>{{tools-brush-store.watercolor-wash}}</td><td>{{tools-brush-store.watercolor-wash.d}}</td></tr>
+<tr><td>{{tools-brush-store.buildup-airbrush}}</td><td>{{tools-brush-store.buildup-airbrush.d}}</td></tr>
+<tr><td>{{tools-brush-store.dither-spray}}</td><td>{{tools-brush-store.dither-spray.d}}</td></tr>
+<tr><td>{{tools-brush-store.shadow-glaze}}</td><td>{{tools-brush-store.shadow-glaze.d}}</td></tr>
+<tr><td>{{tools-brush-store.light-glow}}</td><td>{{tools-brush-store.light-glow.d}}</td></tr>
+<tr><td>{{tools-brush-store.hatching}}</td><td>{{tools-brush-store.hatching.d}}</td></tr>
+<tr><td>{{tools-brush-store.cross-hatch}}</td><td>{{tools-brush-store.cross-hatch.d}}</td></tr>
+<tr><td>{{tools-brush-store.comic-tone}}</td><td>{{tools-brush-store.comic-tone.d}}</td></tr>
+<tr><td>{{tools-brush-store.rainbow-pulse}}</td><td>{{tools-brush-store.rainbow-pulse.d}}</td></tr>
+<tr><td>{{tools-brush-store.compass-ink}}</td><td>{{tools-brush-store.compass-ink.d}}</td></tr>
+<tr><td>{{tools-brush-store.falling-leaves}}</td><td>{{tools-brush-store.falling-leaves.d}}</td></tr>
+<tr><td>{{tools-brush-store.meadow}}</td><td>{{tools-brush-store.meadow.d}}</td></tr>
+<tr><td>{{tools-brush-store.rough-chalk}}</td><td>{{tools-brush-store.rough-chalk.d}}</td></tr>
+<tr><td>{{tools-brush-store.wet-blender}}</td><td>{{tools-brush-store.wet-blender.d}}</td></tr>
+<tr><td>{{tools-brush-store.fading-ink}}</td><td>{{tools-brush-store.fading-ink.d}}</td></tr>
+<tr><td>{{tools-brush-store.tilt-shader}}</td><td>{{tools-brush-store.tilt-shader.d}}</td></tr>
+</tbody>
+</table></div>
 <h4>{{UiStrings.Brush_EngineGroup}}</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>{{tools-brush-tool.th-setting}}</th><th>{{tools-shape-pen.col-does}}</th></tr></thead>

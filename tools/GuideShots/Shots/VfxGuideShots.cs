@@ -101,4 +101,69 @@ internal static class VfxGuideShots
             k.Save(w, marks: [.. groups.Take(5)]);
         });
     }
+
+    /// <summary>
+    /// VFX AI 칸: 기본 VFX "Shield Pulse"에서 대본 세션(CLI 없음)으로 "초록 독 보호막"을 부탁하면 AI가 진짜 VFX 도구(load_vfx_preset · set_vfx_emitter)로 바꾼 모습.
+    /// ① AI 칸(머리줄 두 줄: 제목·새 대화·닫기 / AI·모델 고르기) ② 따로 뜬 창의 아래 단추 줄 AI 단추.
+    /// </summary>
+    [Shot("vfx-ai")]
+    public static void Ai(ShotKit k)
+    {
+        var (main, maker, vfx) = OpenVfx(k, "shield-pulse");
+        Ui.Wait((Task<Chickxel.App.Ai.McpServer?>)ShotKit.Call(main, "EnsureAiServerAsync", (Window)main)!);
+        var mcp = ShotKit.Get<Chickxel.App.Ai.McpServer>(main, "_mcp");
+        ShotKit.Set(main, "_closeConfirmed", true);
+        var toggle = ShotKit.Get<ToggleButton>(vfx, "_aiToggle");
+        var panelType = typeof(MainForm).Assembly.GetType("Chickxel.App.Ai.ToolAiPanel")!;
+        Func<Chickxel.Core.Model.PixelImage?> none = () => null;
+        var panel = (Control)panelType.GetMethod("ForVfx")!.Invoke(null,
+            [mcp, App.Settings, (Action<Chickxel.App.Ai.AiProvider>)(_ => { }), (Action)(() => toggle.IsChecked = false), none, none])!;
+        var session = new ScriptSession(mcp.Tools)
+        {
+            ToolTiming = (id, elapsed) =>
+            {
+                var tools = ShotKit.Get<System.Collections.IDictionary>(ShotKit.Get<object>(panel, "_ai"), "_tools");
+                if (!tools.Contains(id)) return;
+                ShotKit.Set(tools[id]!, "Started", System.Diagnostics.Stopwatch.GetTimestamp() - (long)(elapsed.TotalSeconds * System.Diagnostics.Stopwatch.Frequency));
+            },
+        };
+        ShotKit.Call(panel, "ShowChatWithoutCli", session);
+        ShotKit.Set(vfx, "_aiPanel", panel);
+        ShotKit.Get<Decorator>(vfx, "_aiColumn").Child = panel;
+        toggle.IsChecked = true;
+        k.Settle(800);
+
+        session.Next.Enqueue(new Script()
+            .Tool("load_vfx_preset", new System.Text.Json.Nodes.JsonObject { ["id"] = "shield-pulse" }, seconds: 0.5)
+            .Tool("set_vfx_emitter", new System.Text.Json.Nodes.JsonObject
+            {
+                ["emitter"] = "Shield",
+                ["values"] = new System.Text.Json.Nodes.JsonObject { ["startColor"] = "#6FE05A" },
+            }, seconds: 0.6)
+            .Tool("set_vfx_emitter", new System.Text.Json.Nodes.JsonObject
+            {
+                ["emitter"] = "Pulse",
+                ["values"] = new System.Text.Json.Nodes.JsonObject { ["startColor"] = "#C8FFB0" },
+            }, seconds: 0.5)
+            .Tool("set_vfx_emitter", new System.Text.Json.Nodes.JsonObject
+            {
+                ["emitter"] = "Motes",
+                ["values"] = new System.Text.Json.Nodes.JsonObject { ["startColor"] = "#A8F080", ["speed"] = new System.Text.Json.Nodes.JsonArray(4, 10) },
+            }, seconds: 0.5)
+            .Text("Done. The shield, the pulse ring and the rising motes are now poison green, and the motes drift up more slowly. Want bubbles popping on the rim too?")
+            .Done(0.047, 27600));
+        var input = ShotKit.Get<Control>(panel, "_imageInput");
+        var box = (TextBox)input.GetType().GetProperty("Input")!.GetValue(input)!;
+        box.Text = "A green poison shield around the character, with slow rising motes";
+        box.CaretIndex = box.Text.Length;
+        ShotKit.Call(panel, "Send");
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        while (session.Busy && sw.ElapsedMilliseconds < 15000) k.Settle(50);
+        k.Settle(1500);
+        var messages = ShotKit.Get<StackPanel>(panel, "_messages");
+        if (messages.Children.OfType<TextBlock>().LastOrDefault() is { } end) end.Text = "$0.047 · 27.6s";
+        k.Settle(400);
+        var column = ShotKit.Get<Control>(vfx, "_aiColumn");
+        k.Save(maker, "vfx-ai", marks: [ShotKit.Bounds(column, maker).Inflate(-2), ShotKit.Bounds(toggle, maker).Inflate(2)]);
+    }
 }
