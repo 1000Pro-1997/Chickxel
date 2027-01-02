@@ -5448,6 +5448,12 @@ Enter, or switching tool, layer or frame, paints it in the primary color (second
   <data name="SizeField_LinkTip" xml:space="preserve"><value>Lock aspect ratio: when on, changing the width or height changes the other in proportion</value></data>
   <data name="SizeField_Size" xml:space="preserve"><value>Size</value></data>
   <data name="SizeField_CellSize" xml:space="preserve"><value>Cell size</value></data>
+  <data name="ToolBar_CanvasSizeTip" xml:space="preserve"><value>Drag the canvas handles or type numbers to resize the canvas and the image.</value></data>
+  <data name="ToolBar_LayerSizeTip" xml:space="preserve"><value>Moves, resizes and rotates every frame of this layer at once. The canvas size stays the same.</value></data>
+  <data name="SelectionHint_Cel" xml:space="preserve"><value>{key}: resize/rotate the selection</value></data>
+  <data name="SelectionHint_Layer" xml:space="preserve"><value>{key}: resize/rotate the selection in all frames</value></data>
+  <data name="HandleHint_Left" xml:space="preserve"><value>Drag a handle: stretch the art too</value></data>
+  <data name="HandleHint_Right" xml:space="preserve"><value>Right-drag a handle: change only the size (art stays as is)</value></data>
   <data name="CanvasResize_Image" xml:space="preserve"><value>Image</value></data>
   <data name="Model_UsedColors" xml:space="preserve"><value>Colors in this frame: {0}</value></data>
   <data name="Model_UsedColorsExcluded" xml:space="preserve"><value>Colors in this frame: {0} · excluded: {1}</value></data>
@@ -7089,19 +7095,19 @@ Turn it on for your own projects that export elsewhere, such as into a Unity pro
   <data name="Psd_FileFilter" xml:space="preserve"><value>Photoshop documents</value></data>
   <data name="Psd_Opened" xml:space="preserve"><value>Opened {name}: {layers} layer(s), {width}×{height}</value></data>
   <data name="Psd_WarningsIntro" xml:space="preserve"><value>Some content of {name} could not be imported as is.</value></data>
-  <data name="Region_WindowTitle" xml:space="preserve"><value>Regions</value></data>
-  <data name="Region_ListGroup" xml:space="preserve"><value>Region list</value></data>
+  <data name="Region_WindowTitle" xml:space="preserve"><value>Hitboxes</value></data>
+  <data name="Region_ListGroup" xml:space="preserve"><value>Hitbox list</value></data>
   <data name="Region_PropsGroup" xml:space="preserve"><value>Properties</value></data>
   <data name="Region_FrameGroup" xml:space="preserve"><value>This frame ({0})</value></data>
   <data name="Region_KindBox" xml:space="preserve"><value>Box</value></data>
   <data name="Region_KindPoint" xml:space="preserve"><value>Point</value></data>
-  <data name="Region_AddBoxTip" xml:space="preserve"><value>Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.</value></data>
-  <data name="Region_AddPointTip" xml:space="preserve"><value>Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.</value></data>
-  <data name="Region_Delete" xml:space="preserve"><value>Delete region</value></data>
-  <data name="Region_DeleteTip" xml:space="preserve"><value>Deletes the selected region with its keys on every frame.</value></data>
+  <data name="Region_AddBoxTip" xml:space="preserve"><value>Add a box: a rectangle for hit detection. It starts with one key on this frame.</value></data>
+  <data name="Region_AddPointTip" xml:space="preserve"><value>Add an action point: a point such as a muzzle or a hand. It starts with one key on this frame.</value></data>
+  <data name="Region_Delete" xml:space="preserve"><value>Delete hitbox</value></data>
+  <data name="Region_DeleteTip" xml:space="preserve"><value>Deletes the selected hitbox with its keys on every frame.</value></data>
   <data name="Region_MoveUp" xml:space="preserve"><value>Move up</value></data>
   <data name="Region_MoveDown" xml:space="preserve"><value>Move down</value></data>
-  <data name="Region_MoveTip" xml:space="preserve"><value>Changes the list order. Exported files list regions in this order.</value></data>
+  <data name="Region_MoveTip" xml:space="preserve"><value>Changes the list order. Exported files list hitboxes in this order.</value></data>
   <data name="Region_Name" xml:space="preserve"><value>Name</value></data>
   <data name="Region_Kind" xml:space="preserve"><value>Kind</value></data>
   <data name="Region_Color" xml:space="preserve"><value>Color</value></data>
@@ -7115,31 +7121,31 @@ Turn it on for your own projects that export elsewhere, such as into a Unity pro
   <data name="Region_Pivot" xml:space="preserve"><value>Pivot</value></data>
   <data name="Region_PivotTip" xml:space="preserve"><value>A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.</value></data>
   <data name="Region_AddKey" xml:space="preserve"><value>Add key on this frame</value></data>
-  <data name="Region_AddKeyTip" xml:space="preserve"><value>Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only.</value></data>
+  <data name="Region_AddKeyTip" xml:space="preserve"><value>Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the hitbox from this frame on only.</value></data>
   <data name="Region_RemoveKey" xml:space="preserve"><value>Remove key</value></data>
   <data name="Region_RemoveKeyTip" xml:space="preserve"><value>Removes the key on this frame. From here the previous key's shape continues.</value></data>
   <data name="Region_EmptyKey" xml:space="preserve"><value>None from this frame</value></data>
-  <data name="Region_EmptyKeyTip" xml:space="preserve"><value>Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example).</value></data>
+  <data name="Region_EmptyKeyTip" xml:space="preserve"><value>Adds a 'none' key on this frame. The hitbox is absent until the next key (a hitbox that exists only on attack frames, for example).</value></data>
   <data name="Region_Keys" xml:space="preserve"><value>Frames with keys: {0}</value></data>
   <data name="Region_KeysNone" xml:space="preserve"><value>No keys, so it appears on no frame.</value></data>
-  <data name="Region_Empty" xml:space="preserve"><value>No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool.</value></data>
-  <data name="Region_NoneSelected" xml:space="preserve"><value>No region selected. Click a region on the canvas, or drag empty space to make a new one.</value></data>
+  <data name="Region_Empty" xml:space="preserve"><value>No hitboxes yet. Add one with the buttons below, or drag empty canvas space with the Hitbox tool.</value></data>
+  <data name="Region_NoneSelected" xml:space="preserve"><value>No hitbox selected. Click a hitbox on the canvas, or drag empty space to make a new one.</value></data>
   <data name="Region_Close" xml:space="preserve"><value>Close</value></data>
   <data name="Region_StatusNone" xml:space="preserve"><value>Not on this frame</value></data>
   <data name="Region_StatusPoint" xml:space="preserve"><value>Point ({0}, {1})</value></data>
   <data name="Region_StatusBox" xml:space="preserve"><value>({0}, {1}) {2}×{3}</value></data>
   <data name="Region_StatusKeyed" xml:space="preserve"><value>{0} · key</value></data>
-  <data name="Region_OptionsTitle" xml:space="preserve"><value>Region</value></data>
+  <data name="Region_OptionsTitle" xml:space="preserve"><value>Hitbox</value></data>
   <data name="Region_OptionsInfo" xml:space="preserve"><value>Places hitboxes (boxes) and action points (points) per frame.
-· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· Drag empty space for a new hitbox, drag a hitbox to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
 · A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
-· Arrow keys move the selected region by 1px (Shift 8px).
+· Arrow keys move the selected hitbox by 1px (Shift 8px).
 · Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes</value></data>
-  <data name="Region_NewKind" xml:space="preserve"><value>New region</value></data>
-  <data name="Region_NewBoxTip" xml:space="preserve"><value>Dragging empty space makes a box region.</value></data>
-  <data name="Region_NewPointTip" xml:space="preserve"><value>Clicking empty space makes a point region.</value></data>
-  <data name="Region_OpenList" xml:space="preserve"><value>Region list…</value></data>
-  <data name="Region_OpenListTip" xml:space="preserve"><value>Opens the Regions window: edit name, kind, color, user data, and exact coordinates.</value></data>
+  <data name="Region_NewKind" xml:space="preserve"><value>New hitbox</value></data>
+  <data name="Region_NewBoxTip" xml:space="preserve"><value>Dragging empty space makes a box.</value></data>
+  <data name="Region_NewPointTip" xml:space="preserve"><value>Clicking empty space makes an action point.</value></data>
+  <data name="Region_OpenList" xml:space="preserve"><value>Hitbox list…</value></data>
+  <data name="Region_OpenListTip" xml:space="preserve"><value>Opens the Hitboxes window: edit name, kind, color, user data, and exact coordinates.</value></data>
   <data name="UserData_LayerMenu" xml:space="preserve"><value>User data…</value></data>
   <data name="UserData_LayerTitle" xml:space="preserve"><value>User data — {0}</value></data>
   <data name="UserData_Prompt" xml:space="preserve"><value>Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it.</value></data>

@@ -473,6 +473,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         }
         stack.Children.Add(BuildTileToolBar());
         stack.Children.Add(BuildModelToolBar());
+        var sizes = BuildSizeButtons();
+        stack.Children.Add(sizes);
+        ShowWhenRoom(stack, sizes);
         _tbSave = ToolBarAction(Icons.Save, MainStrings.Ui_037, () => SaveByCommand(Save()));
         _tbRevert = ToolBarAction(Icons.Revert, MainStrings.Ui_038, RevertToSaved);
         var actions = new StackPanel { Orientation = Orientation.Vertical, Spacing = 1, Margin = new Thickness(0, 6, 0, 0) };
@@ -1119,6 +1122,9 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         HelpWindow.Shortcuts = id => _commands.FirstOrDefault(c => c.Info.Id == id)?.Keys;
         HelpWindow.RefreshShortcuts();
         foreach (var slot in _toolSlots) slot.RefreshTip();
+        RefreshSizeButtonTips();
+        _preview.CanvasResizeText = CanvasResizeMenuText;
+        _canvas.TransformKeys = (KeyText("편집/변형(회전·크기)…"), KeyText(LayerSizeCommand));
         if (_tbFiles is not null) _tbFiles.Tip(KeyHint(MainStrings.Ui_241, "보기/파일 브라우저"));
         ApplyTabTips();
         UpdateToolUi();
@@ -1235,6 +1241,8 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             if (_ctx.CurrentModelLayer is { } layer) ReopenModelLayer(layer);
         };
         _preview.GifExportRequested += (_, _) => OpenExportDialog(ExportFormat.Gif);
+        // 크게 보기 창에서 골랐어도 캔버스가 있는 본 창으로 온다.
+        _preview.CanvasResizeRequested += (_, _) => { Activate(); BeginCanvasResize(); };
         _preview.FileSaved += (_, path) => _browser.RefreshFile(path);
         _preview.TabRequested += (_, _) => OpenPreviewTab();
 
@@ -1946,6 +1954,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
         foreach (var item in _docItems) item.IsEnabled = has;
         UpdateTileMode();
         UpdateModelMode();
+        SyncSizeButtons();
         _miPlayTest.IsEnabled = has;
         UpdateGalleryButton();
         UpdateTitle();
@@ -2050,6 +2059,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     {
         UpdateTileMode();
         UpdateModelMode();
+        SyncSizeButtons();
         var tool = _ctx.Tool;
         // 단축키·메뉴로 고른 묶음 도구도 그 칸에 보이게 바꾼다.
         foreach (var slot in _toolSlots)

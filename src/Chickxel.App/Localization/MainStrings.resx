@@ -1155,11 +1155,11 @@
   <data name="Menu_Edit_ColorMode_Rgb" xml:space="preserve"><value>RGB 색</value></data>
   <data name="Menu_Edit_ColorMode_Indexed" xml:space="preserve"><value>인덱스 색…</value></data>
   <data name="Menu_Edit_ColorMode_Cleanup" xml:space="preserve"><value>팔레트 정리…</value></data>
-  <data name="Tool_Region_Name" xml:space="preserve"><value>영역</value></data>
-  <data name="Tool_Region_Hint" xml:space="preserve"><value>히트박스·액션 포인트: 빈 곳을 끌어 상자나 점을 만들고, 영역을 끌어 옮기거나 모서리를 끌어 크기를 바꾸기 · 오른쪽: 키 메뉴</value></data>
-  <data name="Bar_Regions" xml:space="preserve"><value>영역</value></data>
-  <data name="Bar_RegionsTip" xml:space="preserve"><value>영역 보기: 이 프레임의 히트박스·액션 포인트를 색 상자·점과 이름으로 표시</value></data>
-  <data name="Menu_View_ShowRegions" xml:space="preserve"><value>영역 표시</value></data>
-  <data name="Menu_FrameLayer_Regions" xml:space="preserve"><value>영역(히트박스·액션 포인트)…</value></data>
+  <data name="Tool_Region_Name" xml:space="preserve"><value>히트박스</value></data>
+  <data name="Tool_Region_Hint" xml:space="preserve"><value>히트박스·액션 포인트: 빈 곳을 끌어 상자나 점을 만들고, 히트박스를 끌어 옮기거나 모서리를 끌어 크기를 바꾸기 · 오른쪽: 키 메뉴</value></data>
+  <data name="Bar_Regions" xml:space="preserve"><value>히트박스</value></data>
+  <data name="Bar_RegionsTip" xml:space="preserve"><value>히트박스 보기: 이 프레임의 히트박스·액션 포인트를 색 상자·점과 이름으로 표시</value></data>
+  <data name="Menu_View_ShowRegions" xml:space="preserve"><value>히트박스 표시</value></data>
+  <data name="Menu_FrameLayer_Regions" xml:space="preserve"><value>히트박스·액션 포인트…</value></data>
   <data name="Timelapse_Menu" xml:space="preserve"><value>타임랩스 내보내기…</value></data>
 </root>

@@ -722,18 +722,18 @@ Examples:
   <data name="TileExport_ObjectLayer" xml:space="preserve"><value>{floor} · objects</value><comment>floor = 층 이름</comment></data>
   <data name="TileExport_GodotRange" xml:space="preserve"><value>Tiles on layer "{layer}" are outside the cell range of a Godot tilemap (-32768 to 32767).</value><comment>layer = 레이어 이름</comment></data>
   <data name="TileExport_MapTooLarge" xml:space="preserve"><value>The tiles are too far apart, so the Tiled map would be too large ({width}×{height} cells; up to {max} cells in all).</value><comment>width·height = 맵의 칸 수, max = 최대 칸 수(Tiled 내보내기 오류).</comment></data>
-  <data name="Region_Add" xml:space="preserve"><value>Add region</value></data>
-  <data name="Region_Edit" xml:space="preserve"><value>Edit region</value></data>
-  <data name="Region_Delete" xml:space="preserve"><value>Delete region</value></data>
-  <data name="Region_Move" xml:space="preserve"><value>Reorder region</value></data>
-  <data name="Region_SetKey" xml:space="preserve"><value>Add region key</value></data>
-  <data name="Region_RemoveKey" xml:space="preserve"><value>Remove region key</value></data>
-  <data name="Region_Shape" xml:space="preserve"><value>Change region shape</value></data>
+  <data name="Region_Add" xml:space="preserve"><value>Add hitbox</value></data>
+  <data name="Region_Edit" xml:space="preserve"><value>Edit hitbox</value></data>
+  <data name="Region_Delete" xml:space="preserve"><value>Delete hitbox</value></data>
+  <data name="Region_Move" xml:space="preserve"><value>Reorder hitbox</value></data>
+  <data name="Region_SetKey" xml:space="preserve"><value>Add hitbox key</value></data>
+  <data name="Region_RemoveKey" xml:space="preserve"><value>Remove hitbox key</value></data>
+  <data name="Region_Shape" xml:space="preserve"><value>Change hitbox shape</value></data>
   <data name="Region_UserData" xml:space="preserve"><value>User data</value></data>
-  <data name="Region_EmptyName" xml:space="preserve"><value>Region name is empty.</value></data>
-  <data name="Region_DuplicateName" xml:space="preserve"><value>A region with this name already exists: {name}</value></data>
-  <data name="Region_TooMany" xml:space="preserve"><value>A document can have up to {max} regions.</value></data>
-  <data name="Region_BadFileEntries" xml:space="preserve"><value>Removed {count} unreadable region entries from the file.</value></data>
+  <data name="Region_EmptyName" xml:space="preserve"><value>Hitbox name is empty.</value></data>
+  <data name="Region_DuplicateName" xml:space="preserve"><value>A hitbox with this name already exists: {name}</value></data>
+  <data name="Region_TooMany" xml:space="preserve"><value>A document can have up to {max} hitboxes.</value></data>
+  <data name="Region_BadFileEntries" xml:space="preserve"><value>Removed {count} unreadable hitbox entries from the file.</value></data>
   <data name="AnimEvent_SoundMissing" xml:space="preserve"><value>Couldn't find the sound file of a sound marker: {path}</value><comment>path = 소리 파일 경로(애니메이션 엔진 내보내기 오류).</comment></data>
   <data name="AnimEvent_SoundFormat" xml:space="preserve"><value>Sound markers can only use wav, ogg or mp3 files: {path}</value><comment>path = 소리 파일 경로(애니메이션 엔진 내보내기 오류).</comment></data>
   <data name="AnimEvent_SoundTooLarge" xml:space="preserve"><value>The sound file of a sound marker is too large (up to {mb} MB): {path}</value><comment>path = 소리 파일 경로, mb = 최대 크기(MB)(애니메이션 엔진 내보내기 오류).</comment></data>

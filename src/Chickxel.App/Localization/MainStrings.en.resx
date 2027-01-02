@@ -434,11 +434,11 @@ Open all frames, or only the first {limit}?</value></data>
   <data name="Menu_Edit_ColorMode_Rgb" xml:space="preserve"><value>RGB color</value></data>
   <data name="Menu_Edit_ColorMode_Indexed" xml:space="preserve"><value>Indexed color…</value></data>
   <data name="Menu_Edit_ColorMode_Cleanup" xml:space="preserve"><value>Clean up palette…</value></data>
-  <data name="Tool_Region_Name" xml:space="preserve"><value>Region</value></data>
-  <data name="Tool_Region_Hint" xml:space="preserve"><value>Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu</value></data>
-  <data name="Bar_Regions" xml:space="preserve"><value>Regions</value></data>
-  <data name="Bar_RegionsTip" xml:space="preserve"><value>Show regions: this frame's hitboxes and action points as colored boxes and points with their names</value></data>
-  <data name="Menu_View_ShowRegions" xml:space="preserve"><value>Show regions</value></data>
-  <data name="Menu_FrameLayer_Regions" xml:space="preserve"><value>Regions (hitboxes, action points)…</value></data>
+  <data name="Tool_Region_Name" xml:space="preserve"><value>Hitbox</value></data>
+  <data name="Tool_Region_Hint" xml:space="preserve"><value>Hitboxes and action points: drag empty space to make a box or point, drag a hitbox to move it or a corner to resize it · Right-click: key menu</value></data>
+  <data name="Bar_Regions" xml:space="preserve"><value>Hitboxes</value></data>
+  <data name="Bar_RegionsTip" xml:space="preserve"><value>Show hitboxes: this frame's hitboxes and action points as colored boxes and points with their names</value></data>
+  <data name="Menu_View_ShowRegions" xml:space="preserve"><value>Show hitboxes</value></data>
+  <data name="Menu_FrameLayer_Regions" xml:space="preserve"><value>Hitboxes and action points…</value></data>
   <data name="Timelapse_Menu" xml:space="preserve"><value>Export Timelapse…</value></data>
 </root>

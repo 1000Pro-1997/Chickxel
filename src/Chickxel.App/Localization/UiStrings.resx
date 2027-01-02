@@ -10749,6 +10749,12 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="SizeField_LinkTip" xml:space="preserve"><value>비율 고정: 켜면 가로나 세로를 바꿀 때 다른 쪽이 같은 비율로 따라 바뀝니다</value><comment>공용 크기 입력 끝의 사슬 단추.</comment></data>
   <data name="SizeField_Size" xml:space="preserve"><value>크기</value><comment>공용 크기 입력 앞 줄 이름(따로 이름이 없는 곳).</comment></data>
   <data name="SizeField_CellSize" xml:space="preserve"><value>칸 크기</value><comment>프레임 나누기 등: 한 칸의 가로 × 세로.</comment></data>
+  <data name="ToolBar_CanvasSizeTip" xml:space="preserve"><value>캔버스 손잡이를 끌거나 숫자를 넣어 캔버스와 그림의 크기를 바꿉니다.</value></data>
+  <data name="ToolBar_LayerSizeTip" xml:space="preserve"><value>지금 레이어의 모든 프레임을 한꺼번에 옮기고 크기를 바꾸고 돌립니다. 캔버스 크기는 그대로입니다.</value></data>
+  <data name="SelectionHint_Cel" xml:space="preserve"><value>{key}: 선택한 부분 크기·회전</value></data>
+  <data name="SelectionHint_Layer" xml:space="preserve"><value>{key}: 모든 프레임의 선택한 부분 크기·회전</value></data>
+  <data name="HandleHint_Left" xml:space="preserve"><value>손잡이 끌기: 그림까지 늘리기</value><comment>캔버스 크기·레이어 크기·변형 모드에서만 캔버스 왼쪽 아래에 보이는 안내: 왼쪽 단추로 손잡이를 끌 때</comment></data>
+  <data name="HandleHint_Right" xml:space="preserve"><value>손잡이 우클릭 끌기: 크기만 바꾸기 (그림은 그대로)</value><comment>같은 안내의 둘째 줄: 오른쪽 단추로 손잡이를 끌 때</comment></data>
   <data name="CanvasResize_Image" xml:space="preserve"><value>그림</value><comment>캔버스 크기 모드: 그림 가로 × 세로 줄 이름</comment></data>
   <data name="Model_UsedColors" xml:space="preserve"><value>이 프레임에 쓴 색 {0}개</value><comment>3D 모델 가져오기: 픽셀 결과 칸 아래 색 칸 목록 머리. {0} 색 수.</comment></data>
   <data name="Model_UsedColorsExcluded" xml:space="preserve"><value>이 프레임에 쓴 색 {0}개 · 뺀 색 {1}개</value><comment>{0} 색 수, {1} 뺀 색 수.</comment></data>
@@ -12390,16 +12396,16 @@ Unity 프로젝트 폴더처럼 다른 곳으로 내보내는 내 프로젝트�
   <data name="Psd_FileFilter" xml:space="preserve"><value>Photoshop 문서</value><comment>파일 &gt; 열기 창의 파일 종류 필터(.psd·.psb).</comment></data>
   <data name="Psd_Opened" xml:space="preserve"><value>{name} 열림: 레이어 {layers}개, {width}×{height}</value><comment>Photoshop 문서를 연 뒤 상태 표시줄 알림. name = 파일 이름, layers = 레이어 수(그룹 포함), width·height = 캔버스 크기.</comment></data>
   <data name="Psd_WarningsIntro" xml:space="preserve"><value>{name}의 일부 내용은 그대로 가져오지 못했습니다.</value><comment>Photoshop 문서를 연 뒤 한 번 띄우는 알림 창의 첫 줄(아래에 항목이 한 줄씩 이어짐). name = 파일 이름.</comment></data>
-  <data name="Region_WindowTitle" xml:space="preserve"><value>영역</value></data>
-  <data name="Region_ListGroup" xml:space="preserve"><value>영역 목록</value></data>
+  <data name="Region_WindowTitle" xml:space="preserve"><value>히트박스</value></data>
+  <data name="Region_ListGroup" xml:space="preserve"><value>히트박스 목록</value></data>
   <data name="Region_PropsGroup" xml:space="preserve"><value>속성</value></data>
   <data name="Region_FrameGroup" xml:space="preserve"><value>지금 프레임({0})</value><comment>0 = 지금 프레임 번호(1부터).</comment></data>
   <data name="Region_KindBox" xml:space="preserve"><value>상자</value></data>
   <data name="Region_KindPoint" xml:space="preserve"><value>점</value></data>
-  <data name="Region_AddBoxTip" xml:space="preserve"><value>상자 영역 더하기: 히트박스처럼 쓰는 사각형입니다. 지금 프레임에 키 하나로 만들어집니다.</value></data>
-  <data name="Region_AddPointTip" xml:space="preserve"><value>점 영역 더하기: 총구·손 자리 같은 액션 포인트입니다. 지금 프레임에 키 하나로 만들어집니다.</value></data>
-  <data name="Region_Delete" xml:space="preserve"><value>영역 삭제</value></data>
-  <data name="Region_DeleteTip" xml:space="preserve"><value>고른 영역을 모든 프레임의 키와 함께 지웁니다.</value></data>
+  <data name="Region_AddBoxTip" xml:space="preserve"><value>상자 더하기: 맞았는지 판정할 때 쓰는 사각형입니다. 지금 프레임에 키 하나로 만들어집니다.</value></data>
+  <data name="Region_AddPointTip" xml:space="preserve"><value>액션 포인트 더하기: 총구·손 자리 같은 점입니다. 지금 프레임에 키 하나로 만들어집니다.</value></data>
+  <data name="Region_Delete" xml:space="preserve"><value>히트박스 삭제</value></data>
+  <data name="Region_DeleteTip" xml:space="preserve"><value>고른 히트박스를 모든 프레임의 키와 함께 지웁니다.</value></data>
   <data name="Region_MoveUp" xml:space="preserve"><value>위로</value></data>
   <data name="Region_MoveDown" xml:space="preserve"><value>아래로</value></data>
   <data name="Region_MoveTip" xml:space="preserve"><value>목록 순서를 바꿉니다. 내보낸 파일에도 이 순서로 들어갑니다.</value></data>
@@ -12420,27 +12426,27 @@ Unity 프로젝트 폴더처럼 다른 곳으로 내보내는 내 프로젝트�
   <data name="Region_RemoveKey" xml:space="preserve"><value>키 빼기</value></data>
   <data name="Region_RemoveKeyTip" xml:space="preserve"><value>지금 프레임의 키를 뺍니다. 이 프레임부터는 앞 키의 모양이 이어집니다.</value></data>
   <data name="Region_EmptyKey" xml:space="preserve"><value>이 프레임부터 없음</value></data>
-  <data name="Region_EmptyKeyTip" xml:space="preserve"><value>지금 프레임에 '없음' 키를 넣습니다. 다음 키가 나올 때까지 영역이 없습니다(공격 프레임에만 있는 히트박스 등).</value></data>
+  <data name="Region_EmptyKeyTip" xml:space="preserve"><value>지금 프레임에 '없음' 키를 넣습니다. 다음 키가 나올 때까지 히트박스가 없습니다(공격 프레임에만 있는 히트박스 등).</value></data>
   <data name="Region_Keys" xml:space="preserve"><value>키가 있는 프레임: {0}</value><comment>0 = 프레임 번호 목록(쉼표로 나눔).</comment></data>
   <data name="Region_KeysNone" xml:space="preserve"><value>키가 없어 어느 프레임에도 나타나지 않습니다.</value></data>
-  <data name="Region_Empty" xml:space="preserve"><value>영역이 없습니다. 아래 단추로 더하거나 영역 도구로 캔버스의 빈 곳을 끌어 만듭니다.</value></data>
-  <data name="Region_NoneSelected" xml:space="preserve"><value>고른 영역이 없습니다. 캔버스에서 영역을 누르거나 빈 곳을 끌어 새로 만듭니다.</value></data>
+  <data name="Region_Empty" xml:space="preserve"><value>히트박스가 없습니다. 아래 단추로 더하거나 히트박스 도구로 캔버스의 빈 곳을 끌어 만듭니다.</value></data>
+  <data name="Region_NoneSelected" xml:space="preserve"><value>고른 히트박스가 없습니다. 캔버스에서 히트박스를 누르거나 빈 곳을 끌어 새로 만듭니다.</value></data>
   <data name="Region_Close" xml:space="preserve"><value>닫기</value></data>
   <data name="Region_StatusNone" xml:space="preserve"><value>이 프레임에는 없음</value></data>
   <data name="Region_StatusPoint" xml:space="preserve"><value>점 ({0}, {1})</value><comment>0, 1 = 점의 X, Y(px).</comment></data>
   <data name="Region_StatusBox" xml:space="preserve"><value>({0}, {1}) {2}×{3}</value><comment>0, 1 = 상자 왼쪽 위 X, Y; 2, 3 = 가로, 세로(px).</comment></data>
   <data name="Region_StatusKeyed" xml:space="preserve"><value>{0} · 키</value><comment>0 = 이 프레임의 모양(Region_StatusBox 등).</comment></data>
-  <data name="Region_OptionsTitle" xml:space="preserve"><value>영역</value></data>
+  <data name="Region_OptionsTitle" xml:space="preserve"><value>히트박스</value></data>
   <data name="Region_OptionsInfo" xml:space="preserve"><value>히트박스(상자)·액션 포인트(점)를 프레임마다 둡니다.
-· 빈 곳을 끌면 새 영역, 영역을 끌면 옮기기, 고른 상자의 모서리·변을 끌면 크기 바꾸기(픽셀 격자에 붙음)
+· 빈 곳을 끌면 새 히트박스, 히트박스를 끌면 옮기기, 고른 상자의 모서리·변을 끌면 크기 바꾸기(픽셀 격자에 붙음)
 · 키가 있는 프레임부터 다음 키 전까지 그 모양이 이어집니다. 다른 프레임에서 모양을 바꾸려면 먼저 키를 넣습니다.
-· 방향키로 고른 영역을 1px(Shift 8px) 옮깁니다.
+· 방향키로 고른 히트박스를 1px(Shift 8px) 옮깁니다.
 · 내보내기: Aseprite 형식 JSON의 meta.slices, Unity 프리팹의 BoxCollider2D·빈 오브젝트, Godot 씬의 Area2D·Marker2D</value></data>
   <data name="Region_NewKind" xml:space="preserve"><value>새로 만들기</value></data>
-  <data name="Region_NewBoxTip" xml:space="preserve"><value>빈 곳을 끌면 상자 영역을 만듭니다.</value></data>
-  <data name="Region_NewPointTip" xml:space="preserve"><value>빈 곳을 누르면 점 영역을 만듭니다.</value></data>
-  <data name="Region_OpenList" xml:space="preserve"><value>영역 목록…</value></data>
-  <data name="Region_OpenListTip" xml:space="preserve"><value>영역 창을 엽니다: 이름·종류·색·사용자 데이터와 좌표를 숫자로 고칩니다.</value></data>
+  <data name="Region_NewBoxTip" xml:space="preserve"><value>빈 곳을 끌면 상자를 만듭니다.</value></data>
+  <data name="Region_NewPointTip" xml:space="preserve"><value>빈 곳을 누르면 액션 포인트를 만듭니다.</value></data>
+  <data name="Region_OpenList" xml:space="preserve"><value>히트박스 목록…</value></data>
+  <data name="Region_OpenListTip" xml:space="preserve"><value>히트박스 창을 엽니다: 이름·종류·색·사용자 데이터와 좌표를 숫자로 고칩니다.</value></data>
   <data name="UserData_LayerMenu" xml:space="preserve"><value>사용자 데이터…</value></data>
   <data name="UserData_LayerTitle" xml:space="preserve"><value>사용자 데이터 — {0}</value><comment>0 = 레이어 이름.</comment></data>
   <data name="UserData_Prompt" xml:space="preserve"><value>게임 코드가 읽을 자유로운 글을 적습니다. Aseprite 형식 JSON의 data로 내보내며, 비우면 없앱니다.</value></data>

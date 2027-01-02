@@ -52,6 +52,12 @@ public static class Icons
     /// <summary>효과 목록 패널 열고 닫기 아이콘(큰 반짝임과 작은 반짝임 둘).</summary>
     public static Bitmap Effects => Load("effects");
 
+    /// <summary>도구 막대 캔버스 크기 단추 아이콘(네모와 네 모서리로 뻗는 화살표).</summary>
+    public static Bitmap CanvasSize => Load("canvas_size");
+
+    /// <summary>도구 막대 레이어 전체 변형 단추 아이콘(겹친 레이어와 바깥으로 뻗는 화살표).</summary>
+    public static Bitmap LayerSize => Load("layer_size");
+
     /// <summary>도구 막대 아래 저장 단추 아이콘(플로피 디스크).</summary>
     public static Bitmap Save => Load("save");
 

@@ -1096,11 +1096,13 @@ public sealed partial class PixelCanvas : Control
         if (_ctx.IsCanvasResizing)
         {
             DrawCanvasResize(g);
+            DrawHandleHint(g);
             return;
         }
         if (_ctx.LayerTransformPreview is { } transformPreview)
         {
             DrawLayerTransform(g, transformPreview);
+            DrawHandleHint(g);
             return;
         }
         int frame = _ctx.CurrentFrame;
@@ -1227,6 +1229,8 @@ public sealed partial class PixelCanvas : Control
         DrawBrushCursor(g);
         DrawShapePenGhost(g);
         DrawDropHint(g);
+        if (_ctx.IsTransforming && !_peekPrevious) DrawHandleHint(g);
+        else if (ShowsSelectionHint) DrawSelectionHint(g);
         if (view.Overlay) RenderOverlay.DrawBusy(g, ToRect(ImageScreenRect).Intersect(new Rect(Bounds.Size)), view.Progress);
         if (view.Overlay != _busyTimer.IsEnabled)
         {
@@ -1236,7 +1240,7 @@ public sealed partial class PixelCanvas : Control
         if (_peekPrevious)
             AppTheme.DrawText(g, _ctx.CurrentFrame > 0 ? string.Format(global::System.Globalization.CultureInfo.CurrentCulture,UiStrings.S_PixelCanvas_Render_28FC63DF57,_ctx.CurrentFrame) : UiStrings.S_PixelCanvas_Render_5D74D360AD,
                 new Avalonia.Point(8, 8), AppTheme.WarningBrush, bold: true);
-        // 캔버스 아래 안내는 그릴 수 없을 때(잠금) 경고만 — 사용법 설명은 도움말·상태 표시줄에.
+        // 캔버스 아래 안내는 그릴 수 없을 때(잠금) 경고와 크기·변형 모드의 손잡이 안내(DrawHandleHint), 선택했을 때의 변형 단축키 안내(DrawSelectionHint)만 — 다른 사용법 설명은 도움말·상태 표시줄에.
         if (!_ctx.IsArrangeParentSelected && !_ctx.IsTransforming && !_ctx.CanEdit && !(_ctx.IsTilemapSelected && _ctx.TileEditBlocker() is null)
             && !(_ctx.IsModelSelected && !_ctx.Project!.IsLayerLocked(_ctx.CurrentLayer)))
             AppTheme.DrawText(g, UiStrings.S_PixelCanvas_Render_77C8A3EDEF, new Avalonia.Point(8, Bounds.Height - 24), AppTheme.WarningBrush);
@@ -4557,6 +4561,46 @@ public sealed partial class PixelCanvas : Control
             c.EndFigure(true);
         }
         return geo;
+    }
+
+    /// <summary>
+    /// 캔버스 크기·레이어 크기·변형 모드에서만 캔버스 왼쪽 아래에 보이는 손잡이 안내 두 줄: 왼쪽 끌기 = 그림까지 늘리기, 우클릭 끌기 = 크기만(끄는 동안의 여백 표시와 같은 노랑).
+    /// 손잡이를 끄는 동안은 지금 하는 쪽만 진하다. 타일맵 크기는 어느 단추로 끌어도 캔버스만 바뀌므로 보이지 않는다.
+    /// </summary>
+    private void DrawHandleHint(DrawingContext g)
+    {
+        if (_ctx.IsCanvasResizing && _ctx.CanvasResizeTileGrid is not null) return;
+        bool margin = CanvasResizeMarginLook || TransformMarginLook;
+        bool scale = !margin && _drag is DragMode.CanvasResizeEdge or DragMode.TransformScale;
+        DrawHintLine(g, UiStrings.HandleHint_Right, CanvasResizeMarginBrush, row: 0, dim: scale);
+        DrawHintLine(g, UiStrings.HandleHint_Left, AppTheme.TextBrush, row: 1, dim: margin);
+    }
+
+    /// <summary>캔버스 왼쪽 아래 안내 한 줄(<paramref name="row"/> 0 = 맨 아래).</summary>
+    private void DrawHintLine(DrawingContext g, string text, IBrush brush, int row, bool dim = false)
+    {
+        const double pad = 6, line = 20;
+        double top = Bounds.Height - 8 - line - row * (line + 3);
+        var size = AppTheme.MeasureText(text, AppTheme.SmallFontSize);
+        using var _ = g.PushOpacity(dim ? 0.4 : 1);
+        g.FillRectangle(TileHudBrush, new Rect(8, top, size.Width + pad * 2, line), 3);
+        AppTheme.DrawText(g, text, new Avalonia.Point(8 + pad, top + (line - size.Height) / 2), brush, AppTheme.SmallFontSize);
+    }
+
+    /// <summary>선택했을 때 안내할 변형(Ctrl+T)·레이어 전체 변형(Alt+Shift+C)의 지금 단축키 표기(빈 글이면 그 줄은 보이지 않음).</summary>
+    public (string Cel, string Layer) TransformKeys { get; set; } = ("", "");
+
+    /// <summary>선택 도구·이동 도구로 픽셀을 골라 둔 상태인지(선택을 끌어 만드는 중·고칠 수 없는 레이어는 뺌).</summary>
+    private bool ShowsSelectionHint
+        => !_peekPrevious && _ctx.Selection.HasSelection && _ctx.CanEdit && !_ctx.IsTilemapSelected && !_ctx.IsModelSelected && !_ctx.IsArrangeParentSelected
+            && (EditorContext.IsSelectionTool(_ctx.Tool) || _ctx.Tool == ToolKind.Move) && _drag is not (DragMode.Marquee or DragMode.Lasso);
+
+    /// <summary>선택한 부분의 크기·회전을 바꾸는 단축키 안내(캔버스 왼쪽 아래, 손잡이 안내와 같은 자리).</summary>
+    private void DrawSelectionHint(DrawingContext g)
+    {
+        int row = 0;
+        if (TransformKeys.Layer.Length > 0) DrawHintLine(g, UiStrings.FormatSelectionHint_Layer(key: TransformKeys.Layer), AppTheme.TextBrush, row++);
+        if (TransformKeys.Cel.Length > 0) DrawHintLine(g, UiStrings.FormatSelectionHint_Cel(key: TransformKeys.Cel), AppTheme.TextBrush, row);
     }
 
     /// <summary>캔버스 크기 모드의 9-slice 선 하나(이미지 좌표 픽셀 경계).</summary>

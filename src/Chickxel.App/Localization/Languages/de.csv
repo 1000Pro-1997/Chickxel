@@ -1136,6 +1136,12 @@ UiStrings.CanvasResize_FlipVerticalTip,"Gesamte Leinwand vertikal spiegeln (alle
 UiStrings.CanvasResize_Flipped,"Gesamte Leinwand {direction} gespiegelt (alle Ebenen und Frames, Ctrl+Z zum Rückgängigmachen).","Flipped the whole canvas {direction} (all layers and frames, Ctrl+Z to undo)."
 UiStrings.CanvasResize_FromCenter,Anker in Leinwandmitte,Anchor at canvas center
 UiStrings.CanvasResize_FromCenterTip,"Wenn aktiviert, bleibt beim Ändern der Leinwandgröße die Mitte fest und beide Ränder bewegen sich. Das Bild bleibt an seinem Platz.","When on, resizing the canvas keeps the center fixed and moves both edges. The image stays in place."
+UiStrings.ToolBar_CanvasSizeTip,"Ziehe an den Griffen der Leinwand oder gib Zahlen ein, um die Größe von Leinwand und Bild zu ändern.",Drag the canvas handles or type numbers to resize the canvas and the image.
+UiStrings.ToolBar_LayerSizeTip,"Verschiebt, skaliert und dreht alle Frames dieser Ebene auf einmal. Die Leinwandgröße bleibt gleich.","Moves, resizes and rotates every frame of this layer at once. The canvas size stays the same."
+UiStrings.SelectionHint_Cel,{key}: Auswahl skalieren/drehen,{key}: resize/rotate the selection
+UiStrings.SelectionHint_Layer,{key}: Auswahl in allen Frames skalieren/drehen,{key}: resize/rotate the selection in all frames
+UiStrings.HandleHint_Left,Griff ziehen: Bild wird mitgestreckt,Drag a handle: stretch the art too
+UiStrings.HandleHint_Right,Griff mit rechter Taste ziehen: nur die Größe ändern (Bild bleibt gleich),Right-drag a handle: change only the size (art stays as is)
 UiStrings.CanvasResize_Image,Bild,Image
 UiStrings.CanvasResize_NineSlice,Mit 9-Slice strecken,Stretch with 9-slice
 UiStrings.CanvasResize_NineSliceNone,Keine 9-Slice-Ränder. Lege zuerst mit dem 9-Slice-Werkzeug (S) die Ränder des Frames oder der Ebene fest.,No 9-slice borders. Set the frame or layer borders with the 9-slice tool (S) first.
@@ -8747,19 +8753,19 @@ UiStrings.TilesetExport_Done,"{count} Dateien exportiert.
 UiStrings.Psd_FileFilter,Photoshop-Dokumente,Photoshop documents
 UiStrings.Psd_Opened,"{name} geöffnet: {layers} Ebene(n), {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
 UiStrings.Psd_WarningsIntro,Einige Inhalte von {name} konnten nicht unverändert importiert werden.,Some content of {name} could not be imported as is.
-UiStrings.Region_WindowTitle,Regionen,Regions
-UiStrings.Region_ListGroup,Regionsliste,Region list
+UiStrings.Region_WindowTitle,Hitboxen,Hitboxes
+UiStrings.Region_ListGroup,Hitbox-Liste,Hitbox list
 UiStrings.Region_PropsGroup,Eigenschaften,Properties
 UiStrings.Region_FrameGroup,Dieser Frame ({0}),This frame ({0})
 UiStrings.Region_KindBox,Box,Box
 UiStrings.Region_KindPoint,Punkt,Point
-UiStrings.Region_AddBoxTip,"Box-Region hinzufügen: ein Rechteck, etwa eine Hitbox. Sie beginnt mit einem Key auf diesem Frame.",Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
-UiStrings.Region_AddPointTip,"Punkt-Region hinzufügen: ein Aktionspunkt, etwa eine Mündung oder eine Hand. Sie beginnt mit einem Key auf diesem Frame.",Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
-UiStrings.Region_Delete,Region löschen,Delete region
-UiStrings.Region_DeleteTip,Löscht die ausgewählte Region samt ihren Keys auf allen Frames.,Deletes the selected region with its keys on every frame.
+UiStrings.Region_AddBoxTip,Box hinzufügen: ein Rechteck für die Treffererkennung. Sie beginnt mit einem Key auf diesem Frame.,Add a box: a rectangle for hit detection. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,"Aktionspunkt hinzufügen: ein Punkt, etwa eine Mündung oder eine Hand. Er beginnt mit einem Key auf diesem Frame.",Add an action point: a point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,Hitbox löschen,Delete hitbox
+UiStrings.Region_DeleteTip,Löscht die ausgewählte Hitbox samt ihren Keys auf allen Frames.,Deletes the selected hitbox with its keys on every frame.
 UiStrings.Region_MoveUp,Nach oben,Move up
 UiStrings.Region_MoveDown,Nach unten,Move down
-UiStrings.Region_MoveTip,Ändert die Reihenfolge der Liste. Exportierte Dateien führen die Regionen in dieser Reihenfolge auf.,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_MoveTip,Ändert die Reihenfolge der Liste. Exportierte Dateien führen die Hitboxen in dieser Reihenfolge auf.,Changes the list order. Exported files list hitboxes in this order.
 UiStrings.Region_Name,Name,Name
 UiStrings.Region_Kind,Art,Kind
 UiStrings.Region_Color,Farbe,Color
@@ -8773,35 +8779,35 @@ UiStrings.Region_CenterTip,"Die dehnbare Mitte, wenn die Box als 9-Slice verwend
 UiStrings.Region_Pivot,Pivot,Pivot
 UiStrings.Region_PivotTip,"Ein Bezugspunkt, gemessen von der oberen linken Ecke der Box. Wird als pivot in JSON im Aseprite-Format exportiert.",A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
 UiStrings.Region_AddKey,Key auf diesem Frame hinzufügen,Add key on this frame
-UiStrings.Region_AddKeyTip,"Fügt auf diesem Frame einen Key hinzu. Die Form eines Keys gilt bis zum nächsten Key; nach dem Hinzufügen ändern Bearbeitungen die Region also nur ab diesem Frame.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_AddKeyTip,Fügt auf diesem Frame einen Key hinzu. Die Form eines Keys gilt bis zum nächsten Key; nach dem Hinzufügen ändern Bearbeitungen die Hitbox also nur ab diesem Frame.,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the hitbox from this frame on only."
 UiStrings.Region_RemoveKey,Key entfernen,Remove key
 UiStrings.Region_RemoveKeyTip,Entfernt den Key auf diesem Frame. Ab hier gilt wieder die Form des vorherigen Keys.,Removes the key on this frame. From here the previous key's shape continues.
 UiStrings.Region_EmptyKey,Ab diesem Frame keine,None from this frame
-UiStrings.Region_EmptyKeyTip,"Fügt auf diesem Frame einen „Keine“-Key hinzu. Die Region fehlt bis zum nächsten Key (zum Beispiel eine Hitbox, die es nur auf Angriffsframes gibt).","Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_EmptyKeyTip,"Fügt auf diesem Frame einen „Keine“-Key hinzu. Die Hitbox fehlt bis zum nächsten Key (zum Beispiel eine Hitbox, die es nur auf Angriffsframes gibt).","Adds a 'none' key on this frame. The hitbox is absent until the next key (a hitbox that exists only on attack frames, for example)."
 UiStrings.Region_Keys,Frames mit Keys: {0},Frames with keys: {0}
 UiStrings.Region_KeysNone,"Keine Keys, daher erscheint sie auf keinem Frame.","No keys, so it appears on no frame."
-UiStrings.Region_Empty,Noch keine Regionen. Füge eine mit den Schaltflächen unten hinzu oder ziehe mit dem Regionswerkzeug über eine leere Stelle der Leinwand.,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
-UiStrings.Region_NoneSelected,"Keine Region ausgewählt. Klicke auf der Leinwand auf eine Region oder ziehe über eine leere Stelle, um eine neue zu erstellen.","No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Empty,Noch keine Hitboxen. Füge eine mit den Schaltflächen unten hinzu oder ziehe mit dem Hitbox-Werkzeug über eine leere Stelle der Leinwand.,"No hitboxes yet. Add one with the buttons below, or drag empty canvas space with the Hitbox tool."
+UiStrings.Region_NoneSelected,"Keine Hitbox ausgewählt. Klicke auf der Leinwand auf eine Hitbox oder ziehe über eine leere Stelle, um eine neue zu erstellen.","No hitbox selected. Click a hitbox on the canvas, or drag empty space to make a new one."
 UiStrings.Region_Close,Schließen,Close
 UiStrings.Region_StatusNone,Nicht auf diesem Frame,Not on this frame
 UiStrings.Region_StatusPoint,"Punkt ({0}, {1})","Point ({0}, {1})"
 UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
 UiStrings.Region_StatusKeyed,{0} · Key,{0} · key
-UiStrings.Region_OptionsTitle,Region,Region
+UiStrings.Region_OptionsTitle,Hitbox,Hitbox
 UiStrings.Region_OptionsInfo,"Platziert Hitboxen (Boxen) und Aktionspunkte (Punkte) pro Frame.
-· Über eine leere Stelle ziehen erstellt eine neue Region, eine Region ziehen verschiebt sie, Ecken oder Seiten einer ausgewählten Box ziehen ändert ihre Größe (rastet am Pixelraster ein)
+· Über eine leere Stelle ziehen erstellt eine neue Hitbox, eine Hitbox ziehen verschiebt sie, Ecken oder Seiten einer ausgewählten Box ziehen ändert ihre Größe (rastet am Pixelraster ein)
 · Die Form eines Keys gilt bis zum nächsten Key. Um die Form auf einem anderen Frame zu ändern, füge dort zuerst einen Key hinzu.
-· Die Pfeiltasten verschieben die ausgewählte Region um 1px (Shift 8px).
+· Die Pfeiltasten verschieben die ausgewählte Hitbox um 1px (Shift 8px).
 · Export: meta.slices in JSON im Aseprite-Format, BoxCollider2D und leere Objekte in Unity-Prefabs, Area2D und Marker2D in Godot-Szenen","Places hitboxes (boxes) and action points (points) per frame.
-· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· Drag empty space for a new hitbox, drag a hitbox to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
 · A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
-· Arrow keys move the selected region by 1px (Shift 8px).
+· Arrow keys move the selected hitbox by 1px (Shift 8px).
 · Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
-UiStrings.Region_NewKind,Neue Region,New region
-UiStrings.Region_NewBoxTip,Ziehen über eine leere Stelle erstellt eine Box-Region.,Dragging empty space makes a box region.
-UiStrings.Region_NewPointTip,Klicken auf eine leere Stelle erstellt eine Punkt-Region.,Clicking empty space makes a point region.
-UiStrings.Region_OpenList,Regionsliste…,Region list…
-UiStrings.Region_OpenListTip,"Öffnet das Fenster „Regionen“: Name, Art, Farbe, Benutzerdaten und genaue Koordinaten bearbeiten.","Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.Region_NewKind,Neue Hitbox,New hitbox
+UiStrings.Region_NewBoxTip,Ziehen über eine leere Stelle erstellt eine Box.,Dragging empty space makes a box.
+UiStrings.Region_NewPointTip,Klicken auf eine leere Stelle erstellt einen Aktionspunkt.,Clicking empty space makes an action point.
+UiStrings.Region_OpenList,Hitbox-Liste…,Hitbox list…
+UiStrings.Region_OpenListTip,"Öffnet das Fenster „Hitboxen“: Name, Art, Farbe, Benutzerdaten und genaue Koordinaten bearbeiten.","Opens the Hitboxes window: edit name, kind, color, user data, and exact coordinates."
 UiStrings.UserData_LayerMenu,Benutzerdaten…,User data…
 UiStrings.UserData_LayerTitle,Benutzerdaten – {0},User data — {0}
 UiStrings.UserData_Prompt,"Freier Text, den dein Spielcode lesen kann. Wird als data in JSON im Aseprite-Format exportiert; leer lassen, um ihn zu entfernen.","Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
@@ -8868,12 +8874,12 @@ MainStrings.Menu_Edit_ColorMode,Farbmodus,Color mode
 MainStrings.Menu_Edit_ColorMode_Rgb,RGB-Farbe,RGB color
 MainStrings.Menu_Edit_ColorMode_Indexed,Indizierte Farbe…,Indexed color…
 MainStrings.Menu_Edit_ColorMode_Cleanup,Palette bereinigen…,Clean up palette…
-MainStrings.Tool_Region_Name,Region,Region
-MainStrings.Tool_Region_Hint,"Hitboxen und Aktionspunkte: über eine leere Stelle ziehen, um eine Box oder einen Punkt zu erstellen, eine Region ziehen, um sie zu verschieben, oder eine Ecke, um ihre Größe zu ändern · Rechtsklick: Key-Menü","Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
-MainStrings.Bar_Regions,Regionen,Regions
-MainStrings.Bar_RegionsTip,Regionen anzeigen: Hitboxen und Aktionspunkte dieses Frames als farbige Boxen und Punkte mit ihren Namen,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
-MainStrings.Menu_View_ShowRegions,Regionen anzeigen,Show regions
-MainStrings.Menu_FrameLayer_Regions,"Regionen (Hitboxen, Aktionspunkte)…","Regions (hitboxes, action points)…"
+MainStrings.Tool_Region_Name,Hitbox,Hitbox
+MainStrings.Tool_Region_Hint,"Hitboxen und Aktionspunkte: über eine leere Stelle ziehen, um eine Box oder einen Punkt zu erstellen, eine Hitbox ziehen, um sie zu verschieben, oder eine Ecke, um ihre Größe zu ändern · Rechtsklick: Key-Menü","Hitboxes and action points: drag empty space to make a box or point, drag a hitbox to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,Hitboxen,Hitboxes
+MainStrings.Bar_RegionsTip,Hitboxen anzeigen: Hitboxen und Aktionspunkte dieses Frames als farbige Boxen und Punkte mit ihren Namen,Show hitboxes: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,Hitboxen anzeigen,Show hitboxes
+MainStrings.Menu_FrameLayer_Regions,Hitboxen und Aktionspunkte…,Hitboxes and action points…
 MainStrings.Timelapse_Menu,Zeitraffer exportieren…,Export Timelapse…
 CoreStrings.Aseprite_InvalidFile,"Keine Aseprite-Datei, oder ihr Header ist beschädigt.","Not an Aseprite file, or its header is damaged."
 CoreStrings.Aseprite_Truncated,Die Aseprite-Datei endet unerwartet (sie wurde nicht vollständig kopiert oder ist beschädigt).,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
@@ -9264,18 +9270,18 @@ Examples:
 DomainStrings.TileExport_SheetTooLarge,Das Kachel-Sheet des Tilesets „{name}“ ist zu groß (bis zu {max}px pro Seite).,"The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
 DomainStrings.TileExport_ObjectLayer,{floor} · Objekte,{floor} · objects
 DomainStrings.TileExport_GodotRange,Kacheln auf Ebene „{layer}“ liegen außerhalb des Zellenbereichs einer Godot-Tilemap (-32768 bis 32767).,"Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
-DomainStrings.Region_Add,Region hinzufügen,Add region
-DomainStrings.Region_Edit,Region bearbeiten,Edit region
-DomainStrings.Region_Delete,Region löschen,Delete region
-DomainStrings.Region_Move,Region neu ordnen,Reorder region
-DomainStrings.Region_SetKey,Regions-Key hinzufügen,Add region key
-DomainStrings.Region_RemoveKey,Regions-Key entfernen,Remove region key
-DomainStrings.Region_Shape,Regionsform ändern,Change region shape
+DomainStrings.Region_Add,Hitbox hinzufügen,Add hitbox
+DomainStrings.Region_Edit,Hitbox bearbeiten,Edit hitbox
+DomainStrings.Region_Delete,Hitbox löschen,Delete hitbox
+DomainStrings.Region_Move,Hitbox neu ordnen,Reorder hitbox
+DomainStrings.Region_SetKey,Hitbox-Key hinzufügen,Add hitbox key
+DomainStrings.Region_RemoveKey,Hitbox-Key entfernen,Remove hitbox key
+DomainStrings.Region_Shape,Hitbox-Form ändern,Change hitbox shape
 DomainStrings.Region_UserData,Benutzerdaten,User data
-DomainStrings.Region_EmptyName,Der Regionsname ist leer.,Region name is empty.
-DomainStrings.Region_DuplicateName,Eine Region mit diesem Namen existiert bereits: {name},A region with this name already exists: {name}
-DomainStrings.Region_TooMany,Ein Dokument kann bis zu {max} Regionen haben.,A document can have up to {max} regions.
-DomainStrings.Region_BadFileEntries,{count} nicht lesbare Regionseinträge aus der Datei entfernt.,Removed {count} unreadable region entries from the file.
+DomainStrings.Region_EmptyName,Der Hitbox-Name ist leer.,Hitbox name is empty.
+DomainStrings.Region_DuplicateName,Eine Hitbox mit diesem Namen existiert bereits: {name},A hitbox with this name already exists: {name}
+DomainStrings.Region_TooMany,Ein Dokument kann bis zu {max} Hitboxen haben.,A document can have up to {max} hitboxes.
+DomainStrings.Region_BadFileEntries,{count} nicht lesbare Hitbox-Einträge aus der Datei entfernt.,Removed {count} unreadable hitbox entries from the file.
 DomainStrings.AnimEvent_SoundMissing,Die Tondatei eines Tonmarkers wurde nicht gefunden: {path},Couldn't find the sound file of a sound marker: {path}
 DomainStrings.AnimEvent_SoundFormat,"Tonmarker können nur wav-, ogg- oder mp3-Dateien verwenden: {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
 DomainStrings.Timelapse_IndexUnreadable,"Die Zeitrafferaufzeichnung konnte nicht gelesen werden, daher wird die Datei ohne sie geöffnet (das Bildmaterial ist unverändert).","Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."

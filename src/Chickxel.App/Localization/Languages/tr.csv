@@ -1113,6 +1113,12 @@ UiStrings.CanvasResize_FlipVerticalTip,"Tüm tuvali dikey çevir (tüm katmanlar
 UiStrings.CanvasResize_Flipped,"Tüm tuval çevrildi: {direction} (tüm katmanlar ve kareler, geri almak için Ctrl+Z).","Flipped the whole canvas {direction} (all layers and frames, Ctrl+Z to undo)."
 UiStrings.CanvasResize_FromCenter,Tuval merkezine sabitle,Anchor at canvas center
 UiStrings.CanvasResize_FromCenterTip,Açıkken tuvali yeniden boyutlandırmak merkezi sabit tutar ve iki kenarı birlikte taşır. Görüntü yerinde kalır.,"When on, resizing the canvas keeps the center fixed and moves both edges. The image stays in place."
+UiStrings.ToolBar_CanvasSizeTip,Tuvalin ve görselin boyutunu değiştirmek için tuval tutamaçlarını sürükleyin veya sayı girin.,Drag the canvas handles or type numbers to resize the canvas and the image.
+UiStrings.ToolBar_LayerSizeTip,"Bu katmanın tüm karelerini aynı anda taşır, yeniden boyutlandırır ve döndürür. Tuval boyutu değişmez.","Moves, resizes and rotates every frame of this layer at once. The canvas size stays the same."
+UiStrings.SelectionHint_Cel,{key}: seçimi boyutlandır/döndür,{key}: resize/rotate the selection
+UiStrings.SelectionHint_Layer,{key}: seçimi tüm karelerde boyutlandır/döndür,{key}: resize/rotate the selection in all frames
+UiStrings.HandleHint_Left,Tutamacı sürükle: çizim de uzar,Drag a handle: stretch the art too
+UiStrings.HandleHint_Right,Tutamacı sağ tuşla sürükle: yalnızca boyut değişir (çizim aynı kalır),Right-drag a handle: change only the size (art stays as is)
 UiStrings.CanvasResize_Image,Görüntü,Image
 UiStrings.CanvasResize_NineSlice,9 dilimle uzat,Stretch with 9-slice
 UiStrings.CanvasResize_NineSliceNone,9 dilim kenarlığı yok. Önce 9 dilim aracıyla (S) kare veya katman kenarlıklarını ayarlayın.,No 9-slice borders. Set the frame or layer borders with the 9-slice tool (S) first.
@@ -8747,19 +8753,19 @@ UiStrings.TilesetExport_Done,"{count} dosya dışa aktarıldı.
 UiStrings.Psd_FileFilter,Photoshop belgeleri,Photoshop documents
 UiStrings.Psd_Opened,"{name} açıldı: {layers} katman, {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
 UiStrings.Psd_WarningsIntro,{name} içeriğinin bir kısmı olduğu gibi içe aktarılamadı.,Some content of {name} could not be imported as is.
-UiStrings.Region_WindowTitle,Bölgeler,Regions
-UiStrings.Region_ListGroup,Bölge listesi,Region list
+UiStrings.Region_WindowTitle,Hitbox'lar,Hitboxes
+UiStrings.Region_ListGroup,Hitbox listesi,Hitbox list
 UiStrings.Region_PropsGroup,Özellikler,Properties
 UiStrings.Region_FrameGroup,Bu kare ({0}),This frame ({0})
 UiStrings.Region_KindBox,Kutu,Box
 UiStrings.Region_KindPoint,Nokta,Point
-UiStrings.Region_AddBoxTip,Kutu bölgesi ekle: hitbox gibi bir dikdörtgen. Bu karede tek bir anahtarla başlar.,Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
-UiStrings.Region_AddPointTip,Nokta bölgesi ekle: namlu ağzı veya el gibi bir eylem noktası. Bu karede tek bir anahtarla başlar.,Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
-UiStrings.Region_Delete,Bölgeyi sil,Delete region
-UiStrings.Region_DeleteTip,Seçili bölgeyi tüm karelerdeki anahtarlarıyla birlikte siler.,Deletes the selected region with its keys on every frame.
+UiStrings.Region_AddBoxTip,Kutu ekle: isabet algılama için bir dikdörtgen. Bu karede tek bir anahtarla başlar.,Add a box: a rectangle for hit detection. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,Eylem noktası ekle: namlu ağzı veya el gibi bir nokta. Bu karede tek bir anahtarla başlar.,Add an action point: a point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,Hitbox'ı sil,Delete hitbox
+UiStrings.Region_DeleteTip,Seçili hitbox'ı tüm karelerdeki anahtarlarıyla birlikte siler.,Deletes the selected hitbox with its keys on every frame.
 UiStrings.Region_MoveUp,Yukarı taşı,Move up
 UiStrings.Region_MoveDown,Aşağı taşı,Move down
-UiStrings.Region_MoveTip,Liste sırasını değiştirir. Dışa aktarılan dosyalar bölgeleri bu sırayla listeler.,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_MoveTip,Liste sırasını değiştirir. Dışa aktarılan dosyalar hitbox'ları bu sırayla listeler.,Changes the list order. Exported files list hitboxes in this order.
 UiStrings.Region_Name,Ad,Name
 UiStrings.Region_Kind,Tür,Kind
 UiStrings.Region_Color,Renk,Color
@@ -8773,35 +8779,35 @@ UiStrings.Region_CenterTip,"Kutu 9 dilim olarak kullanıldığında gerilen merk
 UiStrings.Region_Pivot,Pivot,Pivot
 UiStrings.Region_PivotTip,Kutunun sol üst köşesinden ölçülen bir referans noktası. Aseprite biçimli JSON'da pivot olarak dışa aktarılır.,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
 UiStrings.Region_AddKey,Bu kareye anahtar ekle,Add key on this frame
-UiStrings.Region_AddKeyTip,"Bu kareye bir anahtar ekler. Bir anahtarın şekli sonraki anahtara kadar sürer; bu yüzden anahtar ekledikten sonra yapılan düzenlemeler bölgeyi yalnızca bu kareden itibaren değiştirir.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_AddKeyTip,Bu kareye bir anahtar ekler. Bir anahtarın şekli sonraki anahtara kadar sürer; bu yüzden anahtar ekledikten sonra yapılan düzenlemeler hitbox'ı yalnızca bu kareden itibaren değiştirir.,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the hitbox from this frame on only."
 UiStrings.Region_RemoveKey,Anahtarı kaldır,Remove key
 UiStrings.Region_RemoveKeyTip,Bu karedeki anahtarı kaldırır. Buradan itibaren önceki anahtarın şekli devam eder.,Removes the key on this frame. From here the previous key's shape continues.
 UiStrings.Region_EmptyKey,Bu kareden itibaren yok,None from this frame
-UiStrings.Region_EmptyKeyTip,Bu kareye bir 'yok' anahtarı ekler. Bölge sonraki anahtara kadar bulunmaz (örneğin yalnızca saldırı karelerinde var olan bir hitbox).,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_EmptyKeyTip,Bu kareye bir 'yok' anahtarı ekler. Hitbox sonraki anahtara kadar bulunmaz (örneğin yalnızca saldırı karelerinde var olan bir hitbox).,"Adds a 'none' key on this frame. The hitbox is absent until the next key (a hitbox that exists only on attack frames, for example)."
 UiStrings.Region_Keys,Anahtarlı kareler: {0},Frames with keys: {0}
 UiStrings.Region_KeysNone,"Anahtar yok, bu yüzden hiçbir karede görünmez.","No keys, so it appears on no frame."
-UiStrings.Region_Empty,Henüz bölge yok. Aşağıdaki düğmelerle ekleyin veya Bölge aracıyla tuvalin boş alanında sürükleyin.,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
-UiStrings.Region_NoneSelected,Seçili bölge yok. Tuvalde bir bölgeye tıklayın veya yeni bir bölge oluşturmak için boş alanda sürükleyin.,"No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Empty,Henüz hitbox yok. Aşağıdaki düğmelerle ekleyin veya Hitbox aracıyla tuvalin boş alanında sürükleyin.,"No hitboxes yet. Add one with the buttons below, or drag empty canvas space with the Hitbox tool."
+UiStrings.Region_NoneSelected,Seçili hitbox yok. Tuvalde bir hitbox'a tıklayın veya yeni bir hitbox oluşturmak için boş alanda sürükleyin.,"No hitbox selected. Click a hitbox on the canvas, or drag empty space to make a new one."
 UiStrings.Region_Close,Kapat,Close
 UiStrings.Region_StatusNone,Bu karede yok,Not on this frame
 UiStrings.Region_StatusPoint,"Nokta ({0}, {1})","Point ({0}, {1})"
 UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
 UiStrings.Region_StatusKeyed,{0} · anahtar,{0} · key
-UiStrings.Region_OptionsTitle,Bölge,Region
+UiStrings.Region_OptionsTitle,Hitbox,Hitbox
 UiStrings.Region_OptionsInfo,"Kare başına hitbox'lar (kutular) ve eylem noktaları (noktalar) yerleştirir.
-· Yeni bölge için boş alanda sürükleyin, taşımak için bölgeyi sürükleyin, yeniden boyutlandırmak için seçili kutunun köşelerini veya kenarlarını sürükleyin (piksel ızgarasına yapışır)
+· Yeni hitbox için boş alanda sürükleyin, taşımak için hitbox'ı sürükleyin, yeniden boyutlandırmak için seçili kutunun köşelerini veya kenarlarını sürükleyin (piksel ızgarasına yapışır)
 · Bir anahtarın şekli sonraki anahtara kadar sürer. Şekli başka bir karede değiştirmek için önce oraya bir anahtar ekleyin.
-· Ok tuşları seçili bölgeyi 1px taşır (Shift 8px).
+· Ok tuşları seçili hitbox'ı 1px taşır (Shift 8px).
 · Dışa aktarma: Aseprite biçimli JSON'da meta.slices, Unity prefab'larında BoxCollider2D ve boş nesneler, Godot sahnelerinde Area2D ve Marker2D","Places hitboxes (boxes) and action points (points) per frame.
-· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· Drag empty space for a new hitbox, drag a hitbox to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
 · A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
-· Arrow keys move the selected region by 1px (Shift 8px).
+· Arrow keys move the selected hitbox by 1px (Shift 8px).
 · Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
-UiStrings.Region_NewKind,Yeni bölge,New region
-UiStrings.Region_NewBoxTip,Boş alanda sürüklemek bir kutu bölgesi oluşturur.,Dragging empty space makes a box region.
-UiStrings.Region_NewPointTip,Boş alana tıklamak bir nokta bölgesi oluşturur.,Clicking empty space makes a point region.
-UiStrings.Region_OpenList,Bölge listesi…,Region list…
-UiStrings.Region_OpenListTip,"Bölgeler penceresini açar: adı, türü, rengi, kullanıcı verisini ve tam koordinatları düzenleyin.","Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.Region_NewKind,Yeni hitbox,New hitbox
+UiStrings.Region_NewBoxTip,Boş alanda sürüklemek bir kutu oluşturur.,Dragging empty space makes a box.
+UiStrings.Region_NewPointTip,Boş alana tıklamak bir eylem noktası oluşturur.,Clicking empty space makes an action point.
+UiStrings.Region_OpenList,Hitbox listesi…,Hitbox list…
+UiStrings.Region_OpenListTip,"Hitbox'lar penceresini açar: adı, türü, rengi, kullanıcı verisini ve tam koordinatları düzenleyin.","Opens the Hitboxes window: edit name, kind, color, user data, and exact coordinates."
 UiStrings.UserData_LayerMenu,Kullanıcı verisi…,User data…
 UiStrings.UserData_LayerTitle,Kullanıcı verisi — {0},User data — {0}
 UiStrings.UserData_Prompt,"Oyun kodunuzun okuması için serbest metin. Aseprite biçimli JSON'da data olarak dışa aktarılır; kaldırmak için boş bırakın.","Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
@@ -8868,12 +8874,12 @@ MainStrings.Menu_Edit_ColorMode,Renk modu,Color mode
 MainStrings.Menu_Edit_ColorMode_Rgb,RGB renk,RGB color
 MainStrings.Menu_Edit_ColorMode_Indexed,Dizinlenmiş renk…,Indexed color…
 MainStrings.Menu_Edit_ColorMode_Cleanup,Paleti temizle…,Clean up palette…
-MainStrings.Tool_Region_Name,Bölge,Region
-MainStrings.Tool_Region_Hint,"Hitbox'lar ve eylem noktaları: kutu veya nokta oluşturmak için boş alanda sürükleyin, taşımak için bölgeyi, yeniden boyutlandırmak için köşeyi sürükleyin · Sağ tık: anahtar menüsü","Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
-MainStrings.Bar_Regions,Bölgeler,Regions
-MainStrings.Bar_RegionsTip,"Bölgeleri göster: bu karenin hitbox'ları ve eylem noktaları, adlarıyla birlikte renkli kutular ve noktalar olarak",Show regions: this frame's hitboxes and action points as colored boxes and points with their names
-MainStrings.Menu_View_ShowRegions,Bölgeleri göster,Show regions
-MainStrings.Menu_FrameLayer_Regions,"Bölgeler (hitbox'lar, eylem noktaları)…","Regions (hitboxes, action points)…"
+MainStrings.Tool_Region_Name,Hitbox,Hitbox
+MainStrings.Tool_Region_Hint,"Hitbox'lar ve eylem noktaları: kutu veya nokta oluşturmak için boş alanda sürükleyin, taşımak için hitbox'ı, yeniden boyutlandırmak için köşeyi sürükleyin · Sağ tık: anahtar menüsü","Hitboxes and action points: drag empty space to make a box or point, drag a hitbox to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,Hitbox'lar,Hitboxes
+MainStrings.Bar_RegionsTip,"Hitbox'ları göster: bu karenin hitbox'ları ve eylem noktaları, adlarıyla birlikte renkli kutular ve noktalar olarak",Show hitboxes: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,Hitbox'ları göster,Show hitboxes
+MainStrings.Menu_FrameLayer_Regions,Hitbox'lar ve eylem noktaları…,Hitboxes and action points…
 MainStrings.Timelapse_Menu,Hızlandırılmış Kaydı Dışa Aktar…,Export Timelapse…
 CoreStrings.Aseprite_InvalidFile,Aseprite dosyası değil veya üst bilgisi bozuk.,"Not an Aseprite file, or its header is damaged."
 CoreStrings.Aseprite_Truncated,Aseprite dosyası beklenmedik biçimde bitiyor (tam kopyalanmamış veya bozuk).,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
@@ -9264,18 +9270,18 @@ Examples:
 DomainStrings.TileExport_SheetTooLarge,"""{name}"" karo setinin karo sayfası çok büyük (kenar başına en fazla {max}px).","The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
 DomainStrings.TileExport_ObjectLayer,{floor} · nesneler,{floor} · objects
 DomainStrings.TileExport_GodotRange,"""{layer}"" katmanındaki karolar Godot karo haritasının hücre aralığının (-32768 ile 32767) dışında.","Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
-DomainStrings.Region_Add,Bölge ekle,Add region
-DomainStrings.Region_Edit,Bölgeyi düzenle,Edit region
-DomainStrings.Region_Delete,Bölgeyi sil,Delete region
-DomainStrings.Region_Move,Bölgeyi yeniden sırala,Reorder region
-DomainStrings.Region_SetKey,Bölge anahtarı ekle,Add region key
-DomainStrings.Region_RemoveKey,Bölge anahtarını kaldır,Remove region key
-DomainStrings.Region_Shape,Bölge şeklini değiştir,Change region shape
+DomainStrings.Region_Add,Hitbox ekle,Add hitbox
+DomainStrings.Region_Edit,Hitbox'ı düzenle,Edit hitbox
+DomainStrings.Region_Delete,Hitbox'ı sil,Delete hitbox
+DomainStrings.Region_Move,Hitbox'ı yeniden sırala,Reorder hitbox
+DomainStrings.Region_SetKey,Hitbox anahtarı ekle,Add hitbox key
+DomainStrings.Region_RemoveKey,Hitbox anahtarını kaldır,Remove hitbox key
+DomainStrings.Region_Shape,Hitbox şeklini değiştir,Change hitbox shape
 DomainStrings.Region_UserData,Kullanıcı verisi,User data
-DomainStrings.Region_EmptyName,Bölge adı boş.,Region name is empty.
-DomainStrings.Region_DuplicateName,Bu adda bir bölge zaten var: {name},A region with this name already exists: {name}
-DomainStrings.Region_TooMany,Bir belgede en fazla {max} bölge olabilir.,A document can have up to {max} regions.
-DomainStrings.Region_BadFileEntries,Dosyadan okunamayan {count} bölge girdisi kaldırıldı.,Removed {count} unreadable region entries from the file.
+DomainStrings.Region_EmptyName,Hitbox adı boş.,Hitbox name is empty.
+DomainStrings.Region_DuplicateName,Bu adda bir hitbox zaten var: {name},A hitbox with this name already exists: {name}
+DomainStrings.Region_TooMany,Bir belgede en fazla {max} hitbox olabilir.,A document can have up to {max} hitboxes.
+DomainStrings.Region_BadFileEntries,Dosyadan okunamayan {count} hitbox girdisi kaldırıldı.,Removed {count} unreadable hitbox entries from the file.
 DomainStrings.AnimEvent_SoundMissing,Bir ses işaretçisinin ses dosyası bulunamadı: {path},Couldn't find the sound file of a sound marker: {path}
 DomainStrings.AnimEvent_SoundFormat,"Ses işaretçileri yalnızca wav, ogg veya mp3 dosyalarını kullanabilir: {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
 DomainStrings.Timelapse_IndexUnreadable,"Hızlandırılmış kayıt okunamadı, bu yüzden dosya kayıt olmadan açılır (çizim değişmez).","Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."

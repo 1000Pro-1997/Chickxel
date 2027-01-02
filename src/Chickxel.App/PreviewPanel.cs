@@ -76,6 +76,12 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     public event EventHandler<PixelImage>? CopyRequested;
     /// <summary>"GIF로 저장…": 내보내기 창을 GIF 애니메이션 형식으로 열어 달라.</summary>
     public event EventHandler? GifExportRequested;
+
+    /// <summary>우클릭 메뉴 "캔버스 크기…": 캔버스 크기 모드(편집 메뉴·Ctrl+Alt+C와 같음)를 시작하라고 알린다.</summary>
+    public event EventHandler? CanvasResizeRequested;
+
+    /// <summary>"캔버스 크기…" 항목 글자(지금 단축키 포함 — 본 창이 단축키를 맞출 때 넣음).</summary>
+    public string CanvasResizeText { get; set; } = MainStrings.Menu_Edit_BeginCanvasResize_121;
     /// <summary>파일을 저장함(파일 목록 새로 고침용).</summary>
     public event EventHandler<string>? FileSaved;
     /// <summary>"탭으로 열기"(제목 줄 오른쪽 끝 단추, 미리보기 탭이 열려 있으면 그림 누르기도): 미리보기 탭을 열거나 보여 달라.</summary>
@@ -563,6 +569,8 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
     {
         bool has = _ctx.HasProject && _ctx.FrameCount > 0;
         int frame = has ? Math.Clamp(ShownFrame, 0, _ctx.FrameCount - 1) : 0;
+        var resize = Item(CanvasResizeText, VectorIcon.Maximize2, () => CanvasResizeRequested?.Invoke(this, EventArgs.Empty), has);
+        resize.Icon = MainForm.IconImage(Icons.CanvasSize, 16);
         return
         [
             Item(UiStrings.Preview_Menu_CopyImage, VectorIcon.Copy, () => CopyFrame(frame, 1), has),
@@ -570,6 +578,8 @@ public sealed class PreviewPanel : UserControl, IHelpTargetSource
             new Separator(),
             Item(UiStrings.Preview_Menu_SaveFrame, VectorIcon.ImageDown, () => SaveFrame(frame), has),
             Item(UiStrings.Preview_Menu_SaveGif, VectorIcon.Film, () => GifExportRequested?.Invoke(this, EventArgs.Empty), has),
+            new Separator(),
+            resize,
         ];
     }
 

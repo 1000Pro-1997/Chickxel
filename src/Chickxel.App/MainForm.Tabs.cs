@@ -561,7 +561,7 @@ public sealed partial class MainForm
     /// </summary>
     private bool CanMoveTab(DocumentTab tab) => _tabs.GroupOf(tab) is var g and >= 0 && (_tabs.IsSplit || _tabs.Tabs(g).Count > 1);
 
-    /// <summary>탭 우클릭 메뉴: (저장한 적 없는 새 프로젝트면) 임시 제목·닫기·다른 탭 닫기·다른 쪽으로 옮기기. 미리보기 탭은 닫기·다른 쪽으로 옮기기만.</summary>
+    /// <summary>탭 우클릭 메뉴: (저장한 적 없는 새 프로젝트면) 임시 제목·닫기·다른 탭 닫기·캔버스 크기·다른 쪽으로 옮기기. 미리보기 탭은 닫기·다른 쪽으로 옮기기만.</summary>
     private IEnumerable<object> TabMenu(DocumentTab tab)
     {
         int g = _tabs.GroupOf(tab);
@@ -571,9 +571,12 @@ public sealed partial class MainForm
         if (tab.Doc is not { } doc) return [close, new Separator(), moveItem];
         var others = MenuAction(MainStrings.Tabs_CloseOthers, () => CloseOtherTabs(tab));
         others.IsEnabled = g >= 0 && _tabs.Tabs(g).Count > 1;
-        if (!doc.CanHaveTempTitle) return [close, others, new Separator(), moveItem];
+        // 그 탭을 먼저 보인 뒤 캔버스 크기 모드로 들어간다.
+        var resize = MenuAction(CanvasResizeMenuText, () => { ActivateTab(tab); BeginCanvasResize(); });
+        resize.Icon = IconImage(Icons.CanvasSize, 16);
+        if (!doc.CanHaveTempTitle) return [close, others, new Separator(), resize, new Separator(), moveItem];
         var titleItem = MenuAction(MainStrings.Tabs_TempTitle, () => EditTempTitle(doc), VectorIcon.Pencil);
-        return [titleItem, new Separator(), close, others, new Separator(), moveItem];
+        return [titleItem, new Separator(), close, others, new Separator(), resize, new Separator(), moveItem];
     }
 
     /// <summary>

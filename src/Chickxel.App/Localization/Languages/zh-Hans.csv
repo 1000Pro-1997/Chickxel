@@ -1113,6 +1113,12 @@ UiStrings.CanvasResize_FlipVerticalTip,垂直翻转整个画布（所有图层�
 UiStrings.CanvasResize_Flipped,已{direction}翻转整个画布（所有图层和帧，Ctrl+Z 撤销）。,"Flipped the whole canvas {direction} (all layers and frames, Ctrl+Z to undo)."
 UiStrings.CanvasResize_FromCenter,以画布中心为锚点,Anchor at canvas center
 UiStrings.CanvasResize_FromCenterTip,开启后，调整画布大小时中心固定，两侧边缘同时移动。图像保持原位。,"When on, resizing the canvas keeps the center fixed and moves both edges. The image stays in place."
+UiStrings.ToolBar_CanvasSizeTip,拖动画布手柄或输入数字，更改画布和图像的大小。,Drag the canvas handles or type numbers to resize the canvas and the image.
+UiStrings.ToolBar_LayerSizeTip,一次移动、缩放和旋转此图层的所有帧。画布大小保持不变。,"Moves, resizes and rotates every frame of this layer at once. The canvas size stays the same."
+UiStrings.SelectionHint_Cel,{key}：缩放/旋转选区,{key}: resize/rotate the selection
+UiStrings.SelectionHint_Layer,{key}：缩放/旋转所有帧中的选区,{key}: resize/rotate the selection in all frames
+UiStrings.HandleHint_Left,拖动控制点：图像随之拉伸,Drag a handle: stretch the art too
+UiStrings.HandleHint_Right,右键拖动控制点：只改变大小（图像不变）,Right-drag a handle: change only the size (art stays as is)
 UiStrings.CanvasResize_Image,图像,Image
 UiStrings.CanvasResize_NineSlice,使用 9-slice 拉伸,Stretch with 9-slice
 UiStrings.CanvasResize_NineSliceNone,没有 9-slice 边框。请先用 9-slice 工具（S）设置帧或图层的边框。,No 9-slice borders. Set the frame or layer borders with the 9-slice tool (S) first.
@@ -8747,19 +8753,19 @@ UiStrings.TilesetExport_Done,"已导出 {count} 个文件。
 UiStrings.Psd_FileFilter,Photoshop 文档,Photoshop documents
 UiStrings.Psd_Opened,已打开 {name}：{layers} 个图层，{width}×{height},"Opened {name}: {layers} layer(s), {width}×{height}"
 UiStrings.Psd_WarningsIntro,{name} 中的部分内容无法原样导入。,Some content of {name} could not be imported as is.
-UiStrings.Region_WindowTitle,区域,Regions
-UiStrings.Region_ListGroup,区域列表,Region list
+UiStrings.Region_WindowTitle,碰撞框,Hitboxes
+UiStrings.Region_ListGroup,碰撞框列表,Hitbox list
 UiStrings.Region_PropsGroup,属性,Properties
 UiStrings.Region_FrameGroup,此帧（{0}）,This frame ({0})
 UiStrings.Region_KindBox,方框,Box
 UiStrings.Region_KindPoint,点,Point
-UiStrings.Region_AddBoxTip,添加方框区域：碰撞框之类的矩形。初始时在此帧上有一个关键帧。,Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
-UiStrings.Region_AddPointTip,添加点区域：枪口或手部之类的动作点。初始时在此帧上有一个关键帧。,Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
-UiStrings.Region_Delete,删除区域,Delete region
-UiStrings.Region_DeleteTip,删除所选区域及其在所有帧上的关键帧。,Deletes the selected region with its keys on every frame.
+UiStrings.Region_AddBoxTip,添加方框：用于判定命中的矩形。初始时在此帧上有一个关键帧。,Add a box: a rectangle for hit detection. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,添加动作点：枪口或手部之类的点。初始时在此帧上有一个关键帧。,Add an action point: a point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,删除碰撞框,Delete hitbox
+UiStrings.Region_DeleteTip,删除所选碰撞框及其在所有帧上的关键帧。,Deletes the selected hitbox with its keys on every frame.
 UiStrings.Region_MoveUp,上移,Move up
 UiStrings.Region_MoveDown,下移,Move down
-UiStrings.Region_MoveTip,更改列表顺序。导出的文件按此顺序列出区域。,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_MoveTip,更改列表顺序。导出的文件按此顺序列出碰撞框。,Changes the list order. Exported files list hitboxes in this order.
 UiStrings.Region_Name,名称,Name
 UiStrings.Region_Kind,类型,Kind
 UiStrings.Region_Color,颜色,Color
@@ -8773,35 +8779,35 @@ UiStrings.Region_CenterTip,方框用作 9-slice 时的拉伸中心。以距四�
 UiStrings.Region_Pivot,枢轴点,Pivot
 UiStrings.Region_PivotTip,从方框左上角量起的参考点。在 Aseprite 格式 JSON 中导出为 pivot。,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
 UiStrings.Region_AddKey,在此帧添加关键帧,Add key on this frame
-UiStrings.Region_AddKeyTip,在此帧添加关键帧。关键帧的形状会持续到下一个关键帧，因此添加后，编辑只会改变从此帧起的区域。,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_AddKeyTip,在此帧添加关键帧。关键帧的形状会持续到下一个关键帧，因此添加后，编辑只会改变从此帧起的碰撞框。,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the hitbox from this frame on only."
 UiStrings.Region_RemoveKey,移除关键帧,Remove key
 UiStrings.Region_RemoveKeyTip,移除此帧上的关键帧。从这里起将延续上一个关键帧的形状。,Removes the key on this frame. From here the previous key's shape continues.
 UiStrings.Region_EmptyKey,从此帧起无,None from this frame
-UiStrings.Region_EmptyKeyTip,在此帧添加“无”关键帧。在下一个关键帧之前该区域不存在（例如只在攻击帧存在的碰撞框）。,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_EmptyKeyTip,在此帧添加“无”关键帧。在下一个关键帧之前该碰撞框不存在（例如只在攻击帧存在的碰撞框）。,"Adds a 'none' key on this frame. The hitbox is absent until the next key (a hitbox that exists only on attack frames, for example)."
 UiStrings.Region_Keys,有关键帧的帧：{0},Frames with keys: {0}
 UiStrings.Region_KeysNone,没有关键帧，因此不会出现在任何帧上。,"No keys, so it appears on no frame."
-UiStrings.Region_Empty,还没有区域。用下方的按钮添加，或用区域工具在画布空白处拖动。,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
-UiStrings.Region_NoneSelected,未选择区域。单击画布上的区域，或在空白处拖动以新建一个。,"No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Empty,还没有碰撞框。用下方的按钮添加，或用碰撞框工具在画布空白处拖动。,"No hitboxes yet. Add one with the buttons below, or drag empty canvas space with the Hitbox tool."
+UiStrings.Region_NoneSelected,未选择碰撞框。单击画布上的碰撞框，或在空白处拖动以新建一个。,"No hitbox selected. Click a hitbox on the canvas, or drag empty space to make a new one."
 UiStrings.Region_Close,关闭,Close
 UiStrings.Region_StatusNone,此帧上没有,Not on this frame
 UiStrings.Region_StatusPoint,"点（{0}, {1}）","Point ({0}, {1})"
 UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
 UiStrings.Region_StatusKeyed,{0} · 关键帧,{0} · key
-UiStrings.Region_OptionsTitle,区域,Region
+UiStrings.Region_OptionsTitle,碰撞框,Hitbox
 UiStrings.Region_OptionsInfo,"按帧放置碰撞框（方框）和动作点（点）。
-· 在空白处拖动可新建区域，拖动区域可移动，拖动所选方框的角或边可调整大小（吸附到像素网格）
+· 在空白处拖动可新建碰撞框，拖动碰撞框可移动，拖动所选方框的角或边可调整大小（吸附到像素网格）
 · 关键帧的形状会持续到下一个关键帧。若要在其他帧上改变形状，请先在那里添加关键帧。
-· 方向键将所选区域移动 1px（Shift 为 8px）。
+· 方向键将所选碰撞框移动 1px（Shift 为 8px）。
 · 导出：Aseprite 格式 JSON 中的 meta.slices、Unity 预制体中的 BoxCollider2D 和空对象、Godot 场景中的 Area2D 和 Marker2D","Places hitboxes (boxes) and action points (points) per frame.
-· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· Drag empty space for a new hitbox, drag a hitbox to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
 · A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
-· Arrow keys move the selected region by 1px (Shift 8px).
+· Arrow keys move the selected hitbox by 1px (Shift 8px).
 · Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
-UiStrings.Region_NewKind,新建区域,New region
-UiStrings.Region_NewBoxTip,在空白处拖动会创建方框区域。,Dragging empty space makes a box region.
-UiStrings.Region_NewPointTip,在空白处单击会创建点区域。,Clicking empty space makes a point region.
-UiStrings.Region_OpenList,区域列表…,Region list…
-UiStrings.Region_OpenListTip,打开区域窗口：编辑名称、类型、颜色、用户数据和精确坐标。,"Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.Region_NewKind,新建碰撞框,New hitbox
+UiStrings.Region_NewBoxTip,在空白处拖动会创建方框。,Dragging empty space makes a box.
+UiStrings.Region_NewPointTip,在空白处单击会创建动作点。,Clicking empty space makes an action point.
+UiStrings.Region_OpenList,碰撞框列表…,Hitbox list…
+UiStrings.Region_OpenListTip,打开碰撞框窗口：编辑名称、类型、颜色、用户数据和精确坐标。,"Opens the Hitboxes window: edit name, kind, color, user data, and exact coordinates."
 UiStrings.UserData_LayerMenu,用户数据…,User data…
 UiStrings.UserData_LayerTitle,用户数据 — {0},User data — {0}
 UiStrings.UserData_Prompt,供游戏代码读取的自由文本。在 Aseprite 格式 JSON 中导出为 data；留空则将其移除。,"Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
@@ -8868,12 +8874,12 @@ MainStrings.Menu_Edit_ColorMode,颜色模式,Color mode
 MainStrings.Menu_Edit_ColorMode_Rgb,RGB 颜色,RGB color
 MainStrings.Menu_Edit_ColorMode_Indexed,索引颜色…,Indexed color…
 MainStrings.Menu_Edit_ColorMode_Cleanup,整理调色板…,Clean up palette…
-MainStrings.Tool_Region_Name,区域,Region
-MainStrings.Tool_Region_Hint,碰撞框和动作点：在空白处拖动可创建方框或点，拖动区域可移动，拖动角可调整大小 · 右键单击：关键帧菜单,"Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
-MainStrings.Bar_Regions,区域,Regions
-MainStrings.Bar_RegionsTip,显示区域：将此帧的碰撞框和动作点显示为带名称的彩色方框和点,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
-MainStrings.Menu_View_ShowRegions,显示区域,Show regions
-MainStrings.Menu_FrameLayer_Regions,区域（碰撞框、动作点）…,"Regions (hitboxes, action points)…"
+MainStrings.Tool_Region_Name,碰撞框,Hitbox
+MainStrings.Tool_Region_Hint,碰撞框和动作点：在空白处拖动可创建方框或点，拖动碰撞框可移动，拖动角可调整大小 · 右键单击：关键帧菜单,"Hitboxes and action points: drag empty space to make a box or point, drag a hitbox to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,碰撞框,Hitboxes
+MainStrings.Bar_RegionsTip,显示碰撞框：将此帧的碰撞框和动作点显示为带名称的彩色方框和点,Show hitboxes: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,显示碰撞框,Show hitboxes
+MainStrings.Menu_FrameLayer_Regions,碰撞框和动作点…,Hitboxes and action points…
 MainStrings.Timelapse_Menu,导出延时录制…,Export Timelapse…
 CoreStrings.Aseprite_InvalidFile,不是 Aseprite 文件，或其文件头已损坏。,"Not an Aseprite file, or its header is damaged."
 CoreStrings.Aseprite_Truncated,Aseprite 文件意外结束（未完整复制或已损坏）。,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
@@ -9040,18 +9046,18 @@ DomainStrings.Cli_Error_WouldOverwriteSource,结果会覆盖源文件。请用 -
 DomainStrings.TileExport_SheetTooLarge,瓦片集“{name}”的瓦片表太大（每边最大 {max}px）。,"The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
 DomainStrings.TileExport_ObjectLayer,{floor} · 对象,{floor} · objects
 DomainStrings.TileExport_GodotRange,图层“{layer}”上的瓦片超出了 Godot 瓦片地图的格子范围（-32768 到 32767）。,"Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
-DomainStrings.Region_Add,添加区域,Add region
-DomainStrings.Region_Edit,编辑区域,Edit region
-DomainStrings.Region_Delete,删除区域,Delete region
-DomainStrings.Region_Move,调整区域顺序,Reorder region
-DomainStrings.Region_SetKey,添加区域关键帧,Add region key
-DomainStrings.Region_RemoveKey,移除区域关键帧,Remove region key
-DomainStrings.Region_Shape,更改区域形状,Change region shape
+DomainStrings.Region_Add,添加碰撞框,Add hitbox
+DomainStrings.Region_Edit,编辑碰撞框,Edit hitbox
+DomainStrings.Region_Delete,删除碰撞框,Delete hitbox
+DomainStrings.Region_Move,调整碰撞框顺序,Reorder hitbox
+DomainStrings.Region_SetKey,添加碰撞框关键帧,Add hitbox key
+DomainStrings.Region_RemoveKey,移除碰撞框关键帧,Remove hitbox key
+DomainStrings.Region_Shape,更改碰撞框形状,Change hitbox shape
 DomainStrings.Region_UserData,用户数据,User data
-DomainStrings.Region_EmptyName,区域名称为空。,Region name is empty.
-DomainStrings.Region_DuplicateName,已存在同名区域：{name},A region with this name already exists: {name}
-DomainStrings.Region_TooMany,一个文档最多可有 {max} 个区域。,A document can have up to {max} regions.
-DomainStrings.Region_BadFileEntries,已从文件中移除 {count} 个无法读取的区域条目。,Removed {count} unreadable region entries from the file.
+DomainStrings.Region_EmptyName,碰撞框名称为空。,Hitbox name is empty.
+DomainStrings.Region_DuplicateName,已存在同名碰撞框：{name},A hitbox with this name already exists: {name}
+DomainStrings.Region_TooMany,一个文档最多可有 {max} 个碰撞框。,A document can have up to {max} hitboxes.
+DomainStrings.Region_BadFileEntries,已从文件中移除 {count} 个无法读取的碰撞框条目。,Removed {count} unreadable hitbox entries from the file.
 DomainStrings.AnimEvent_SoundMissing,找不到声音标记的声音文件：{path},Couldn't find the sound file of a sound marker: {path}
 DomainStrings.AnimEvent_SoundFormat,声音标记只能使用 wav、ogg 或 mp3 文件：{path},"Sound markers can only use wav, ogg or mp3 files: {path}"
 DomainStrings.Timelapse_IndexUnreadable,无法读取延时录制内容，因此打开文件时不含该内容（作品未改变）。,"Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."

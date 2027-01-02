@@ -1090,6 +1090,12 @@ UiStrings.CanvasResize_FlipVerticalTip,พลิกแคนวาสทั้�
 UiStrings.CanvasResize_Flipped,"พลิกแคนวาสทั้งหมด{direction}แล้ว (ทุกเลเยอร์และเฟรม, Ctrl+Z เพื่อเลิกทำ)","Flipped the whole canvas {direction} (all layers and frames, Ctrl+Z to undo)."
 UiStrings.CanvasResize_FromCenter,ยึดที่กึ่งกลางแคนวาส,Anchor at canvas center
 UiStrings.CanvasResize_FromCenterTip,เมื่อเปิด การปรับขนาดแคนวาสจะคงกึ่งกลางไว้และขยับขอบทั้งสองด้าน ภาพจะอยู่กับที่,"When on, resizing the canvas keeps the center fixed and moves both edges. The image stays in place."
+UiStrings.ToolBar_CanvasSizeTip,ลากจุดจับของแคนวาสหรือพิมพ์ตัวเลขเพื่อปรับขนาดแคนวาสและภาพ,Drag the canvas handles or type numbers to resize the canvas and the image.
+UiStrings.ToolBar_LayerSizeTip,ย้าย ปรับขนาด และหมุนทุกเฟรมของเลเยอร์นี้พร้อมกัน ขนาดแคนวาสคงเดิม,"Moves, resizes and rotates every frame of this layer at once. The canvas size stays the same."
+UiStrings.SelectionHint_Cel,{key}: ปรับขนาด/หมุนส่วนที่เลือก,{key}: resize/rotate the selection
+UiStrings.SelectionHint_Layer,{key}: ปรับขนาด/หมุนส่วนที่เลือกในทุกเฟรม,{key}: resize/rotate the selection in all frames
+UiStrings.HandleHint_Left,ลากจุดจับ: ภาพยืดตาม,Drag a handle: stretch the art too
+UiStrings.HandleHint_Right,ลากจุดจับด้วยปุ่มขวา: เปลี่ยนเฉพาะขนาด (ภาพคงเดิม),Right-drag a handle: change only the size (art stays as is)
 UiStrings.CanvasResize_Image,ภาพ,Image
 UiStrings.CanvasResize_NineSlice,ยืดด้วย 9-slice,Stretch with 9-slice
 UiStrings.CanvasResize_NineSliceNone,ไม่มีขอบ 9-slice ตั้งขอบของเฟรมหรือเลเยอร์ด้วยเครื่องมือ 9-slice (S) ก่อน,No 9-slice borders. Set the frame or layer borders with the 9-slice tool (S) first.
@@ -8724,19 +8730,19 @@ UiStrings.TilesetExport_Done,"ส่งออก {count} ไฟล์แล้�
 UiStrings.Psd_FileFilter,เอกสาร Photoshop,Photoshop documents
 UiStrings.Psd_Opened,"เปิด {name} แล้ว: {layers} เลเยอร์, {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
 UiStrings.Psd_WarningsIntro,เนื้อหาบางส่วนของ {name} นำเข้าตามเดิมไม่ได้,Some content of {name} could not be imported as is.
-UiStrings.Region_WindowTitle,รีเจียน,Regions
-UiStrings.Region_ListGroup,รายการรีเจียน,Region list
+UiStrings.Region_WindowTitle,ฮิตบ็อกซ์,Hitboxes
+UiStrings.Region_ListGroup,รายการฮิตบ็อกซ์,Hitbox list
 UiStrings.Region_PropsGroup,คุณสมบัติ,Properties
 UiStrings.Region_FrameGroup,เฟรมนี้ ({0}),This frame ({0})
 UiStrings.Region_KindBox,กล่อง,Box
 UiStrings.Region_KindPoint,จุด,Point
-UiStrings.Region_AddBoxTip,เพิ่มรีเจียนแบบกล่อง: สี่เหลี่ยมอย่างเช่นฮิตบ็อกซ์ เริ่มต้นด้วยคีย์หนึ่งตัวที่เฟรมนี้,Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
-UiStrings.Region_AddPointTip,เพิ่มรีเจียนแบบจุด: แอ็กชันพอยต์อย่างเช่นปากกระบอกปืนหรือมือ เริ่มต้นด้วยคีย์หนึ่งตัวที่เฟรมนี้,Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
-UiStrings.Region_Delete,ลบรีเจียน,Delete region
-UiStrings.Region_DeleteTip,ลบรีเจียนที่เลือกพร้อมคีย์ในทุกเฟรม,Deletes the selected region with its keys on every frame.
+UiStrings.Region_AddBoxTip,เพิ่มกล่อง: สี่เหลี่ยมสำหรับตรวจจับการโดนโจมตี เริ่มต้นด้วยคีย์หนึ่งตัวที่เฟรมนี้,Add a box: a rectangle for hit detection. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,เพิ่มแอ็กชันพอยต์: จุดอย่างเช่นปากกระบอกปืนหรือมือ เริ่มต้นด้วยคีย์หนึ่งตัวที่เฟรมนี้,Add an action point: a point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,ลบฮิตบ็อกซ์,Delete hitbox
+UiStrings.Region_DeleteTip,ลบฮิตบ็อกซ์ที่เลือกพร้อมคีย์ในทุกเฟรม,Deletes the selected hitbox with its keys on every frame.
 UiStrings.Region_MoveUp,ย้ายขึ้น,Move up
 UiStrings.Region_MoveDown,ย้ายลง,Move down
-UiStrings.Region_MoveTip,เปลี่ยนลำดับในรายการ ไฟล์ที่ส่งออกจะแสดงรีเจียนตามลำดับนี้,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_MoveTip,เปลี่ยนลำดับในรายการ ไฟล์ที่ส่งออกจะแสดงฮิตบ็อกซ์ตามลำดับนี้,Changes the list order. Exported files list hitboxes in this order.
 UiStrings.Region_Name,ชื่อ,Name
 UiStrings.Region_Kind,ประเภท,Kind
 UiStrings.Region_Color,สี,Color
@@ -8750,35 +8756,35 @@ UiStrings.Region_CenterTip,"ส่วนกลางที่ยืดได้�
 UiStrings.Region_Pivot,จุดหมุน,Pivot
 UiStrings.Region_PivotTip,จุดอ้างอิงที่วัดจากมุมซ้ายบนของกล่อง ส่งออกเป็น pivot ใน JSON รูปแบบ Aseprite,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
 UiStrings.Region_AddKey,เพิ่มคีย์ที่เฟรมนี้,Add key on this frame
-UiStrings.Region_AddKeyTip,เพิ่มคีย์ที่เฟรมนี้ รูปทรงของคีย์จะคงอยู่จนถึงคีย์ถัดไป ดังนั้นหลังเพิ่มคีย์แล้ว การแก้ไขจะเปลี่ยนรีเจียนตั้งแต่เฟรมนี้เป็นต้นไปเท่านั้น,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_AddKeyTip,เพิ่มคีย์ที่เฟรมนี้ รูปทรงของคีย์จะคงอยู่จนถึงคีย์ถัดไป ดังนั้นหลังเพิ่มคีย์แล้ว การแก้ไขจะเปลี่ยนฮิตบ็อกซ์ตั้งแต่เฟรมนี้เป็นต้นไปเท่านั้น,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the hitbox from this frame on only."
 UiStrings.Region_RemoveKey,ลบคีย์,Remove key
 UiStrings.Region_RemoveKeyTip,ลบคีย์ที่เฟรมนี้ จากตรงนี้รูปทรงของคีย์ก่อนหน้าจะต่อเนื่องไป,Removes the key on this frame. From here the previous key's shape continues.
 UiStrings.Region_EmptyKey,ไม่มีตั้งแต่เฟรมนี้,None from this frame
-UiStrings.Region_EmptyKeyTip,เพิ่มคีย์ 'ไม่มี' ที่เฟรมนี้ รีเจียนจะไม่มีอยู่จนถึงคีย์ถัดไป (เช่น ฮิตบ็อกซ์ที่มีเฉพาะในเฟรมโจมตี),"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_EmptyKeyTip,เพิ่มคีย์ 'ไม่มี' ที่เฟรมนี้ ฮิตบ็อกซ์จะไม่มีอยู่จนถึงคีย์ถัดไป (เช่น ฮิตบ็อกซ์ที่มีเฉพาะในเฟรมโจมตี),"Adds a 'none' key on this frame. The hitbox is absent until the next key (a hitbox that exists only on attack frames, for example)."
 UiStrings.Region_Keys,เฟรมที่มีคีย์: {0},Frames with keys: {0}
 UiStrings.Region_KeysNone,ไม่มีคีย์ จึงไม่ปรากฏในเฟรมใดเลย,"No keys, so it appears on no frame."
-UiStrings.Region_Empty,ยังไม่มีรีเจียน เพิ่มด้วยปุ่มด้านล่าง หรือลากบนที่ว่างของแคนวาสด้วยเครื่องมือรีเจียน,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
-UiStrings.Region_NoneSelected,ไม่ได้เลือกรีเจียน คลิกรีเจียนบนแคนวาส หรือลากบนที่ว่างเพื่อสร้างใหม่,"No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Empty,ยังไม่มีฮิตบ็อกซ์ เพิ่มด้วยปุ่มด้านล่าง หรือลากบนที่ว่างของแคนวาสด้วยเครื่องมือฮิตบ็อกซ์,"No hitboxes yet. Add one with the buttons below, or drag empty canvas space with the Hitbox tool."
+UiStrings.Region_NoneSelected,ไม่ได้เลือกฮิตบ็อกซ์ คลิกฮิตบ็อกซ์บนแคนวาส หรือลากบนที่ว่างเพื่อสร้างใหม่,"No hitbox selected. Click a hitbox on the canvas, or drag empty space to make a new one."
 UiStrings.Region_Close,ปิด,Close
 UiStrings.Region_StatusNone,ไม่มีในเฟรมนี้,Not on this frame
 UiStrings.Region_StatusPoint,"จุด ({0}, {1})","Point ({0}, {1})"
 UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
 UiStrings.Region_StatusKeyed,{0} · คีย์,{0} · key
-UiStrings.Region_OptionsTitle,รีเจียน,Region
+UiStrings.Region_OptionsTitle,ฮิตบ็อกซ์,Hitbox
 UiStrings.Region_OptionsInfo,"วางฮิตบ็อกซ์ (กล่อง) และแอ็กชันพอยต์ (จุด) ในแต่ละเฟรม
-· ลากบนที่ว่างเพื่อสร้างรีเจียนใหม่ ลากรีเจียนเพื่อย้าย ลากมุมหรือด้านของกล่องที่เลือกเพื่อปรับขนาด (สแนปกับเส้นตารางพิกเซล)
+· ลากบนที่ว่างเพื่อสร้างฮิตบ็อกซ์ใหม่ ลากฮิตบ็อกซ์เพื่อย้าย ลากมุมหรือด้านของกล่องที่เลือกเพื่อปรับขนาด (สแนปกับเส้นตารางพิกเซล)
 · รูปทรงของคีย์จะคงอยู่จนถึงคีย์ถัดไป หากต้องการเปลี่ยนรูปทรงในเฟรมอื่น ให้เพิ่มคีย์ที่เฟรมนั้นก่อน
-· ปุ่มลูกศรย้ายรีเจียนที่เลือกทีละ 1px (Shift 8px)
+· ปุ่มลูกศรย้ายฮิตบ็อกซ์ที่เลือกทีละ 1px (Shift 8px)
 · ส่งออก: meta.slices ใน JSON รูปแบบ Aseprite, BoxCollider2D และวัตถุว่างใน Prefab ของ Unity, Area2D และ Marker2D ในฉาก Godot","Places hitboxes (boxes) and action points (points) per frame.
-· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· Drag empty space for a new hitbox, drag a hitbox to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
 · A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
-· Arrow keys move the selected region by 1px (Shift 8px).
+· Arrow keys move the selected hitbox by 1px (Shift 8px).
 · Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
-UiStrings.Region_NewKind,รีเจียนใหม่,New region
-UiStrings.Region_NewBoxTip,ลากบนที่ว่างเพื่อสร้างรีเจียนแบบกล่อง,Dragging empty space makes a box region.
-UiStrings.Region_NewPointTip,คลิกบนที่ว่างเพื่อสร้างรีเจียนแบบจุด,Clicking empty space makes a point region.
-UiStrings.Region_OpenList,รายการรีเจียน…,Region list…
-UiStrings.Region_OpenListTip,เปิดหน้าต่างรีเจียน: แก้ไขชื่อ ประเภท สี ข้อมูลผู้ใช้ และพิกัดที่แน่นอน,"Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.Region_NewKind,ฮิตบ็อกซ์ใหม่,New hitbox
+UiStrings.Region_NewBoxTip,ลากบนที่ว่างเพื่อสร้างกล่อง,Dragging empty space makes a box.
+UiStrings.Region_NewPointTip,คลิกบนที่ว่างเพื่อสร้างแอ็กชันพอยต์,Clicking empty space makes an action point.
+UiStrings.Region_OpenList,รายการฮิตบ็อกซ์…,Hitbox list…
+UiStrings.Region_OpenListTip,เปิดหน้าต่างฮิตบ็อกซ์: แก้ไขชื่อ ประเภท สี ข้อมูลผู้ใช้ และพิกัดที่แน่นอน,"Opens the Hitboxes window: edit name, kind, color, user data, and exact coordinates."
 UiStrings.UserData_LayerMenu,ข้อมูลผู้ใช้…,User data…
 UiStrings.UserData_LayerTitle,ข้อมูลผู้ใช้ — {0},User data — {0}
 UiStrings.UserData_Prompt,ข้อความอิสระให้โค้ดเกมของคุณอ่าน ส่งออกเป็น data ใน JSON รูปแบบ Aseprite เว้นว่างไว้เพื่อลบออก,"Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
@@ -8845,12 +8851,12 @@ MainStrings.Menu_Edit_ColorMode,โหมดสี,Color mode
 MainStrings.Menu_Edit_ColorMode_Rgb,สี RGB,RGB color
 MainStrings.Menu_Edit_ColorMode_Indexed,สีแบบดัชนี…,Indexed color…
 MainStrings.Menu_Edit_ColorMode_Cleanup,จัดระเบียบจานสี…,Clean up palette…
-MainStrings.Tool_Region_Name,รีเจียน,Region
-MainStrings.Tool_Region_Hint,ฮิตบ็อกซ์และแอ็กชันพอยต์: ลากบนที่ว่างเพื่อสร้างกล่องหรือจุด ลากรีเจียนเพื่อย้าย หรือลากมุมเพื่อปรับขนาด · คลิกขวา: เมนูคีย์,"Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
-MainStrings.Bar_Regions,รีเจียน,Regions
-MainStrings.Bar_RegionsTip,แสดงรีเจียน: ฮิตบ็อกซ์และแอ็กชันพอยต์ของเฟรมนี้เป็นกล่องและจุดสีพร้อมชื่อ,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
-MainStrings.Menu_View_ShowRegions,แสดงรีเจียน,Show regions
-MainStrings.Menu_FrameLayer_Regions,"รีเจียน (ฮิตบ็อกซ์, แอ็กชันพอยต์)…","Regions (hitboxes, action points)…"
+MainStrings.Tool_Region_Name,ฮิตบ็อกซ์,Hitbox
+MainStrings.Tool_Region_Hint,ฮิตบ็อกซ์และแอ็กชันพอยต์: ลากบนที่ว่างเพื่อสร้างกล่องหรือจุด ลากฮิตบ็อกซ์เพื่อย้าย หรือลากมุมเพื่อปรับขนาด · คลิกขวา: เมนูคีย์,"Hitboxes and action points: drag empty space to make a box or point, drag a hitbox to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,ฮิตบ็อกซ์,Hitboxes
+MainStrings.Bar_RegionsTip,แสดงฮิตบ็อกซ์: ฮิตบ็อกซ์และแอ็กชันพอยต์ของเฟรมนี้เป็นกล่องและจุดสีพร้อมชื่อ,Show hitboxes: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,แสดงฮิตบ็อกซ์,Show hitboxes
+MainStrings.Menu_FrameLayer_Regions,ฮิตบ็อกซ์และแอ็กชันพอยต์…,Hitboxes and action points…
 MainStrings.Timelapse_Menu,ส่งออกไทม์แลปส์…,Export Timelapse…
 CoreStrings.Aseprite_InvalidFile,ไม่ใช่ไฟล์ Aseprite หรือส่วนหัวของไฟล์เสียหาย,"Not an Aseprite file, or its header is damaged."
 CoreStrings.Aseprite_Truncated,ไฟล์ Aseprite สิ้นสุดก่อนที่ควร (คัดลอกไม่ครบหรือเสียหาย),The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
@@ -9017,18 +9023,18 @@ DomainStrings.Cli_Error_WouldOverwriteSource,ผลลัพธ์จะเข�
 DomainStrings.TileExport_SheetTooLarge,"ชีตไทล์ของชุดไทล์ ""{name}"" ใหญ่เกินไป (สูงสุด {max}px ต่อด้าน)","The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
 DomainStrings.TileExport_ObjectLayer,{floor} · วัตถุ,{floor} · objects
 DomainStrings.TileExport_GodotRange,"ไทล์บนเลเยอร์ ""{layer}"" อยู่นอกช่วงเซลล์ของไทล์แมป Godot (-32768 ถึง 32767)","Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
-DomainStrings.Region_Add,เพิ่มรีเจียน,Add region
-DomainStrings.Region_Edit,แก้ไขรีเจียน,Edit region
-DomainStrings.Region_Delete,ลบรีเจียน,Delete region
-DomainStrings.Region_Move,เรียงลำดับรีเจียนใหม่,Reorder region
-DomainStrings.Region_SetKey,เพิ่มคีย์รีเจียน,Add region key
-DomainStrings.Region_RemoveKey,ลบคีย์รีเจียน,Remove region key
-DomainStrings.Region_Shape,เปลี่ยนรูปทรงรีเจียน,Change region shape
+DomainStrings.Region_Add,เพิ่มฮิตบ็อกซ์,Add hitbox
+DomainStrings.Region_Edit,แก้ไขฮิตบ็อกซ์,Edit hitbox
+DomainStrings.Region_Delete,ลบฮิตบ็อกซ์,Delete hitbox
+DomainStrings.Region_Move,เรียงลำดับฮิตบ็อกซ์ใหม่,Reorder hitbox
+DomainStrings.Region_SetKey,เพิ่มคีย์ฮิตบ็อกซ์,Add hitbox key
+DomainStrings.Region_RemoveKey,ลบคีย์ฮิตบ็อกซ์,Remove hitbox key
+DomainStrings.Region_Shape,เปลี่ยนรูปทรงฮิตบ็อกซ์,Change hitbox shape
 DomainStrings.Region_UserData,ข้อมูลผู้ใช้,User data
-DomainStrings.Region_EmptyName,ชื่อรีเจียนว่างอยู่,Region name is empty.
-DomainStrings.Region_DuplicateName,มีรีเจียนชื่อนี้อยู่แล้ว: {name},A region with this name already exists: {name}
-DomainStrings.Region_TooMany,เอกสารหนึ่งมีรีเจียนได้สูงสุด {max} รายการ,A document can have up to {max} regions.
-DomainStrings.Region_BadFileEntries,ลบรายการรีเจียนที่อ่านไม่ได้ {count} รายการออกจากไฟล์แล้ว,Removed {count} unreadable region entries from the file.
+DomainStrings.Region_EmptyName,ชื่อฮิตบ็อกซ์ว่างอยู่,Hitbox name is empty.
+DomainStrings.Region_DuplicateName,มีฮิตบ็อกซ์ชื่อนี้อยู่แล้ว: {name},A hitbox with this name already exists: {name}
+DomainStrings.Region_TooMany,เอกสารหนึ่งมีฮิตบ็อกซ์ได้สูงสุด {max} รายการ,A document can have up to {max} hitboxes.
+DomainStrings.Region_BadFileEntries,ลบรายการฮิตบ็อกซ์ที่อ่านไม่ได้ {count} รายการออกจากไฟล์แล้ว,Removed {count} unreadable hitbox entries from the file.
 DomainStrings.AnimEvent_SoundMissing,ไม่พบไฟล์เสียงของมาร์กเกอร์เสียง: {path},Couldn't find the sound file of a sound marker: {path}
 DomainStrings.AnimEvent_SoundFormat,"มาร์กเกอร์เสียงใช้ได้เฉพาะไฟล์ wav, ogg หรือ mp3: {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
 DomainStrings.Timelapse_IndexUnreadable,อ่านการบันทึกไทม์แลปส์ไม่ได้ จึงเปิดไฟล์โดยไม่มีการบันทึกนั้น (ภาพไม่เปลี่ยนแปลง),"Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."

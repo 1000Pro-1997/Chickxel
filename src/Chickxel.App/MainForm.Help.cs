@@ -26,6 +26,8 @@ public sealed partial class MainForm : IHelpPickerHost, IHelpTargetSource
     private HelpTarget? MainHelpTarget(Control c)
     {
         if (c is ToolSlotButton slot && _toolSlots.Contains(slot)) return new(HelpTarget.ToolPage(slot.Current));
+        if (ReferenceEquals(c, _tbCanvasSize)) return new("tools-canvas-size");
+        if (ReferenceEquals(c, _tbLayerSize)) return new("tools-layer-size");
         if (ReferenceEquals(c, _tbSave)) return new("files-save");
         if (ReferenceEquals(c, _tbRevert)) return new("files-revert");
         if (ReferenceEquals(c, _tbFiles) || ReferenceEquals(c, _browser)) return new("screen-file-browser");

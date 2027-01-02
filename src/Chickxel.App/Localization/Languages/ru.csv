@@ -1113,6 +1113,12 @@ UiStrings.CanvasResize_FlipVerticalTip,"Отразить весь холст п�
 UiStrings.CanvasResize_Flipped,"Весь холст отражён {direction} (все слои и кадры, Ctrl+Z для отмены).","Flipped the whole canvas {direction} (all layers and frames, Ctrl+Z to undo)."
 UiStrings.CanvasResize_FromCenter,Привязка к центру холста,Anchor at canvas center
 UiStrings.CanvasResize_FromCenterTip,"Если включено, при изменении размера холста центр остаётся на месте, а двигаются оба края. Изображение остаётся на месте.","When on, resizing the canvas keeps the center fixed and moves both edges. The image stays in place."
+UiStrings.ToolBar_CanvasSizeTip,"Тяните маркеры холста или введите числа, чтобы изменить размер холста и изображения.",Drag the canvas handles or type numbers to resize the canvas and the image.
+UiStrings.ToolBar_LayerSizeTip,"Перемещает, масштабирует и поворачивает сразу все кадры этого слоя. Размер холста не меняется.","Moves, resizes and rotates every frame of this layer at once. The canvas size stays the same."
+UiStrings.SelectionHint_Cel,{key}: размер/поворот выделения,{key}: resize/rotate the selection
+UiStrings.SelectionHint_Layer,{key}: размер/поворот выделения во всех кадрах,{key}: resize/rotate the selection in all frames
+UiStrings.HandleHint_Left,Тянуть маркер: рисунок тоже растягивается,Drag a handle: stretch the art too
+UiStrings.HandleHint_Right,Тянуть маркер правой кнопкой: меняется только размер (рисунок прежний),Right-drag a handle: change only the size (art stays as is)
 UiStrings.CanvasResize_Image,Изображение,Image
 UiStrings.CanvasResize_NineSlice,Растянуть с 9-slice,Stretch with 9-slice
 UiStrings.CanvasResize_NineSliceNone,Нет границ 9-slice. Сначала задайте границы кадра или слоя инструментом 9-slice (S).,No 9-slice borders. Set the frame or layer borders with the 9-slice tool (S) first.
@@ -8747,19 +8753,19 @@ UiStrings.TilesetExport_Done,"Экспортировано файлов: {count}
 UiStrings.Psd_FileFilter,Документы Photoshop,Photoshop documents
 UiStrings.Psd_Opened,"Открыт {name}: слоёв — {layers}, {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
 UiStrings.Psd_WarningsIntro,Часть содержимого {name} не удалось импортировать как есть.,Some content of {name} could not be imported as is.
-UiStrings.Region_WindowTitle,Области,Regions
-UiStrings.Region_ListGroup,Список областей,Region list
+UiStrings.Region_WindowTitle,Хитбоксы,Hitboxes
+UiStrings.Region_ListGroup,Список хитбоксов,Hitbox list
 UiStrings.Region_PropsGroup,Свойства,Properties
 UiStrings.Region_FrameGroup,Этот кадр ({0}),This frame ({0})
 UiStrings.Region_KindBox,Прямоугольник,Box
 UiStrings.Region_KindPoint,Точка,Point
-UiStrings.Region_AddBoxTip,"Добавить область-прямоугольник, например хитбокс. Она создаётся с одним ключом на этом кадре.",Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
-UiStrings.Region_AddPointTip,"Добавить область-точку: точку действия, например дульный срез или руку. Она создаётся с одним ключом на этом кадре.",Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
-UiStrings.Region_Delete,Удалить область,Delete region
-UiStrings.Region_DeleteTip,Удаляет выбранную область вместе с её ключами на всех кадрах.,Deletes the selected region with its keys on every frame.
+UiStrings.Region_AddBoxTip,Добавить прямоугольник для проверки попаданий. Он создаётся с одним ключом на этом кадре.,Add a box: a rectangle for hit detection. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,"Добавить точку действия: например, дульный срез или руку. Она создаётся с одним ключом на этом кадре.",Add an action point: a point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,Удалить хитбокс,Delete hitbox
+UiStrings.Region_DeleteTip,Удаляет выбранный хитбокс вместе с его ключами на всех кадрах.,Deletes the selected hitbox with its keys on every frame.
 UiStrings.Region_MoveUp,Вверх,Move up
 UiStrings.Region_MoveDown,Вниз,Move down
-UiStrings.Region_MoveTip,Меняет порядок в списке. В экспортированных файлах области идут в этом порядке.,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_MoveTip,Меняет порядок в списке. В экспортированных файлах хитбоксы идут в этом порядке.,Changes the list order. Exported files list hitboxes in this order.
 UiStrings.Region_Name,Имя,Name
 UiStrings.Region_Kind,Тип,Kind
 UiStrings.Region_Color,Цвет,Color
@@ -8773,35 +8779,35 @@ UiStrings.Region_CenterTip,"Растягиваемый центр, когда п
 UiStrings.Region_Pivot,Пивот,Pivot
 UiStrings.Region_PivotTip,"Опорная точка, отмеряемая от левого верхнего угла прямоугольника. Экспортируется как pivot в JSON формата Aseprite.",A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
 UiStrings.Region_AddKey,Добавить ключ на этом кадре,Add key on this frame
-UiStrings.Region_AddKeyTip,"Добавляет ключ на этом кадре. Форма ключа действует до следующего ключа, поэтому после добавления правки меняют область только начиная с этого кадра.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_AddKeyTip,"Добавляет ключ на этом кадре. Форма ключа действует до следующего ключа, поэтому после добавления правки меняют хитбокс только начиная с этого кадра.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the hitbox from this frame on only."
 UiStrings.Region_RemoveKey,Удалить ключ,Remove key
 UiStrings.Region_RemoveKeyTip,Удаляет ключ на этом кадре. Отсюда продолжается форма предыдущего ключа.,Removes the key on this frame. From here the previous key's shape continues.
 UiStrings.Region_EmptyKey,Нет с этого кадра,None from this frame
-UiStrings.Region_EmptyKeyTip,"Добавляет на этом кадре ключ «нет». Область отсутствует до следующего ключа (например, хитбокс, который есть только на кадрах атаки).","Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_EmptyKeyTip,"Добавляет на этом кадре ключ «нет». Хитбокс отсутствует до следующего ключа (например, если он нужен только на кадрах атаки).","Adds a 'none' key on this frame. The hitbox is absent until the next key (a hitbox that exists only on attack frames, for example)."
 UiStrings.Region_Keys,Кадры с ключами: {0},Frames with keys: {0}
 UiStrings.Region_KeysNone,"Ключей нет, поэтому область не видна ни на одном кадре.","No keys, so it appears on no frame."
-UiStrings.Region_Empty,Областей пока нет. Добавьте область кнопками ниже или протяните по пустому месту холста инструментом «Область».,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
-UiStrings.Region_NoneSelected,"Область не выбрана. Щёлкните область на холсте или протяните по пустому месту, чтобы создать новую.","No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Empty,Хитбоксов пока нет. Добавьте хитбокс кнопками ниже или протяните по пустому месту холста инструментом «Хитбокс».,"No hitboxes yet. Add one with the buttons below, or drag empty canvas space with the Hitbox tool."
+UiStrings.Region_NoneSelected,"Хитбокс не выбран. Щёлкните хитбокс на холсте или протяните по пустому месту, чтобы создать новый.","No hitbox selected. Click a hitbox on the canvas, or drag empty space to make a new one."
 UiStrings.Region_Close,Закрыть,Close
 UiStrings.Region_StatusNone,Нет на этом кадре,Not on this frame
 UiStrings.Region_StatusPoint,"Точка ({0}, {1})","Point ({0}, {1})"
 UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
 UiStrings.Region_StatusKeyed,{0} · ключ,{0} · key
-UiStrings.Region_OptionsTitle,Область,Region
+UiStrings.Region_OptionsTitle,Хитбокс,Hitbox
 UiStrings.Region_OptionsInfo,"Размещает хитбоксы (прямоугольники) и точки действия (точки) по кадрам.
-· Протяните по пустому месту, чтобы создать область; тяните область, чтобы переместить её; тяните углы или стороны выбранного прямоугольника, чтобы изменить размер (привязка к пиксельной сетке)
+· Протяните по пустому месту, чтобы создать хитбокс; тяните хитбокс, чтобы переместить его; тяните углы или стороны выбранного прямоугольника, чтобы изменить размер (привязка к пиксельной сетке)
 · Форма ключа действует до следующего ключа. Чтобы изменить форму на другом кадре, сначала добавьте там ключ.
-· Клавиши со стрелками сдвигают выбранную область на 1px (с Shift — на 8px).
+· Клавиши со стрелками сдвигают выбранный хитбокс на 1px (с Shift — на 8px).
 · Экспорт: meta.slices в JSON формата Aseprite, BoxCollider2D и пустые объекты в префабах Unity, Area2D и Marker2D в сценах Godot","Places hitboxes (boxes) and action points (points) per frame.
-· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· Drag empty space for a new hitbox, drag a hitbox to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
 · A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
-· Arrow keys move the selected region by 1px (Shift 8px).
+· Arrow keys move the selected hitbox by 1px (Shift 8px).
 · Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
-UiStrings.Region_NewKind,Новая область,New region
-UiStrings.Region_NewBoxTip,Протягивание по пустому месту создаёт область-прямоугольник.,Dragging empty space makes a box region.
-UiStrings.Region_NewPointTip,Щелчок по пустому месту создаёт область-точку.,Clicking empty space makes a point region.
-UiStrings.Region_OpenList,Список областей…,Region list…
-UiStrings.Region_OpenListTip,"Открывает окно «Области»: изменение имени, типа, цвета, пользовательских данных и точных координат.","Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.Region_NewKind,Новый хитбокс,New hitbox
+UiStrings.Region_NewBoxTip,Протягивание по пустому месту создаёт прямоугольник.,Dragging empty space makes a box.
+UiStrings.Region_NewPointTip,Щелчок по пустому месту создаёт точку действия.,Clicking empty space makes an action point.
+UiStrings.Region_OpenList,Список хитбоксов…,Hitbox list…
+UiStrings.Region_OpenListTip,"Открывает окно «Хитбоксы»: изменение имени, типа, цвета, пользовательских данных и точных координат.","Opens the Hitboxes window: edit name, kind, color, user data, and exact coordinates."
 UiStrings.UserData_LayerMenu,Пользовательские данные…,User data…
 UiStrings.UserData_LayerTitle,Пользовательские данные — {0},User data — {0}
 UiStrings.UserData_Prompt,"Произвольный текст, который читает код вашей игры. Экспортируется как data в JSON формата Aseprite; оставьте пустым, чтобы удалить.","Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
@@ -8868,12 +8874,12 @@ MainStrings.Menu_Edit_ColorMode,Цветовой режим,Color mode
 MainStrings.Menu_Edit_ColorMode_Rgb,Цвета RGB,RGB color
 MainStrings.Menu_Edit_ColorMode_Indexed,Индексированные цвета…,Indexed color…
 MainStrings.Menu_Edit_ColorMode_Cleanup,Очистить палитру…,Clean up palette…
-MainStrings.Tool_Region_Name,Область,Region
-MainStrings.Tool_Region_Hint,"Хитбоксы и точки действия: протяните по пустому месту, чтобы создать прямоугольник или точку; тяните область, чтобы переместить, или угол, чтобы изменить размер · Правый щелчок: меню ключей","Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
-MainStrings.Bar_Regions,Области,Regions
-MainStrings.Bar_RegionsTip,Показать области: хитбоксы и точки действия этого кадра в виде цветных прямоугольников и точек с именами,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
-MainStrings.Menu_View_ShowRegions,Показать области,Show regions
-MainStrings.Menu_FrameLayer_Regions,"Области (хитбоксы, точки действия)…","Regions (hitboxes, action points)…"
+MainStrings.Tool_Region_Name,Хитбокс,Hitbox
+MainStrings.Tool_Region_Hint,"Хитбоксы и точки действия: протяните по пустому месту, чтобы создать прямоугольник или точку; тяните хитбокс, чтобы переместить, или угол, чтобы изменить размер · Правый щелчок: меню ключей","Hitboxes and action points: drag empty space to make a box or point, drag a hitbox to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,Хитбоксы,Hitboxes
+MainStrings.Bar_RegionsTip,Показать хитбоксы: хитбоксы и точки действия этого кадра в виде цветных прямоугольников и точек с именами,Show hitboxes: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,Показать хитбоксы,Show hitboxes
+MainStrings.Menu_FrameLayer_Regions,Хитбоксы и точки действия…,Hitboxes and action points…
 MainStrings.Timelapse_Menu,Экспорт таймлапса…,Export Timelapse…
 CoreStrings.Aseprite_InvalidFile,"Это не файл Aseprite, или его заголовок повреждён.","Not an Aseprite file, or its header is damaged."
 CoreStrings.Aseprite_Truncated,Файл Aseprite неожиданно обрывается (он скопирован не полностью или повреждён).,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
@@ -9264,18 +9270,18 @@ Examples:
 DomainStrings.TileExport_SheetTooLarge,"Лист тайлов тайлсета ""{name}"" слишком велик (не более {max}px по стороне).","The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
 DomainStrings.TileExport_ObjectLayer,{floor} · объекты,{floor} · objects
 DomainStrings.TileExport_GodotRange,"Тайлы на слое ""{layer}"" выходят за диапазон ячеек тайлмапа Godot (от -32768 до 32767).","Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
-DomainStrings.Region_Add,Добавить область,Add region
-DomainStrings.Region_Edit,Изменить область,Edit region
-DomainStrings.Region_Delete,Удалить область,Delete region
-DomainStrings.Region_Move,Изменить порядок областей,Reorder region
-DomainStrings.Region_SetKey,Добавить ключ области,Add region key
-DomainStrings.Region_RemoveKey,Удалить ключ области,Remove region key
-DomainStrings.Region_Shape,Изменить форму области,Change region shape
+DomainStrings.Region_Add,Добавить хитбокс,Add hitbox
+DomainStrings.Region_Edit,Изменить хитбокс,Edit hitbox
+DomainStrings.Region_Delete,Удалить хитбокс,Delete hitbox
+DomainStrings.Region_Move,Изменить порядок хитбоксов,Reorder hitbox
+DomainStrings.Region_SetKey,Добавить ключ хитбокса,Add hitbox key
+DomainStrings.Region_RemoveKey,Удалить ключ хитбокса,Remove hitbox key
+DomainStrings.Region_Shape,Изменить форму хитбокса,Change hitbox shape
 DomainStrings.Region_UserData,Пользовательские данные,User data
-DomainStrings.Region_EmptyName,Имя области пустое.,Region name is empty.
-DomainStrings.Region_DuplicateName,Область с таким именем уже существует: {name},A region with this name already exists: {name}
-DomainStrings.Region_TooMany,В документе может быть не более {max} областей.,A document can have up to {max} regions.
-DomainStrings.Region_BadFileEntries,Из файла удалены нечитаемые записи областей: {count}.,Removed {count} unreadable region entries from the file.
+DomainStrings.Region_EmptyName,Имя хитбокса пустое.,Hitbox name is empty.
+DomainStrings.Region_DuplicateName,Хитбокс с таким именем уже существует: {name},A hitbox with this name already exists: {name}
+DomainStrings.Region_TooMany,В документе может быть не более {max} хитбоксов.,A document can have up to {max} hitboxes.
+DomainStrings.Region_BadFileEntries,Из файла удалены нечитаемые записи хитбоксов: {count}.,Removed {count} unreadable hitbox entries from the file.
 DomainStrings.AnimEvent_SoundMissing,Не удалось найти звуковой файл маркера звука: {path},Couldn't find the sound file of a sound marker: {path}
 DomainStrings.AnimEvent_SoundFormat,"Маркеры звука могут использовать только файлы wav, ogg или mp3: {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
 DomainStrings.Timelapse_IndexUnreadable,"Не удалось прочитать запись таймлапса, поэтому файл открывается без неё (изображение не изменилось).","Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."

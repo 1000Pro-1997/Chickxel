@@ -1090,6 +1090,12 @@ UiStrings.CanvasResize_FlipVerticalTip,"Lật toàn bộ canvas theo chiều d�
 UiStrings.CanvasResize_Flipped,"Đã lật toàn bộ canvas {direction} (mọi lớp và khung hình, Ctrl+Z để hoàn tác).","Flipped the whole canvas {direction} (all layers and frames, Ctrl+Z to undo)."
 UiStrings.CanvasResize_FromCenter,Neo ở giữa canvas,Anchor at canvas center
 UiStrings.CanvasResize_FromCenterTip,"Khi bật, đổi kích thước canvas sẽ giữ cố định điểm giữa và di chuyển cả hai cạnh. Hình ảnh giữ nguyên vị trí.","When on, resizing the canvas keeps the center fixed and moves both edges. The image stays in place."
+UiStrings.ToolBar_CanvasSizeTip,Kéo các tay cầm của canvas hoặc nhập số để đổi kích thước canvas và hình.,Drag the canvas handles or type numbers to resize the canvas and the image.
+UiStrings.ToolBar_LayerSizeTip,"Di chuyển, đổi kích thước và xoay mọi khung hình của lớp này cùng lúc. Kích thước canvas giữ nguyên.","Moves, resizes and rotates every frame of this layer at once. The canvas size stays the same."
+UiStrings.SelectionHint_Cel,{key}: đổi kích thước/xoay vùng chọn,{key}: resize/rotate the selection
+UiStrings.SelectionHint_Layer,{key}: đổi kích thước/xoay vùng chọn ở mọi khung hình,{key}: resize/rotate the selection in all frames
+UiStrings.HandleHint_Left,Kéo tay cầm: hình vẽ giãn theo,Drag a handle: stretch the art too
+UiStrings.HandleHint_Right,Kéo tay cầm bằng chuột phải: chỉ đổi kích thước (hình vẽ giữ nguyên),Right-drag a handle: change only the size (art stays as is)
 UiStrings.CanvasResize_Image,Hình ảnh,Image
 UiStrings.CanvasResize_NineSlice,Kéo giãn với 9-slice,Stretch with 9-slice
 UiStrings.CanvasResize_NineSliceNone,Không có viền 9-slice. Hãy đặt viền khung hình hoặc lớp bằng công cụ 9-slice (S) trước.,No 9-slice borders. Set the frame or layer borders with the 9-slice tool (S) first.
@@ -8724,19 +8730,19 @@ UiStrings.TilesetExport_Done,"Đã xuất {count} tệp.
 UiStrings.Psd_FileFilter,Tài liệu Photoshop,Photoshop documents
 UiStrings.Psd_Opened,"Đã mở {name}: {layers} lớp, {width}×{height}","Opened {name}: {layers} layer(s), {width}×{height}"
 UiStrings.Psd_WarningsIntro,Một số nội dung của {name} không thể nhập nguyên trạng.,Some content of {name} could not be imported as is.
-UiStrings.Region_WindowTitle,Vùng,Regions
-UiStrings.Region_ListGroup,Danh sách vùng,Region list
+UiStrings.Region_WindowTitle,Hitbox,Hitboxes
+UiStrings.Region_ListGroup,Danh sách hitbox,Hitbox list
 UiStrings.Region_PropsGroup,Thuộc tính,Properties
 UiStrings.Region_FrameGroup,Khung hình này ({0}),This frame ({0})
 UiStrings.Region_KindBox,Hộp,Box
 UiStrings.Region_KindPoint,Điểm,Point
-UiStrings.Region_AddBoxTip,"Thêm vùng hộp: một hình chữ nhật, chẳng hạn hitbox. Vùng bắt đầu với một khóa ở khung hình này.",Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
-UiStrings.Region_AddPointTip,"Thêm vùng điểm: một điểm hành động, chẳng hạn đầu nòng súng hoặc bàn tay. Vùng bắt đầu với một khóa ở khung hình này.",Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
-UiStrings.Region_Delete,Xóa vùng,Delete region
-UiStrings.Region_DeleteTip,Xóa vùng đã chọn cùng các khóa của nó ở mọi khung hình.,Deletes the selected region with its keys on every frame.
+UiStrings.Region_AddBoxTip,Thêm hộp: một hình chữ nhật để nhận biết va chạm. Hộp bắt đầu với một khóa ở khung hình này.,Add a box: a rectangle for hit detection. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,Thêm điểm hành động: một điểm như đầu nòng súng hoặc bàn tay. Điểm bắt đầu với một khóa ở khung hình này.,Add an action point: a point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,Xóa hitbox,Delete hitbox
+UiStrings.Region_DeleteTip,Xóa hitbox đã chọn cùng các khóa của nó ở mọi khung hình.,Deletes the selected hitbox with its keys on every frame.
 UiStrings.Region_MoveUp,Chuyển lên,Move up
 UiStrings.Region_MoveDown,Chuyển xuống,Move down
-UiStrings.Region_MoveTip,Đổi thứ tự trong danh sách. Tệp xuất liệt kê các vùng theo thứ tự này.,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_MoveTip,Đổi thứ tự trong danh sách. Tệp xuất liệt kê các hitbox theo thứ tự này.,Changes the list order. Exported files list hitboxes in this order.
 UiStrings.Region_Name,Tên,Name
 UiStrings.Region_Kind,Loại,Kind
 UiStrings.Region_Color,Màu,Color
@@ -8750,35 +8756,35 @@ UiStrings.Region_CenterTip,"Phần giữa co giãn khi hộp được dùng làm
 UiStrings.Region_Pivot,Điểm xoay,Pivot
 UiStrings.Region_PivotTip,Điểm tham chiếu đo từ góc trên bên trái của hộp. Được xuất thành pivot trong JSON định dạng Aseprite.,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
 UiStrings.Region_AddKey,Thêm khóa ở khung hình này,Add key on this frame
-UiStrings.Region_AddKeyTip,"Thêm một khóa ở khung hình này. Hình dạng của một khóa kéo dài đến khóa kế tiếp, nên sau khi thêm, các chỉnh sửa chỉ thay đổi vùng từ khung hình này trở đi.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_AddKeyTip,"Thêm một khóa ở khung hình này. Hình dạng của một khóa kéo dài đến khóa kế tiếp, nên sau khi thêm, các chỉnh sửa chỉ thay đổi hitbox từ khung hình này trở đi.","Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the hitbox from this frame on only."
 UiStrings.Region_RemoveKey,Xóa khóa,Remove key
 UiStrings.Region_RemoveKeyTip,Xóa khóa ở khung hình này. Từ đây hình dạng của khóa trước đó sẽ tiếp tục.,Removes the key on this frame. From here the previous key's shape continues.
 UiStrings.Region_EmptyKey,Không có từ khung hình này,None from this frame
-UiStrings.Region_EmptyKeyTip,Thêm một khóa 'không có' ở khung hình này. Vùng sẽ vắng mặt cho đến khóa kế tiếp (ví dụ hitbox chỉ tồn tại ở các khung hình tấn công).,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_EmptyKeyTip,Thêm một khóa 'không có' ở khung hình này. Hitbox sẽ vắng mặt cho đến khóa kế tiếp (ví dụ hitbox chỉ tồn tại ở các khung hình tấn công).,"Adds a 'none' key on this frame. The hitbox is absent until the next key (a hitbox that exists only on attack frames, for example)."
 UiStrings.Region_Keys,Khung hình có khóa: {0},Frames with keys: {0}
 UiStrings.Region_KeysNone,"Không có khóa nào, nên vùng không xuất hiện ở khung hình nào.","No keys, so it appears on no frame."
-UiStrings.Region_Empty,"Chưa có vùng nào. Thêm bằng các nút bên dưới, hoặc kéo trên chỗ trống của canvas bằng công cụ Vùng.","No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
-UiStrings.Region_NoneSelected,"Chưa chọn vùng nào. Nhấp vào một vùng trên canvas, hoặc kéo trên chỗ trống để tạo vùng mới.","No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Empty,"Chưa có hitbox nào. Thêm bằng các nút bên dưới, hoặc kéo trên chỗ trống của canvas bằng công cụ Hitbox.","No hitboxes yet. Add one with the buttons below, or drag empty canvas space with the Hitbox tool."
+UiStrings.Region_NoneSelected,"Chưa chọn hitbox nào. Nhấp vào một hitbox trên canvas, hoặc kéo trên chỗ trống để tạo hitbox mới.","No hitbox selected. Click a hitbox on the canvas, or drag empty space to make a new one."
 UiStrings.Region_Close,Đóng,Close
 UiStrings.Region_StatusNone,Không có ở khung hình này,Not on this frame
 UiStrings.Region_StatusPoint,"Điểm ({0}, {1})","Point ({0}, {1})"
 UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
 UiStrings.Region_StatusKeyed,{0} · khóa,{0} · key
-UiStrings.Region_OptionsTitle,Vùng,Region
+UiStrings.Region_OptionsTitle,Hitbox,Hitbox
 UiStrings.Region_OptionsInfo,"Đặt hitbox (hộp) và điểm hành động (điểm) theo từng khung hình.
-· Kéo trên chỗ trống để tạo vùng mới, kéo một vùng để di chuyển, kéo góc hoặc cạnh của hộp đã chọn để đổi kích thước (bắt dính vào lưới điểm ảnh)
+· Kéo trên chỗ trống để tạo hitbox mới, kéo một hitbox để di chuyển, kéo góc hoặc cạnh của hộp đã chọn để đổi kích thước (bắt dính vào lưới điểm ảnh)
 · Hình dạng của một khóa kéo dài đến khóa kế tiếp. Để đổi hình dạng ở khung hình khác, hãy thêm khóa ở đó trước.
-· Phím mũi tên di chuyển vùng đã chọn 1px (Shift 8px).
+· Phím mũi tên di chuyển hitbox đã chọn 1px (Shift 8px).
 · Xuất: meta.slices trong JSON định dạng Aseprite, BoxCollider2D và đối tượng rỗng trong prefab Unity, Area2D và Marker2D trong scene Godot","Places hitboxes (boxes) and action points (points) per frame.
-· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· Drag empty space for a new hitbox, drag a hitbox to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
 · A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
-· Arrow keys move the selected region by 1px (Shift 8px).
+· Arrow keys move the selected hitbox by 1px (Shift 8px).
 · Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
-UiStrings.Region_NewKind,Vùng mới,New region
-UiStrings.Region_NewBoxTip,Kéo trên chỗ trống sẽ tạo vùng hộp.,Dragging empty space makes a box region.
-UiStrings.Region_NewPointTip,Nhấp vào chỗ trống sẽ tạo vùng điểm.,Clicking empty space makes a point region.
-UiStrings.Region_OpenList,Danh sách vùng…,Region list…
-UiStrings.Region_OpenListTip,"Mở cửa sổ Vùng: sửa tên, loại, màu, dữ liệu người dùng và tọa độ chính xác.","Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.Region_NewKind,Hitbox mới,New hitbox
+UiStrings.Region_NewBoxTip,Kéo trên chỗ trống sẽ tạo hộp.,Dragging empty space makes a box.
+UiStrings.Region_NewPointTip,Nhấp vào chỗ trống sẽ tạo điểm hành động.,Clicking empty space makes an action point.
+UiStrings.Region_OpenList,Danh sách hitbox…,Hitbox list…
+UiStrings.Region_OpenListTip,"Mở cửa sổ Hitbox: sửa tên, loại, màu, dữ liệu người dùng và tọa độ chính xác.","Opens the Hitboxes window: edit name, kind, color, user data, and exact coordinates."
 UiStrings.UserData_LayerMenu,Dữ liệu người dùng…,User data…
 UiStrings.UserData_LayerTitle,Dữ liệu người dùng — {0},User data — {0}
 UiStrings.UserData_Prompt,"Văn bản tự do để mã game của bạn đọc. Được xuất thành data trong JSON định dạng Aseprite; để trống để xóa.","Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
@@ -8845,12 +8851,12 @@ MainStrings.Menu_Edit_ColorMode,Chế độ màu,Color mode
 MainStrings.Menu_Edit_ColorMode_Rgb,Màu RGB,RGB color
 MainStrings.Menu_Edit_ColorMode_Indexed,Màu chỉ mục…,Indexed color…
 MainStrings.Menu_Edit_ColorMode_Cleanup,Làm sạch bảng màu…,Clean up palette…
-MainStrings.Tool_Region_Name,Vùng,Region
-MainStrings.Tool_Region_Hint,"Hitbox và điểm hành động: kéo trên chỗ trống để tạo hộp hoặc điểm, kéo một vùng để di chuyển hoặc kéo góc để đổi kích thước · Nhấp chuột phải: menu khóa","Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
-MainStrings.Bar_Regions,Vùng,Regions
-MainStrings.Bar_RegionsTip,Hiện vùng: hitbox và điểm hành động của khung hình này dưới dạng hộp và điểm có màu kèm tên,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
-MainStrings.Menu_View_ShowRegions,Hiện vùng,Show regions
-MainStrings.Menu_FrameLayer_Regions,"Vùng (hitbox, điểm hành động)…","Regions (hitboxes, action points)…"
+MainStrings.Tool_Region_Name,Hitbox,Hitbox
+MainStrings.Tool_Region_Hint,"Hitbox và điểm hành động: kéo trên chỗ trống để tạo hộp hoặc điểm, kéo một hitbox để di chuyển hoặc kéo góc để đổi kích thước · Nhấp chuột phải: menu khóa","Hitboxes and action points: drag empty space to make a box or point, drag a hitbox to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,Hitbox,Hitboxes
+MainStrings.Bar_RegionsTip,Hiện hitbox: hitbox và điểm hành động của khung hình này dưới dạng hộp và điểm có màu kèm tên,Show hitboxes: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,Hiện hitbox,Show hitboxes
+MainStrings.Menu_FrameLayer_Regions,Hitbox và điểm hành động…,Hitboxes and action points…
 MainStrings.Timelapse_Menu,Xuất timelapse…,Export Timelapse…
 CoreStrings.Aseprite_InvalidFile,"Không phải tệp Aseprite, hoặc phần đầu tệp bị hỏng.","Not an Aseprite file, or its header is damaged."
 CoreStrings.Aseprite_Truncated,Tệp Aseprite kết thúc bất ngờ (chưa được sao chép đầy đủ hoặc bị hỏng).,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
@@ -8966,18 +8972,18 @@ DomainStrings.Indexed_PngNoRoom,"Bảng màu {colors} màu cộng thêm một m�
 DomainStrings.TileExport_SheetTooLarge,"Sheet ô của tileset ""{name}"" quá lớn (tối đa {max}px mỗi cạnh).","The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
 DomainStrings.TileExport_ObjectLayer,{floor} · đối tượng,{floor} · objects
 DomainStrings.TileExport_GodotRange,"Các ô trên lớp ""{layer}"" nằm ngoài phạm vi ô của tilemap Godot (-32768 đến 32767).","Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
-DomainStrings.Region_Add,Thêm vùng,Add region
-DomainStrings.Region_Edit,Sửa vùng,Edit region
-DomainStrings.Region_Delete,Xóa vùng,Delete region
-DomainStrings.Region_Move,Sắp xếp lại vùng,Reorder region
-DomainStrings.Region_SetKey,Thêm khóa vùng,Add region key
-DomainStrings.Region_RemoveKey,Xóa khóa vùng,Remove region key
-DomainStrings.Region_Shape,Đổi hình dạng vùng,Change region shape
+DomainStrings.Region_Add,Thêm hitbox,Add hitbox
+DomainStrings.Region_Edit,Sửa hitbox,Edit hitbox
+DomainStrings.Region_Delete,Xóa hitbox,Delete hitbox
+DomainStrings.Region_Move,Sắp xếp lại hitbox,Reorder hitbox
+DomainStrings.Region_SetKey,Thêm khóa hitbox,Add hitbox key
+DomainStrings.Region_RemoveKey,Xóa khóa hitbox,Remove hitbox key
+DomainStrings.Region_Shape,Đổi hình dạng hitbox,Change hitbox shape
 DomainStrings.Region_UserData,Dữ liệu người dùng,User data
-DomainStrings.Region_EmptyName,Tên vùng đang trống.,Region name is empty.
-DomainStrings.Region_DuplicateName,Đã có vùng mang tên này: {name},A region with this name already exists: {name}
-DomainStrings.Region_TooMany,Một tài liệu có thể có tối đa {max} vùng.,A document can have up to {max} regions.
-DomainStrings.Region_BadFileEntries,Đã loại {count} mục vùng không đọc được khỏi tệp.,Removed {count} unreadable region entries from the file.
+DomainStrings.Region_EmptyName,Tên hitbox đang trống.,Hitbox name is empty.
+DomainStrings.Region_DuplicateName,Đã có hitbox mang tên này: {name},A hitbox with this name already exists: {name}
+DomainStrings.Region_TooMany,Một tài liệu có thể có tối đa {max} hitbox.,A document can have up to {max} hitboxes.
+DomainStrings.Region_BadFileEntries,Đã loại {count} mục hitbox không đọc được khỏi tệp.,Removed {count} unreadable hitbox entries from the file.
 DomainStrings.AnimEvent_SoundMissing,Không tìm thấy tệp âm thanh của một mốc âm thanh: {path},Couldn't find the sound file of a sound marker: {path}
 DomainStrings.AnimEvent_SoundFormat,"Mốc âm thanh chỉ dùng được tệp wav, ogg hoặc mp3: {path}","Sound markers can only use wav, ogg or mp3 files: {path}"
 DomainStrings.Timelapse_IndexUnreadable,"Không đọc được bản ghi timelapse, nên tệp được mở mà không có nó (hình vẽ không thay đổi).","Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."

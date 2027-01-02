@@ -1113,6 +1113,12 @@ UiStrings.CanvasResize_FlipVerticalTip,垂直翻轉整個畫布（所有圖層�
 UiStrings.CanvasResize_Flipped,已{direction}翻轉整個畫布（所有圖層與影格，Ctrl+Z 復原）。,"Flipped the whole canvas {direction} (all layers and frames, Ctrl+Z to undo)."
 UiStrings.CanvasResize_FromCenter,以畫布中心為錨點,Anchor at canvas center
 UiStrings.CanvasResize_FromCenterTip,開啟時，調整畫布大小會固定中心並移動兩側邊緣。圖像維持原位。,"When on, resizing the canvas keeps the center fixed and moves both edges. The image stays in place."
+UiStrings.ToolBar_CanvasSizeTip,拖曳畫布控點或輸入數字，變更畫布與圖像的大小。,Drag the canvas handles or type numbers to resize the canvas and the image.
+UiStrings.ToolBar_LayerSizeTip,一次移動、縮放並旋轉此圖層的所有影格。畫布大小保持不變。,"Moves, resizes and rotates every frame of this layer at once. The canvas size stays the same."
+UiStrings.SelectionHint_Cel,{key}：縮放/旋轉選取範圍,{key}: resize/rotate the selection
+UiStrings.SelectionHint_Layer,{key}：縮放/旋轉所有影格中的選取範圍,{key}: resize/rotate the selection in all frames
+UiStrings.HandleHint_Left,拖曳控點：圖案一起伸縮,Drag a handle: stretch the art too
+UiStrings.HandleHint_Right,右鍵拖曳控點：只改變大小（圖案不變）,Right-drag a handle: change only the size (art stays as is)
 UiStrings.CanvasResize_Image,圖像,Image
 UiStrings.CanvasResize_NineSlice,以 9-slice 拉伸,Stretch with 9-slice
 UiStrings.CanvasResize_NineSliceNone,沒有 9-slice 邊界。請先用 9-slice 工具（S）設定影格或圖層的邊界。,No 9-slice borders. Set the frame or layer borders with the 9-slice tool (S) first.
@@ -8747,19 +8753,19 @@ UiStrings.TilesetExport_Done,"已匯出 {count} 個檔案。
 UiStrings.Psd_FileFilter,Photoshop 文件,Photoshop documents
 UiStrings.Psd_Opened,已開啟 {name}：{layers} 個圖層，{width}×{height},"Opened {name}: {layers} layer(s), {width}×{height}"
 UiStrings.Psd_WarningsIntro,{name} 中有些內容無法原樣匯入。,Some content of {name} could not be imported as is.
-UiStrings.Region_WindowTitle,區域,Regions
-UiStrings.Region_ListGroup,區域清單,Region list
+UiStrings.Region_WindowTitle,判定框,Hitboxes
+UiStrings.Region_ListGroup,判定框清單,Hitbox list
 UiStrings.Region_PropsGroup,屬性,Properties
 UiStrings.Region_FrameGroup,此影格（{0}）,This frame ({0})
 UiStrings.Region_KindBox,方框,Box
 UiStrings.Region_KindPoint,點,Point
-UiStrings.Region_AddBoxTip,加入方框區域：例如判定框之類的矩形。一開始會在此影格有一個關鍵格。,Add a box region: a rectangle such as a hitbox. It starts with one key on this frame.
-UiStrings.Region_AddPointTip,加入點區域：例如槍口或手部之類的動作點。一開始會在此影格有一個關鍵格。,Add a point region: an action point such as a muzzle or a hand. It starts with one key on this frame.
-UiStrings.Region_Delete,刪除區域,Delete region
-UiStrings.Region_DeleteTip,刪除所選區域，連同它在所有影格上的關鍵格。,Deletes the selected region with its keys on every frame.
+UiStrings.Region_AddBoxTip,加入方框：用來判定命中的矩形。一開始會在此影格有一個關鍵格。,Add a box: a rectangle for hit detection. It starts with one key on this frame.
+UiStrings.Region_AddPointTip,加入動作點：例如槍口或手部的點。一開始會在此影格有一個關鍵格。,Add an action point: a point such as a muzzle or a hand. It starts with one key on this frame.
+UiStrings.Region_Delete,刪除判定框,Delete hitbox
+UiStrings.Region_DeleteTip,刪除所選判定框，連同它在所有影格上的關鍵格。,Deletes the selected hitbox with its keys on every frame.
 UiStrings.Region_MoveUp,上移,Move up
 UiStrings.Region_MoveDown,下移,Move down
-UiStrings.Region_MoveTip,變更清單順序。匯出的檔案會依此順序列出區域。,Changes the list order. Exported files list regions in this order.
+UiStrings.Region_MoveTip,變更清單順序。匯出的檔案會依此順序列出判定框。,Changes the list order. Exported files list hitboxes in this order.
 UiStrings.Region_Name,名稱,Name
 UiStrings.Region_Kind,類型,Kind
 UiStrings.Region_Color,顏色,Color
@@ -8773,35 +8779,35 @@ UiStrings.Region_CenterTip,將方框作為九宮格（9-slice）使用時會延�
 UiStrings.Region_Pivot,樞紐點,Pivot
 UiStrings.Region_PivotTip,從方框左上角量起的參考點。會匯出為 Aseprite 格式 JSON 的 pivot。,A reference point measured from the box's top-left corner. Exported as pivot in Aseprite-format JSON.
 UiStrings.Region_AddKey,在此影格加入關鍵格,Add key on this frame
-UiStrings.Region_AddKeyTip,在此影格加入關鍵格。關鍵格的形狀會持續到下一個關鍵格為止，因此加入之後，編輯只會改變從此影格起的區域。,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the region from this frame on only."
+UiStrings.Region_AddKeyTip,在此影格加入關鍵格。關鍵格的形狀會持續到下一個關鍵格為止，因此加入之後，編輯只會改變從此影格起的判定框。,"Adds a key on this frame. A key's shape lasts until the next key, so after adding one, edits change the hitbox from this frame on only."
 UiStrings.Region_RemoveKey,移除關鍵格,Remove key
 UiStrings.Region_RemoveKeyTip,移除此影格上的關鍵格。從這裡起會延續上一個關鍵格的形狀。,Removes the key on this frame. From here the previous key's shape continues.
 UiStrings.Region_EmptyKey,從此影格起無區域,None from this frame
-UiStrings.Region_EmptyKeyTip,在此影格加入「無」關鍵格。到下一個關鍵格之前，此區域都不存在（例如只存在於攻擊影格的判定框）。,"Adds a 'none' key on this frame. The region is absent until the next key (a hitbox that exists only on attack frames, for example)."
+UiStrings.Region_EmptyKeyTip,在此影格加入「無」關鍵格。到下一個關鍵格之前，此判定框都不存在（例如只存在於攻擊影格的判定框）。,"Adds a 'none' key on this frame. The hitbox is absent until the next key (a hitbox that exists only on attack frames, for example)."
 UiStrings.Region_Keys,有關鍵格的影格：{0},Frames with keys: {0}
 UiStrings.Region_KeysNone,沒有關鍵格，因此不會出現在任何影格上。,"No keys, so it appears on no frame."
-UiStrings.Region_Empty,尚無區域。請用下方的按鈕加入，或使用「區域」工具在畫布的空白處拖曳。,"No regions yet. Add one with the buttons below, or drag empty canvas space with the Region tool."
-UiStrings.Region_NoneSelected,未選取區域。請按一下畫布上的區域，或在空白處拖曳以建立新區域。,"No region selected. Click a region on the canvas, or drag empty space to make a new one."
+UiStrings.Region_Empty,尚無判定框。請用下方的按鈕加入，或使用「判定框」工具在畫布的空白處拖曳。,"No hitboxes yet. Add one with the buttons below, or drag empty canvas space with the Hitbox tool."
+UiStrings.Region_NoneSelected,未選取判定框。請按一下畫布上的判定框，或在空白處拖曳以建立新判定框。,"No hitbox selected. Click a hitbox on the canvas, or drag empty space to make a new one."
 UiStrings.Region_Close,關閉,Close
 UiStrings.Region_StatusNone,不在此影格上,Not on this frame
 UiStrings.Region_StatusPoint,"點（{0}, {1}）","Point ({0}, {1})"
 UiStrings.Region_StatusBox,"({0}, {1}) {2}×{3}","({0}, {1}) {2}×{3}"
 UiStrings.Region_StatusKeyed,{0} · 關鍵格,{0} · key
-UiStrings.Region_OptionsTitle,區域,Region
+UiStrings.Region_OptionsTitle,判定框,Hitbox
 UiStrings.Region_OptionsInfo,"逐影格放置判定框（方框）與動作點（點）。
-· 在空白處拖曳可建立新區域，拖曳區域可移動，拖曳所選方框的角或邊可調整大小（會貼齊像素格線）
+· 在空白處拖曳可建立新判定框，拖曳判定框可移動，拖曳所選方框的角或邊可調整大小（會貼齊像素格線）
 · 關鍵格的形狀會持續到下一個關鍵格為止。若要在其他影格改變形狀，請先在該影格加入關鍵格。
-· 方向鍵可將所選區域移動 1px（Shift 為 8px）。
+· 方向鍵可將所選判定框移動 1px（Shift 為 8px）。
 · 匯出：Aseprite 格式 JSON 的 meta.slices、Unity 預製物件的 BoxCollider2D 與空物件、Godot 場景的 Area2D 與 Marker2D","Places hitboxes (boxes) and action points (points) per frame.
-· Drag empty space for a new region, drag a region to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
+· Drag empty space for a new hitbox, drag a hitbox to move it, drag a selected box's corners or sides to resize it (snaps to the pixel grid)
 · A key's shape lasts until the next key. To change the shape on another frame, add a key there first.
-· Arrow keys move the selected region by 1px (Shift 8px).
+· Arrow keys move the selected hitbox by 1px (Shift 8px).
 · Export: meta.slices in Aseprite-format JSON, BoxCollider2D and empty objects in Unity prefabs, Area2D and Marker2D in Godot scenes"
-UiStrings.Region_NewKind,新區域,New region
-UiStrings.Region_NewBoxTip,在空白處拖曳會建立方框區域。,Dragging empty space makes a box region.
-UiStrings.Region_NewPointTip,在空白處按一下會建立點區域。,Clicking empty space makes a point region.
-UiStrings.Region_OpenList,區域清單…,Region list…
-UiStrings.Region_OpenListTip,開啟「區域」視窗：編輯名稱、類型、顏色、使用者資料與精確座標。,"Opens the Regions window: edit name, kind, color, user data, and exact coordinates."
+UiStrings.Region_NewKind,新判定框,New hitbox
+UiStrings.Region_NewBoxTip,在空白處拖曳會建立方框。,Dragging empty space makes a box.
+UiStrings.Region_NewPointTip,在空白處按一下會建立動作點。,Clicking empty space makes an action point.
+UiStrings.Region_OpenList,判定框清單…,Hitbox list…
+UiStrings.Region_OpenListTip,開啟「判定框」視窗：編輯名稱、類型、顏色、使用者資料與精確座標。,"Opens the Hitboxes window: edit name, kind, color, user data, and exact coordinates."
 UiStrings.UserData_LayerMenu,使用者資料…,User data…
 UiStrings.UserData_LayerTitle,使用者資料 — {0},User data — {0}
 UiStrings.UserData_Prompt,供您的遊戲程式碼讀取的自由文字。會匯出為 Aseprite 格式 JSON 的 data；留空即可移除。,"Free text for your game code to read. Exported as data in Aseprite-format JSON; leave it empty to remove it."
@@ -8868,12 +8874,12 @@ MainStrings.Menu_Edit_ColorMode,色彩模式,Color mode
 MainStrings.Menu_Edit_ColorMode_Rgb,RGB 色彩,RGB color
 MainStrings.Menu_Edit_ColorMode_Indexed,索引色…,Indexed color…
 MainStrings.Menu_Edit_ColorMode_Cleanup,整理調色盤…,Clean up palette…
-MainStrings.Tool_Region_Name,區域,Region
-MainStrings.Tool_Region_Hint,判定框與動作點：在空白處拖曳以建立方框或點，拖曳區域可移動，拖曳角可調整大小 · 按右鍵：關鍵格選單,"Hitboxes and action points: drag empty space to make a box or point, drag a region to move it or a corner to resize it · Right-click: key menu"
-MainStrings.Bar_Regions,區域,Regions
-MainStrings.Bar_RegionsTip,顯示區域：將此影格的判定框與動作點顯示為帶有名稱的彩色方框與點,Show regions: this frame's hitboxes and action points as colored boxes and points with their names
-MainStrings.Menu_View_ShowRegions,顯示區域,Show regions
-MainStrings.Menu_FrameLayer_Regions,區域（判定框、動作點）…,"Regions (hitboxes, action points)…"
+MainStrings.Tool_Region_Name,判定框,Hitbox
+MainStrings.Tool_Region_Hint,判定框與動作點：在空白處拖曳以建立方框或點，拖曳判定框可移動，拖曳角可調整大小 · 按右鍵：關鍵格選單,"Hitboxes and action points: drag empty space to make a box or point, drag a hitbox to move it or a corner to resize it · Right-click: key menu"
+MainStrings.Bar_Regions,判定框,Hitboxes
+MainStrings.Bar_RegionsTip,顯示判定框：將此影格的判定框與動作點顯示為帶有名稱的彩色方框與點,Show hitboxes: this frame's hitboxes and action points as colored boxes and points with their names
+MainStrings.Menu_View_ShowRegions,顯示判定框,Show hitboxes
+MainStrings.Menu_FrameLayer_Regions,判定框與動作點…,Hitboxes and action points…
 MainStrings.Timelapse_Menu,匯出縮時影片…,Export Timelapse…
 CoreStrings.Aseprite_InvalidFile,這不是 Aseprite 檔案，或其檔頭已損毀。,"Not an Aseprite file, or its header is damaged."
 CoreStrings.Aseprite_Truncated,Aseprite 檔案意外中斷（未完整複製或已損毀）。,The Aseprite file ends unexpectedly (it was not copied completely or is damaged).
@@ -9264,18 +9270,18 @@ Examples:
 DomainStrings.TileExport_SheetTooLarge,圖塊集「{name}」的圖塊表太大（每邊最多 {max}px）。,"The tile sheet of tileset ""{name}"" is too large (up to {max}px per side)."
 DomainStrings.TileExport_ObjectLayer,{floor} · 物件,{floor} · objects
 DomainStrings.TileExport_GodotRange,圖層「{layer}」上的圖塊超出 Godot 圖塊地圖的格子範圍（-32768 到 32767）。,"Tiles on layer ""{layer}"" are outside the cell range of a Godot tilemap (-32768 to 32767)."
-DomainStrings.Region_Add,加入區域,Add region
-DomainStrings.Region_Edit,編輯區域,Edit region
-DomainStrings.Region_Delete,刪除區域,Delete region
-DomainStrings.Region_Move,重新排列區域,Reorder region
-DomainStrings.Region_SetKey,加入區域關鍵格,Add region key
-DomainStrings.Region_RemoveKey,移除區域關鍵格,Remove region key
-DomainStrings.Region_Shape,變更區域形狀,Change region shape
+DomainStrings.Region_Add,加入判定框,Add hitbox
+DomainStrings.Region_Edit,編輯判定框,Edit hitbox
+DomainStrings.Region_Delete,刪除判定框,Delete hitbox
+DomainStrings.Region_Move,重新排列判定框,Reorder hitbox
+DomainStrings.Region_SetKey,加入判定框關鍵格,Add hitbox key
+DomainStrings.Region_RemoveKey,移除判定框關鍵格,Remove hitbox key
+DomainStrings.Region_Shape,變更判定框形狀,Change hitbox shape
 DomainStrings.Region_UserData,使用者資料,User data
-DomainStrings.Region_EmptyName,區域名稱是空的。,Region name is empty.
-DomainStrings.Region_DuplicateName,已有同名的區域：{name},A region with this name already exists: {name}
-DomainStrings.Region_TooMany,一份文件最多可有 {max} 個區域。,A document can have up to {max} regions.
-DomainStrings.Region_BadFileEntries,已從檔案中移除 {count} 個無法讀取的區域項目。,Removed {count} unreadable region entries from the file.
+DomainStrings.Region_EmptyName,判定框名稱是空的。,Hitbox name is empty.
+DomainStrings.Region_DuplicateName,已有同名的判定框：{name},A hitbox with this name already exists: {name}
+DomainStrings.Region_TooMany,一份文件最多可有 {max} 個判定框。,A document can have up to {max} hitboxes.
+DomainStrings.Region_BadFileEntries,已從檔案中移除 {count} 個無法讀取的判定框項目。,Removed {count} unreadable hitbox entries from the file.
 DomainStrings.AnimEvent_SoundMissing,找不到音效標記的音效檔案：{path},Couldn't find the sound file of a sound marker: {path}
 DomainStrings.AnimEvent_SoundFormat,音效標記只能使用 wav、ogg 或 mp3 檔案：{path},"Sound markers can only use wav, ogg or mp3 files: {path}"
 DomainStrings.Timelapse_IndexUnreadable,無法讀取縮時錄製內容，因此檔案會在不含它的情況下開啟（作品不受影響）。,"Couldn't read the timelapse recording, so the file opens without it (the artwork is unchanged)."

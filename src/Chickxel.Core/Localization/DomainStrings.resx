@@ -725,18 +725,18 @@
   <data name="TileExport_ObjectLayer" xml:space="preserve"><value>{floor} · 오브젝트</value><comment>floor = 층 이름</comment></data>
   <data name="TileExport_GodotRange" xml:space="preserve"><value>"{layer}" 레이어의 타일이 Godot 타일맵의 칸 범위(-32768~32767)를 벗어났습니다.</value><comment>layer = 레이어 이름</comment></data>
   <data name="TileExport_MapTooLarge" xml:space="preserve"><value>타일이 너무 멀리 떨어져 있어 Tiled 맵이 너무 큽니다({width}×{height}칸, 모두 {max}칸까지).</value><comment>width·height = 맵의 칸 수, max = 최대 칸 수(Tiled 내보내기 오류).</comment></data>
-  <data name="Region_Add" xml:space="preserve"><value>영역 추가</value></data>
-  <data name="Region_Edit" xml:space="preserve"><value>영역 편집</value></data>
-  <data name="Region_Delete" xml:space="preserve"><value>영역 삭제</value></data>
-  <data name="Region_Move" xml:space="preserve"><value>영역 순서 바꾸기</value></data>
-  <data name="Region_SetKey" xml:space="preserve"><value>영역 키 넣기</value></data>
-  <data name="Region_RemoveKey" xml:space="preserve"><value>영역 키 빼기</value></data>
-  <data name="Region_Shape" xml:space="preserve"><value>영역 모양 바꾸기</value></data>
+  <data name="Region_Add" xml:space="preserve"><value>히트박스 추가</value></data>
+  <data name="Region_Edit" xml:space="preserve"><value>히트박스 편집</value></data>
+  <data name="Region_Delete" xml:space="preserve"><value>히트박스 삭제</value></data>
+  <data name="Region_Move" xml:space="preserve"><value>히트박스 순서 바꾸기</value></data>
+  <data name="Region_SetKey" xml:space="preserve"><value>히트박스 키 넣기</value></data>
+  <data name="Region_RemoveKey" xml:space="preserve"><value>히트박스 키 빼기</value></data>
+  <data name="Region_Shape" xml:space="preserve"><value>히트박스 모양 바꾸기</value></data>
   <data name="Region_UserData" xml:space="preserve"><value>사용자 데이터</value></data>
-  <data name="Region_EmptyName" xml:space="preserve"><value>영역 이름이 비어 있습니다.</value></data>
-  <data name="Region_DuplicateName" xml:space="preserve"><value>이미 같은 이름의 영역이 있습니다: {name}</value><comment>name = 입력한 중복 영역 이름.</comment></data>
-  <data name="Region_TooMany" xml:space="preserve"><value>영역은 {max}개까지 둘 수 있습니다.</value><comment>max = 문서 하나의 영역 수 한도.</comment></data>
-  <data name="Region_BadFileEntries" xml:space="preserve"><value>파일의 영역 정보 가운데 읽을 수 없는 항목 {count}개를 뺐습니다.</value><comment>count = 버린 영역·키 수.</comment></data>
+  <data name="Region_EmptyName" xml:space="preserve"><value>히트박스 이름이 비어 있습니다.</value></data>
+  <data name="Region_DuplicateName" xml:space="preserve"><value>이미 같은 이름의 히트박스가 있습니다: {name}</value><comment>name = 입력한 중복 영역 이름.</comment></data>
+  <data name="Region_TooMany" xml:space="preserve"><value>히트박스는 {max}개까지 둘 수 있습니다.</value><comment>max = 문서 하나의 영역 수 한도.</comment></data>
+  <data name="Region_BadFileEntries" xml:space="preserve"><value>파일의 히트박스 정보 가운데 읽을 수 없는 항목 {count}개를 뺐습니다.</value><comment>count = 버린 영역·키 수.</comment></data>
   <data name="AnimEvent_SoundMissing" xml:space="preserve"><value>소리 마커의 소리 파일을 찾을 수 없습니다: {path}</value><comment>path = 소리 파일 경로(애니메이션 엔진 내보내기 오류).</comment></data>
   <data name="AnimEvent_SoundFormat" xml:space="preserve"><value>소리 마커에는 wav·ogg·mp3 파일만 쓸 수 있습니다: {path}</value><comment>path = 소리 파일 경로(애니메이션 엔진 내보내기 오류).</comment></data>
   <data name="AnimEvent_SoundTooLarge" xml:space="preserve"><value>소리 마커의 소리 파일이 너무 큽니다({mb}MB까지): {path}</value><comment>path = 소리 파일 경로, mb = 최대 크기(MB)(애니메이션 엔진 내보내기 오류).</comment></data>
