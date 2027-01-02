@@ -95,13 +95,20 @@ internal static class ToolFileHelp
     /// <summary>캔버스 컨트롤의 창 좌표 사각형.</summary>
     public static Rect CanvasRect(MainForm m) => ShotKit.Bounds(Canvas(m), m);
 
+    /// <summary>캔버스 왼쪽 아래에 손잡이·선택 안내가 보이는 상태인지.</summary>
+    public static bool HasHint(MainForm m) => Ctx(m) is var c && (c.IsTransforming || c.IsCanvasResizing || c.Selection.HasSelection);
+
+    /// <summary><paramref name="r"/>를 캔버스 왼쪽 아래 끝까지 넓힌다(그 자리의 안내 글이 잘리지 않게).</summary>
+    public static Rect WithHint(MainForm m, Rect r) => r.Union(new Rect(CanvasRect(m).BottomLeft, new Size(1, 1)).Translate(new Vector(0, -1)));
+
     /// <summary>캔버스 그림 둘레 + 오른쪽 도구 설정까지 한 번에(변형·캔버스 크기·9-slice처럼 둘이 함께 움직이는 모드).</summary>
     public static Rect CanvasAndOptions(MainForm m, double margin = 70)
     {
         var sprite = SpriteRect(m).Inflate(margin);
         var canvas = CanvasRect(m);
         var options = OptionsRect(m, 4);
-        double left = Math.Max(canvas.X, sprite.X);
+        // 손잡이·선택 안내(캔버스 왼쪽 아래)가 보이는 동안에는 글이 잘리지 않게 캔버스 왼쪽 끝부터
+        double left = HasHint(m) ? canvas.X : Math.Max(canvas.X, sprite.X);
         double top = Math.Max(canvas.Y, Math.Min(sprite.Y, options.Y));
         double bottom = Math.Max(Math.Min(canvas.Bottom, sprite.Bottom), options.Bottom);
         return new Rect(left, top, options.Right - left, bottom - top);
@@ -1061,7 +1068,7 @@ internal static class ToolsShots
         ToolFileHelp.Tool(k, "사각 선택");
         k.Drag(m, ToolFileHelp.At(m, 7, 3), ToolFileHelp.At(m, 42, 36));
         k.Settle(300);
-        var area = ToolFileHelp.SpriteRect(m).Inflate(40);
+        var area = ToolFileHelp.WithHint(m, ToolFileHelp.SpriteRect(m).Inflate(40));
         k.Save(m, crop: area, marks: [Selected()]);
 
         // 2: 자유 선택 — 끄는 중(선택될 영역이 파란 점선). 마우스를 떼기 전에 찍는다.
@@ -1250,7 +1257,7 @@ internal static class ToolsShots
         var corner = ToolFileHelp.At(m, moved[1].X, moved[1].Y);
         k.Click(m, ToolFileHelp.At(m, 20, 22), MouseButton.Right, settleMs: 500);
         var menu = ToolFileShotsMenus.OpenMenuRect(m) ?? throw new InvalidOperationException("transform menu did not open");
-        var crop = ToolFileHelp.SpriteRect(m).Inflate(30).Union(menu.Inflate(12));
+        var crop = ToolFileHelp.WithHint(m, ToolFileHelp.SpriteRect(m).Inflate(30).Union(menu.Inflate(12)));
         k.Save(m, "tools-transform-2", crop: ToolFileHelp.Clamp(crop, m), marks: [Around(corner, 14), menu.Inflate(4)], firstNumber: 11);
     }
 
