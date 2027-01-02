@@ -44,9 +44,9 @@ public static class VfxBinary
         if (bytes is null) throw new ArgumentNullException(nameof(bytes));
         using var stream = new MemoryStream(bytes, writable: false);
         using var r = new BinaryReader(stream, Encoding.UTF8);
-        if (r.ReadUInt32() != Magic) throw new InvalidDataException("치킥셀 VFX 이진 파일이 아닙니다");
+        if (r.ReadUInt32() != Magic) throw new InvalidDataException("This is not a Chickxel VFX binary file.");
         int version = r.ReadInt32();
-        if (version != SchemaVersion) throw new InvalidDataException($"VFX 이진 꼴 버전 {version}은 읽을 수 없습니다(이 런타임은 {SchemaVersion})");
+        if (version != SchemaVersion) throw new InvalidDataException($"Chickxel VFX binary version {version} can't be read (this runtime reads version {SchemaVersion}). Export again from Chickxel.");
         var fx = new VfxEffect
         {
             Name = r.ReadString(),
@@ -67,7 +67,7 @@ public static class VfxBinary
     private static int Count(BinaryReader r)
     {
         int n = r.ReadInt32();
-        if (n < 0 || n > MaxItems) throw new InvalidDataException("VFX 이진 파일의 목록 길이가 잘못됐습니다");
+        if (n < 0 || n > MaxItems) throw new InvalidDataException("The Chickxel VFX binary file is damaged (bad list length).");
         return n;
     }
 
@@ -102,7 +102,7 @@ public static class VfxBinary
             PivotY = r.ReadDouble(),
         };
         int w = r.ReadInt32(), h = r.ReadInt32();
-        if (w < 1 || h < 1 || w > MaxTextureSide || h > MaxTextureSide) throw new InvalidDataException("VFX 이진 파일의 그림 크기가 잘못됐습니다");
+        if (w < 1 || h < 1 || w > MaxTextureSide || h > MaxTextureSide) throw new InvalidDataException("The Chickxel VFX binary file is damaged (bad picture size).");
         var sheet = new PixelImage(w, h);
         var bytes = MemoryMarshal.AsBytes(sheet.Pixels.AsSpan(0, w * h));
         int read = 0;

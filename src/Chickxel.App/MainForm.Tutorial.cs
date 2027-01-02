@@ -600,7 +600,8 @@ public sealed partial class MainForm
             new()
             {
                 Id = "ai.settings",
-                Text = () => UiStrings.Tutorial_Ai_Settings,
+                Text = () => UiStrings.FormatTutorial_Ai_Settings(
+                    auto: UiStrings.AiDraw_Mode_Auto, generate: UiStrings.AiDraw_Mode_Generate, direct: UiStrings.AiDraw_Mode_Direct),
                 Target = () => Chat()?.TutorialDrawSettings,
                 PassThrough = true,
             },

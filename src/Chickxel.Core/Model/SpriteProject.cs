@@ -106,7 +106,7 @@ public sealed partial class SpriteProject
         return p;
     }
 
-    public static SpriteProject FromFrames(IReadOnlyList<PixelImage> images, IReadOnlyList<int> durationsMs, string? layerName = null)
+    public static SpriteProject FromFrames(IReadOnlyList<PixelImage> images, IReadOnlyList<int> durationsMs, string? layerName = null, IReadOnlyList<AnimationTag>? tags = null)
     {
         if (images.Count == 0) throw new ArgumentException(null, nameof(images));
         int w = images[0].Width, h = images[0].Height;
@@ -120,6 +120,20 @@ public sealed partial class SpriteProject
             var frame = new Frame { DurationMs = i < durationsMs.Count ? durationsMs[i] : Frame.DefaultDurationMs };
             p._frames.Add(frame);
             if (!image.IsRegionEmpty(image.Bounds)) p._cels[new(layer, frame, null)] = image;
+        }
+        foreach (var t in tags ?? [])
+        {
+            if (t.From < 0 || t.To < t.From || t.To >= p._frames.Count) throw new ArgumentException(null, nameof(tags));
+            t.Name = p.UniqueTagName(t.Name);
+            t.Color = AnimationTag.DefaultColors[p._tags.Count % AnimationTag.DefaultColors.Count];
+            p._tags.Add(t);
+        }
+        // 길이가 같은 태그(8방향 걷기 등)면 시트도 태그마다 한 줄이 되게 시작한다.
+        if (p._tags.Count > 1 && p._tags.All(t => t.Count == p._tags[0].Count) && p._tags.Sum(t => t.Count) == p._frames.Count)
+        {
+            p.Export.Common.Order = GridOrder.ByPartTag;
+            p.Export.Common.Grid = SheetGrid.Columns;
+            p.Export.Common.GridCount = p._tags[0].Count;
         }
         return p;
     }

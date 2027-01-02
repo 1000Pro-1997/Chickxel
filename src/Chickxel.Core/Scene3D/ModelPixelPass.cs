@@ -236,10 +236,10 @@ public static class ModelPixelPass
 
     /// <summary>
     /// 한 프레임만 나타나는 선 지우기(<see cref="ModelRenderSettings.StableLines"/>): 프레임마다 외곽선 자리(<see cref="FindOutline"/>)에서, 겉 외곽선 자리
-    /// (<paramref name="keep"/>)가 아닌 픽셀 가운데 앞뒤 프레임(처음·끝은 서로 이웃 — 되풀이 애니메이션) 어느 쪽에도 둘레 3×3 안에 선이 없는 것을 뺀 새 자리 목록.
+    /// (<paramref name="keep"/>)가 아닌 픽셀 가운데 앞뒤 프레임(되풀이 애니메이션 <paramref name="loop"/>이면 처음·끝도 서로 이웃) 어느 쪽에도 둘레 3×3 안에 선이 없는 것을 뺀 새 자리 목록.
     /// 프레임이 셋 미만이면 그대로.
     /// </summary>
-    public static int[][] DropFlickerLines(int[][] marks, int[][] keep, int width, int height)
+    public static int[][] DropFlickerLines(int[][] marks, int[][] keep, int width, int height, bool loop = true)
     {
         ArgumentNullException.ThrowIfNull(marks);
         ArgumentNullException.ThrowIfNull(keep);
@@ -263,11 +263,11 @@ public static class ModelPixelPass
             return false;
         }
         var result = new int[frames][];
-        var prev = Present(frames - 1);
+        var prev = loop ? Present(frames - 1) : new bool[n];
         var cur = Present(0);
         for (int f = 0; f < frames; f++)
         {
-            var next = Present((f + 1) % frames);
+            var next = loop || f + 1 < frames ? Present((f + 1) % frames) : new bool[n];
             var outer = new bool[n];
             for (int k = 0; k < keep[f].Length; k += 2) outer[keep[f][k]] = true;
             var list = new List<int>(marks[f].Length);

@@ -78,10 +78,11 @@ internal sealed class ToolAiPanel : Border
         // 자리 글이 없는 칸(3D 모델)은 모두 그 도구의 쪽으로
         Help(this, "AI panel");
 
-        // ── 머리줄: 제목 · AI·모델 고르기 · 새 대화 · 닫기, 아래 상태 글
+        // ── 머리줄: 제목 · 새 대화 · 닫기, 그 아래 AI·모델 고르기 · 사용량, 맨 아래 상태 글.
+        // 칸 폭(380px)에 제목과 모델 이름이 한 줄로 다 들어가지 않는 언어가 많아(영어 "Effect Maker AI" 등) 두 줄로 나눈다
         _picker = new AiModelPicker(settings, AiProvider.All, _ai.Provider, p => _states.GetValueOrDefault(p), p => _ = CheckAsync(p), openChat)
         {
-            MaxWidth = 200,
+            MaxWidth = 300,
             VerticalAlignment = VerticalAlignment.Center,
         };
         _picker.Picked += OnPicked;
@@ -92,14 +93,19 @@ internal sealed class ToolAiPanel : Border
         };
         _newChat = Ui.Button(UiStrings.S_ChatWindow_ChatWindow_ACBC4AE706, (_, _) => NewConversation()).Tip(spec.NewChatTip);
         var closeButton = Ui.IconButton(VectorIcon.X, UiStrings.EffectMakerAi_CloseTip, (_, _) => close(), size: 12);
-        var title = Ui.IconLabel(VectorIcon.Bot, spec.Title);
-        title.Children.OfType<TextBlock>().First().FontWeight = FontWeight.Bold;
-        title.VerticalAlignment = VerticalAlignment.Center;
+        var titleIcon = Ui.Icon(VectorIcon.Bot, 13);
+        titleIcon.Margin = new Thickness(0, 0, 5, 0);
+        DockPanel.SetDock(titleIcon, Dock.Left);
+        var titleText = new TextBlock { Text = spec.Title, FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
+        var title = new DockPanel { LastChildFill = true, VerticalAlignment = VerticalAlignment.Center, Children = { titleIcon, titleText } };
         var headerRow = new DockPanel { LastChildFill = true };
-        var headerButtons = Ui.Row(_picker, _usageRing, _newChat, closeButton);
+        var headerButtons = Ui.Row(_newChat, closeButton);
         DockPanel.SetDock(headerButtons, Dock.Right);
         headerRow.Children.Add(headerButtons);
         headerRow.Children.Add(title);
+        var pickerRow = Ui.Row(_picker, _usageRing);
+        pickerRow.HorizontalAlignment = HorizontalAlignment.Left;
+        pickerRow.Margin = new Thickness(0, 4, 0, 0);
         _status = new TextBlock { Foreground = AppTheme.DimTextBrush, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(2, 2, 2, 0) };
         var header = new Border
         {
@@ -107,7 +113,7 @@ internal sealed class ToolAiPanel : Border
             BorderBrush = AppTheme.BorderBrush,
             BorderThickness = new Thickness(0, 0, 0, 1),
             Padding = new Thickness(6, 4),
-            Child = new StackPanel { Children = { headerRow, _status } },
+            Child = new StackPanel { Children = { headerRow, pickerRow, _status } },
         };
         Help(header, "The header has the AI list");
         DockPanel.SetDock(header, Dock.Top);

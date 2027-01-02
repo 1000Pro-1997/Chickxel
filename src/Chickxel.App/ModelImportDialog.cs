@@ -54,6 +54,12 @@ public sealed partial class ModelImportDialog : DialogBase
     private readonly Border _dropHint;
     private readonly Button _importAnim;
     private readonly NumericUpDown _yaw, _pitch, _roll, _zoom, _fov, _lightYaw, _lightPitch, _ambient, _light, _steps, _turnFrames, _fps, _maxFrames;
+    /// <summary>애니메이션을 뽑을 방향 수와 한 번을 나눌 장 수(<see cref="_cycleOn"/>을 켰을 때 — 끄면 초당 프레임대로).</summary>
+    private readonly NumericUpDown _directions, _cycle;
+    /// <summary>'장 수로 나누기'와 '제자리'(앞으로 나아가는 애니메이션을 제자리에서).</summary>
+    private readonly CheckBox _cycleOn, _inPlace;
+    /// <summary>'기본 동작'(<see cref="MotionLibrary"/>) 메뉴 단추 — 모델이 없으면 마네킹으로 시작한다.</summary>
+    private readonly Button _motions;
     private readonly SizeField _size;
     private readonly NumericUpDown _colors, _crease, _colorEdge, _outlineWidth, _darken, _hueShift, _edgeLight;
     private readonly ComboBox _projection, _smooth, _mode, _clip, _outlineColorMode, _outlineObjects, _preset, _lightMode;
@@ -179,6 +185,11 @@ public sealed partial class ModelImportDialog : DialogBase
         _freeTurn = Ui.Check(UiStrings.Model_FreeTurn).Tip(UiStrings.Model_FreeTurnTip);
         _clip = Ui.Combo(200);
         _importAnim = Ui.Button(UiStrings.Model_ImportAnimation, (_, _) => Dispatcher.UIThread.Post(ImportAnimations)).Tip(UiStrings.Model_ImportAnimationTip);
+        _motions = Ui.Button(VectorIcon.Footprints, UiStrings.Model_Motions, (_, _) => MotionMenu()).Tip(UiStrings.Model_MotionsTip);
+        _directions = Ui.Num(1, ModelFrameOptions.MaxDirections, 1, 60).Presets(1, 4, 8, 16).Tip(UiStrings.Model_DirectionsTip);
+        _inPlace = Ui.Check(UiStrings.Model_InPlace).Tip(UiStrings.Model_InPlaceTip);
+        _cycleOn = Ui.Check(UiStrings.Model_CycleFrames).Tip(UiStrings.Model_CycleFramesTip);
+        _cycle = Ui.Num(1, ModelFrameOptions.MaxCycleFrames, 8, 60).Presets(4, 6, 8, 12, 16).Tip(UiStrings.Model_CycleFramesTip);
         FillClips(0);
         _fps = Ui.Num((decimal)ModelFrameOptions.MinFps, (decimal)ModelFrameOptions.MaxFps, 12, 60, decimals: 1).Presets(6, 8, 10, 12, 15, 24, 30);
         _maxFrames = Ui.Num(1, ModelFrameOptions.MaxFramesLimit, 120, 70).Presets(16, 32, 60, 120, 240);
@@ -289,7 +300,8 @@ public sealed partial class ModelImportDialog : DialogBase
             (UiStrings.Model_Size, _size),
             (UiStrings.Model_Frames, _mode),
             (UiStrings.Model_Turntable, Ui.Row(_turnFrames, _freeTurn)),
-            (UiStrings.Model_Clip, Ui.Row(_clip, _importAnim)),
+            (UiStrings.Model_Clip, Ui.Row(_clip, _motions, _importAnim)),
+            (UiStrings.Model_Directions, Ui.Row(_directions, _inPlace, _cycleOn, _cycle)),
             (UiStrings.Model_Fps, Ui.Row(_fps, Ui.Label(UiStrings.Model_MaxFrames), _maxFrames)));
         Grid.SetIsSharedSizeScope(output, true);
         previewBox.Children.Add(output);
@@ -364,12 +376,12 @@ public sealed partial class ModelImportDialog : DialogBase
         };
 
         _size.Changed += (_, _) => Sync();
-        foreach (var n in new[] { _yaw, _pitch, _roll, _zoom, _fov, _lightYaw, _lightPitch, _ambient, _light, _steps, _turnFrames, _fps, _maxFrames,
+        foreach (var n in new[] { _yaw, _pitch, _roll, _zoom, _fov, _lightYaw, _lightPitch, _ambient, _light, _steps, _turnFrames, _fps, _maxFrames, _directions, _cycle,
                      _colors, _crease, _colorEdge, _outlineWidth, _darken, _hueShift, _edgeLight })
             n.ValueChanged += (_, _) => Sync();
         foreach (var c in new[] { _projection, _smooth, _mode, _clip, _outlineColorMode, _outlineObjects, _lightMode }) c.SelectionChanged += (_, _) => Sync();
         foreach (var c in new[] { _textures, _hardAlpha, _outer, _outside, _inner, _creaseOn, _colorEdgeOn, _dominant, _strays, _cleanCorners,
-                     _dither, _stableShade, _stableLines, _edgeLightOn })
+                     _dither, _stableShade, _stableLines, _edgeLightOn, _cycleOn, _inPlace })
             c.IsCheckedChanged += (_, _) => Sync();
         _freeTurn.IsCheckedChanged += (_, _) =>
         {
@@ -386,7 +398,7 @@ public sealed partial class ModelImportDialog : DialogBase
         _frame.PropertyChanged += (_, e) =>
         {
             if (e.Property != RangeBase.ValueProperty) return;
-            _turnAngle.Text = $"{_frame.Value:0}°";
+            ShowFrameLabel();
             Schedule();
         };
         Closed += (_, _) =>
@@ -451,6 +463,9 @@ public sealed partial class ModelImportDialog : DialogBase
         Animation = Math.Max(0, _clip.SelectedIndex),
         Fps = (double)_fps.NumValue(),
         MaxFrames = (int)_maxFrames.NumValue(),
+        Directions = (int)_directions.NumValue(),
+        CycleFrames = _cycleOn.On() ? (int)_cycle.NumValue() : 0,
+        InPlace = _inPlace.On(),
     };
 
     /// <summary>창을 닫을 때(가져오기) 고른 설정을 다음 모델의 처음 값으로 기억한다.</summary>
@@ -541,6 +556,7 @@ public sealed partial class ModelImportDialog : DialogBase
     private void UseScene(ModelScene scene, string? path)
     {
         StopPlay();
+        _attachedMotions.Clear();
         SetScene(scene, resetColors: true);
         ModelPath = path;
         PixelSource = null;
@@ -685,7 +701,7 @@ public sealed partial class ModelImportDialog : DialogBase
         OkButton.Width = double.NaN;
         OkButton.MinWidth = 90;
         _mode.SelectedIndex = (int)ModelFrameMode.Still;
-        foreach (var c in new Control[] { _mode, _turnFrames, _clip, _fps })
+        foreach (var c in new Control[] { _mode, _turnFrames, _clip, _directions, _fps })
         {
             // 줄의 내용 칸(Ui.Row로 묶였으면 그 묶음)과 같은 줄의 이름 칸을 숨긴다
             Control cell = c;
@@ -753,6 +769,10 @@ public sealed partial class ModelImportDialog : DialogBase
         _turnFrames.Value = Clamp(_turnFrames, f.TurntableFrames);
         _fps.Value = Clamp(_fps, f.Fps);
         _maxFrames.Value = Clamp(_maxFrames, f.MaxFrames);
+        _directions.Value = Clamp(_directions, f.Directions);
+        _cycleOn.IsChecked = f.CycleFrames > 0;
+        if (f.CycleFrames > 0) _cycle.Value = Clamp(_cycle, f.CycleFrames);
+        _inPlace.IsChecked = f.InPlace;
         _syncing = false;
         Sync();
     }
@@ -843,7 +863,10 @@ public sealed partial class ModelImportDialog : DialogBase
         _syncing = true;
         var mode = (ModelFrameMode)Math.Clamp(_mode.SelectedIndex, 0, 2);
         _turnFrames.IsEnabled = _freeTurn.IsEnabled = mode == ModelFrameMode.Turntable;
-        _clip.IsEnabled = _fps.IsEnabled = _maxFrames.IsEnabled = mode == ModelFrameMode.Animation;
+        bool animated = mode == ModelFrameMode.Animation;
+        _clip.IsEnabled = _directions.IsEnabled = _inPlace.IsEnabled = _cycleOn.IsEnabled = animated;
+        _cycle.IsEnabled = animated && _cycleOn.On();
+        _fps.IsEnabled = _maxFrames.IsEnabled = animated && !_cycleOn.On();
         _fov.IsEnabled = _projection.SelectedIndex == 1;
         // 빛 없음이면 빛 칸은 쓰이지 않는다
         bool lit = _lightMode.SelectedIndex != (int)ModelLightMode.None;
@@ -870,10 +893,17 @@ public sealed partial class ModelImportDialog : DialogBase
         if (_frame.Value > _frame.Maximum) _frame.Value = _frame.Maximum;
         _frame.IsEnabled = _play.IsEnabled = free || frames.Count > 1;
         if (!free && frames.Count <= 1) StopPlay();
-        _player.Interval = TimeSpan.FromMilliseconds(free ? FreeTurnTickMs : ModelFrames.DurationMs(o));
-        _turnAngle.IsVisible = free;
-        _turnAngle.Text = $"{_frame.Value:0}°";
+        _player.Interval = TimeSpan.FromMilliseconds(free ? FreeTurnTickMs : ModelFrames.DurationMs(_scene, o));
         var r = RenderSettings;
+        if (!free && frames.Count > 0 && frames[^1].Direction > 0)
+        {
+            float front = ModelFrames.ViewYaw(_scene!, r.Yaw);
+            var names = frames.GroupBy(f => f.Direction).ToDictionary(g => g.Key, g => ModelFrames.DirectionName(front + g.First().YawOffset));
+            _directionOf = [.. frames.Select(f => names[f.Direction])];
+        }
+        else _directionOf = [];
+        _turnAngle.IsVisible = free || _directionOf.Length > 0;
+        ShowFrameLabel();
         _preview.SetOrientation(r);
         _preview.ShowLight = r.LightMode != ModelLightMode.None;
         SyncLightPlane(r);
@@ -881,10 +911,103 @@ public sealed partial class ModelImportDialog : DialogBase
         _lightDepth.Value = _lightPlane;
         // 막대는 원기둥 위 앞뒤 자리, 숫자는 빛이 정면에서 실제로 돌아간 각도
         _lightDepthValue.Text = $"{LightDepthOf(r):0}°";
-        _estimate.Text = _scene is null ? "" : UiStrings.FormatModel_Estimate(frames: frames.Count, width: r.Width, height: r.Height, ms: ModelFrames.DurationMs(o));
+        _estimate.Text = _scene is null ? "" : UiStrings.FormatModel_Estimate(frames: frames.Count, width: r.Width, height: r.Height, ms: ModelFrames.DurationMs(_scene, o));
+        // 방향 수를 곱해 너무 커지면 그리기 전에 알리고 가져오기를 막는다
+        bool tooLarge = ModelFrames.TooLarge(r.Width, r.Height, frames.Count);
+        if (tooLarge) _estimate.Text = ModelFrames.TooLargeMessage(r.Width, r.Height, frames.Count);
+        OkButton.IsEnabled = _scene is not null && !tooLarge;
+        // 3D 파일 저장·3D 레이어·픽셀로 넣기는 애니메이션 프레임을 그리지 않으므로 프레임 수와 상관없다
+        foreach (var b in _workspaceButtons) b.IsEnabled = _scene is not null;
         _syncing = false;
         Schedule();
         SettingsChanged();
+    }
+
+    /// <summary>여러 방향을 뽑을 때 프레임마다의 방향 이름(down·down_left…, 한 방향이면 빔).</summary>
+    private string[] _directionOf = [];
+
+    /// <summary>프레임 막대 옆 글: 자유 회전이면 각도, 여러 방향이면 그 프레임의 방향.</summary>
+    private void ShowFrameLabel()
+        => _turnAngle.Text = _directionOf.Length > 0 ? _directionOf[Math.Clamp((int)_frame.Value, 0, _directionOf.Length - 1)] : $"{_frame.Value:0}°";
+
+    /// <summary>지금 모델에 붙인 기본 동작 → 애니메이션 번호(모델에 원래 든 같은 이름의 애니메이션과 섞지 않게 따로 기억).</summary>
+    private readonly Dictionary<string, int> _attachedMotions = [];
+
+    /// <summary>'기본 동작' 메뉴: 고르면 지금 모델에 붙이고(<see cref="MotionLibrary.Attach"/>), 모델이 없으면 마네킹으로 시작한다.</summary>
+    private void MotionMenu()
+    {
+        var items = new List<object>();
+        foreach (var group in MotionLibrary.Groups)
+        {
+            if (items.Count > 0) items.Add(new Separator());
+            foreach (var id in group)
+            {
+                var item = new MenuItem { Header = MotionLibrary.DisplayName(id) };
+                item.Click += (_, _) => Dispatcher.UIThread.Post(() => UseMotion(id));
+                items.Add(item);
+            }
+        }
+        if (_scene is not null)
+        {
+            var mannequin = new MenuItem { Header = UiStrings.Model_Mannequin, Icon = Ui.Icon(VectorIcon.Cube, 14) };
+            mannequin.Click += (_, _) => Dispatcher.UIThread.Post(() => StartMannequin("Walk"));
+            items.Add(new Separator());
+            items.Add(mannequin);
+        }
+        PopupMenus.Show(_motions, items, PlacementMode.BottomEdgeAlignedLeft);
+    }
+
+    /// <summary>기본 동작을 지금 모델에 붙이고 고른다. 이미 붙인 동작이면 고르기만, 모델이 없으면 마네킹으로.</summary>
+    private void UseMotion(string id)
+    {
+        if (_baseScene is not { } scene)
+        {
+            StartMannequin(id);
+            return;
+        }
+        if (!_attachedMotions.TryGetValue(id, out int at))
+        {
+            AnimationImportResult? attached = null;
+            try
+            {
+                attached = MotionLibrary.Attach(scene, id);
+            }
+            catch (InvalidDataException)
+            {
+            }
+            if (attached is not { Added: > 0 })
+            {
+                Ui.Warn(this, UiStrings.Model_MotionNoSkeleton);
+                return;
+            }
+            scene = attached.Scene;
+            _attachedMotions[id] = at = scene.Animations.Count - 1;
+            SetScene(scene, resetColors: false);
+            _posed = null;
+            UpdateSummary();
+        }
+        PickMotion(at);
+    }
+
+    private void StartMannequin(string id)
+    {
+        UseScene(MotionLibrary.MannequinWith(id), null);
+        FitOverride = null;
+        _attachedMotions[id] = 0;
+        PickMotion(0);
+    }
+
+    /// <summary>붙인 동작을 고르고 한 번을 정해진 장 수로 나눠 뽑게 한다(방향 수는 그대로).</summary>
+    private void PickMotion(int index)
+    {
+        FillClips(index);
+        _syncing = true;
+        _mode.SelectedIndex = (int)ModelFrameMode.Animation;
+        _cycleOn.IsChecked = true;
+        _syncing = false;
+        _frame.Value = 0;
+        Sync();
+        if (_frame.Maximum > 0 && !_player.IsEnabled) TogglePlay();
     }
 
     /// <summary>빛이 정면(카메라 쪽)에서 몇 도 돌아가 있는지: 0° = 정면, 90° = 옆, 180° = 정뒤(빛 가로·세로·뒤쪽 여부로 잼).</summary>

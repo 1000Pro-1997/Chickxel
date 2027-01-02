@@ -560,10 +560,16 @@ internal static class TutorialShots
             });
             if (TutorialSpotlight.CurrentStepId != "pixelmodel.render") throw new InvalidOperationException("pixelmodel.render: step not reached");
             Snap(k, w, outDir, "pixelmodel.render");
-            // 첫 모달의 콜백이 반환된 뒤에 명령이 가져오기 창을 연다.
-            ShotKit.Later(150, () =>
+            // 누른 뒤 명령이 가져오기 창을 연다 — 뜰 때까지 기다린다(컴퓨터가 바쁘면 누르기 전에 타이머가 먼저 돈다, 10초 넘으면 실패).
+            var waited = System.Diagnostics.Stopwatch.StartNew();
+            void Import()
             {
                 var import = k.Windows.OfType<ModelImportDialog>().SingleOrDefault(w => w.IsVisible);
+                if (import is null && waited.Elapsed < TimeSpan.FromSeconds(10))
+                {
+                    ShotKit.Later(100, Import);
+                    return;
+                }
                 try
                 {
                     if (import is null) throw new InvalidOperationException("pixelmodel.import: import dialog missing");
@@ -574,7 +580,8 @@ internal static class TutorialShots
                     importError = e;
                     if (import is { IsVisible: true }) import.Close();
                 }
-            });
+            }
+            ShotKit.Later(150, Import);
             k.Click(ShotKit.Get<Control>(w, "OkButton"), settleMs: 0);
         }), auto: true);
         if (importError is not null) throw new InvalidOperationException("pixelmodel: failed to import", importError);

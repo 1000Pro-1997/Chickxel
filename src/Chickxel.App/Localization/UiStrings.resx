@@ -7913,7 +7913,7 @@ Chickxel.app을 응용 프로그램 폴더 등으로 옮긴 뒤 다시 실행하
   <data name="Pixelate_Pal_Distance_OkLab" xml:space="preserve"><value>OKLab</value></data>
   <data name="Pixelate_Pal_Distance_Ciede2000" xml:space="preserve"><value>CIEDE2000</value></data>
   <data name="Pixelate_Pal_Distance_OkLchHue" xml:space="preserve"><value>OKLCh 색상 가중</value></data>
-  <data name="Pixelate_Pal_Distance_Tip" xml:space="preserve"><value>칸이 팔레트 색을 고를 때(디더 없음), 고정 색, 색 빼기의 바꿀 색, 원본 색 고르기, '주요 색 변화' 점수에서 색이 얼마나 가까운지 재는 방법입니다. OKLCh 색상 가중(기본)과 CIEDE2000은 색상이 바뀌는 것(살구색 → 금색)을 가깝다고 보지 않고, OKLab는 곧은 거리입니다. 색 거리로 묶기는 이 거리로 색을 묶고, k-평균·OKLCH 묶기는 OKLab 그대로입니다.</value></data>
+  <data name="Pixelate_Pal_Distance_Tip" xml:space="preserve"><value>칸이 팔레트 색을 고를 때(디더 없음), 고정 색, 색 빼기의 바꿀 색, 원본 색 고르기, '큰 면 색 바뀜' 점수에서 색이 얼마나 가까운지 재는 방법입니다. OKLCh 색상 가중(기본)과 CIEDE2000은 색상이 바뀌는 것(살구색 → 금색)을 가깝다고 보지 않고, OKLab는 곧은 거리입니다. 색 거리로 묶기는 이 거리로 색을 묶고, k-평균·OKLCH 묶기는 OKLab 그대로입니다.</value></data>
   <data name="Pixelate_Pal_HueWeight_Tip" xml:space="preserve"><value>OKLCh 색상 가중의 색상 무게(0 = 색상 차 무시, 1 = OKLab와 같음, 기본 2, 클수록 색상 차를 더 크게 봄). 범위 0~1000이며, 아주 크게 하면 밝기·채도보다 색상이 같은 계열의 색을 거의 무조건 먼저 고릅니다.</value></data>
   <data name="Pixelate_Pal_ShadeFamily" xml:space="preserve"><value>명암 계열 우선</value></data>
   <data name="Pixelate_Pal_ShadeFamily_Tip" xml:space="preserve"><value>칸 색과 색상·채도가 비슷한 팔레트 색(같은 색의 밝고 어두운 칠)이 있으면, 밝기가 비슷한 다른 색상의 색보다 그 계열에서 밝기가 가장 가까운 색으로 바꿉니다. 디더링도 색상이 다른 유채색과는 섞지 않습니다(예: 진한 살구색 그늘이 금색이나 금색 점 무늬가 되지 않음).</value></data>
@@ -8118,9 +8118,9 @@ Chickxel.app을 응용 프로그램 폴더 등으로 옮긴 뒤 다시 실행하
   <data name="Pixelate_Opt_ContinueName" xml:space="preserve"><value>선택한 후보 이어서 최적화</value></data>
   <data name="Pixelate_Opt_ContinueTip" xml:space="preserve"><value>선택한 후보의 최고 설정에서 같은 프리셋을 새 시도 횟수·시간 예산으로 다시 돌립니다. 이전 시도 기록은 재사용하지 않으며 다른 후보는 그대로 둡니다.</value></data>
   <data name="Pixelate_Opt_Progress" xml:space="preserve"><value>{name}({index}/{count}) · 돌림 {pass} · 시도 {done}/{total} · 최고 점수 {score}</value></data>
-  <data name="Pixelate_Opt_Note" xml:space="preserve"><value>모든 후보를 같은 점수 기준으로 비교합니다. 점수용 색 거리는 '주요 색 변화'와 칸끼리 '원본과 닮음'에만 쓰며, 변환에 쓰는 색 거리를 바꾸지 않습니다.</value></data>
+  <data name="Pixelate_Opt_Note" xml:space="preserve"><value>모든 후보를 같은 점수 기준으로 비교합니다. 점수용 색 거리는 '큰 면 색 바뀜'과 칸끼리 '원본과 닮음'에만 쓰며, 변환에 쓰는 색 거리를 바꾸지 않습니다.</value></data>
   <data name="Pixelate_Opt_SettingsTitle" xml:space="preserve"><value>자동 최적화 설정</value></data>
-  <data name="Pixelate_Opt_ScoreDistance" xml:space="preserve"><value>점수용 색 거리(주요 색 변화·칸끼리 닮음)</value></data>
+  <data name="Pixelate_Opt_ScoreDistance" xml:space="preserve"><value>점수용 색 거리(큰 면 색 바뀜·칸끼리 닮음)</value></data>
   <data name="Pixelate_Opt_FidelityMode" xml:space="preserve"><value>원본과 닮음</value><comment>0. 최적화 기준: '원본과 닮음' 색 차이를 재는 방식 고르기 앞 이름</comment></data>
   <data name="Pixelate_Opt_Fidelity_Cell" xml:space="preserve"><value>칸끼리</value></data>
   <data name="Pixelate_Opt_Fidelity_Blended" xml:space="preserve"><value>주변과 섞어 보기</value></data>
@@ -8459,11 +8459,8 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="Assets_Menu" xml:space="preserve"><value>에셋 관리자…</value></data>
   <data name="Assets_ManagerButton" xml:space="preserve"><value>에셋 관리자</value></data>
   <data name="Assets_ManagerTip" xml:space="preserve"><value>내 에셋과 받은 에셋을 보고, 가져오고 내보내고 지웁니다.</value></data>
-  <data name="Assets_TabInstalled" xml:space="preserve"><value>설치됨</value></data>
-  <data name="Assets_TabStore" xml:space="preserve"><value>상점</value></data>
   <data name="Assets_OpenWebsite" xml:space="preserve"><value>홈페이지에서 보기</value></data>
   <data name="Assets_OpenWebsiteTip" xml:space="preserve"><value>chickxel.com의 에셋 쪽을 브라우저에서 엽니다(효과나 그라데이션을 거르고 있으면 그 탭).</value></data>
-  <data name="Assets_TabUpdates" xml:space="preserve"><value>업데이트</value></data>
   <data name="Assets_FilterEffects" xml:space="preserve"><value>효과</value></data>
   <data name="Assets_FilterGradients" xml:space="preserve"><value>그라데이션</value></data>
   <data name="Assets_Search" xml:space="preserve"><value>이름 검색</value></data>
@@ -10471,6 +10468,94 @@ CIEDE2000: 눈에 보이는 색차 ΔE00으로 잽니다(100% ≈ ΔE 120). 더 
   <data name="Model_ModeTurntable" xml:space="preserve"><value>한 바퀴 돌려 보기</value></data>
   <data name="Model_ModeAnimation" xml:space="preserve"><value>애니메이션</value></data>
   <data name="Model_Turntable" xml:space="preserve"><value>돌려 보기 프레임 수</value></data>
+  <data name="Model_Motions" xml:space="preserve"><value>기본 동작</value></data>
+  <data name="Model_MotionsTip" xml:space="preserve"><value>앱에 든 걷기·달리기·공격 같은 동작을 이 모델의 뼈에 붙입니다(뼈 이름이 달라도 사람 모양 뼈대면 맞춤). 모델이 없으면 마네킹으로 시작합니다.</value></data>
+  <data name="Model_Mannequin" xml:space="preserve"><value>마네킹으로 시작</value></data>
+  <data name="Model_MotionNoSkeleton" xml:space="preserve"><value>이 모델에는 사람 모양 뼈대가 없어 기본 동작을 붙일 수 없습니다. 팔·다리 뼈가 든 모델(GLB·FBX)을 열어 주세요.</value></data>
+  <data name="Model_Directions" xml:space="preserve"><value>방향 수</value></data>
+  <data name="Model_DirectionsTip" xml:space="preserve"><value>같은 동작을 한 바퀴를 이 수만큼 나눈 방향에서 뽑습니다(8 = 8방향 걷기). 방향마다 태그가 붙고, 시트는 방향마다 한 줄로 내보냅니다.</value></data>
+  <data name="Model_InPlace" xml:space="preserve"><value>제자리</value></data>
+  <data name="Model_InPlaceTip" xml:space="preserve"><value>앞으로 나아가는 애니메이션도 제자리에서 움직이게 합니다(들썩임은 그대로).</value></data>
+  <data name="Model_CycleFrames" xml:space="preserve"><value>장 수로 나누기</value></data>
+  <data name="Model_CycleFramesTip" xml:space="preserve"><value>초당 프레임 대신 애니메이션 한 번을 이 수의 프레임으로 고르게 나눕니다. 되풀이 동작은 마지막과 처음이 겹치지 않습니다.</value></data>
+  <data name="Rig_Menu" xml:space="preserve"><value>뼈 심어 움직이기…</value></data>
+  <data name="Rig_Title" xml:space="preserve"><value>뼈 심어 움직이기</value></data>
+  <data name="Rig_Make" xml:space="preserve"><value>애니메이션 만들기</value></data>
+  <data name="Rig_Source" xml:space="preserve"><value>부위와 뼈</value></data>
+  <data name="Rig_SourceTip" xml:space="preserve"><value>옆모습 그림에서 찾은 부위(색)와 뼈입니다. 관절을 끌어 옮기거나, 아래에서 부위를 골라 칠해 고칩니다.
+휠: 확대 · 가운데 단추로 끌기: 옮기기 · 관절 옮기기에서 빈 곳 두 번 누르기: 맞추기</value></data>
+  <data name="Rig_Preview" xml:space="preserve"><value>움직이는 모습</value></data>
+  <data name="Rig_PreviewTip" xml:space="preserve"><value>땅의 눈금이 나아간 만큼 뒤로 흐릅니다. 짚은 발이 눈금과 함께 움직이면 미끄러지지 않는 걸음입니다. 누르면 멈추고, 다시 누르면 이어 갑니다.</value></data>
+  <data name="Rig_Paused" xml:space="preserve"><value>멈춤</value></data>
+  <data name="Rig_FrameOf" xml:space="preserve"><value>{frame}/{count}</value></data>
+  <data name="Rig_GroupEdit" xml:space="preserve"><value>고치기</value></data>
+  <data name="Rig_ToolJoints" xml:space="preserve"><value>관절 옮기기</value></data>
+  <data name="Rig_ToolJointsTip" xml:space="preserve"><value>관절(동그라미)을 끌어 옮깁니다. 엉덩이·무릎·발목이 다리 가운데에 오게 하면 자연스럽습니다.</value></data>
+  <data name="Rig_PaintTip" xml:space="preserve"><value>이 부위로 칠합니다. 오른쪽 단추로 칠하면 몸으로 되돌립니다.</value></data>
+  <data name="Rig_PartBody" xml:space="preserve"><value>몸</value></data>
+  <data name="Rig_PartTail" xml:space="preserve"><value>꼬리</value></data>
+  <data name="Rig_PartNearHind" xml:space="preserve"><value>가까운 뒷다리</value></data>
+  <data name="Rig_PartNearFore" xml:space="preserve"><value>가까운 앞다리</value></data>
+  <data name="Rig_PartFarHind" xml:space="preserve"><value>먼 뒷다리</value></data>
+  <data name="Rig_PartFarFore" xml:space="preserve"><value>먼 앞다리</value></data>
+  <data name="Rig_PartNearLeg" xml:space="preserve"><value>가까운 다리</value></data>
+  <data name="Rig_PartFarLeg" xml:space="preserve"><value>먼 다리</value></data>
+  <data name="Rig_PartNearArm" xml:space="preserve"><value>가까운 팔</value></data>
+  <data name="Rig_PartFarArm" xml:space="preserve"><value>먼 팔</value></data>
+  <data name="Rig_PartUnder" xml:space="preserve"><value>가려진 몸</value></data>
+  <data name="Rig_PartUnderTip" xml:space="preserve"><value>가까운 다리 뒤에도 몸이 이어지는 곳(노랑)을 칠합니다. 다리가 비켜날 때 이곳이 몸 색으로 채워집니다. 오른쪽 단추로 지웁니다.</value></data>
+  <data name="Rig_Brush" xml:space="preserve"><value>붓</value></data>
+  <data name="Rig_Undo" xml:space="preserve"><value>되돌리기</value></data>
+  <data name="Rig_UndoTip" xml:space="preserve"><value>마지막으로 고친 것을 되돌립니다.</value></data>
+  <data name="Rig_EditTip" xml:space="preserve"><value>먼 다리를 칠하지 않으면 가까운 다리를 베껴 어둡게 그립니다. 꼬리나 팔을 새로 칠하면 칠한 모양대로 뼈가 생깁니다.</value></data>
+  <data name="Rig_GroupShape" xml:space="preserve"><value>생김새</value></data>
+  <data name="Rig_Kind" xml:space="preserve"><value>종류</value></data>
+  <data name="Rig_KindTip" xml:space="preserve"><value>표범·개·말처럼 네 발로 다니거나, 사람·새처럼 두 발로 다닙니다. 바꾸면 뼈와 움직임 설정을 새로 맞춥니다.</value></data>
+  <data name="Rig_Quadruped" xml:space="preserve"><value>네발</value></data>
+  <data name="Rig_Biped" xml:space="preserve"><value>두 발</value></data>
+  <data name="Rig_Facing" xml:space="preserve"><value>보는 쪽</value></data>
+  <data name="Rig_FacesRight" xml:space="preserve"><value>오른쪽</value></data>
+  <data name="Rig_FacesLeft" xml:space="preserve"><value>왼쪽</value></data>
+  <data name="Rig_Refit" xml:space="preserve"><value>뼈 다시 찾기</value></data>
+  <data name="Rig_RefitTip" xml:space="preserve"><value>고친 것을 버리고 그림에서 부위와 뼈를 다시 찾습니다(되돌리기로 되살릴 수 있음).</value></data>
+  <data name="Rig_GroupWalk" xml:space="preserve"><value>움직임</value></data>
+  <data name="Rig_Motion" xml:space="preserve"><value>동작</value></data>
+  <data name="Rig_MotionTip" xml:space="preserve"><value>서 있기: 발은 그대로 두고 몸만 숨 쉬듯 오르내립니다(다리가 없는 그림도 됨). 걷기: 늘 한 발은 땅을 짚습니다. 달리기: 모든 발이 뜨는 순간이 있습니다. 설정은 동작마다 따로 기억합니다.</value></data>
+  <data name="Rig_All" xml:space="preserve"><value>세 동작 모두 만들기</value></data>
+  <data name="Rig_AllTip" xml:space="preserve"><value>서 있기·걷기·달리기를 한 문서에 이어 만들고 idle·walk·run 태그로 나눕니다. 플레이 테스트에서 바로 움직여 볼 수 있습니다.</value></data>
+  <data name="Rig_Frames" xml:space="preserve"><value>프레임 수</value></data>
+  <data name="Rig_Cycle" xml:space="preserve"><value>한 주기</value></data>
+  <data name="Rig_CycleTip" xml:space="preserve"><value>동작 한 번의 시간입니다. 걷기와 달리기는 같은 발이 다시 땅을 짚을 때까지, 서 있기는 숨 한 번입니다.</value></data>
+  <data name="Rig_Stride" xml:space="preserve"><value>보폭</value></data>
+  <data name="Rig_StrideTip" xml:space="preserve"><value>한 주기에 나아가는 거리(다리 길이에 대한 비율)입니다. 다리가 닿지 않으면 닿는 만큼 줄입니다.</value></data>
+  <data name="Rig_Lift" xml:space="preserve"><value>발 드는 높이</value></data>
+  <data name="Rig_LiftTip" xml:space="preserve"><value>발을 옮길 때 땅에서 드는 높이(다리 길이에 대한 비율, 적어도 1px)입니다.</value></data>
+  <data name="Rig_Bob" xml:space="preserve"><value>몸 들썩임</value></data>
+  <data name="Rig_BobTip" xml:space="preserve"><value>몸이 위아래로 움직이는 높이입니다. 다리 길이의 1/5(서 있기는 몸통 높이의 1/8)까지만 씁니다.</value></data>
+  <data name="Rig_GroupExtra" xml:space="preserve"><value>흔들기와 먼 다리</value></data>
+  <data name="Rig_TailSwing" xml:space="preserve"><value>꼬리 흔들기</value></data>
+  <data name="Rig_ArmSwing" xml:space="preserve"><value>팔 흔들기</value></data>
+  <data name="Rig_FarShade" xml:space="preserve"><value>먼 다리 어둡게</value></data>
+  <data name="Rig_FarShadeTip" xml:space="preserve"><value>그림에 먼 다리가 없어 베껴 그릴 때, 앞뒤가 구별되게 어둡게 합니다.</value></data>
+  <data name="Rig_Reset" xml:space="preserve"><value>기본값</value></data>
+  <data name="Rig_GroupCheck" xml:space="preserve"><value>검사 결과</value></data>
+  <data name="Rig_Working" xml:space="preserve"><value>만드는 중…</value></data>
+  <data name="Rig_Busy" xml:space="preserve"><value>애니메이션을 만드는 중…</value></data>
+  <data name="Rig_Passed" xml:space="preserve"><value>미끄러짐·뜸·끊김 없이 움직입니다.</value></data>
+  <data name="Rig_Guessed" xml:space="preserve"><value>다리를 찾지 못해 뼈를 짐작으로 놓았습니다. 관절과 부위를 고쳐 주세요.</value></data>
+  <data name="Rig_Airborne" xml:space="preserve"><value>땅을 짚는 다리가 없는 프레임 {count}개 — 다리를 칠해 주세요.</value></data>
+  <data name="Rig_Error" xml:space="preserve"><value>애니메이션을 만들지 못했습니다: {message}</value></data>
+  <data name="Rig_Slips" xml:space="preserve"><value>짚은 발이 미끄러지는 프레임 {count}개</value></data>
+  <data name="Rig_Floating" xml:space="preserve"><value>짚은 발이 땅에서 뜨는 프레임 {count}개</value></data>
+  <data name="Rig_Unreached" xml:space="preserve"><value>다리가 땅에 닿지 않는 곳 {count}군데 — 보폭을 줄이거나 관절을 고쳐 주세요.</value></data>
+  <data name="Rig_Broken" xml:space="preserve"><value>다리 그림이 끊기는 곳 {count}군데 — 부위를 고쳐 주세요.</value></data>
+  <data name="Rig_Speed" xml:space="preserve"><value>한 주기에 {stride}px 나아갑니다. 게임에서 움직일 속도는 1초에 {speed}px입니다.</value></data>
+  <data name="Rig_Empty" xml:space="preserve"><value>지금 프레임(선택 영역이 있으면 그 안)에 그림이 없습니다.</value></data>
+  <data name="Rig_TooSmall" xml:space="preserve"><value>그림이 너무 작습니다(적어도 5×6px).</value></data>
+  <data name="Rig_TooLarge" xml:space="preserve"><value>그림이 너무 큽니다(한 변 {size}px까지).</value></data>
+  <data name="Rig_Done" xml:space="preserve"><value>애니메이션 {frames}프레임을 새 문서로 만들었습니다.</value></data>
+  <data name="Rig_SpeedOf" xml:space="preserve"><value>{motion} {speed}px</value></data>
+  <data name="Rig_DoneSpeed" xml:space="preserve"><value>게임에서 움직일 속도는 1초에 {list}입니다.</value></data>
   <data name="Model_TurntableTip" xml:space="preserve"><value>한 바퀴(360°)를 이 수만큼 나눠 프레임마다 가로 각도를 돌립니다(8 = 8방향 스프라이트).</value></data>
   <data name="Model_Clip" xml:space="preserve"><value>애니메이션</value></data>
   <data name="Model_ClipNamed" xml:space="preserve"><value>{name} ({seconds}초)</value><comment>모델에 든 애니메이션 이름과 길이.</comment></data>
@@ -10785,7 +10870,7 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="Tutorial_Ai_Lock" xml:space="preserve"><value>지킬 그림은 레이어를 잠그세요. 타임라인 이름 줄의 자물쇠를 [[클릭]]해 잠근 레이어(와 그 자식)는 AI가 MCP로 바꾸지 못하고, 바꿔야 하면 잠금을 풀어 달라고 묻습니다. '지금 그림만'과 상관없이 늘 지켜집니다.</value></data>
   <data name="Tutorial_Fx_Store" xml:space="preserve"><value>효과 목록에 없는 것은 상점에서 받습니다. [[{button}]]을 누르면 홈페이지 상점이 열리고, 다른 사람이 만든 효과·스크립트 효과·그라데이션·모양 펜 세트 같은 에셋을 여러 가지 받아 쓸 수 있습니다.</value><comment>button = 상점을 여는 단추 이름(추가 다운로드).</comment></data>
   <data name="Tutorial_Ai_Open" xml:space="preserve"><value>AI 채팅은 이 단추로 엽니다. 메뉴 [[{menu}]]나 [[{key}]]로도 열 수 있습니다. 눌러서 열어 보세요.</value><comment>menu = 메뉴 길(AI > AI 채팅), key = 단축키.</comment></data>
-  <data name="Tutorial_Ai_Settings" xml:space="preserve"><value>이 단추는 그리기 설정입니다. AI가 그림을 그리는 방법(자동 / 그림 생성 뒤 픽셀로 정리 / 픽셀 직접 찍기)을 고릅니다. 옆의 물음표 단추는 AI가 할 수 있는 일과 예시를 보여 줍니다.</value></data>
+  <data name="Tutorial_Ai_Settings" xml:space="preserve"><value>이 단추는 그리기 설정입니다. AI가 그림을 그리는 방법({auto} / {generate} / {direct})을 고릅니다. 옆의 물음표 단추는 AI가 할 수 있는 일과 예시를 보여 줍니다.</value><comment>auto·generate·direct = 그리는 방식 이름(AiDraw_Mode_Auto·Generate·Direct).</comment></data>
   <data name="Tutorial_Ai_External" xml:space="preserve"><value>Claude Desktop이나 Codex 앱처럼 밖에서 쓰는 AI 앱도 MCP로 Chickxel을 다룰 수 있습니다. 메뉴 [[{menu}]]에서 [[외부 AI 연결 허용]]을 켜고, 보이는 연결 설정을 그 앱의 MCP 설정에 붙여 넣으세요. 앱마다 붙이는 곳은 그 창의 '연결 방법'에 있습니다.</value><comment>menu = 메뉴 길(AI > 외부 AI 연결…).</comment></data>
   <data name="Tutorial_Mk_Open" xml:space="preserve"><value>위 막대의 [[{tab}]] 탭으로 효과 만들기 화면을 엽니다. 효과 목록 아래 [[{button}]] 단추나 메뉴 [[{menu}]]로도 열 수 있습니다. 탭을 눌러 열어 보세요.</value><comment>tab = '효과 만들기' 탭 이름, button = 효과 만들기 단추 이름, menu = 메뉴 길.</comment></data>
   <data name="Tutorial_Mk_Ai" xml:space="preserve"><value>여기 AI 칸에 만들고 싶은 효과를 말로 적어 보내세요. 예: '테두리를 따라 빛이 한 바퀴 도는 효과'. AI가 효과 스크립트를 쓰고, 고쳐 달라고 하면 이어서 고칩니다. 로그인은 AI 채팅과 같습니다.</value></data>
@@ -11324,10 +11409,6 @@ Enter나 다른 도구·레이어·프레임으로 바꾸면 기본색(오른쪽
   <data name="BrushMaker_Rename" xml:space="preserve"><value>이름 바꾸기…</value></data>
   <data name="BrushMaker_Export" xml:space="preserve"><value>내보내기…</value></data>
   <data name="BrushMaker_Exported" xml:space="preserve"><value>{path}(으)로 내보냈습니다.</value></data>
-  <data name="ShapeMaker_CopyToMineTip" xml:space="preserve"><value>받은 원본은 그대로 두고 고칠 수 있는 내 세트로 복사합니다.</value></data>
-  <data name="ShapeMaker_CopyToMine" xml:space="preserve"><value>내 세트로 복사</value></data>
-  <data name="BrushMaker_CopyToMineTip" xml:space="preserve"><value>받은 브러시를 고칠 수 있는 내 브러시로 복사합니다(받은 원본은 그대로).</value></data>
-  <data name="BrushMaker_CopyToMine" xml:space="preserve"><value>내 브러시로 복사</value></data>
   <data name="AssetMenu_Updated" xml:space="preserve"><value>'{name}'을(를) {version}(으)로 업데이트했습니다.</value></data>
   <data name="AssetMenu_Updating" xml:space="preserve"><value>'{name}' 최신 버전을 받는 중…</value></data>
   <data name="AssetMenu_UpToDate" xml:space="preserve"><value>최신 버전입니다({version})</value></data>

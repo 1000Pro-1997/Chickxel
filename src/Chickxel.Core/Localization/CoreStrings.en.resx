@@ -67,6 +67,35 @@
   <data name="AnimImport_Warning_UnmatchedBones" xml:space="preserve"><value>Motion of {count} bones not found in the character is discarded: {bones}</value></data>
   <data name="AnimImport_Warning_MatrixNode" xml:space="preserve"><value>This node has a fixed matrix and cannot be animated: {bone}</value></data>
   <data name="AnimImport_Warning_EmptyClip" xml:space="preserve"><value>Skipped because no bone motion matches the character: {clip}</value></data>
+  <data name="AnimImport_Note_Humanoid" xml:space="preserve"><value>Bone names differ, so the motion was matched by body part ({count} bones).</value></data>
+  <data name="ModelFrames_TooLarge" xml:space="preserve"><value>{frames} frames at {width}×{height} px are too large to draw at once. Reduce the size, directions or frame count.</value></data>
+  <data name="ModelPreset_Walk8" xml:space="preserve"><value>8-direction walk sheet, 64 px</value></data>
+  <data name="Motion_Idle" xml:space="preserve"><value>Idle</value></data>
+  <data name="Motion_Walk" xml:space="preserve"><value>Walk</value></data>
+  <data name="Motion_WalkProud" xml:space="preserve"><value>Proud walk</value></data>
+  <data name="Motion_Run" xml:space="preserve"><value>Run</value></data>
+  <data name="Motion_Sprint" xml:space="preserve"><value>Sprint</value></data>
+  <data name="Motion_Sneak" xml:space="preserve"><value>Sneak</value></data>
+  <data name="Motion_Carry" xml:space="preserve"><value>Carry walk</value></data>
+  <data name="Motion_ZombieWalk" xml:space="preserve"><value>Zombie walk</value></data>
+  <data name="Motion_JumpStart" xml:space="preserve"><value>Jump start</value></data>
+  <data name="Motion_JumpAir" xml:space="preserve"><value>In the air</value></data>
+  <data name="Motion_JumpLand" xml:space="preserve"><value>Landing</value></data>
+  <data name="Motion_Roll" xml:space="preserve"><value>Roll</value></data>
+  <data name="Motion_Slash" xml:space="preserve"><value>Sword slash</value></data>
+  <data name="Motion_SlashCombo" xml:space="preserve"><value>Sword combo</value></data>
+  <data name="Motion_Block" xml:space="preserve"><value>Block</value></data>
+  <data name="Motion_Punch" xml:space="preserve"><value>Punch</value></data>
+  <data name="Motion_Cast" xml:space="preserve"><value>Cast spell</value></data>
+  <data name="Motion_Throw" xml:space="preserve"><value>Throw</value></data>
+  <data name="Motion_Hit" xml:space="preserve"><value>Take a hit</value></data>
+  <data name="Motion_Death" xml:space="preserve"><value>Death</value></data>
+  <data name="Motion_PickUp" xml:space="preserve"><value>Pick up</value></data>
+  <data name="Motion_Chop" xml:space="preserve"><value>Chop wood</value></data>
+  <data name="Motion_Push" xml:space="preserve"><value>Push</value></data>
+  <data name="Motion_Swim" xml:space="preserve"><value>Swim</value></data>
+  <data name="Motion_Sit" xml:space="preserve"><value>Sit</value></data>
+  <data name="Motion_Dance" xml:space="preserve"><value>Dance</value></data>
   <data name="Model_NoAnimations" xml:space="preserve"><value>This file contains no animation.</value></data>
   <data name="Fbx_AsciiNotSupported" xml:space="preserve"><value>ASCII FBX files can't be read. Export the file again as 'FBX Binary' (Mixamo's default format).</value></data>
   <data name="Fbx_InvalidFile" xml:space="preserve"><value>Not an FBX file, or the header is invalid.</value></data>

@@ -6,6 +6,7 @@ using Chickxel.App.Localization;
 using Chickxel.Core.IO;
 using Chickxel.Core.Tiles;
 using Chickxel.Core.Model;
+using Chickxel.Core.Rig;
 using static Chickxel.App.EditorLayout;
 
 namespace Chickxel.App;
@@ -770,6 +771,7 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             PixelDocCmd("외곽선 추가(대각 포함)", MainStrings.Menu_Edit_AddOutline_117, () => AddOutline(true)),
             PixelDocCmd("색 바꾸기…", MainStrings.Menu_Edit_ReplaceColor_119, ReplaceColor, "Ctrl+Alt+R", KeyScope.NotInText, (Key.R, Ctrl | Alt)),
             _miLineArt = WithIcon(PixelDocCmd("선 정리…", UiStrings.LineArt_Menu, CleanUpLines), VectorIcon.Curve),
+            _miRig = WithIcon(PixelDocCmd("뼈 심어 움직이기…", UiStrings.Rig_Menu, RigAndWalk), VectorIcon.Bone),
             new Separator(),
             DocCmd("캔버스 크기…", MainStrings.Menu_Edit_BeginCanvasResize_121, BeginCanvasResize, "Ctrl+Alt+C", KeyScope.Global, (Key.C, Ctrl | Alt)),
             PixelDocCmd("레이어 크기…", MainStrings.Menu_Edit_BeginLayerResize, BeginLayerTransform, "Alt+Shift+C", KeyScope.NotInText, (Key.C, Alt | Shift)),
@@ -781,7 +783,11 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             new Separator(),
             Cmd("환경 설정…", MainStrings.Menu_Edit_ShowPreferences_131, ShowPreferences, "Ctrl+,", KeyScope.Global, (Key.OemComma, Ctrl)));
         // 선 정리는 지금 셀에 그림이 있을 때만 — 메뉴를 열 때 맞추고, 못 쓰면 까닭을 풍선으로.
-        edit.SubmenuOpened += (_, _) => UpdateLineArtItem();
+        edit.SubmenuOpened += (_, _) =>
+        {
+            UpdateLineArtItem();
+            UpdateRigItem();
+        };
         Bind("편집", "선택 내려놓기", MainStrings.ShortcutCategory_Edit, MainStrings.Shortcut_CommitSelection, KeyScope.Canvas, () =>
         {
             bool transforming = _ctx.IsTransforming;
@@ -3774,6 +3780,41 @@ public sealed partial class MainForm : Window, Ai.IAiHost
     private void CleanUpLines()
     {
         if (LineArtDialog.Run(_ctx, this) is { } message) ShowMessage(message);
+    }
+
+    /// <summary>편집 메뉴의 뼈 심기 항목(메뉴를 열 때 켜고 끔 — 선 정리와 같음).</summary>
+    private MenuItem _miRig = null!;
+
+    private void UpdateRigItem()
+    {
+        if (!_ctx.HasProject) return;
+        // 타일맵·3D 레이어에서는 픽셀 전용 메뉴가 따로 흐려진다
+        if (_ctx.IsTilemapSelected || _ctx.IsModelSelected)
+        {
+            ToolTip.SetTip(_miRig, null);
+            return;
+        }
+        var why = SpriteRigDialog.Blocker(_ctx);
+        _miRig.IsEnabled = why is null;
+        ToolTip.SetTip(_miRig, why);
+        ToolTip.SetShowOnDisabled(_miRig, true);
+    }
+
+    /// <summary>뼈 심어 움직이기(<see cref="SpriteRigDialog"/>): 지금 그림으로 만든 동작을 idle·walk·run 태그(플레이 테스트가 찾는 이름)가 달린 새 문서 탭으로 연다.</summary>
+    private void RigAndWalk()
+    {
+        var made = SpriteRigDialog.Run(_ctx, this, out string? message);
+        if (made is null)
+        {
+            if (message is not null) ShowMessage(message);
+            return;
+        }
+        var sheet = SpriteWalk.Join(made);
+        var doc = SpriteProject.FromFrames(sheet.Images, sheet.DurationsMs, null, sheet.Tags);
+        OpenInNewTab(new OpenDocument(doc, null));
+        doc.IsDirty = true;
+        ShowWorkspace(Workspace.Draw);
+        ShowMessage(SpriteRigDialog.DoneMessage(made));
     }
 
     /// <summary>현재 레이어의 스킨을 앞뒤로 바꾼다(실행취소 기록 없음).</summary>

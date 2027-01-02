@@ -139,7 +139,7 @@ public sealed partial class MainForm
     /// <summary>풀어 둔 프레임을 새 탭의 새 문서로(아직 .chickxel이 없다 — 저장하면 위치를 묻는다, 같은 이름 PNG 내보내기가 원본 옆 파일을 덮지 않게).</summary>
     private void OpenDecoded(string full, DecodedAnimation anim)
     {
-        var project = SpriteProject.FromFrames(anim.Images, anim.DurationsMs, Path.GetFileNameWithoutExtension(full));
+        var project = SpriteProject.FromFrames(anim.Images, anim.DurationsMs, Path.GetFileNameWithoutExtension(full), anim.Tags);
         OpenInNewTab(new OpenDocument(project, full));
         project.IsDirty = true;
         AppSettings.PushRecent(_settings.RecentFiles, full);
@@ -201,7 +201,7 @@ public sealed partial class MainForm
     {
         var anim = RenderModel(this, dlg);
         if (anim is null) return false;
-        var doc = SpriteProject.FromFrames(anim.Images, anim.DurationsMs, dlg.Scene.Name);
+        var doc = SpriteProject.FromFrames(anim.Images, anim.DurationsMs, dlg.Scene.Name, anim.Tags);
         OpenInNewTab(new OpenDocument(doc, null));
         doc.IsDirty = true;
         ShowWorkspace(Workspace.Draw);

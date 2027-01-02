@@ -7,6 +7,9 @@ namespace Chickxel.Core.IO;
 public sealed record DecodedAnimation(int Width, int Height, IReadOnlyList<PixelImage> Images, IReadOnlyList<int> DurationsMs)
 {
     public int FrameCount => Images.Count;
+
+    /// <summary>문서로 열 때 붙일 프레임 태그(3D 모델의 방향별 구간 등, 없으면 빈 목록).</summary>
+    public IReadOnlyList<AnimationTag> Tags { get; init; } = [];
 }
 
 /// <summary>프레임을 그린 뒤 다음 프레임 전에 캔버스를 어떻게 할지(GIF 처리 방법·APNG dispose_op).</summary>

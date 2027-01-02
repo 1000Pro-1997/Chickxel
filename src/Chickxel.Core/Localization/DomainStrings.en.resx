@@ -349,6 +349,8 @@
   <data name="Script_InvalidLanguage" xml:space="preserve"><value>language must be the language code of the declared name and description (e.g. "ko", "en", "zh-Hans").</value></data>
   <data name="Script_StarterName" xml:space="preserve"><value>New effect</value></data>
   <data name="Script_StarterStrength" xml:space="preserve"><value>Strength</value></data>
+  <data name="Script_StarterSkipComment" xml:space="preserve"><value>skip transparent pixels</value></data>
+  <data name="Script_StarterRedComment" xml:space="preserve"><value>shift toward red</value></data>
   <data name="Script_StarterLanguage" xml:space="preserve"><value>en</value></data>
   <data name="Script_ReservedSettingKey" xml:space="preserve"><value>{key} cannot be a setting key ({keys} are used by the effect motion settings).</value></data>
   <data name="Project_BadScript" xml:space="preserve"><value>A script in the script table does not match its hash and was not loaded: {hash}</value></data>

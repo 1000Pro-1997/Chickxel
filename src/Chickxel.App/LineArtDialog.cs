@@ -212,7 +212,7 @@ public sealed class LineArtDialog : DialogBase
     }
 
     /// <summary>선택 영역(셀 좌표)을 픽셀마다의 참·거짓으로(선택이 없거나 셀 안에 든 칸이 없으면 null).</summary>
-    private static bool[]? SelectionArea(EditorContext ctx, int width, int height)
+    internal static bool[]? SelectionArea(EditorContext ctx, int width, int height)
     {
         if (!ctx.Selection.HasSelection) return null;
         var region = ctx.Selection.Region;

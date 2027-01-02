@@ -12,6 +12,7 @@ public sealed record AnimationImportResult(ModelScene Scene, int Added, int Matc
 /// <summary>
 /// 다른 파일(뼈대 + 애니메이션만 든 Mixamo FBX 등)의 애니메이션을 캐릭터 장면에 뼈 이름으로 맞춰 붙인다.
 /// 가정: 두 뼈대는 같은 뼈대(예: 둘 다 Mixamo)라 뼈마다 로컬 축과 쉬는 자세 방향 규칙이 같다 — 그래서 회전 키는 그대로 옮긴다.
+/// 뼈 이름이 서로 다른 사람 뼈대끼리는 <see cref="HumanoidRetarget"/>로 구실을 짝지어 옮긴다.
 /// 이동은 맨 위 뼈(Mixamo의 Hips) 하나만 옮기고, 키 크기 차이(골반 높이 비)와 쉬는 자세 위치 차이를 맞춘다. 크기 키는 버린다.
 /// </summary>
 public static class ModelAnimationImport
@@ -82,6 +83,8 @@ public static class ModelAnimationImport
             if (map[j] >= 0) matchedBones++;
             else unmatched.Add(sNodes[j].Name);
         }
+        // 이름보다 사람 몸의 구실로 더 많이 짝지어지면(언리얼식 뼈대의 동작을 Mixamo 캐릭터에 등) 구실로 옮긴다.
+        if (HumanoidRetarget.PairCount(target, source) > matchedBones) return Retarget(target, source, label, sourceBones);
         if (matchedBones == 0) throw new InvalidDataException(CoreStrings.AnimImport_NoMatchingBones);
         if (unmatched.Count > 0)
         {
@@ -143,24 +146,38 @@ public static class ModelAnimationImport
                 warnings.Add(CoreStrings.FormatAnimImport_Warning_EmptyClip(clip: name));
                 continue;
             }
-            name = Unique(name, usedNames);
-            animations.Add(new ModelAnimation { Name = name, Channels = channels });
+            animations.Add(new ModelAnimation { Name = Unique(name, usedNames), TagName = name, Channels = channels, Repeats = anim.Repeats });
             added++;
         }
 
-        var scene = new ModelScene
-        {
-            Name = target.Name,
-            Nodes = target.Nodes,
-            Roots = target.Roots,
-            Meshes = target.Meshes,
-            Materials = target.Materials,
-            Skins = target.Skins,
-            Animations = animations,
-            Warnings = target.Warnings,
-        };
-        return new AnimationImportResult(scene, added, matchedBones, sourceBones, warnings);
+        return new AnimationImportResult(WithAnimations(target, animations), added, matchedBones, sourceBones, warnings);
     }
+
+    /// <summary>뼈 이름이 다른 사람 뼈대끼리(<see cref="HumanoidRetarget"/>).</summary>
+    internal static AnimationImportResult Retarget(ModelScene target, ModelScene source, string label, int sourceBones)
+    {
+        var converted = HumanoidRetarget.Convert(target, source, out int matched);
+        var used = new HashSet<string>(target.Animations.Select(a => a.Name), StringComparer.Ordinal);
+        var added = converted.Select(a =>
+        {
+            string name = converted.Count == 1 ? label : label + ": " + a.Name;
+            return new ModelAnimation { Name = Unique(name, used), TagName = name, Channels = a.Channels, Repeats = a.Repeats };
+        }).ToList();
+        var scene = WithAnimations(target, [.. target.Animations, .. added]);
+        return new AnimationImportResult(scene, added.Count, matched, sourceBones, [CoreStrings.FormatAnimImport_Note_Humanoid(count: matched)]);
+    }
+
+    internal static ModelScene WithAnimations(ModelScene target, IReadOnlyList<ModelAnimation> animations) => new()
+    {
+        Name = target.Name,
+        Nodes = target.Nodes,
+        Roots = target.Roots,
+        Meshes = target.Meshes,
+        Materials = target.Materials,
+        Skins = target.Skins,
+        Animations = animations,
+        Warnings = target.Warnings,
+    };
 
     /// <summary>겹치지 않는 이름: 이미 있으면 " 2", " 3"…을 붙인다. 고른 이름은 <paramref name="used"/>에 더한다.</summary>
     private static string Unique(string name, HashSet<string> used)

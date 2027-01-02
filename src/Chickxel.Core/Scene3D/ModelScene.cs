@@ -146,7 +146,12 @@ public sealed class AnimationChannel
 public sealed class ModelAnimation
 {
     public string Name { get; init; } = "";
+    private readonly string? _tagName;
+    /// <summary>프레임 태그에 쓸 이름: 이름이 겹쳐 " 2"를 붙인 애니메이션도 붙이기 전 이름(플레이 테스트가 "walk_left"로 찾게).</summary>
+    public string TagName { get => _tagName ?? Name; init => _tagName = value; }
     public required IReadOnlyList<AnimationChannel> Channels { get; init; }
+    /// <summary>되풀이하는 동작인지(내장 동작처럼 아는 경우만, 모르면 null — <see cref="ModelFrames.Loops"/>가 처음·끝 자세로 알아봄).</summary>
+    public bool? Repeats { get; init; }
     /// <summary>길이(초) = 모든 키 시각의 최댓값.</summary>
     public float Duration => Channels.Count == 0 ? 0 : Channels.Max(c => c.Times.Length == 0 ? 0 : c.Times[^1]);
 }

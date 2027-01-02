@@ -357,6 +357,8 @@
   <data name="Script_InvalidLanguage" xml:space="preserve"><value>language는 선언에 적은 이름·설명의 언어 코드(예: "ko", "en", "zh-Hans")여야 합니다.</value></data>
   <data name="Script_StarterName" xml:space="preserve"><value>새 효과</value><comment>효과 만들기 "새 스크립트" 원문의 효과 이름.</comment></data>
   <data name="Script_StarterStrength" xml:space="preserve"><value>세기</value><comment>"새 스크립트" 원문의 설정 이름(효과의 세기).</comment></data>
+  <data name="Script_StarterSkipComment" xml:space="preserve"><value>투명한 픽셀은 건너뜀</value><comment>"새 스크립트" 원문의 주석(// 뒤, 한 줄): 투명한 픽셀이면 다음 픽셀로 넘어간다.</comment></data>
+  <data name="Script_StarterRedComment" xml:space="preserve"><value>빨강 쪽으로</value><comment>"새 스크립트" 원문의 주석(// 뒤, 한 줄): 픽셀의 빨강 값을 세기만큼 255 쪽으로 올린다.</comment></data>
   <data name="Script_StarterLanguage" xml:space="preserve"><value>ko</value><comment>번역하지 말고 이 파일 문구의 언어 코드(BCP-47, 예: en, ja, zh-Hans)를 적습니다. "새 스크립트" 원문의 language 값입니다.</comment></data>
   <data name="Script_ReservedSettingKey" xml:space="preserve"><value>설정 key로 {key}는 쓸 수 없습니다({keys}는 효과의 움직임 설정이 씁니다).</value><comment>key = 설정 키; keys = 쓸 수 없는 키 목록.</comment></data>
   <data name="Project_BadScript" xml:space="preserve"><value>스크립트 표의 원문이 해시와 맞지 않아 읽지 않았습니다: {hash}</value><comment>hash = 원문 해시 앞 12자.</comment></data>

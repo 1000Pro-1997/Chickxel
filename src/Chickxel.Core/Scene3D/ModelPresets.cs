@@ -77,7 +77,8 @@ public static class ModelPresets
     {
         Name = CoreStrings.ModelPreset_Turntable64, BuiltIn = true,
         Render = Pixel(64, 12) with { Yaw = 0, Pitch = 30, Supersample = 1, OutlineInner = true, OutlineColorMode = ModelOutlineColor.Fixed },
-        Frames = new ModelFrameOptions { Mode = ModelFrameMode.Turntable, TurntableFrames = 8 },
+        // 애니메이션으로 바꿔도 처음부터 한자리에서 움직인다(스프라이트는 게임이 옮김)
+        Frames = new ModelFrameOptions { Mode = ModelFrameMode.Turntable, TurntableFrames = 8, InPlace = true },
     };
 
     /// <summary>기본 제공 프리셋(화면 언어로 이름).</summary>
@@ -88,6 +89,13 @@ public static class ModelPresets
             Name = CoreStrings.ModelPreset_TopDown8, BuiltIn = true,
             Render = Pixel(48, 16) with { Yaw = 0, Pitch = 55 },
             Frames = new ModelFrameOptions { Mode = ModelFrameMode.Turntable, TurntableFrames = 8 },
+        },
+        new()
+        {
+            // 걷기 시트: 8방향 × 한 걸음 주기 8장(방향마다 한 줄)
+            Name = CoreStrings.ModelPreset_Walk8, BuiltIn = true,
+            Render = Pixel(64, 16) with { Yaw = 0, Pitch = 30, OutlineInner = true },
+            Frames = new ModelFrameOptions { Mode = ModelFrameMode.Animation, Directions = 8, CycleFrames = 8, InPlace = true },
         },
         new()
         {
@@ -106,7 +114,7 @@ public static class ModelPresets
         {
             Name = CoreStrings.ModelPreset_Side, BuiltIn = true,
             Render = Pixel(64, 24) with { Yaw = 90, Pitch = 0, LightYaw = -30, LightPitch = 40, OutlineInner = true },
-            Frames = new ModelFrameOptions { Mode = ModelFrameMode.Animation, Fps = 12 },
+            Frames = new ModelFrameOptions { Mode = ModelFrameMode.Animation, Fps = 12, InPlace = true },
         },
         new()
         {
@@ -118,7 +126,7 @@ public static class ModelPresets
         {
             Name = CoreStrings.ModelPreset_Character, BuiltIn = true,
             Render = Pixel(64, 24) with { Yaw = 25, Pitch = 12, OutlineInner = true },
-            Frames = new ModelFrameOptions { Mode = ModelFrameMode.Animation, Fps = 12 },
+            Frames = new ModelFrameOptions { Mode = ModelFrameMode.Animation, Fps = 12, InPlace = true },
         },
         new()
         {

@@ -217,8 +217,12 @@ public class ScriptLanguageTests
     [InlineData("en", "en", "New effect", "Strength")]
     public void Starter_is_written_in_the_ui_language_and_declares_it(string ui, string language, string name, string label)
     {
-        var program = ScriptEffectProgram.Parse(ScriptTemplates.StarterFor(C(ui))).Program!;
+        string source = ScriptTemplates.StarterFor(C(ui));
+        var program = ScriptEffectProgram.Parse(source).Program!;
         Assert.Equal((language, name, label), (program.Language, program.Name, program.Settings[0].Label));
+        // 주석도 그 언어로: 다른 언어의 새 스크립트에 한글이 남지 않는다
+        Assert.Equal(ui == "ko", source.Any(ch => ch is >= '가' and <= '힣'));
+        Assert.Equal(2, source.Split("// ").Length - 1);
         // ja는 앱 문구가 없어 한국어(중립) 문구이므로 language도 ko
         if (ui == "ko") Assert.Equal("ko", ScriptEffectProgram.Parse(ScriptTemplates.StarterFor(C("ja"))).Program!.Language);
     }

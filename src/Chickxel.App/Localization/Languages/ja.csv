@@ -141,21 +141,21 @@ UiStrings.AiGuide_Character,キャラクター・人物,Characters and people
 UiStrings.AiGuide_Character_Tip,サイズと比率（小さいときは2〜3頭身）、シルエット、輪郭線、陰影の順など、良いキャラクタースプライトの描き方です。,"How to draw good character sprites: size and proportions (2-3 heads tall when small), silhouette, outline and shading order."
 UiStrings.AiGuide_Cleanup,現在の画像をドット絵らしく整える,Clean up the current image as pixel art
 UiStrings.AiGuide_Cleanup_Tip,描き直さずに、色数を減らし、ぼかしやノイズを消し、1px の輪郭線にし、線の段差をそろえて、現在の画像をきれいなドット絵に整える方法です。,"Make the current image cleaner pixel art without redrawing it: fewer colors, no blur or stray pixels, 1 px outline, even line steps."
-UiStrings.AiGuide_EditNote,AI が読む指示です。英語が最も効果的ですが、どの言語でも構いません。空欄または変更なしの場合はデフォルトを使います。,"These are instructions the AI reads. English works best, but any language is fine. Empty or unchanged text uses the default."
-UiStrings.AiGuide_EditTip,ヒントの文章を編集（デフォルトへのリセットもここから）,Edit the tip text (reset to default here too)
+UiStrings.AiGuide_EditNote,AI が読む指示です。英語が最も効果的ですが、どの言語でも構いません。空欄または変更なしの場合は既定を使います。,"These are instructions the AI reads. English works best, but any language is fine. Empty or unchanged text uses the default."
+UiStrings.AiGuide_EditTip,ヒントの文章を編集（既定へのリセットもここから）,Edit the tip text (reset to default here too)
 UiStrings.AiGuide_EditTitle,ヒントを編集 — {name},Edit tip — {name}
 UiStrings.AiGuide_Edited,編集済み,edited
-UiStrings.AiGuide_EditedTip,編集した文章を使用中です。鉛筆ボタンからデフォルトに戻せます。,Using edited text. Reset it to the default from the pencil button.
+UiStrings.AiGuide_EditedTip,編集した文章を使用中です。鉛筆ボタンから既定に戻せます。,Using edited text. Reset it to the default from the pencil button.
 UiStrings.AiGuide_Folder,開いているフォルダーの画像に合わせる（一貫性）,Match drawings in the open folder (consistency)
-UiStrings.AiGuide_Folder_Tip,新しく描く前に、ファイルブラウザーで開いているフォルダー（サブフォルダーを含む）の関連する画像や最近の画像を見て、サイズ・輪郭線・パレット・陰影を合わせます。ツールグループ「開いているフォルダーの画像を読む」が必要です。,"Before drawing something new, look at related or recent drawings in the folder open in the file browser (including subfolders) and match their scale, outline, palette and shading. Needs the ""Read drawings in the open folder"" tool group."
+UiStrings.AiGuide_Folder_Tip,新しく描く前に、ファイルブラウザーで開いているフォルダー（サブフォルダーを含む）の関連する画像や最近の画像を見て、サイズ・輪郭線・パレット・陰影を合わせます。ツールグループ「開いているフォルダーの絵を読む」が必要です。,"Before drawing something new, look at related or recent drawings in the folder open in the file browser (including subfolders) and match their scale, outline, palette and shading. Needs the ""Read drawings in the open folder"" tool group."
 UiStrings.AiGuide_Inbetween,中割り,In-betweening
 UiStrings.AiGuide_Inbetween_Tip,既存の 2 つのフレームの間にフレームを追加して動きを滑らかにします（弧に沿った移動、イージング、長さの再配分）。,"Add frames between two existing frames to smooth the motion (move along arcs, easing, redistribute durations)."
 UiStrings.AiGuide_Motion,モーションを描く,Drawing motions
 UiStrings.AiGuide_Motion_Tip,モーションごとのフレーム数、キーポーズを先に、全フレームで同じボリューム、長さとタグの決め方。,"Frame counts per motion, key poses first, the same volume in every frame, durations and tags."
 UiStrings.AiGuide_Object,物体・アイテム,Objects and items
 UiStrings.AiGuide_Object_Tip,アイコンのサイズ、読み取りやすいシルエット、素材（金属・木・ガラス）ごとの陰影。,"Icon sizes, readable silhouettes and shading per material (metal, wood, glass)."
-UiStrings.AiGuide_Reset,デフォルトに戻す,Reset to default
-UiStrings.AiGuide_ResetTip,欄の文章をデフォルトのプロンプトに戻します（保存すると反映）。,Put the default prompt back into the box (kept when you save).
+UiStrings.AiGuide_Reset,既定に戻す,Reset to default
+UiStrings.AiGuide_ResetTip,欄の文章を既定のプロンプトに戻します（保存すると反映）。,Put the default prompt back into the box (kept when you save).
 UiStrings.AiGuide_Save,保存,Save
 UiStrings.AiGuide_Title,AI 描画のヒント,AI drawing tips
 UiStrings.AiGuide_Title_Tip,短い依頼でもドット絵がうまく仕上がるよう、AI に事前に伝える作業別のノウハウです。オンにしたヒントだけが AI に渡され（チャットではシステムプロンプト、外部 AI アプリでは接続時の指示）、AI は依頼に合うものに従います。直接描く場合は描き方に、画像生成の場合は生成リクエストの作成に使われます（生成オプションの「生成リクエストを調整」がオフのときは使われません）。鉛筆ボタンでヒントを編集またはリセットでき、編集した文章はチャットと外部 AI 接続で共有されます。変更は次のメッセージから適用されます。静止画用のヒント（描画の手順・キャラクター・物体・背景）は、実際の AI の描画を比較した際に結果が向上しなかったため初期状態でオフ、モーションのヒントはアニメーションが向上したため初期状態でオンです。,"Task-specific know-how given to the AI in advance so pixel art comes out well even from short requests. Only the tips you turn on reach the AI (the system prompt in the chat, the connection instructions for external AI apps), and it follows the ones that match the request. With direct drawing they shape how it draws; with image generation they help write the generation request (not used when ""Refine the generation request"" in the generation options is off). Edit a tip or reset it with the pencil button; edited text is shared by the chat and the external AI connection. Changes apply from the next message. The still-image tips (drawing process, characters, objects, backgrounds) start off because they didn't improve results when we compared real AI drawings; the motion tips start on because they improved animations."
@@ -292,7 +292,7 @@ UiStrings.AiTools_Palette_Tip,アクティブなパレットの色を置き換�
 UiStrings.AiTools_References,参考資料ライブラリ,Reference library
 UiStrings.AiTools_References_Tip,参考資料ライブラリから似た絵やスタイルルールを検索し、現在の絵を参考資料として保存します。,"Search the reference library for similar art and style rules, and save the current drawing as a reference."
 UiStrings.AiTools_ScriptEffects,スクリプトエフェクトの作成,Write script effects
-UiStrings.AiTools_ScriptEffects_Tip,新しいJavaScriptレイヤーエフェクトを作成・保存し、Effect Makerのソースを読み取り・変更します。,"Write and save new JavaScript layer effects, and read or change the Effect Maker source."
+UiStrings.AiTools_ScriptEffects_Tip,新しいJavaScriptレイヤーエフェクトを作成・保存し、エフェクトメーカーのソースを読み取り・変更します。,"Write and save new JavaScript layer effects, and read or change the Effect Maker source."
 UiStrings.AiTools_Skins,スキンとスキンプリセット,Skins and skin presets
 UiStrings.AiTools_Skins_Tip,レイヤーのスキンとスキンプリセットの一覧表示・追加・切り替えを行います。,"List, add and switch layer skins and skin presets."
 UiStrings.AiTools_Tilemap,タイルマップ,Tilemaps
@@ -306,7 +306,7 @@ UiStrings.AiTree_MoveIntoItself,"レイヤー {index} ""{name}"" は、自分自
 UiStrings.AiTree_MoveLayer_Result,"{tool}: レイヤー ""{name}"" を子孫 {descendants} 個とともに移動 — 現在はレイヤー {index}、兄弟内の位置 {position}。配置先: ","{tool}: moved layer ""{name}"" together with its {descendants} descendant(s) — now layer {index}, position {position} among its siblings. Placed under: "
 UiStrings.AiTree_NoLayerNamed,"parent: ""{name}"" という名前のレイヤーはありません — get_document でレイヤー名を確認してください","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,最上位(親なし),the top level (no parent)
-UiStrings.Ai_Asset_Saved,"個人用スクリプトエフェクト ""{name}"" ({id}) として保存し、Effect Makerで開きました。オンラインへの公開は、ユーザーがそのウィンドウのアップロードで行います。","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Ai_Asset_Saved,"個人用スクリプトエフェクト ""{name}"" ({id}) として保存し、エフェクトメーカーで開きました。オンラインへの公開は、ユーザーがそのウィンドウのアップロードで行います。","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
 UiStrings.Antigravity_AccountText,Googleアカウント（無料、またはGoogle AI Pro・Ultraなどのプラン）,"your Google account (free, or a plan such as Google AI Pro or Ultra)"
 UiStrings.Antigravity_Auth_Google,Googleアカウント,Google account
 UiStrings.Antigravity_ChooserTip,Antigravity（ベータ）：このコンピューターのAntigravity CLI（agy）とそのGoogleログインで会話し、そのアカウントのAntigravityの利用上限を使います。Gemini CLIとは別のプログラムです。Chickxelがログイン情報を読み取ることはありません。,"Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
@@ -365,10 +365,10 @@ UiStrings.Ai_Locked_ResizeCanvas,ロックされたレイヤーがあるため�
 UiStrings.Ai_Maker_CheckFailed,チェックで問題が見つかりました({count} 件):,The check found {count} problem(s):
 UiStrings.Ai_Maker_CheckInterrupted,チェックの完了前にソースが変更されたため停止しました。もう一度呼び出してください。,The check stopped because the source changed before it finished. Call it again.
 UiStrings.Ai_Maker_CheckOk,チェック合格: {runs} 回実行、最も遅いフレーム {ms} ms(ひよこ {chick})。,"Check passed: {runs} runs, slowest frame {ms} ms (chick {chick})."
-UiStrings.Ai_Maker_Closed,Effect Maker ウィンドウが開いていません。ユーザーに Effect Maker を開くよう依頼してください。,The Effect Maker window isn't open. Ask the user to open the Effect Maker.
-UiStrings.Ai_Maker_NoScript,Effect Maker でスクリプトが開かれていません。ユーザーに選択または新規作成を依頼するか、set_effect_maker_source で新しいソースを入れてください。,"No script is open in the Effect Maker. Ask the user to pick or create one, or put a new source in with set_effect_maker_source."
-UiStrings.Ai_Maker_PreviewSet,Effect Maker のプレビュー設定値を変更しました(ソースとドキュメントは変更なし): {name},Changed the Effect Maker's preview setting values (the source and the document are unchanged): {name}
-UiStrings.Ai_Maker_Set,Effect Maker エディターにソースを入れました(エディターで元に戻す 1 ステップ、ドキュメントは変更なし): {name},"Put the source in the Effect Maker editor (one undo step in the editor; the document is unchanged): {name}"
+UiStrings.Ai_Maker_Closed,エフェクトメーカーウィンドウが開いていません。ユーザーにエフェクトメーカーを開くよう依頼してください。,The Effect Maker window isn't open. Ask the user to open the Effect Maker.
+UiStrings.Ai_Maker_NoScript,エフェクトメーカーでスクリプトが開かれていません。ユーザーに選択または新規作成を依頼するか、set_effect_maker_source で新しいソースを入れてください。,"No script is open in the Effect Maker. Ask the user to pick or create one, or put a new source in with set_effect_maker_source."
+UiStrings.Ai_Maker_PreviewSet,エフェクトメーカーのプレビュー設定値を変更しました(ソースとドキュメントは変更なし): {name},Changed the Effect Maker's preview setting values (the source and the document are unchanged): {name}
+UiStrings.Ai_Maker_Set,エフェクトメーカーエディターにソースを入れました(エディターで元に戻す 1 ステップ、ドキュメントは変更なし): {name},"Put the source in the Effect Maker editor (one undo step in the editor; the document is unchanged): {name}"
 UiStrings.Ai_Maker_SetErrors,ソースをエディターに入れましたが、エラーがあるためプレビューがありません。修正してもう一度設定してください:,"The source is in the editor but it has errors, so there is no preview. Fix them and set it again:"
 UiStrings.Ai_Pivot_CanvasNothing,"変更する値(pivot_x, pivot_y, clear_frame_pivots, representative_layer)が 1 つ以上必要です","At least one value to change (pivot_x, pivot_y, clear_frame_pivots, representative_layer) is required"
 UiStrings.Ai_Pivot_CanvasText,キャンバス自身のピボット {pivot}{frames}、代表レイヤー {representative}、フレーム {frame} のキャンバス(書き出し)ピボット {effective} = キャンバスピクセル {pixel},"canvas own pivot {pivot}{frames}, representative layer {representative}, frame {frame} canvas (export) pivot {effective} = canvas pixel {pixel}"
@@ -384,7 +384,7 @@ UiStrings.Ai_Preview_Empty,このレイヤーには描画する画像のある�
 UiStrings.Ai_Preview_Layer,"レイヤー {layer} ""{name}"" にエフェクトを適用したフレーム(左から最初 → 最後)。","Frames of layer {layer} ""{name}"" with its effects (left to right, first to last)."
 UiStrings.Ai_Preview_RecipeOnChick,保存したプリセットはひよこでのみプレビューできます(on = chick)。,A saved preset can only be previewed on the chick (on = chick).
 UiStrings.Ai_Scope_ChatOff,{tool}: ユーザーが AI チャットの描画設定でオフにしたツールです。このツールなしでできることを行い、必要ならユーザーにオンにするよう依頼してください。,"{tool}: the user turned this tool off in the AI chat's drawing settings. Do what you can without it, and ask the user to turn it on if it is needed."
-UiStrings.Ai_Scope_EffectMakerOnly,{tool}: Effect Maker AI では使用できません。Effect Maker AI はドキュメントの閲覧と Effect Maker のソース変更のみ可能です。,{tool}: not available in the Effect Maker AI. The Effect Maker AI can only look at the document and change the Effect Maker's source.
+UiStrings.Ai_Scope_EffectMakerOnly,{tool}:エフェクトメーカー AI では使用できません。エフェクトメーカー AI はドキュメントの閲覧とエフェクトメーカーのソース変更のみ可能です。,{tool}: not available in the Effect Maker AI. The Effect Maker AI can only look at the document and change the Effect Maker's source.
 UiStrings.Ai_Scope_ExternalOff,{tool}: ユーザーが外部 AI 接続でオフにしたツールです(Chickxel の AI > 外部 AI 接続ウィンドウでオンにできます)。ここではユーザーに質問できないため、現在の会話で直接尋ねてください。,"{tool}: the user turned this tool off for the external AI connection (it can be turned on in Chickxel's AI > External AI Connection window). Asking the user isn't available here; ask in your own conversation."
 UiStrings.Ai_Scope_FileOnly,ユーザーが AI を現在のファイルに制限しているため、他のファイルを開いたり作成したりできません(チャットでこの制限をオフにできます),"The user limited the AI to the current file, so other files can't be opened or created (the user can turn this off in the chat)"
 UiStrings.Ai_Scope_OtherDocument,ユーザーが AI をこのターン開始時に開いていたファイルに制限しており、現在は別のドキュメントが開いているため、すべて読み取り専用です(そのファイルに戻ると編集できます),"The user limited the AI to the file that was open when this turn started, and another document is open now — everything is read-only (switch back to that file to edit it)"
@@ -537,14 +537,14 @@ UiStrings.Anim_PpuTip,ゲームエンジンへ書き出すとき、1 ユニッ�
 UiStrings.Anim_PrevKey,"前のキー (,)","Previous key (,)"
 UiStrings.Anim_RefreshDocuments,開いているドキュメントを更新,Refresh the open documents
 UiStrings.Anim_Remove,削除（Delete — キーを選択している場合はそのキーを削除）,Delete (Delete — removes the selected key if there is one)
-UiStrings.Anim_ActionsTip,このファイルのアニメーション（歩く・攻撃など動作ごとに一つ — Unity のアニメーションクリップのように）。オブジェクト・階層・基本値は共有し、キーだけがアニメーションごとに別です。ゲームエンジンに書き出すとアニメーションごとにクリップ（Godot ではアニメーション）になり、リストの先頭がデフォルトで再生されます。,"Animations in this file (one per motion such as walk or attack, like Unity animation clips). Objects, hierarchy and base values are shared; only the keys differ per animation. Engine export writes one clip per animation (an animation in Godot), and the first one in the list plays by default."
+UiStrings.Anim_ActionsTip,このファイルのアニメーション（歩く・攻撃など動作ごとに一つ — Unity のアニメーションクリップのように）。オブジェクト・階層・基本値は共有し、キーだけがアニメーションごとに別です。ゲームエンジンに書き出すとアニメーションごとにクリップ（Godot ではアニメーション）になり、リストの先頭が既定で再生されます。,"Animations in this file (one per motion such as walk or attack, like Unity animation clips). Objects, hierarchy and base values are shared; only the keys differ per animation. Engine export writes one clip per animation (an animation in Godot), and the first one in the list plays by default."
 UiStrings.Anim_ActionDefault,アニメーション,Animation
 UiStrings.Anim_ActionNew,新しいアニメーション,New animation
 UiStrings.Anim_ActionNewTip,新しいアニメーション（キーなし）,New animation (no keys)
 UiStrings.Anim_ActionMenuTip,アニメーションメニュー,Animation menu
 UiStrings.Anim_ActionDuplicate,このアニメーションを複製,Duplicate this animation
 UiStrings.Anim_ActionLoop,ゲームエンジンでループ,Loop in game engines
-UiStrings.Anim_ActionMoveUp,前へ（先頭 = ゲームエンジンのデフォルト）,Move up (first = engine default)
+UiStrings.Anim_ActionMoveUp,前へ（先頭 = ゲームエンジンの既定）,Move up (first = engine default)
 UiStrings.Anim_ActionMoveDown,後ろへ,Move down
 UiStrings.Anim_ActionDelete,このアニメーションを削除,Delete this animation
 UiStrings.Anim_ActionNamePrompt,アニメーション名,Animation name
@@ -965,12 +965,12 @@ UiStrings.Assets_PublishedVersion,公開 {0},Published {0}
 UiStrings.Assets_ReceivedGradientNote,受け取ったグラデーションです({0})。編集を保存すると、元はそのままでマイアセットにコピーが保存されます。,A received gradient ({0}). Saving edits leaves the original as is and stores a copy in My Assets.
 UiStrings.Assets_Refresh,更新,Refresh
 UiStrings.Assets_Rename,名前を変更…,Rename…
-UiStrings.Assets_RestoreDefaultsDone,デフォルトアセットを {0} 件再インストールし、{1} 件更新しました。,Reinstalled {0} default assets and updated {1}.
-UiStrings.Assets_RestoreDefaultsError,デフォルトアセットを復元できませんでした: {0},Couldn't restore the default assets: {0}
-UiStrings.Assets_RestoreDefaultsNothing,この種類のデフォルトアセットはすべてインストール済みで最新です。,All default assets of this kind are installed and up to date.
-UiStrings.Assets_RestoreGradients,デフォルトのグラデーションを復元,Restore default gradients
-UiStrings.Assets_RestoreGradientsTip,アプリ付属のデフォルトグラデーション（虹・夕焼け・炎など）のうち削除したものを再インストールし、古いバージョンをアプリのバージョンに更新します（変更したものはそのまま残ります）。自作のグラデーションや入手した他のアセットはそのままです。,"Reinstalls the default gradients that come with the app (Rainbow, Sunset, Fire and so on) that you deleted and updates older versions to the app's version (changed ones are left as is). Your own gradients and other received assets stay as they are."
-UiStrings.Assets_RestoreOfficial,デフォルトのエフェクトを復元,Restore default effects
+UiStrings.Assets_RestoreDefaultsDone,既定のアセットを {0} 件再インストールし、{1} 件更新しました。,Reinstalled {0} default assets and updated {1}.
+UiStrings.Assets_RestoreDefaultsError,既定のアセットを復元できませんでした: {0},Couldn't restore the default assets: {0}
+UiStrings.Assets_RestoreDefaultsNothing,この種類の既定のアセットはすべてインストール済みで最新です。,All default assets of this kind are installed and up to date.
+UiStrings.Assets_RestoreGradients,既定のグラデーションを復元,Restore default gradients
+UiStrings.Assets_RestoreGradientsTip,アプリ付属の既定のグラデーション（虹・夕焼け・炎など）のうち削除したものを再インストールし、古いバージョンをアプリのバージョンに更新します（変更したものはそのまま残ります）。自作のグラデーションや入手した他のアセットはそのままです。,"Reinstalls the default gradients that come with the app (Rainbow, Sunset, Fire and so on) that you deleted and updates older versions to the app's version (changed ones are left as is). Your own gradients and other received assets stay as they are."
+UiStrings.Assets_RestoreOfficial,既定のエフェクトを復元,Restore default effects
 UiStrings.Assets_RestoreOfficialTip,アプリ付属の公式エフェクト（アウトライン・影など）のうち削除したものを再インストールし、古いバージョンをアプリのバージョンに更新します（変更したものはそのまま残ります）。自作のエフェクトや入手した他のアセットはそのままです。,"Reinstalls the official effects that come with the app (Outline, Shadow and so on) that you deleted and updates older versions to the app's version (changed ones are left as is). Your own effects and other received assets stay as they are."
 UiStrings.Assets_RestoreSetsTip,内蔵の図形ペンセット8種（ランダムChickxel・花1・花2・花3・きらめき・泡・紅葉・葉っぱ）のうち削除したものを再インストールし、古いバージョンをアプリのバージョンに更新します（変更したものはそのまま残ります）。自作のセットや入手した他のセットはそのままです。,"Reinstalls the eight built-in shape pen sets (Random Chickxel, Flowers 1, 2 and 3, sparkles, bubbles, autumn leaves, leaves) that you deleted and updates older versions to the app's version (changed ones are left as is). Your sets and other received sets stay as they are."
 UiStrings.Assets_RevertScriptMissing,アセットストアの最新パッケージにこのエフェクトは含まれていません。,The latest package in the asset store doesn't contain this effect.
@@ -995,14 +995,11 @@ UiStrings.Assets_SourceLocal,このコンピューターで作成,Made on this c
 UiStrings.Assets_SourceMySets,マイセット（図形ペン）,My sets (shape pen)
 UiStrings.Assets_SourcePersonal,個人アセット,Personal asset
 UiStrings.Assets_SourceRemote,ストアからダウンロード,Downloaded from the store
-UiStrings.Assets_SourceTagBundled,デフォルト（ストア）,Default (store)
+UiStrings.Assets_SourceTagBundled,既定（ストア）,Default (store)
 UiStrings.Assets_SourceTagFile,ファイル,From file
 UiStrings.Assets_SourceTagRemote,ストア,From store
 UiStrings.Assets_Status,状態,Status
 UiStrings.Assets_StoreId,ストアID,Store ID
-UiStrings.Assets_TabInstalled,インストール済み,Installed
-UiStrings.Assets_TabStore,ストア,Store
-UiStrings.Assets_TabUpdates,アップデート,Updates
 UiStrings.Assets_Tags,タグ,Tags
 UiStrings.Assets_Title,アセットマネージャー,Asset Manager
 UiStrings.Assets_UpdateAvailable,新バージョン {0},New version {0}
@@ -1066,11 +1063,11 @@ UiStrings.AutoTile_RotateTip,90°ずつ回転した形にも一致させる（�
 UiStrings.AutoTile_RuleNoTiles,タイルなし · スキップ,No tiles · skipped
 UiStrings.AutoTile_RuleTilesTip,クリック = 選んだタイルに置き換え、Ctrl+クリック = 追加（同じタイルなら重み+1）、タイルを右クリック = 重みの変更・削除,"Click = replace with picked tiles, Ctrl+click = add (same tile adds weight), right-click a tile = change weight or remove"
 UiStrings.AutoTile_Rules,ルール,Rules
-UiStrings.AutoTile_RulesInfo,各セルは周囲8セルを見て、上からルールを試し、最初に一致したルールのタイルを置きます。上のルールが優先されるため、具体的なルールを上に、広いルールを下に置いてください。一致するものがなければ不一致が最も少ないルールを使い、タイルのないルールはスキップします。3×3グリッド：緑のプラス = 同じグループのセルが必要、赤のマイナス = あってはならない、オレンジの三角 = 何かが必要（同じグループ、または「何かある」レイヤー上の任意のタイル — 壁の下の水は水面なしで埋まります）、空白 = 問わない。1つのルールに複数のタイルがある場合は重みに応じてランダムに選ばれます。,"Each cell looks at its 8 neighbors and tries the rules from the top; the first rule that matches places its tile. Earlier rules win, so put specific rules above broad ones. If nothing matches, the rule with the fewest mismatches is used; rules without tiles are skipped. 3×3 grid: green plus = a cell of the same group must be there, red minus = must not be there, orange triangle = something must be there (the same group or any tile on the ""Something on floors"" — so water under a wall fills without a surface), blank = don't care. Several tiles in one rule are picked at random by weight."
+UiStrings.AutoTile_RulesInfo,各セルは周囲8セルを見て、上からルールを試し、最初に一致したルールのタイルを置きます。上のルールが優先されるため、具体的なルールを上に、広いルールを下に置いてください。一致するものがなければ不一致が最も少ないルールを使い、タイルのないルールはスキップします。3×3グリッド：緑のプラス = 同じグループのセルが必要、赤のマイナス = あってはならない、オレンジの三角 = 何かが必要（同じグループ、または「何かある」の対象フロア上の任意のタイル — 壁の下の水は水面なしで埋まります）、空白 = 問わない。1つのルールに複数のタイルがある場合は重みに応じてランダムに選ばれます。,"Each cell looks at its 8 neighbors and tries the rules from the top; the first rule that matches places its tile. Earlier rules win, so put specific rules above broad ones. If nothing matches, the rule with the fewest mismatches is used; rules without tiles are skipped. 3×3 grid: green plus = a cell of the same group must be there, red minus = must not be there, orange triangle = something must be there (the same group or any tile on the ""Something on floors"" — so water under a wall fills without a surface), blank = don't care. Several tiles in one rule are picked at random by weight."
 UiStrings.AutoTile_Summary,ルール：{count},{count} rules
 UiStrings.AutoTile_SummaryGroup,ルール：{count} · グループ {group},{count} rules · group {group}
 UiStrings.AutoTile_TargetGroup,グループ,Group
-UiStrings.AutoTile_TargetGroupTip,丸セルが探すグループです。このグループのセット（グループのないセットはこのセット名）で塗ったオートタイルがいずれかのレイヤーにあれば一致します — 例：下が「Water」なら岸の崖。,"The group the circle cells look for. A cell matches when an auto tile painted with a set of this group (or this set name, for sets without a group) is there on any floor — for example a shore cliff when ""Water"" is below."
+UiStrings.AutoTile_TargetGroupTip,丸セルが探すグループです。このグループのセット（グループのないセットはこのセット名）で塗ったオートタイルがいずれかのフロアにあれば一致します — 例：下が「水」なら岸の崖。,"The group the circle cells look for. A cell matches when an auto tile painted with a set of this group (or this set name, for sets without a group) is there on any floor — for example a shore cliff when ""Water"" is below."
 UiStrings.AutoTile_WeightDown,重みを減らす,Decrease weight
 UiStrings.AutoTile_WeightSet,重みを設定…,Set weight…
 UiStrings.AutoTile_WeightUp,重みを増やす,Increase weight
@@ -1155,7 +1152,7 @@ UiStrings.Chat_Help_GroupCanvas_Text,キャンバスサイズ、キャンバス(
 UiStrings.Chat_Help_GroupDraw,描画,Draw
 UiStrings.Chat_Help_GroupDraw_Text,ピクセルブロックや単一ピクセルの描画、線・矩形・楕円、塗りつぶし、消去、色の置換を行います。,"Paints blocks of pixels or single pixels, lines, rectangles, ellipses, fills, clears, and replaces colors."
 UiStrings.Chat_Help_GroupEffectMaker,エフェクト作成,Effect making
-UiStrings.Chat_Help_GroupEffectMaker_Text,インストール済みのエフェクト(公式エフェクトとあなたのパッケージ)では作れない表現をスクリプトエフェクト(JavaScript)で作成し、プレビュー用のひよこで確認します。完成したスクリプトは個人用スクリプトエフェクトとして保存し、Effect Makerで開きます(アップロードはご自身で行います)。Effect Makerが開いている間は、エディターのソースを読み取り、書き換え、検証できます。,"Writes script effects (JavaScript) for looks the installed effects (the official effects and your packages) can't make and checks them on the preview chick. Saves a finished script as a personal script effect and opens it in the Effect Maker (you upload it yourself). While the Effect Maker is open it can read, rewrite and validate the source in its editor."
+UiStrings.Chat_Help_GroupEffectMaker_Text,インストール済みのエフェクト(公式エフェクトとあなたのパッケージ)では作れない表現をスクリプトエフェクト(JavaScript)で作成し、プレビュー用のひよこで確認します。完成したスクリプトは個人用スクリプトエフェクトとして保存し、エフェクトメーカーで開きます(アップロードはご自身で行います)。エフェクトメーカーが開いている間は、エディターのソースを読み取り、書き換え、検証できます。,"Writes script effects (JavaScript) for looks the installed effects (the official effects and your packages) can't make and checks them on the preview chick. Saves a finished script as a personal script effect and opens it in the Effect Maker (you upload it yourself). While the Effect Maker is open it can read, rewrite and validate the source in its editor."
 UiStrings.Chat_Help_GroupEffects,レイヤーエフェクト,Layer effects
 UiStrings.Chat_Help_GroupEffects_Text,アウトライン、影、グロー、被弾フラッシュ、揺れ、出現/消滅など、絵自体は変えないレイヤーエフェクトを追加・変更・削除します。依頼があれば、恒久的に適用したり、エフェクトに合わせてキャンバスを広げたりもします。,"Adds, changes, and removes layer effects that leave the drawing untouched, such as outlines, shadows, glow, hit flashes, shaking, and appear/disappear. When asked, it also applies them permanently or enlarges the canvas to fit them."
 UiStrings.Chat_Help_GroupFiles,ファイル,Files
@@ -1182,7 +1179,7 @@ UiStrings.Chat_Help_Tip1,モデルは使用中のCLI（Claude Code・Codex）が
 UiStrings.Chat_Help_Tip2,「現在のファイルのみ」をオンにすると、AIは開いているファイルだけを編集します。ロックされたレイヤーには決して触れないので、保護したいレイヤーはロックしてください。,"Turn on ""Current file only"" to keep the AI in the open file. It never touches locked layers, so lock the layers you want to protect."
 UiStrings.Chat_Help_Tip3,「キャンバスを添付」や「画像…」で参考画像を一緒に送れます。,"Use ""Attach canvas"" or ""Image…"" to send a reference picture along."
 UiStrings.Chat_Help_Tip4,サイズ・パレット・スタイルを具体的に書きましょう。例：「16×16、パレットの色のみ、1ピクセルの黒い輪郭線、アンチエイリアスなし」,"Be specific about size, palette, and style. For example: ""16×16, palette colors only, 1-pixel black outline, no anti-aliasing""."
-UiStrings.Chat_Help_Tip5,返答1回が取り消し1ステップです。気に入らなければ「このステップを取り消す」またはCtrl+Zで戻せます。,"Each reply is one undo step. If you don't like it, use ""Undo this step"" or Ctrl+Z."
+UiStrings.Chat_Help_Tip5,返答1回が取り消し1ステップです。気に入らなければ「このステップを元に戻す」またはCtrl+Zで戻せます。,"Each reply is one undo step. If you don't like it, use ""Undo this step"" or Ctrl+Z."
 UiStrings.Chat_Help_Tip6,大きな作業は小さく分けて頼みましょう。まずシルエット、次に色、その後に陰影とアニメーション。,"Break big jobs into small steps: first the silhouette, then colors, then shading and animation."
 UiStrings.Chat_Help_Tip7,最後のメッセージの下にある鉛筆（編集）・ゴミ箱（削除）ボタンで、そのメッセージと返答を削除したり、修正して再送信したりできます。もう一度押すと、さらに1つ前のメッセージに戻ります。,"Use the pencil (edit) and trash (delete) buttons under the last message to remove it and its reply, or change it and send again. Press again to step back one more message."
 UiStrings.Chat_Help_Tip8,AIメニュー > 参考資料…に自分の絵やメモを入れておくと、AIは描く前にそれを参照し、プロポーション・パレット・技法に従います。rules.md（ルールを編集）に書いたルールも守ります。,"Put your own art and notes in AI menu > References… and the AI looks them up before drawing, following their proportions, palette and technique. It also follows the rules you write in rules.md (Edit rules)."
@@ -1347,7 +1344,7 @@ UiStrings.EffectList_Favorite,お気に入りに追加,Add to favorites
 UiStrings.EffectList_Favorites,お気に入り,Favorites
 UiStrings.EffectList_Help,エフェクトをタイムラインのセル（レイヤー × フレーム）にドラッグすると、エフェクトダイアログを開かずに既定の設定でそのレイヤーに追加します。選択したセル範囲の中にドロップするとそのフレーム範囲に、ダブルクリックすると現在のセルに追加します。追加したエフェクトはレイヤー下のエフェクト行にボックスで表示されます。ボックスの端をドラッグすると範囲を変更でき、右端を最後のフレームより先までドラッグすると、最後のフレームにリンクしたフレームをその分追加します。ボックスをダブルクリックするとエフェクトダイアログで設定を変更できます。上部の検索ボックスで名前・説明・作者からエフェクトを検索でき、エフェクトを右クリックしてお気に入りに追加すると一覧の先頭に表示されます。,"Drag an effect onto a timeline cel (layer × frame) to add it to that layer with default settings, without opening the effects dialog. Dropping inside a selected block of cels uses that frame range; double-clicking adds it to the current cel. Added effects show as boxes in the effect rows under the layer: drag a box edge to change its range, and drag the right edge past the last frame to add that many frames linked to the last frame. Double-click a box to change its settings in the effects dialog. Use the search box at the top to find effects by name, description or author, and right-click an effect to add it to Favorites at the top of the list."
 UiStrings.EffectList_Hint,タイムラインのセルにドラッグ,Drag onto a timeline cel
-UiStrings.EffectList_MakerTip,Effect Maker を開いて、新しいエフェクトを作成したり自作のエフェクトを編集したりします。,Opens the Effect Maker to make a new effect or edit your own.
+UiStrings.EffectList_MakerTip,エフェクトメーカーを開いて、新しいエフェクトを作成したり自作のエフェクトを編集したりします。,Opens the Effect Maker to make a new effect or edit your own.
 UiStrings.EffectList_MoreDownloads,さらに入手,Get more
 UiStrings.EffectList_MoreDownloadsTip,ウェブサイトのストア（{0}）をブラウザーで開き、他のユーザーが作成したエフェクトを入手します。,Opens the website store ({0}) in your browser to get effects made by others.
 UiStrings.EffectList_NoMatch,「{0}」に一致する項目はありません,"Nothing matches ""{0}"""
@@ -1422,7 +1419,7 @@ UiStrings.EffectMaker_PreviewMotionChoice,動き,Motion
 UiStrings.EffectMaker_PreviewMotionCustom,カスタム,Custom
 UiStrings.EffectMaker_PreviewMotionDown,下へ,Down
 UiStrings.EffectMaker_PreviewMotionFrame,フレーム,Frame
-UiStrings.EffectMaker_PreviewMotionHint,プレビューのヒヨコを各フレームでこのオフセット（元の位置からの px、右・下が +）に置き、残像や軌跡など動きに反応するエフェクトを確認できるようにします。プレビュー（Effect Maker、チェック、アップロード時のプレビュー）専用で、ドキュメントには影響しません。ソースの宣言の previewMotion を変更します。,"Places the preview chick at these offsets in each frame (px from its place, right and down are +) so effects that react to movement, such as afterimages and trails, can be seen. Only used for previews (Effect Maker, Check and the upload preview), not documents. Changes previewMotion in the source's declaration."
+UiStrings.EffectMaker_PreviewMotionHint,プレビューのヒヨコを各フレームでこのオフセット（元の位置からの px、右・下が +）に置き、残像や軌跡など動きに反応するエフェクトを確認できるようにします。プレビュー（エフェクトメーカー、チェック、アップロード時のプレビュー）専用で、ドキュメントには影響しません。ソースの宣言の previewMotion を変更します。,"Places the preview chick at these offsets in each frame (px from its place, right and down are +) so effects that react to movement, such as afterimages and trails, can be seen. Only used for previews (Effect Maker, Check and the upload preview), not documents. Changes previewMotion in the source's declaration."
 UiStrings.EffectMaker_PreviewMotionLeft,左へ,Left
 UiStrings.EffectMaker_PreviewMotionNone,なし,None
 UiStrings.EffectMaker_PreviewMotionRight,右へ,Right
@@ -1430,7 +1427,7 @@ UiStrings.EffectMaker_PreviewMotionTip,プレビューの動き: {motion},Previe
 UiStrings.EffectMaker_PreviewMotionUp,上へ,Up
 UiStrings.EffectMaker_PreviewPivot,ヒヨコのピボット,Chick pivot
 UiStrings.EffectMaker_PreviewPlacement,プレビューの位置とピボット,Preview position and pivot
-UiStrings.EffectMaker_PreviewPlacementHint,プレビューで終了ヒヨコを元の位置から、各フレームのピボット（ctx.pivot）を既定の位置（ヒヨコの中心）から移動します（px、右・下が +）。2つの画像の位置や中心が異なる場合に意味を持つエフェクトを確認できます。終了ヒヨコがある場合、ヒヨコのピボットは最後以外の全フレームに、終了ヒヨコのピボットは最後のフレームに使われます。終了側の2つの値は終了ヒヨコを選択した場合のみ使われます。プレビュー（Effect Maker、チェック、アップロード時のプレビュー）専用で、ドキュメントには影響しません。ソースの宣言の previewPivot・previewEndOffset・previewEndPivot を変更します。,"Moves the end chick from its place and each frame's pivot (ctx.pivot) from its default place (the chick's center) in the preview (px, right and down are +), so effects that matter when the two images sit in different places or have different centers can be seen. With an end chick, the chick pivot is used on every frame but the last and the end chick pivot on the last; the two end values are only used when an end chick is chosen. Only used for previews (Effect Maker, Check and the upload preview), not documents. Changes previewPivot, previewEndOffset and previewEndPivot in the source's declaration."
+UiStrings.EffectMaker_PreviewPlacementHint,プレビューで終了ヒヨコを元の位置から、各フレームのピボット（ctx.pivot）を既定の位置（ヒヨコの中心）から移動します（px、右・下が +）。2つの画像の位置や中心が異なる場合に意味を持つエフェクトを確認できます。終了ヒヨコがある場合、ヒヨコのピボットは最後以外の全フレームに、終了ヒヨコのピボットは最後のフレームに使われます。終了側の2つの値は終了ヒヨコを選択した場合のみ使われます。プレビュー（エフェクトメーカー、チェック、アップロード時のプレビュー）専用で、ドキュメントには影響しません。ソースの宣言の previewPivot・previewEndOffset・previewEndPivot を変更します。,"Moves the end chick from its place and each frame's pivot (ctx.pivot) from its default place (the chick's center) in the preview (px, right and down are +), so effects that matter when the two images sit in different places or have different centers can be seen. With an end chick, the chick pivot is used on every frame but the last and the end chick pivot on the last; the two end values are only used when an end chick is chosen. Only used for previews (Effect Maker, Check and the upload preview), not documents. Changes previewPivot, previewEndOffset and previewEndPivot in the source's declaration."
 UiStrings.EffectMaker_PreviewPlacementPart,"{name} ({x}, {y})","{name} ({x}, {y})"
 UiStrings.EffectMaker_PreviewPlacementTip,プレビューの位置とピボット: {placement},Preview position and pivot: {placement}
 UiStrings.EffectMaker_PreviewSettings,プレビュー設定値,Preview setting values
@@ -1440,7 +1437,6 @@ UiStrings.EffectMaker_Rendering,描画中…,Rendering…
 UiStrings.EffectMaker_ResetValues,リセット,Reset
 UiStrings.EffectMaker_ResetValuesTip,プレビュー設定値をソースに記載された既定値に戻します（ソースは変更されません）。,Sets the preview values back to the defaults written in the source (the source is unchanged).
 UiStrings.EffectMaker_RevertQuestion,「{0}」をアセットストアの最新オリジナル（バージョン {1}）に戻しますか？編集内容は失われます。,Revert '{0}' to the latest original in the asset store (version {1})? Your edits will be lost.
-UiStrings.EffectMaker_RevertBundledQuestion,「{0}」をアプリ付属のオリジナルに戻しますか？編集内容は失われます。,Revert '{0}' to the original that ships with the app? Your edits will be lost.
 UiStrings.EffectMaker_RevertToOriginal,オリジナルに戻す,Revert to original
 UiStrings.EffectMaker_Rules,ルール,Rules
 UiStrings.EffectMaker_RulesTip,エフェクト作成のルールと使用可能な API を表示します。コピーして他の AI（例: Web 版 ChatGPT）に貼り付け、エフェクトの作成を依頼できます。,Shows the rules for writing an effect and the available API. Copy them into another AI (for example ChatGPT on the web) to ask it for an effect.
@@ -1459,8 +1455,8 @@ UiStrings.EffectMaker_SceneRemoveQuestion,プレビューシーンを削除し�
 UiStrings.EffectMaker_SceneRemoveTip,プレビューシーンを削除します(保存するとエフェクトからも削除されます)。,Removes the preview scene (saving removes it from the effect too).
 UiStrings.EffectMaker_SceneTab,プレビューシーン - {0},Preview scene - {0}
 UiStrings.EffectMaker_SceneTip,ひよこの周りに描くレイヤーです(衝突する地面、たどる道など)。他のレイヤーを読むエフェクト(ctx.layer などでレイヤー設定を読むもの)は、プレビュー・チェック・アップロード用プレビューでこれらのレイヤーから選びます。メインエディタータブで編集し、エフェクトと一緒に保存されます。,"Layers drawn around the chick (a ground to collide with, a path to follow and so on). Effects that read other layers (a layer setting read with ctx.layer and so on) pick from these layers in the preview, the check and the upload preview. Edit it in a main editor tab; it is saved with the effect."
-UiStrings.EffectMaker_SetDefaults,デフォルトに設定,Set as default
-UiStrings.EffectMaker_SetDefaultsTip,現在のプレビュー値を各設定のデフォルト値として、選んだグラデーションを宣言の gradients としてソースに書き込みます。エフェクトを追加するとこれらで始まります。エディターで元に戻せます。,"Writes the current preview values into the source as each setting's default, and the chosen gradients as the declaration's gradients, so the effect starts with them when added. You can undo it in the editor."
+UiStrings.EffectMaker_SetDefaults,既定に設定,Set as default
+UiStrings.EffectMaker_SetDefaultsTip,現在のプレビュー値を各設定の既定値として、選んだグラデーションを宣言の gradients としてソースに書き込みます。エフェクトを追加するとこれらで始まります。エディターで元に戻せます。,"Writes the current preview values into the source as each setting's default, and the chosen gradients as the declaration's gradients, so the effect starts with them when added. You can undo it in the editor."
 UiStrings.EffectMaker_ShowAll,すべて表示,Show all
 UiStrings.EffectMaker_ShowAllTip,オフ: 自分のスクリプトエフェクトのみ。オン: 受け取ったエフェクトも表示。他人のエフェクトは読み取り専用です。編集するには「マイアセットにコピー」してください。,"Off: only your script effects. On: also show received effects. Others' effects are read-only; use Copy to My Assets before editing."
 UiStrings.EffectMaker_ShowOriginal,エフェクトなしで表示,Show without effect
@@ -1528,7 +1524,7 @@ UiStrings.EffectPreset_SaveError,変更を保存できませんでした: {0},Co
 UiStrings.EffectPreset_SaveGroupTip,現在のリストのすべてのエフェクトを、値とクリッピング関係ごとプリセットとして保存します。,Saves every effect in the current list with its values and clipping relationships as a preset.
 UiStrings.EffectPreset_SavePreset,現在のエフェクトをプリセットとして保存,Save Current Effects as Preset
 UiStrings.EffectPreset_SaveTitle,プリセットを保存,Save preset
-UiStrings.EffectPreset_ScriptTileTip,自作のエフェクトです。ダブルクリックするか、エフェクトリストにドラッグします。右クリックでEffect Makerで編集、または削除できます。,An effect you made. Double-click or drag into the effect list. Right-click to edit it in the Effect Maker or delete it.
+UiStrings.EffectPreset_ScriptTileTip,自作のエフェクトです。ダブルクリックするか、エフェクトリストにドラッグします。右クリックでエフェクトメーカーで編集、または削除できます。,An effect you made. Double-click or drag into the effect list. Right-click to edit it in the Effect Maker or delete it.
 UiStrings.EffectPreset_ShowInManager,アセットマネージャーで表示,Show in Asset Manager
 UiStrings.EffectPreset_TileTip,エフェクト{0}個のプリセットです。ダブルクリックするか、エフェクトリストにドラッグします。右クリックで名前の変更や削除ができます。,A preset of {0} effects. Double-click or drag into the effect list. Right-click to rename or delete.
 UiStrings.EffectPreview_NextFrame,次のフレーム (→),Next frame (→)
@@ -1545,7 +1541,7 @@ UiStrings.EffectRecipe_Source,ソース: {0},Source: {0}
 UiStrings.EffectRules_Copied,ガイドをコピーしました。,Copied the guide.
 UiStrings.EffectRules_CopiedWithSource,ガイドと現在のソースをコピーしました。,Copied the guide and the current source.
 UiStrings.EffectRules_Copy,コピー,Copy
-UiStrings.EffectRules_Hint,このガイドを他のAI(例: Web版ChatGPT)にコピーし、作りたいエフェクトを説明してください。回答のコードブロックを丸ごとEffect Makerのエディターに貼り付けます。,Copy this guide into another AI (for example ChatGPT on the web) and describe the effect you want. Paste the code block from its answer into the Effect Maker editor as a whole.
+UiStrings.EffectRules_Hint,このガイドを他のAI(例: Web版ChatGPT)にコピーし、作りたいエフェクトを説明してください。回答のコードブロックを丸ごとエフェクトメーカーのエディターに貼り付けます。,Copy this guide into another AI (for example ChatGPT on the web) and describe the effect you want. Paste the code block from its answer into the Effect Maker editor as a whole.
 UiStrings.EffectRules_IncludeSource,現在のソースを含める,Include the current source
 UiStrings.EffectRules_IncludeSourceTip,エディターの現在のソースをガイドの末尾に追加します(このエフェクトの修正を頼むとき)。スクリプトが開かれていないときは使えません。,Adds the editor's current source at the end of the guide (to ask for changes to this effect). Not available when no script is open.
 UiStrings.EffectRules_Title,エフェクト作成ルール,Effect writing rules
@@ -2176,7 +2172,7 @@ UiStrings.LineArt_NoChange,線の整理: 変更はありません。,Line cleanu
 UiStrings.LineArt_NoColors,追加した色なし,No colors added
 UiStrings.LineArt_PickTip,スポイト: オンにしてから、どちらかの画像の任意のピクセルをクリックすると、その色を線の色に追加します。,"Eyedropper: turn it on, then click any pixel in either picture to add its color to the line colors."
 UiStrings.LineArt_RemoveColor,この色を削除,Remove this color
-UiStrings.LineArt_Reset,デフォルト,Defaults
+UiStrings.LineArt_Reset,既定,Defaults
 UiStrings.LineArt_SelectionOnly,選択範囲内の線のみ整理します。,Only lines inside the selection are cleaned up.
 UiStrings.LineArt_ShapeGroup,スムージング,Smoothing
 UiStrings.LineArt_Title,線を整理,Clean up lines
@@ -2194,7 +2190,7 @@ UiStrings.Lospec_Favorites_SaveFailed,お気に入りを保存できませんで
 UiStrings.Lospec_Favorites_View,お気に入りを表示,View favorites
 UiStrings.Lospec_Sort_Favorites,お気に入り,Favorites
 UiStrings.McpBridge_Failed,Chickxelに接続できませんでした: {message},Couldn't reach Chickxel: {message}
-UiStrings.McpBridge_Unavailable,Chickxelが起動していないか、外部AI接続がオフになっています。Chickxelを起動し、環境設定 > AIステータスで「外部AIアプリを許可」をオンにしてください。,"Chickxel isn't running or its external AI connection is off. Start Chickxel and turn on ""Allow external AI apps"" in Preferences > AI Status."
+UiStrings.McpBridge_Unavailable,Chickxelが起動していないか、外部AI接続がオフになっています。Chickxelを起動し、環境設定 > AIステータスで「外部 AI アプリを許可」をオンにしてください。,"Chickxel isn't running or its external AI connection is off. Start Chickxel and turn on ""Allow external AI apps"" in Preferences > AI Status."
 UiStrings.Mirror_AtPivot,ピボット基準,Around pivot
 UiStrings.Mirror_AtPivotTip,キャンバスの中心ではなく、ピボット（ピボットツール K で設定）を通る線を軸に対称にします。独自のサイズを持つレイヤーを選択している場合はそのレイヤーのピボット、それ以外は現在のフレームのピボットを使います。,"Mirrors around lines through the pivot (set with the Pivot tool, K) instead of the canvas center. Uses the pivot of the selected layer if it has its own size, otherwise the current frame's pivot."
 UiStrings.Model_Ambient,環境光,Ambient
@@ -2348,7 +2344,7 @@ UiStrings.OptimizePreset_BuiltInClean,きれいなドット,Clean pixels
 UiStrings.OptimizePreset_BuiltInFaithful,元画像に忠実,Faithful to source
 UiStrings.OptimizePreset_BuiltInQuick,簡易チェック,Quick check
 UiStrings.OptimizePreset_BuiltInShade,同系色,Same hue family
-UiStrings.OptimizePreset_DefaultName,デフォルト,Default
+UiStrings.OptimizePreset_DefaultName,既定,Default
 UiStrings.OptimizePreset_Delete,プリセットを削除（最後の1つは削除できません）,Delete preset (the last one can't be deleted)
 UiStrings.OptimizePreset_DeleteQuestion,プリセット「{name}」を削除しますか？,Delete the preset '{name}'?
 UiStrings.OptimizePreset_Duplicate,プリセットを複製,Duplicate preset
@@ -2390,7 +2386,7 @@ UiStrings.PaletteConvert_Title,パレット色に変換,Convert to palette color
 UiStrings.Palette_UndoLabel,パレット変更,Palette change
 UiStrings.PartCycle_Selected,下のレイヤー「{name}」を選択しました — 同じ場所をもう一度クリックするとさらに下のレイヤーへ移ります。,"Selected the layer below, ""{name}"" — click the same spot again for the next one down."
 UiStrings.Pencil_StepsDiagonalTip,ピクセルを斜めにもつなぎ、最も細い線で描きます（角だけで接する階段）。,"Joins pixels diagonally too, for the thinnest line (steps touch only at corners)."
-UiStrings.Pencil_StepsOrthogonalTip,横・縦にのみつなぎ、すべてのピクセルが辺で接するように描きます（デフォルト、段ごとにL字の角）。ピクセルパーフェクトをオンにするとこの項目は無効になり、斜めに描きます。,"Steps only sideways or up/down so every pixel touches the next by an edge (default; an L-shaped corner at each step). Turning on Pixel perfect dims this and draws diagonally."
+UiStrings.Pencil_StepsOrthogonalTip,横・縦にのみつなぎ、すべてのピクセルが辺で接するように描きます（既定、段ごとにL字の角）。ピクセルパーフェクトをオンにするとこの項目は無効になり、斜めに描きます。,"Steps only sideways or up/down so every pixel touches the next by an edge (default; an L-shaped corner at each step). Turning on Pixel perfect dims this and draws diagonally."
 UiStrings.Pivot_CanvasFrameTarget,対象: キャンバスのピボット、フレーム {0} から最後まで,"Target: canvas pivot, frame {0} to the end"
 UiStrings.Pivot_CanvasRepresentativeTarget,対象: キャンバスのピボット = 代表レイヤー「{0}」のピボット（編集するとそのレイヤーのピボットが変わります）,"Target: canvas pivot = pivot of representative layer ""{0}"" (editing changes that layer's pivot)"
 UiStrings.Pivot_CanvasTarget,対象: キャンバスのピボット（エクスポート、全フレーム）,"Target: canvas pivot (export, all frames)"
@@ -2559,7 +2555,7 @@ UiStrings.PixelModel_ViewTop,上面,Top
 UiStrings.PixelTools_NoProject,開いているプロジェクトがありません — new_projectで作成してください,No project is open — create one with new_project
 UiStrings.Pixelate_AddToNewTab,新しいタブに追加,Add to new tab
 UiStrings.Pixelate_AddToNewTabTip,選択した結果と同じサイズの新規ドキュメントを作成し、新しいタブで開きます（出力設定に関係なく、フレームと表示時間は保持）,"Create a new document exactly the size of the selected result and open it in a new tab (frames and durations kept, regardless of the output setting)"
-UiStrings.Pixelate_Ai_AddReference,元画像をAI参考資料に追加,Add the source to AI references
+UiStrings.Pixelate_Ai_AddReference,元画像をAI 参考資料に追加,Add the source to AI references
 UiStrings.Pixelate_Ai_DefaultPrompt,現在のドキュメントのピクセルアートは、添付したAI画像（元画像）をピクセル化したものです。元画像と比較して、途切れたアウトラインをつなぎ、目や顔などの細部を整え、浮いた不要なピクセルを取り除いてください。パレット（使用色）、キャンバスサイズ、フレーム数は変えず、すべてのフレームを同じ方法で修正してください。,"The pixel art in the current document was pixelated from the attached AI image (the original). Compared with the original, please reconnect broken outlines, clean up small details such as the eyes and face, and remove stray pixels. Keep the palette (the colors used), the canvas size and the frame count, and fix every frame the same way."
 UiStrings.Pixelate_Ai_Model,AI,AI
 UiStrings.Pixelate_Ai_Prompt,プロンプト（チャット入力欄に入力されます。送信はご自身で）,"Prompt (filled into the chat input; you press send)"
@@ -2567,7 +2563,7 @@ UiStrings.Pixelate_Ai_Rank,AIに候補の評価を依頼,Ask AI to rank candidat
 UiStrings.Pixelate_Ai_RankCount,送信する候補数,Candidates to send
 UiStrings.Pixelate_Ai_RankItem,候補{index}（スコア {score}、{colors}色、{width}×{height}）,"candidate {index} (score {score}, {colors} colors, {width}×{height})"
 UiStrings.Pixelate_Ai_RankPrompt,最初の添付画像は元画像（AIが作成したピクセル風の絵）で、続く{count}枚はそれをピクセル化した候補です（順に{list}。各画像にはフレームが横に並んでいます）。アウトラインが途切れていないか、目や顔が判読できるか、不要なピクセルがないか、フレーム間で色と形が一貫しているかを確認し、良い順に理由とともに順位を付けてください。改善につながる設定（ピクセルサイズ、色数、クリーンアップ）があれば提案してください。,"The first attached image is the original (pixel-look art made by AI); the next {count} are candidates that pixelate it ({list}, in order — each image shows the frames side by side). Check whether outlines are unbroken, the eyes and face are readable, there are no stray pixels, and colors and shapes are consistent between frames, then rank them from best with reasons. Suggest settings (pixel size, color count, cleanup) that would improve them."
-UiStrings.Pixelate_Ai_ResetPrompt,デフォルトのプロンプトに戻す,Reset to the default prompt
+UiStrings.Pixelate_Ai_ResetPrompt,既定のプロンプトに戻す,Reset to the default prompt
 UiStrings.Pixelate_Ai_TouchUp,適用後にAIで仕上げる,Touch up with AI after applying
 UiStrings.Pixelate_Align_BottomCenter,下中央,Bottom center
 UiStrings.Pixelate_Align_Center,中央,Center
@@ -2675,7 +2671,7 @@ UiStrings.Pixelate_Grid_LocalApplied,ローカル補正適用: {applied}/{total}
 UiStrings.Pixelate_Grid_LocalBand,帯（セル）,Band (cells)
 UiStrings.Pixelate_Grid_LocalBand_Tip,境界を個別に合わせる帯の幅（1〜32セル）。小さいほど細かく追従し（1 = 行ごと）、大きいほど滑らかになります。,"Width of each band whose boundaries are fitted separately (1–32 cells). Smaller follows more closely (1 = every row), larger is smoother."
 UiStrings.Pixelate_Grid_LocalMinCell,最小セルサイズ (px),Minimum cell size (px)
-UiStrings.Pixelate_Grid_LocalMinCell_Tip,ローカル補正を適用する最小平均セルサイズ（元画像のピクセル、1〜16px、既定4px）。下げると小さいセルも補正できますが、ぼやけた境界のノイズに追従することがあります。自動最適化の「ローカル補正も試す」でもこの値を探索します。,"Minimum average cell size for local correction (source pixels, 1–16 px, default 4 px). Lower values allow small cells to adjust but may follow blurred-edge noise. The optimizer's 'Try local correction' also explores this value."
+UiStrings.Pixelate_Grid_LocalMinCell_Tip,局所補正を適用する最小平均セルサイズ（元画像のピクセル、1〜16px、既定4px）。下げると小さいセルも補正できますが、ぼやけた境界のノイズに追従することがあります。自動最適化の「局所補正も試す」でもこの値を探索します。,"Minimum average cell size for local correction (source pixels, 1–16 px, default 4 px). Lower values allow small cells to adjust but may follow blurred-edge noise. The optimizer's 'Try local correction' also explores this value."
 UiStrings.Pixelate_Grid_LocalOff,ローカル補正オフ,Local correction off
 UiStrings.Pixelate_Grid_LocalShift,最大移動（セルの%）,Max shift (% of cell)
 UiStrings.Pixelate_Grid_LocalShift_Tip,境界が画像全体での位置から移動できる最大距離（セルの5〜99%）。隣接するセル幅は元の70〜130%に保たれるため、実際の移動はより小さくなることがあります。,"Maximum distance a boundary may move from its image-wide position (5–99% of a cell). Neighboring cell widths still stay within 70–130% of the original, so actual movement may be smaller."
@@ -2839,7 +2835,7 @@ UiStrings.Pixelate_Pal_DistanceGroups,距離でグループ化,Distance grouping
 UiStrings.Pixelate_Pal_Distance_Ciede2000,CIEDE2000,CIEDE2000
 UiStrings.Pixelate_Pal_Distance_OkLab,OKLab,OKLab
 UiStrings.Pixelate_Pal_Distance_OkLchHue,OKLCh 色相重み付き,OKLCh hue-weighted
-UiStrings.Pixelate_Pal_Distance_Tip,セルがパレット色を選ぶとき(ディザなし)、固定色、除外色の置き換え、元の色の選択、「主要な色の変化」スコアで色の近さを測る方法です。OKLCh 色相重み付き(既定)と CIEDE2000 は色相の変化(アプリコット → ゴールド)を「近い」とみなしません。OKLab は単純な距離です。距離でグループ化もこの距離で色をまとめます。k-means と OKLCH グループ化は OKLab のままです。,"How color closeness is measured when cells take a palette color (without dithering), for pinned colors, excluded-color replacement, the original-color pick and the ""Major color shift"" score. OKLCh hue-weighted (default) and CIEDE2000 keep a hue change (apricot → gold) from looking ""close""; OKLab is a straight distance. Distance grouping groups colors with this distance too; k-means and OKLCH grouping stay in OKLab."
+UiStrings.Pixelate_Pal_Distance_Tip,セルがパレット色を選ぶとき(ディザなし)、固定色、除外色の置き換え、元の色の選択、「主要色のずれ」スコアで色の近さを測る方法です。OKLCh 色相重み付き(既定)と CIEDE2000 は色相の変化(アプリコット → ゴールド)を「近い」とみなしません。OKLab は単純な距離です。距離でグループ化もこの距離で色をまとめます。k-means と OKLCH グループ化は OKLab のままです。,"How color closeness is measured when cells take a palette color (without dithering), for pinned colors, excluded-color replacement, the original-color pick and the ""Major color shift"" score. OKLCh hue-weighted (default) and CIEDE2000 keep a hue change (apricot → gold) from looking ""close""; OKLab is a straight distance. Distance grouping groups colors with this distance too; k-means and OKLCH grouping stay in OKLab."
 UiStrings.Pixelate_Pal_Distinct,異なる色相を維持,Keep distinct hues
 UiStrings.Pixelate_Pal_DistinctArea,最小面積,Min area
 UiStrings.Pixelate_Pal_DistinctArea_Tip,色グループの最小サイズ(セル数。元の色の場合、端のセルは端のセルの重みで数えます)。,"Minimum size of the color group in cells (with original colors, edge cells count with the edge cell weight)."
@@ -2854,7 +2850,7 @@ UiStrings.Pixelate_Pal_EdgeWeight_Tip,元の色の場合、色をグループ化
 UiStrings.Pixelate_Pal_Existing,既存のパレット,Existing palette
 UiStrings.Pixelate_Pal_GroupRadius,グループ半径,Group radius
 UiStrings.Pixelate_Pal_GroupRadius_Tip,距離でグループ化: 下の「色距離」(セルがパレット色を選ぶのと同じ距離)で測った差がこの値以内の色を1色にまとめます(既定 0.04 — OKLab と同じスケール、CIEDE2000 は ΔE00/200)。最も多くのピクセルをまとめる色から先にグループの中心になり、複数の中心に届く色は最も近い中心に加わります。色数は半径で決まります。CIEDE2000 では見た目が似た色がまとまるため、明るいグレーは同じ明度のピーチではなく白とまとまります。,"Distance grouping: colors whose difference, measured with the Color distance below (the same distance cells use to pick a palette color), is within this value become one color (default 0.04 — same scale as OKLab; CIEDE2000 is ΔE00/200). The color that groups the most pixels becomes a group center first; a color within reach of several centers joins the nearest. The radius decides the color count. With CIEDE2000, colors that look alike are grouped, so a light gray groups with white instead of a peach of the same lightness."
-UiStrings.Pixelate_Pal_HueWeight_Tip,OKLCh 色相重み付きの色相の重み(1 = OKLab と同じ、大きいほど色相差を重視)。,"Hue weight for OKLCh hue-weighted (1 = same as OKLab; higher = hue differences count more)."
+UiStrings.Pixelate_Pal_HueWeight_Tip,OKLCh 色相重み付きの色相の重み（0 = 色相差を無視、1 = OKLab と同じ、既定 2、大きいほど色相差を重視）。範囲は 0～1000 で、とても大きくすると明度や彩度より同じ色相の色をほぼ必ず優先します。,"Hue weight for OKLCh hue-weighted (0 = ignore hue, 1 = same as OKLab, default 2; higher = hue differences count more). Range 0–1000; very high values pick a color of the same hue first, almost regardless of lightness and chroma."
 UiStrings.Pixelate_Pal_Info,色数: {count},{count} colors
 UiStrings.Pixelate_Pal_KMeans,k-means(OKLab),k-means (OKLab)
 UiStrings.Pixelate_Pal_Keep,元の色を維持,Keep original colors
@@ -2888,7 +2884,7 @@ UiStrings.Pixelate_Play,再生/一時停止,Play/pause
 UiStrings.Pixelate_Preset_Colors16,少ない色（16色）,Fewer colors (16)
 UiStrings.Pixelate_Preset_Copy,選択したプリセットをコピー（「名前 コピー 1」を作成 — 開いているプリセットなら左側の現在の値から）,Copy the chosen preset (makes 'name copy 1' — from the current values on the left if it's the open preset)
 UiStrings.Pixelate_Preset_CopyName,{name} コピー {index},{name} copy {index}
-UiStrings.Pixelate_Preset_Default,デフォルト,Default
+UiStrings.Pixelate_Preset_Default,既定,Default
 UiStrings.Pixelate_Preset_Delete,選択したプリセットを削除（最後の1つは削除できません）,Delete the chosen preset (the last one can't be deleted)
 UiStrings.Pixelate_Preset_KeepColors,元の色を維持,Keep original colors
 UiStrings.Pixelate_Preset_New,新規プリセット,New preset
@@ -2923,7 +2919,7 @@ UiStrings.Pixelate_Result_Large,結果が大きすぎます（{width}×{height}�
 UiStrings.Pixelate_Result_Retried,最初に検出したピクセルサイズ（{from}px）では結果が空または崩れたため、別の推定値（{scale}px）でやり直しました,"The first detected pixel size ({from}px) gave an empty or broken result, so it was redone with another estimate ({scale}px)"
 UiStrings.Pixelate_Run,クリーンアップ,Clean up
 UiStrings.Pixelate_RunNoSourceTip,先に元画像を追加してください。,Add a source image first.
-UiStrings.Pixelate_RunTip,選択したプリセットを左側の現在の値で1回実行し、下の候補の列でそのタイルだけを置き換えます（他の候補はそのまま。同名のタイルがなければ先頭に新しく追加）。実行中のタイルは枠に沿って短い黄色の線が回ります。最適化がオンのステップがあれば、そのステップだけを自動最適化します（表示中の値から開始し、「0. 最適化の基準」の予算とスコアを使用）。なければ設定どおりに1回クリーンアップします。保存済みプリセットを変更していなければ「このプリセットだけ再実行」と同じ動作になり、未保存の編集がある場合は実行のたびに「名前_1」「名前_2」…の新しいタイルを先頭に追加し、プリセットは変更しません。設定を変えただけでは再クリーンアップしません。,"Runs the selected preset once with the current values on the left and replaces only its tile in the candidate row below (other candidates stay; if no tile has that name, a new one is added at the front). A short yellow line circles the running tile's border. If any step has Optimize on, only those steps are auto-optimized (starting from the values shown, with the budget and scoring of '0. Optimize criteria'); otherwise it cleans up once with the settings as they are. Unchanged saved presets behave like 'Rerun only this preset'; unsaved edits add a new 'Name_1', 'Name_2'… tile at the front on every run and leave the preset unchanged. Changing settings alone does not clean up again."
+UiStrings.Pixelate_RunTip,選択したプリセットを左側の現在の値で1回実行し、下の候補の列でそのタイルだけを置き換えます（他の候補はそのまま。同名のタイルがなければ先頭に新しく追加）。実行中のタイルは枠に沿って短い黄色の線が回ります。最適化がオンのステップがあれば、そのステップだけを自動最適化します（表示中の値から開始し、「0. 最適化の基準」の予算とスコアを使用）。なければ設定どおりに1回クリーンアップします。保存済みプリセットを変更していなければ「このプリセットのみ再実行」と同じ動作になり、未保存の編集がある場合は実行のたびに「名前_1」「名前_2」…の新しいタイルを先頭に追加し、プリセットは変更しません。設定を変えただけでは再クリーンアップしません。,"Runs the selected preset once with the current values on the left and replaces only its tile in the candidate row below (other candidates stay; if no tile has that name, a new one is added at the front). A short yellow line circles the running tile's border. If any step has Optimize on, only those steps are auto-optimized (starting from the values shown, with the budget and scoring of '0. Optimize criteria'); otherwise it cleans up once with the settings as they are. Unchanged saved presets behave like 'Rerun only this preset'; unsaved edits add a new 'Name_1', 'Name_2'… tile at the front on every run and leave the preset unchanged. Changing settings alone does not clean up again."
 UiStrings.Pixelate_SaveFailed,"画像を保存できませんでした。
 {message}","Couldn't save the image.
 {message}"
@@ -3223,7 +3219,7 @@ UiStrings.Refs_AddFiles,ファイルを追加…,Add files…
 UiStrings.Refs_AddFiles_Tip,画像（.png、.gif、.chickxel）とメモ（.md、.txt）を参考資料フォルダーにコピーします。このウィンドウにファイルをドロップすることもできます。,"Copies images (.png, .gif, .chickxel) and notes (.md, .txt) into the reference folder. You can also drop files onto this window."
 UiStrings.Refs_BuiltInChip,組み込み,Built-in
 UiStrings.Refs_BuiltIn_Tip,アプリに付属する例です。変更や削除はできません。例は［環境設定 > AI 参考資料］で非表示にできます。,"An example that ships with the app. It can't be changed or deleted; hide examples in Preferences > AI references."
-UiStrings.Refs_CaptionRequest,説明のない参考資料が{count}件あります。それぞれget_referenceで確認し、set_reference_infoで英語のタイトル・説明・タグ・種類を付けてください。説明には、それが何か、そして真似する価値のある技法(サイズ、輪郭線、光の方向、陰影、プロポーション、アニメーションなら動きとフレーム)を1〜2文で書いてください。ID: {ids},"{count} references have no description. Look at each with get_reference and use set_reference_info to give it an English title, description, tags and kind. In the description, say in one or two sentences what it is and the technique worth imitating (size, outline, light direction, shading, proportions, and for animations the motion and frames). Ids: {ids}"
+UiStrings.Refs_CaptionRequest,説明のない参考資料が{count}件あります。それぞれget_referenceで確認し、set_reference_infoで日本語のタイトル・説明・タグ・種類を付けてください。説明には、それが何か、そして真似する価値のある技法(サイズ、輪郭線、光の方向、陰影、プロポーション、アニメーションなら動きとフレーム)を1〜2文で書いてください。ID: {ids},"{count} references have no description. Look at each with get_reference and use set_reference_info to give it a title, description, tags and kind in English. In the description, say in one or two sentences what it is and the technique worth imitating (size, outline, light direction, shading, proportions, and for animations the motion and frames). Ids: {ids}"
 UiStrings.Refs_CaptionWithAi,AIで説明を付ける,Caption with AI
 UiStrings.Refs_CaptionWithAi_Tip,説明のない参考資料(なければ選択中の資料)をAIが確認して説明とタグを付けるよう、チャット入力欄に依頼文を入れます。送信を押すまで開始しません。,Puts a request into the chat input asking the AI to look at references without a description (or the selected one) and add descriptions and tags. Nothing starts until you press send.
 UiStrings.Refs_Delete,削除,Delete
@@ -3260,7 +3256,7 @@ UiStrings.Refs_Prefs_DefaultFolder,既定,Default
 UiStrings.Refs_Prefs_Folder,参考資料フォルダー,Reference folder
 UiStrings.Refs_Prefs_Note,AIは描く前に、このフォルダーの画像・メモ、rules.md、Chickxelの既定ルールを参照します。フォルダーに直接入れたファイルも自動でインデックス化されます(index.json)。参考資料はこのコンピューター内にのみ保存され、Chickxelは何もアップロード・ダウンロードしません。AIのツールが読み取った内容だけが、お使いのAI(Claude Code、Codex)に渡されます。,"Before drawing, the AI looks up the images and notes in this folder, rules.md and the Chickxel default rules. Files you put into the folder yourself are indexed automatically (index.json). References stay on this computer; Chickxel uploads and downloads nothing. Only what the AI's tools read is passed to the AI you already use (Claude Code, Codex)."
 UiStrings.Refs_Prefs_ShowExamples,組み込みの例を表示(スライム、剣、キャラクター、スライムのジャンプ、草タイル),"Show built-in examples (slime, sword, character, slime bounce, grass tile)"
-UiStrings.Refs_Prefs_Tab,AI参考資料,AI references
+UiStrings.Refs_Prefs_Tab,AI 参考資料,AI references
 UiStrings.Refs_SearchWatermark,検索(タイトル・タグ・説明・メモ),"Search (title, tags, description, notes)"
 UiStrings.Refs_Status_Added,{count}件追加しました。,Added {count}.
 UiStrings.Refs_Status_CaptionPrefilled,チャット入力欄に依頼文を入れました。内容を確認して送信を押してください。,Put the request into the chat input. Check it and press send.
@@ -3270,14 +3266,14 @@ UiStrings.Refs_Status_NothingAdded,"追加できるファイルがありませ�
 UiStrings.Refs_Status_NothingToCaption,説明を付ける資料がありません。,Nothing to caption.
 UiStrings.Refs_Status_Saved,保存しました。,Saved.
 UiStrings.Refs_Tool_BadFrameRange,"frame_range ""{text}"" が無効です。""current""、""all""、または 0～{max} の ""start-end"" を使ってください。","Invalid frame_range ""{text}"". Use ""current"", ""all"" or ""start-end"" between 0 and {max}."
-UiStrings.Refs_Tool_NotFound,"参照資料 ""{id}"" が見つかりません。search_references で id を確認してください。","Reference ""{id}"" not found. Use search_references to find ids."
-UiStrings.Refs_Tool_OpenFailed,参照資料フォルダーを開けないか、書き込めません: {message},Couldn't open or write the reference folder: {message}
-UiStrings.Refs_Tool_ReadFailed,"参照資料 ""{id}"" を読み込めません: {message}","Couldn't read reference ""{id}"": {message}"
+UiStrings.Refs_Tool_NotFound,"参考資料 ""{id}"" が見つかりません。search_references で id を確認してください。","Reference ""{id}"" not found. Use search_references to find ids."
+UiStrings.Refs_Tool_OpenFailed,参考資料フォルダーを開けないか、書き込めません: {message},Couldn't open or write the reference folder: {message}
+UiStrings.Refs_Tool_ReadFailed,"参考資料 ""{id}"" を読み込めません: {message}","Couldn't read reference ""{id}"": {message}"
 UiStrings.Refs_Tool_ReadOnly,"""{id}"" は組み込みのため変更できません。","""{id}"" is built in and can't be changed."
 UiStrings.Refs_Tool_TooLargeForPixels,"{width}×{height} はピクセルテキストには大きすぎます(1辺 {max} まで)。as=""image"" を使ってください。","{width}×{height} is too large for pixel text (up to {max} per side). Use as=""image""."
-UiStrings.Refs_TrashLabel,参照資料: {title},Reference: {title}
-UiStrings.Refs_Uncaptioned,説明のない参照資料が {count} 件あります。AI で説明を付けますか?,{count} references have no description. Caption them with AI?
-UiStrings.Refs_Window_Title,AI 参照資料,AI references
+UiStrings.Refs_TrashLabel,参考資料: {title},Reference: {title}
+UiStrings.Refs_Uncaptioned,説明のない参考資料が {count} 件あります。AI で説明を付けますか?,{count} references have no description. Caption them with AI?
+UiStrings.Refs_Window_Title,AI 参考資料,AI references
 UiStrings.S_AboutDialog_AboutDialog_1BCE018BCE,GitHub リポジトリ,GitHub repository
 UiStrings.S_AboutDialog_AboutDialog_2085099DF4,オープンソースの告知を表示,View open source notices
 UiStrings.S_AboutDialog_AboutDialog_27606A6DB7," (開発ビルド)"," (development build)"
@@ -3521,12 +3517,12 @@ UiStrings.S_ClaudeCli_CheckMcpStatus_B9CFC13832,一覧にありません,Not lis
 UiStrings.S_ClaudeCli_InstallCommands_70BD2CD707,macOS · Linux (ターミナル),macOS · Linux (Terminal)
 UiStrings.S_ClaudeCli_Models_24B7B5B99B,{0} · {1} のエイリアス,{0} · {1} alias
 UiStrings.S_ClaudeCli_Models_2569D19437,エイリアス {0} — Claude Code が指すモデルが変わると一緒に変わります。,Alias {0} — changes when the model Claude Code points to changes.
-UiStrings.S_ClaudeCli_Models_497C1B2930,デフォルト · プランのデフォルトモデル,Default · plan default model
+UiStrings.S_ClaudeCli_Models_497C1B2930,既定 · プランの既定のモデル,Default · plan default model
 UiStrings.S_ClaudeCli_Models_4B9F38E324," (最新)"," (latest)"
 UiStrings.S_ClaudeCli_Models_529BDF05AB,設定ファイルのモデル,Model from settings file
 UiStrings.S_ClaudeCli_Models_576D372047,Claude Code の設定のモデル ({0}) を使用します。,Uses the model from Claude Code settings ({0}).
-UiStrings.S_ClaudeCli_Models_A14F4A45A8,Claude Code のデフォルト (プランにより異なる) を使用します。,Uses the Claude Code default (varies by plan).
-UiStrings.S_ClaudeCli_Models_C32F36E3D8,デフォルト · {0},Default · {0}
+UiStrings.S_ClaudeCli_Models_A14F4A45A8,Claude Code の既定 (プランにより異なる) を使用します。,Uses the Claude Code default (varies by plan).
+UiStrings.S_ClaudeCli_Models_C32F36E3D8,既定 · {0},Default · {0}
 UiStrings.S_ClaudeCli_PathExample_1B14AE488B,例: /opt/homebrew/bin/claude,e.g. /opt/homebrew/bin/claude
 UiStrings.S_ClaudeCli_RestartFresh_821977AA3D,前の会話を続けられなかったため、新しい会話として送信しました。,"Couldn't continue the previous conversation, so it was sent as a new one."
 UiStrings.S_ClaudeCli_ResultText_5FC8FABEA3,(画像),(image)
@@ -3536,9 +3532,9 @@ UiStrings.S_CodexCli_GetAuthStatusAsync_A733CEFDD4,API キー,API key
 UiStrings.S_CodexCli_GetAuthStatusAsync_B4C85F6401,ChatGPT アカウント,ChatGPT account
 UiStrings.S_CodexCli_Handle_5F455D112B,不明なエラー,Unknown error
 UiStrings.S_CodexCli_Models_58FF126F54,設定ファイルのモデル,Model from settings file
-UiStrings.S_CodexCli_Models_7DA9DF3E69,デフォルト · Codex のデフォルトモデル,Default · Codex default model
-UiStrings.S_CodexCli_Models_7FE99F2479,デフォルト · {0},Default · {0}
-UiStrings.S_CodexCli_Models_BB8E3AA96C,Codex のデフォルトを使用します (config.toml に model がありません)。,Uses the Codex default (no model in config.toml).
+UiStrings.S_CodexCli_Models_7DA9DF3E69,既定 · Codex の既定のモデル,Default · Codex default model
+UiStrings.S_CodexCli_Models_7FE99F2479,既定 · {0},Default · {0}
+UiStrings.S_CodexCli_Models_BB8E3AA96C,Codex の既定を使用します (config.toml に model がありません)。,Uses the Codex default (no model in config.toml).
 UiStrings.S_CodexCli_Models_C805CAE060,Codex の設定 (config.toml) のモデル ({0}) を使用します。,Uses the model from Codex settings (config.toml) ({0}).
 UiStrings.S_CodexCli_PathExample_3ED981ED48,例: /opt/homebrew/bin/codex,e.g. /opt/homebrew/bin/codex
 UiStrings.S_CodexCli_RestartFresh_C0DA978EB6,前の会話を続けられなかったため、新しい会話として送信しました。,"Couldn't continue the previous conversation, so it was sent as a new one."
@@ -3661,7 +3657,7 @@ UiStrings.S_Dialogs_ResizeDialog_EA62E1C6CB,現在のサイズ: {0} × {1},Curre
 UiStrings.S_Dialogs_ShortcutHelpDialog_12C51EAE62,分類,Category
 UiStrings.S_Dialogs_ShortcutHelpDialog_378916AAF8,キー,Key
 UiStrings.S_Dialogs_ShortcutHelpDialog_40F6EB91B0,ショートカット,Shortcuts
-UiStrings.S_Dialogs_ShortcutHelpDialog_66FDB77042,デフォルトのショートカット一覧です。変更したショートカットはメニューの右側に表示されます。編集 > 環境設定 > ショートカットで変更し、JSON でエクスポート・インポートできます。,"Default shortcut list. Customized shortcuts appear on the right of menus; change them in Edit > Preferences > Shortcuts and export/import them as JSON."
+UiStrings.S_Dialogs_ShortcutHelpDialog_66FDB77042,既定のショートカット一覧です。変更したショートカットはメニューの右側に表示されます。編集 > 環境設定 > ショートカットで変更し、JSON でエクスポート・インポートできます。,"Default shortcut list. Customized shortcuts appear on the right of menus; change them in Edit > Preferences > Shortcuts and export/import them as JSON."
 UiStrings.S_Dialogs_ShortcutHelpDialog_DF90340663,動作,Action
 UiStrings.S_Dialogs_Shortcuts_033B73C2A4,ホイール / Ctrl+ホイール (タイムライン),Wheel / Ctrl+wheel (timeline)
 UiStrings.S_Dialogs_Shortcuts_0432F72DFF,グラデーション (ドラッグで始点 → 終点、Shift: 45°、カラーストップはツール設定),"Gradient (drag start → end, Shift: 45°, stops in tool settings)"
@@ -3800,7 +3796,7 @@ UiStrings.S_EditorContext_BeginTransform_C545365EE1,現在のレイヤーはロ�
 UiStrings.S_EditorContext_BeginTransform_E708BAFBC9,開いているプロジェクトがありません。,No project is open.
 UiStrings.S_EditorContext_CommitFloating_19E799222E,変形,Transform
 UiStrings.S_EditorContext_CommitFloating_9E9E894C6C,選択範囲を編集,Edit selection
-UiStrings.S_EditorContext_CommitPivot_463E10A971,デフォルトのピボット,Default pivot
+UiStrings.S_EditorContext_CommitPivot_463E10A971,既定のピボット,Default pivot
 UiStrings.S_EditorContext_GradientAlphaStops_AB19024421,不透明度の分岐点は2つ以上必要です。,At least 2 opacity stops are required.
 UiStrings.S_EditorContext_GradientStops_B89D363377,グラデーションの分岐点は2つ以上必要です。,At least 2 gradient stops are required.
 UiStrings.S_EditorContext_MovePart_9205E8CE1C,レイヤー位置（自動配置オフ）,Layer position (auto layout off)
@@ -3827,7 +3823,7 @@ UiStrings.S_ExportPresetBar_ExportJson_FE6C9A75DF,"書き出しに失敗しま�
 {0}","Export failed.
 {0}"
 UiStrings.S_ExportPresetBar_ExportPresetBar_50C0B7CDEB,管理,Manage
-UiStrings.S_ExportPresetBar_ExportPresetBar_6D9C82EDAC,書き出し設定をデフォルトに戻します（ファイル名とフォルダーは維持、元に戻す1回分）,"Reset export settings to defaults (file name and folder kept; one undo step)"
+UiStrings.S_ExportPresetBar_ExportPresetBar_6D9C82EDAC,書き出し設定を既定に戻します（ファイル名とフォルダーは維持、元に戻す1回分）,"Reset export settings to defaults (file name and folder kept; one undo step)"
 UiStrings.S_ExportPresetBar_ExportPresetBar_72F5D68487,現在の書き出し設定に名前を付けて保存します（ファイル名、フォルダー、選択したスキン、スキンプリセット、除外レイヤー、Single フレーム、元の位置を維持は含みません）,"Save the current export settings under a name (excludes file name, folder, selected skins, skin presets, excluded layers, Single frame, and keep original position)"
 UiStrings.S_ExportPresetBar_ExportPresetBar_9E8DD13E00,現在の設定を保存…,Save current settings…
 UiStrings.S_ExportPresetBar_ExportPresetBar_BEC700FE09,読み込み,Load
@@ -3838,8 +3834,8 @@ UiStrings.S_ExportPresetBar_ExportPresetBar_C497FB9B10,"書き出し設定プリ
 {1}"
 UiStrings.S_ExportPresetBar_ExportPresetBar_C683C9E2EF,ユーザープリセットの名前変更・上書き・削除、JSON の書き出し/読み込み,"Rename, overwrite, or delete user presets; JSON export/import"
 UiStrings.S_ExportPresetBar_ExportPresetBar_DDF907B1A3,プリセットを現在のプロジェクトに適用（元に戻す1回分）,Apply preset to the current project (one undo step)
-UiStrings.S_ExportPresetBar_ExportPresetBar_DE19EC40C8,デフォルトに戻す,Reset to defaults
-UiStrings.S_ExportPresetBar_ExportPresetBar_E8C9321AD2,デフォルト,Defaults
+UiStrings.S_ExportPresetBar_ExportPresetBar_DE19EC40C8,既定に戻す,Reset to defaults
+UiStrings.S_ExportPresetBar_ExportPresetBar_E8C9321AD2,既定,Defaults
 UiStrings.S_ExportPresetBar_ExportPresetBar_F85EC90A49,書き出し設定プリセット,Export settings presets
 UiStrings.S_ExportPresetBar_ImportJson_5848A12BAD,ファイルにプリセットがありません。,No presets in the file.
 UiStrings.S_ExportPresetBar_ImportJson_8910F1240F,"インポートできませんでした。
@@ -4248,7 +4244,7 @@ UiStrings.S_MergeDialog_MergeDialog_6DB1865E38,キャンバス,Canvas
 UiStrings.S_MergeDialog_MergeDialog_7306C9C995,空のレイヤー1つの下に、画像ファイルごとに子レイヤーを1つ作成（ファイルサイズのまま）。子レイヤーを持つ .chickxel が含まれる場合は、その最初の親の下に追加します（子とスキンは維持）,"One empty layer with one child layer per image file (at file size). If a .chickxel with child layers is included, they are added under its first parent (children and skins kept)"
 UiStrings.S_MergeDialog_MergeDialog_7C6B20A094,"親の行(サムネイル)とフレームシートを空のままにします — 子レイヤーはすべて非表示で作成されます。画像は変更されないため、すべてレイヤーアトラスに書き出されます。 ","Leaves the parent row (thumbnail) and frame sheet empty — all child layers are created hidden; their images are unchanged, so all are exported to the layer atlas. "
 UiStrings.S_MergeDialog_MergeDialog_9D32BDB124,画像ファイルごとにレイヤー1つ。プロジェクト（.chickxel）はレイヤーツリーとスキンを丸ごと取り込みます（最初のファイルが最上位）,"One layer per image file; projects (.chickxel) bring their layer trees and skins whole (first file on top)"
-UiStrings.S_MergeDialog_MergeDialog_A54A1EF2B9,（元のスキンは維持し、画像は同じサイズのレイヤーまたは最大のレイヤーへ）。それ以外はレイヤー1つ、最初のファイル = デフォルトスキン、レイヤーサイズ = 最大のファイル,"(original skins kept; images go to a same-size layer or the largest layer). Otherwise one layer, first file = default skin, layer size = largest file"
+UiStrings.S_MergeDialog_MergeDialog_A54A1EF2B9,（元のスキンは維持し、画像は同じサイズのレイヤーまたは最大のレイヤーへ）。それ以外はレイヤー1つ、最初のファイル = 既定のスキン、レイヤーサイズ = 最大のファイル,"(original skins kept; images go to a same-size layer or the largest layer). Otherwise one layer, first file = default skin, layer size = largest file"
 UiStrings.S_MergeDialog_MergeDialog_B3BA45594D,レイヤーとして,As layers
 UiStrings.S_MergeDialog_MergeDialog_B96DE665FA,{0} 個のファイルを結合,Merge {0} files
 UiStrings.S_MergeDialog_MergeDialog_BC8C862A07,子レイヤーはタイムラインで目のアイコンをオンにすると表示されます。「1つのレイヤーの下に」を選択すると使用できます。,"Child layers become visible when you turn on the eye in the timeline. Available when ""Under one layer"" is selected."
@@ -4526,7 +4522,7 @@ UiStrings.S_PreferencesDialog_PreferencesDialog_3AC3D9A229,ファイルを閉じ
 UiStrings.S_PreferencesDialog_PreferencesDialog_4B32B49831,開発ビルド({0})のため、更新は自動確認されません。ヘルプ > 更新を確認… はいつでも利用できます。,"This is a development build ({0}), so updates are not checked automatically. Help > Check for updates… is always available."
 UiStrings.S_PreferencesDialog_PreferencesDialog_566552BAB9,保持期間,Retention period
 UiStrings.S_PreferencesDialog_PreferencesDialog_681608AF43,秒,seconds
-UiStrings.S_PreferencesDialog_PreferencesDialog_80B1F80264,現在のバージョン {0} · ヘルプ > 更新を確認… からいつでも確認できます。,Current version {0} · You can check anytime via Help > Check for updates….
+UiStrings.S_PreferencesDialog_PreferencesDialog_80B1F80264,現在のバージョン {0} · ヘルプ > アップデートを確認… からいつでも確認できます。,Current version {0} · You can check anytime via Help > Check for updates….
 UiStrings.S_PreferencesDialog_PreferencesDialog_8FA707928D,日(0 = 無制限)— この期間開かれていないファイルの履歴は消去されます,days (0 = unlimited) — history of files not opened in that time is cleared
 UiStrings.S_PreferencesDialog_PreferencesDialog_9D2E2327DF,日,days
 UiStrings.S_PreferencesDialog_PreferencesDialog_A127858673,履歴をすべて消去,Clear all history
@@ -4600,9 +4596,9 @@ UiStrings.S_SkinManagerWindow_RenameSkin_5BEFE451AB,スキン名を変更,Rename
 UiStrings.S_SkinManagerWindow_SkinManagerWindow_E08E14A158,OK,OK
 UiStrings.S_SkinManagerWindow_SkinStatus_24731B367D,スキン: {0},Skin: {0}
 UiStrings.S_SkinPickerWindow_SkinPickerWindow_09AC71786E,チェックしたスキンごとにフレームシートを1つ合成し（そのレイヤーのみそのスキン、他は現在のスキン）、レイヤーアトラスにはチェックしたスキンのレイヤースプライトを入れます。,"For each checked skin, composites one frame sheet (only that layer in that skin, everything else in the current skins), and puts the layer sprites of checked skins in the layer atlas."
-UiStrings.S_SkinPickerWindow_SkinPickerWindow_11E58C3A27,「{0}」の最初のスキン（デフォルト）,"First skin (default) of ""{0}"""
+UiStrings.S_SkinPickerWindow_SkinPickerWindow_11E58C3A27,「{0}」の最初のスキン（既定）,"First skin (default) of ""{0}"""
 UiStrings.S_SkinPickerWindow_SkinPickerWindow_19FA73CDFF,すべて解除,Deselect all
-UiStrings.S_SkinPickerWindow_SkinPickerWindow_20A6248C03,{0}（デフォルト）,{0} (default)
+UiStrings.S_SkinPickerWindow_SkinPickerWindow_20A6248C03,{0}（既定）,{0} (default)
 UiStrings.S_SkinPickerWindow_SkinPickerWindow_30B8F1EF08,書き出すスキンを選択,Choose skins to export
 UiStrings.S_SkinPickerWindow_SkinPickerWindow_3CDC91DE0A,選択できるレイヤーがありません。,No layers to choose.
 UiStrings.S_SkinPickerWindow_SkinPickerWindow_5049C75A28,チェックしたスキンのレイヤースプライトをレイヤーアトラス（と Sprite Library）に入れます。,Puts the layer sprites of checked skins into the layer atlas (and Sprite Library).
@@ -4649,7 +4645,7 @@ UiStrings.S_SortOrderList_TagRow_F4CF4B8904,オン,On
 UiStrings.S_TabStrip_Add_0D472C8D06,タブにはテキストか画像が必要です。,A tab needs text or an image.
 UiStrings.S_TabStrip_SetIconVisible_5D94F67133,このタブには画像がありません。,This tab has no image.
 UiStrings.S_TabStrip_SetText_73932E4743,このタブにはテキストがありません。,This tab has no text.
-UiStrings.S_TimelinePanel_AddFrameTail_30B4C69887,ピボットをデフォルトに戻す,Reset pivot to default
+UiStrings.S_TimelinePanel_AddFrameTail_30B4C69887,ピボットを既定に戻す,Reset pivot to default
 UiStrings.S_TimelinePanel_AddFrameTail_3DE73C6921,書き出しセル名…,Export cell name…
 UiStrings.S_TimelinePanel_AddFrameTail_5171DB3A9B,セル名,Cell name
 UiStrings.S_TimelinePanel_AddFrameTail_8439D90B67,このフレームだけ個別のピボットを使う,Use a separate pivot for this frame only
@@ -4789,7 +4785,7 @@ UiStrings.S_TimelinePanel_ShowTagMenu_2102446206,タグのプロパティ…,Tag
 UiStrings.S_TimelinePanel_ShowTagMenu_CB0220F6BE,削除,Delete
 UiStrings.S_TimelinePanel_ShowTagMenu_F2CC864CE4,このタグを再生,Play this tag
 UiStrings.S_TimelinePanel_SkinMenuItems_0E021CC75C,スキン名を変更…,Rename skin…
-UiStrings.S_TimelinePanel_SkinMenuItems_38CB630C12,{0}（デフォルト）,{0} (default)
+UiStrings.S_TimelinePanel_SkinMenuItems_38CB630C12,{0}（既定）,{0} (default)
 UiStrings.S_TimelinePanel_SkinMenuItems_409F86FB97,スキンを前へ,Move skin forward
 UiStrings.S_TimelinePanel_SkinMenuItems_721A9DB29E,スキンを後ろへ,Move skin back
 UiStrings.S_TimelinePanel_SkinMenuItems_B0E982373D,空のスキン…,Empty skin…
@@ -5101,7 +5097,7 @@ UiStrings.S_UnityExportDialog_SheetRows_51579C6814,自動配置,Auto layout
 UiStrings.S_UnityExportDialog_SheetRows_5CB8E8AD24,レイヤーを選択…,Choose layers…
 UiStrings.S_UnityExportDialog_SheetRows_5D0E463631,シートを正方形に近づけます（長辺が最小 → 空きセルが最少 → 横長）。,Keeps the sheet close to square (smallest long side → fewest empty cells → wider).
 UiStrings.S_UnityExportDialog_SheetRows_6080E49509,フレームシート {Sheet}_{Frame}、レイヤーアトラス {Layer}（フレーム 0）·{Layer}_{Frame} — フレームを追加しても名前は変わりません。,"Frame sheet {Sheet}_{Frame}, layer atlas {Layer} (frame 0)·{Layer}_{Frame} — names stay the same when you add frames."
-UiStrings.S_UnityExportDialog_SheetRows_62FC29D723,1枚の画像ではなく別々のファイルに書き出します。複数オンにすると組み合わせて分割します（{Sheet}_{Layer}_{Tag}@{Skin}）。スキンは上の「スキンの格納」から取得します。,"Export as separate files instead of one image. Turning on several splits them combined ({Sheet}_{Layer}_{Tag}@{Skin}). Skins come from ""Skin packing"" above."
+UiStrings.S_UnityExportDialog_SheetRows_62FC29D723,1枚の画像ではなく別々のファイルに書き出します。複数オンにすると組み合わせて分割します（{Sheet}_{Layer}_{Tag}@{Skin}）。スキンは上の「スキンのまとめ方」から取得します。,"Export as separate files instead of one image. Turning on several splits them combined ({Sheet}_{Layer}_{Tag}@{Skin}). Skins come from ""Skin packing"" above."
 UiStrings.S_UnityExportDialog_SheetRows_633C0A1A7E,すべてのスキン項目を1枚の画像に（フレームシートのセル名 {Name}@{Skin}）。,All skin entries in one image (frame sheet cell names {Name}@{Skin}).
 UiStrings.S_UnityExportDialog_SheetRows_67ADFFC0B2,セルの命名規則,Cell naming rule
 UiStrings.S_UnityExportDialog_SheetRows_6930EA0067,"レイヤーアトラス ","Layer atlas "
@@ -5637,7 +5633,7 @@ UiStrings.SkinSettings_SavePresetAll,現在のスキン(スキンが2つ以上�
 UiStrings.SkinSettings_SavePresetPicked,選択したスキン（{0}）のプリセット名,Name of the preset for the {0} picked skin(s)
 UiStrings.SkinSettings_SavePresetTip,選択したスキン（レイヤーごとに1つ）をスキンプリセットとして保存します。何も選択していない場合は、スキンが複数あるすべてのレイヤーの現在のスキンを保存します。,"Saves the picked skins (one per layer) as a skin preset. With nothing picked, saves the current skin of every layer that has more than one skin."
 UiStrings.SkinSettings_SavePresetTitle,スキンプリセットを保存,Save skin preset
-UiStrings.SkinSettings_SkinTip,「{0}」に「{1}」を適用 · Ctrl/⌘+クリック = プリセット用に選択 · ドラッグで並べ替え（先頭 = デフォルト） · 右クリック = メニュー,"Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
+UiStrings.SkinSettings_SkinTip,「{0}」に「{1}」を適用 · Ctrl/⌘+クリック = プリセット用に選択 · ドラッグで並べ替え（先頭 = 既定） · 右クリック = メニュー,"Apply ""{1}"" to ""{0}"" · Ctrl/⌘+click = pick for a preset · drag to reorder (first = default) · right-click = menu"
 UiStrings.SkinSettings_Title,スキン設定,Skin settings
 UiStrings.SkinSettings_Unpick,選択解除,Unpick
 UiStrings.Smudge_Group,指先,Smudge
@@ -5682,9 +5678,9 @@ UiStrings.TextEffect_BoxTip,テキストボックスのサイズ（px）です�
 UiStrings.TextEffect_Description,ピクセルフォント（Galmuri）または追加したフォント（TTF、OTF、BDF）で、テキストを単色で描画します。空のレイヤーではテキストレイヤーとして使え、下に統合またはベイクするとピクセルになります。,"Draws text in one color with a pixel font (Galmuri) or a font you added (TTF, OTF, BDF). On an empty layer it works as a text layer; merge down or bake to turn it into pixels."
 UiStrings.TextEffect_Font,フォント,Font
 UiStrings.TextEffect_FontMissing,{0}（なし）,{0} (missing)
-UiStrings.TextEffect_FontMissingTip,このコンピューターにないフォントのため、デフォルトフォント（Galmuri 11）で描画します。同じフォントファイルを追加すると元のフォントで描画されます。,"This font is not on this computer, so the text is drawn with the default font (Galmuri 11). Add the same font file to draw it with the original font."
+UiStrings.TextEffect_FontMissingTip,このコンピューターにないフォントのため、既定のフォント（Galmuri 11）で描画します。同じフォントファイルを追加すると元のフォントで描画されます。,"This font is not on this computer, so the text is drawn with the default font (Galmuri 11). Add the same font file to draw it with the original font."
 UiStrings.TextEffect_Height,高さ,H
-UiStrings.TextEffect_Hint,空のレイヤーではテキストレイヤーとして使えます。テキストツール（T）でキャンバスをクリックすると直接作成でき、移動ツールでのドラッグや矢印キーで移動できます。下に統合またはベイクするとピクセルになります。ボックス幅が 0（自動）の場合、X は配置に応じて各行の左端・中央・右端となり、折り返しません。ボックス幅を指定すると X・Y はボックスの左上になり、ボックス幅に合わせて折り返します。Y は最初の行の上端です（元画像の左上基準）。画像の外にはみ出した部分は切り取られます。プロジェクトにはフォント名のみ保存されるため、フォントを追加していないコンピューターではデフォルトフォントで描画されます。内蔵フォント: Galmuri（SIL OFL 1.1）。,"On an empty layer this works as a text layer. Create one directly by clicking the canvas with the Text tool (T), and move it by dragging with the Move tool or with the arrow keys. Merge down or bake to turn it into pixels. When the box width is 0 (auto), X is the left end, center or right end of each line depending on alignment and lines do not wrap. With a box width, X and Y are the top-left of the box and lines wrap to fit it. Y is the top of the first line (from the original top-left). Anything outside the image is clipped. Projects store only the font name, so on a computer without an added font the text is drawn with the default font. Built-in font: Galmuri (SIL OFL 1.1)."
+UiStrings.TextEffect_Hint,空のレイヤーではテキストレイヤーとして使えます。テキストツール（T）でキャンバスをクリックすると直接作成でき、移動ツールでのドラッグや矢印キーで移動できます。下に統合またはベイクするとピクセルになります。ボックス幅が 0（自動）の場合、X は配置に応じて各行の左端・中央・右端となり、折り返しません。ボックス幅を指定すると X・Y はボックスの左上になり、ボックス幅に合わせて折り返します。Y は最初の行の上端です（元画像の左上基準）。画像の外にはみ出した部分は切り取られます。プロジェクトにはフォント名のみ保存されるため、フォントを追加していないコンピューターでは既定のフォントで描画されます。内蔵フォント: Galmuri（SIL OFL 1.1）。,"On an empty layer this works as a text layer. Create one directly by clicking the canvas with the Text tool (T), and move it by dragging with the Move tool or with the arrow keys. Merge down or bake to turn it into pixels. When the box width is 0 (auto), X is the left end, center or right end of each line depending on alignment and lines do not wrap. With a box width, X and Y are the top-left of the box and lines wrap to fit it. Y is the top of the first line (from the original top-left). Anything outside the image is clipped. Projects store only the font name, so on a computer without an added font the text is drawn with the default font. Built-in font: Galmuri (SIL OFL 1.1)."
 UiStrings.TextEffect_Italic,斜体,Italic
 UiStrings.TextEffect_LetterSpacing,文字間隔,Letter spacing
 UiStrings.TextEffect_LineSpacing,"  行間隔","  Line spacing"
@@ -5750,12 +5746,12 @@ UiStrings.TileAnim_Title,アニメーションタイル — {name},Animated tile
 UiStrings.TileAnim_TooMany,フレームは最大 {max} までです,Up to {max} frames
 UiStrings.TileAuto_GroupTip,グループ {name}: 同じグループのセット同士がつながります,Group {name}: sets in the same group join each other
 UiStrings.TileFloors_Auto,自動,Auto
-UiStrings.TileFloors_AutoTip,オン: 各タイルを既定の階層に配置します（オートタイルはセットの階層）。階層をクリックするとオフになり、その階層にのみ配置します（手動）。,On: place each tile on its default floor (auto tiles on their set's floor). Clicking a floor turns this off and places only on that floor (manual).
+UiStrings.TileFloors_AutoTip,オン: 各タイルを既定のフロアに配置します（オートタイルはセットのフロア）。フロアをクリックするとオフになり、そのフロアにのみ配置します（手動）。,On: place each tile on its default floor (auto tiles on their set's floor). Clicking a floor turns this off and places only on that floor (manual).
 UiStrings.TileHud_AutoOf,{tile}（オートタイル {set}）,{tile} (auto-tile {set})
 UiStrings.TileHud_Cell,"セル {x}, {y}","Cell {x}, {y}"
 UiStrings.TileHud_Empty,空,empty
-UiStrings.TileHud_FloorHidden,階層「{floor}」は非表示です,Floor '{floor}' is hidden
-UiStrings.TileHud_FloorLocked,階層「{floor}」はロックされています,Floor '{floor}' is locked
+UiStrings.TileHud_FloorHidden,フロア「{floor}」は非表示です,Floor '{floor}' is hidden
+UiStrings.TileHud_FloorLocked,フロア「{floor}」はロックされています,Floor '{floor}' is locked
 UiStrings.TileHud_Placed,{floor} · {tile},{floor} · {tile}
 UiStrings.TileImage_ApplyConfirm,編集した画像をタイルに保存しますか？,Save the edited image to the tile?
 UiStrings.TileImage_Bar,タイル画像を編集中: {name} — キャンバスがタイル画像です。キャンバスのピボット（最初は画像の中央）がセルの中央（大きいタイルは占有範囲全体の中央）に来るよう配置されます。青い枠はマップ上で占めるセルです。キャンバス外に描いたものも画像に含まれます。フレームごとに画像1枚。「タイルに保存」を押すまでタイルは変更されません。,"Editing tile image: {name} — the canvas is the tile image, and the tile is placed so the canvas pivot (the image center at first) sits on the cell center (for big tiles, the center of the whole footprint). The blue outline is the cell it covers on the map. What you draw outside the canvas is part of the image too. One image per frame. The tile changes only when you press Save to tile."
@@ -5778,11 +5774,11 @@ UiStrings.TileImport_SkipDuplicates,既存のタイルと同じセルをスキ�
 UiStrings.TileImport_SkipEmpty,透明なセルをスキップ,Skip transparent cells
 UiStrings.TileImport_Summary,{0}×{1}pxの画像を{2}×{3}pxのセルに切り分け、1セルのタイルとして追加します。,Cuts the {0}×{1}px image into {2}×{3}px cells and adds them as 1-cell tiles.
 UiStrings.TileImport_Title,タイルをインポート,Import tiles
-UiStrings.TileOptions_EraseAllFloors,すべての階層で消去,Erase on all floors
-UiStrings.TileOptions_EraseAllFloorsTip,オンにすると、消しゴムと右クリックで、表示中のすべての階層からポインター下の一番上のタイルを消去します。オフ（既定）では、選んだタイルの階層でのみ消去します。階層を固定している場合は常にその階層が優先されます。,"When on, the eraser and right-click erase the top tile under the pointer on every visible floor. When off (default) they only erase on the floor of the tile you picked. A fixed floor always wins."
+UiStrings.TileOptions_EraseAllFloors,すべてのフロアで消去,Erase on all floors
+UiStrings.TileOptions_EraseAllFloorsTip,オンにすると、消しゴムと右クリックで、表示中のすべてのフロアからポインター下の一番上のタイルを消去します。オフ（既定）では、選んだタイルのフロアでのみ消去します。フロアを固定している場合は常にそのフロアが優先されます。,"When on, the eraser and right-click erase the top tile under the pointer on every visible floor. When off (default) they only erase on the floor of the tile you picked. A fixed floor always wins."
 UiStrings.TileOptions_FlipXTip,左右反転 (X),Flip horizontally (X)
 UiStrings.TileOptions_FlipYTip,上下反転 (Y),Flip vertically (Y)
-UiStrings.TileOptions_Floor,階層,Floor
+UiStrings.TileOptions_Floor,フロア,Floor
 UiStrings.TileOptions_Grid,セルグリッド,Cell grid
 UiStrings.TileOptions_GridTip,キャンバスにタイルのセルグリッドを表示します（キャンバス外も含む）。,Show the tile cell grid on the canvas (also outside it).
 UiStrings.TileOptions_Random,ランダム,Random
@@ -5793,17 +5789,17 @@ UiStrings.TileOptions_Title,タイル,Tiles
 UiStrings.TileOptions_Transform,反転・回転,Flip/rotate
 UiStrings.TilePalette_TipAuto,選択中のオートタイルセットで使用,Used by the selected auto-tile set
 UiStrings.TilePalette_TipFrames,アニメーション · {count}枚 · 1枚あたり{ms} ms,Animated · {count} frames · {ms} ms each
-UiStrings.TilePalette_TipInfo,Id {id} · 階層 {floor} · {w}×{h}セル,Id {id} · floor {floor} · {w}×{h} cells
+UiStrings.TilePalette_TipInfo,Id {id} · フロア {floor} · {w}×{h}セル,Id {id} · floor {floor} · {w}×{h} cells
 UiStrings.TilePick_AutoName,{name} ({count}),{name} ({count})
 UiStrings.TilePick_Eraser,消しゴム,Eraser
-UiStrings.TilePick_Floor,階層: {name},Floor: {name}
-UiStrings.TilePick_FloorTopVisible,表示中の一番上の階層から,Topmost visible floor first
+UiStrings.TilePick_Floor,フロア: {name},Floor: {name}
+UiStrings.TilePick_FloorTopVisible,表示中の一番上のフロアから,Topmost visible floor first
 UiStrings.TilePick_Hidden,非表示,hidden
 UiStrings.TilePick_Locked,ロック中,locked
 UiStrings.TilePick_NoSetHint,オートタイル一覧からセットを選んでください。,Pick a set from the auto-tile list.
 UiStrings.TilePick_Nothing,未選択,Nothing picked
 UiStrings.TilePick_NothingHint,一覧のタイルをクリックするか、オートタイルセットを選んでください。,Click a tile in the list or pick an auto-tile set.
-UiStrings.TilePick_TargetFloorTip,現在の選択を配置する階層,Floor the current pick goes to
+UiStrings.TilePick_TargetFloorTip,現在の選択を配置するフロア,Floor the current pick goes to
 UiStrings.TilePick_TileId,タイル {id},Tile {id}
 UiStrings.TilePick_Tiles,タイル: {count},{count} tiles
 UiStrings.TileTool_AutoTile,オートタイルブラシ,Auto tile brush
@@ -5811,7 +5807,7 @@ UiStrings.TileTool_AutoTileHint,選んだオートタイルセットで描画し
 UiStrings.TileTool_Brush,タイルブラシ,Tile brush
 UiStrings.TileTool_BrushHint,タイルセットパネルで選んだタイルをグリッドに配置します。右ボタン = 消去、Alt = スポイト、X/Y/Z = 反転/回転。,"Places the tiles picked in the Tileset panel on the grid. Right button = erase, Alt = picker, X/Y/Z = flip/rotate."
 UiStrings.TileTool_Eraser,タイル消しゴム,Tile eraser
-UiStrings.TileTool_EraserHint,選んだタイルの階層で、ポインター下のタイルを消去します（大きいタイルは丸ごと、階層を固定した場合はその階層のみ）。右ボタン = 階層に関係なくポインター下の最上位タイルを消去。,"Erases the tile under the pointer on the picked tile's floor (big tiles as a whole; with a fixed floor, only that floor). Right button = erase the top tile under the pointer on any floor."
+UiStrings.TileTool_EraserHint,選んだタイルのフロアで、ポインター下のタイルを消去します（大きいタイルは丸ごと、フロアを固定した場合はそのフロアのみ）。右ボタン = フロアに関係なくポインター下の最上位タイルを消去。,"Erases the tile under the pointer on the picked tile's floor (big tiles as a whole; with a fixed floor, only that floor). Right button = erase the top tile under the pointer on any floor."
 UiStrings.TileTool_Fill,タイル塗りつぶし,Tile fill
 UiStrings.TileTool_FillHint,同じタイル（または空）でつながったセルを塗りつぶします。右ボタン = それらを消去。,Fills connected cells holding the same tile (or empty). Right button = erase them.
 UiStrings.TileTool_Picker,タイルスポイト,Tile picker
@@ -5822,27 +5818,27 @@ UiStrings.TileTool_Select,セル選択,Cell select
 UiStrings.TileTool_SelectHint,セルの矩形範囲を選択します。コピーするとブラシになり、Deleteで消去します。右ボタン = 選択解除。,"Selects a cell rectangle. Copy turns it into the brush, Delete erases it. Right button = deselect."
 UiStrings.TileView_Animate,タイルアニメーション,Tile motion
 UiStrings.TileView_AnimateTip,アニメーションタイル（水、たいまつなど）をキャンバス、プレビュー、タイル一覧で再生します。オフにすると現在の画像で停止します（書き出しには影響しません）。,"Plays animated tiles (water, torches…) on the canvas, preview and tile list. Off freezes them on the current image (exports are unaffected)."
-UiStrings.TileView_FloorsAll,全階層,All floors
-UiStrings.TileView_FloorsAllTip,すべての階層をそのまま表示します。,Show every floor as it is.
-UiStrings.TileView_FloorsDim,階層を強調,Focus floor
-UiStrings.TileView_FloorsDimTip,配置先の階層（ツール設定で選んだ階層、自動の場合は選んだタイルの階層）をはっきり表示し、他の階層を半透明にします。キャンバスのみ — プレビューと書き出しは変わりません。,"Show the floor you are placing on (the floor picked in tool settings, or the picked tile's floor in Auto) clearly and the other floors translucent. Canvas only — the preview and exports are unchanged."
-UiStrings.TileView_FloorsMenuTip,クリックで階層表示を切り替えます。矢印または右クリックで一覧を開きます。,"Click to cycle floor views; use the arrow or right-click for the list."
-UiStrings.TileView_FloorsOnly,選択階層のみ,Floor only
-UiStrings.TileView_FloorsOnlyTip,配置先の階層（ツール設定で選んだ階層、自動の場合は選んだタイルの階層）だけを表示し、他の階層を隠します。キャンバスのみ — プレビューと書き出しは変わりません。,"Show only the floor you are placing on (the floor picked in tool settings, or the picked tile's floor in Auto) and hide the others. Canvas only — the preview and exports are unchanged."
+UiStrings.TileView_FloorsAll,全フロア,All floors
+UiStrings.TileView_FloorsAllTip,すべてのフロアをそのまま表示します。,Show every floor as it is.
+UiStrings.TileView_FloorsDim,フロアを強調,Focus floor
+UiStrings.TileView_FloorsDimTip,配置先のフロア（ツール設定で選んだフロア、自動の場合は選んだタイルのフロア）をはっきり表示し、他のフロアを半透明にします。キャンバスのみ — プレビューと書き出しは変わりません。,"Show the floor you are placing on (the floor picked in tool settings, or the picked tile's floor in Auto) clearly and the other floors translucent. Canvas only — the preview and exports are unchanged."
+UiStrings.TileView_FloorsMenuTip,クリックでフロア表示を切り替えます。矢印または右クリックで一覧を開きます。,"Click to cycle floor views; use the arrow or right-click for the list."
+UiStrings.TileView_FloorsOnly,選択フロアのみ,Floor only
+UiStrings.TileView_FloorsOnlyTip,配置先のフロア（ツール設定で選んだフロア、自動の場合は選んだタイルのフロア）だけを表示し、他のフロアを隠します。キャンバスのみ — プレビューと書き出しは変わりません。,"Show only the floor you are placing on (the floor picked in tool settings, or the picked tile's floor in Auto) and hide the others. Canvas only — the preview and exports are unchanged."
 UiStrings.TileView_MenuAnimate,アニメーションタイルを再生,Play animated tiles
 UiStrings.TileView_MenuCells,タイルマップのセルグリッド,Tilemap cell grid
 UiStrings.Tile_AutoTileLabel,オートタイルを塗る,Paint auto tiles
-UiStrings.Tile_Converted,タイルマップをレイヤーに変換しました（空レイヤーの下に階層ごとに1レイヤー）。,Converted the tilemap to layers (one layer per floor under an empty layer).
+UiStrings.Tile_Converted,タイルマップをレイヤーに変換しました（空レイヤーの下にフロアごとに1レイヤー）。,Converted the tilemap to layers (one layer per floor under an empty layer).
 UiStrings.Tile_CopiedMessage,選択したセルをブラシにコピーしました。,Copied the selected cells into the brush.
 UiStrings.Tile_CutLabel,タイルを切り取り,Cut tiles
 UiStrings.Tile_CutMessage,選択したセルを切り取ってブラシにしました。,Cut the selected cells into the brush.
 UiStrings.Tile_EraseLabel,タイルを消去,Erase tiles
 UiStrings.Tile_FillLabel,タイル塗りつぶし,Fill tiles
-UiStrings.Tile_FloorLocked,ロックされた階層にはタイルを配置できません（タイルセットパネルでロックを解除してください）。,Can't place tiles on a locked floor (unlock it in the Tileset panel).
+UiStrings.Tile_FloorLocked,ロックされたフロアにはタイルを配置できません（タイルセットパネルでロックを解除してください）。,Can't place tiles on a locked floor (unlock it in the Tileset panel).
 UiStrings.Tile_FreeFloorConvertTip,配置済みのオートタイルは現在の見た目のまま個別のタイルになり、周囲と自動接続されなくなります。元に戻せます。,Existing auto tiles become independent tiles with their current appearance and no longer connect to neighbors. This can be undone.
-UiStrings.Tile_FreeFloorMenu,自由階層（ピクセル座標でオブジェクトを配置）,Free floor (place objects at pixel coordinates)
+UiStrings.Tile_FreeFloorMenu,自由フロア（ピクセル座標でオブジェクトを配置）,Free floor (place objects at pixel coordinates)
 UiStrings.Tile_FreeFloorSnapTip,オブジェクトを最も近いグリッドセルに合わせます。タイルが重なる場合は最も近いものを残します。元に戻すと元の配置に戻ります。,"Snap objects to the nearest grid cell. If tiles overlap, keep the closest one. Undo restores the original placement."
-UiStrings.Tile_FreePlacementTools,自由階層では、ブラシまたはオートタイルブラシで独立したタイルを配置し、選択ツールで移動、または消去します。矩形と塗りつぶしはグリッド階層で使ってください。,"On a free floor, paint independent tiles with the brush or auto tile brush, move them with Select, or erase them. Use Rectangle and Fill on grid floors."
+UiStrings.Tile_FreePlacementTools,自由フロアでは、ブラシまたはオートタイルブラシで独立したタイルを配置し、選択ツールで移動、または消去します。矩形と塗りつぶしはグリッドフロアで使ってください。,"On a free floor, paint independent tiles with the brush or auto tile brush, move them with Select, or erase them. Use Rectangle and Fill on grid floors."
 UiStrings.Tile_LayerAdded,タイルマップレイヤーを作成しました。タイルセットパネルでタイルを選んで配置してください（タイルセットのタイトルをクリックすると変更できます）。,Tilemap layer created. Pick tiles in the Tileset panel and place them (click the tileset title to change it).
 UiStrings.Tile_MenuAddLayer,新規タイルマップレイヤー,New tilemap layer
 UiStrings.Tile_MenuConvert,タイルマップをレイヤーに変換,Convert tilemap to layers
@@ -5885,8 +5881,8 @@ UiStrings.TilesetManager_Unused,未使用,not used
 UiStrings.TilesetManager_UsedElsewhere,他のレイヤーで使用中,used by another layer
 UiStrings.TilesetSettings_CellLocked,タイルがあるタイルセットはセルサイズを変更できません（タイル画像がセルサイズで切り出されています）。,A tileset that already has tiles can't change its cell size (the tile images are cut to it).
 UiStrings.TilesetSettings_Title,タイルセット設定,Tileset settings
-UiStrings.TilesetWin_ByFloor,タイル一覧を階ごとに分ける,Split the tile list by floor
-UiStrings.TilesetWin_ByFloorTip,タイルセットパネルのタイル一覧を既定の階ごと（上の階から順に）に、各階の名前の下にまとめて表示します。,Groups the Tileset panel's tile list by default floor (top floor first) under each floor's name.
+UiStrings.TilesetWin_ByFloor,タイル一覧をフロアごとに分ける,Split the tile list by floor
+UiStrings.TilesetWin_ByFloorTip,タイルセットパネルのタイル一覧を既定のフロアごと（上のフロアから順に）に、各フロアの名前の下にまとめて表示します。,Groups the Tileset panel's tile list by default floor (top floor first) under each floor's name.
 UiStrings.TilesetWin_EditImage,画像を編集…,Edit image…
 UiStrings.TilesetWin_EditImageTip,タイル画像を新しいタブで開き、ピクセルツールで編集します（アニメーションタイルは画像ごとに1フレーム）。タブ下の「タイルに保存」で書き戻します。,Opens the tile image in a new tab to edit with the pixel tools (animated tiles get one frame per image). Write it back with Save to tile below the tab.
 UiStrings.TilesetWin_File,ファイル,File
@@ -6040,13 +6036,13 @@ UiStrings.Transform_RotateClockwise,時計回りに90° 回転,Rotate 90° clock
 UiStrings.Transform_RotateCounterclockwise,反時計回りに90° 回転,Rotate 90° counterclockwise
 UiStrings.Tutorial_Again,もう一度,Do again
 UiStrings.Tutorial_Ai_Desc,AIチャットでClaudeやCodexにサインインし、外部のAIアプリもMCPで接続します。,"Sign in to Claude or Codex in AI chat, and connect outside AI apps through MCP."
-UiStrings.Tutorial_Ai_External,Claude DesktopやCodexアプリなど、Chickxelの外で使うAIアプリもMCPでChickxelを操作できます。メニュー [[{menu}]] で [[外部AIアプリを許可]] をオンにし、表示される接続設定をそのアプリのMCP設定に貼り付けてください。各アプリの設定場所は、そのウィンドウの「接続方法」に記載されています。,"AI apps you use outside Chickxel, like Claude Desktop or the Codex app, can also drive Chickxel through MCP. In the menu [[{menu}]], turn on [[Allow external AI apps]] and paste the connection settings shown there into that app's MCP settings. 'How to connect' in that window says where each app keeps them."
+UiStrings.Tutorial_Ai_External,Claude DesktopやCodexアプリなど、Chickxelの外で使うAIアプリもMCPでChickxelを操作できます。メニュー [[{menu}]] で [[外部 AI アプリを許可]] をオンにし、表示される接続設定をそのアプリのMCP設定に貼り付けてください。各アプリの設定場所は、そのウィンドウの「接続方法」に記載されています。,"AI apps you use outside Chickxel, like Claude Desktop or the Codex app, can also drive Chickxel through MCP. In the menu [[{menu}]], turn on [[Allow external AI apps]] and paste the connection settings shown there into that app's MCP settings. 'How to connect' in that window says where each app keeps them."
 UiStrings.Tutorial_Ai_Later,サインインはこのウィンドウからいつでもできます。接続後、下の入力欄に「32×32の木の樽を描いて」のように入力して送信すると、AIがMCPでChickxelを操作し、開いている画像に描画します。,"You can sign in from this window anytime. Once connected, type something like 'draw a 32×32 wooden barrel' in the box at the bottom and send it; the AI drives Chickxel through MCP to draw into the open image."
 UiStrings.Tutorial_Ai_Lock,保護したいレイヤーはロックしてください。タイムラインの名前行の南京錠を[[クリック]]してロックしたレイヤーとその子は、AIがMCPで変更できません。変更が必要な場合はロック解除を求めてきます。「現在のファイルのみ」のオン・オフに関係なく適用されます。,"Lock layers you want to protect. A layer locked with the padlock on its timeline name row ([[Click]] it) and its children can't be changed by the AI through MCP; if it needs to, it asks you to unlock it. This holds whether or not 'Current file only' is on."
 UiStrings.Tutorial_Ai_Login,AIチャットウィンドウです。ここでClaudeかCodexを選び、下のガイドに従ってインストールとサインインを行ってください。今すぐでなくてもかまいません。,"This is the AI chat window. Pick Claude or Codex here, then install and sign in following the guide below. You don't have to do it now."
 UiStrings.Tutorial_Ai_Open,AIチャットはこのボタンで開きます。メニュー [[{menu}]] や [[{key}]] でも開けます。押して開いてみましょう。,Open AI chat with this button. You can also use the menu [[{menu}]] or [[{key}]]. Press it to open the chat.
 UiStrings.Tutorial_Ai_Ready,接続しました。この入力欄に「32×32の木の樽を描いて」のように入力して送信すると、AIがMCPでChickxelを操作し、開いている画像に描画します。,"Connected. Type something like 'draw a 32×32 wooden barrel' in this box and send it; the AI drives Chickxel through MCP to draw into the open image."
-UiStrings.Tutorial_Ai_Settings,このボタンは描画設定を開きます。AIの描き方（自動 / 画像を生成してピクセル化 / ピクセルを直接配置）を選べます。隣の「?」ボタンでは、AIにできることを例とともに表示します。,"This button opens the drawing settings, where you choose how the AI draws (auto / generate an image, then pixelate / place pixels directly). The question-mark button next to it shows what the AI can do, with examples."
+UiStrings.Tutorial_Ai_Settings,このボタンは描画設定を開きます。AIの描き方（{auto} / {generate} / {direct}）を選べます。隣の「?」ボタンでは、AIにできることを例とともに表示します。,"This button opens the drawing settings, where you choose how the AI draws ({auto} / {generate} / {direct}). The question-mark button next to it shows what the AI can do, with examples."
 UiStrings.Tutorial_Ai_Title,AIで描く (MCP),Draw with AI (MCP)
 UiStrings.Tutorial_ButtonTip,チュートリアル: 画面の案内に沿って主な機能を学びます,Tutorial: learn the key features by following along on screen
 UiStrings.Tutorial_Canvas_Desc,ズームと表示移動、Ctrl での一時移動、キャンバスサイズとレイヤーの変形。,"Zoom and pan, quick move with Ctrl, canvas size and layer transform."
@@ -7309,7 +7305,7 @@ DomainStrings.Project_AutoLayoutSettings,自動レイアウト設定,Auto layout
 DomainStrings.Project_BadCelLink,無効なリンクセル情報をスキップしました: [{link}],Skipped an invalid linked cel entry: [{link}]
 DomainStrings.Project_BadScript,スクリプト表のスクリプトがハッシュと一致しないため、読み込みませんでした: {hash},A script in the script table does not match its hash and was not loaded: {hash}
 DomainStrings.Project_BakeEffects,エフェクトを確定適用,Apply effects permanently
-DomainStrings.Project_BaseSkinName,デフォルト,Default
+DomainStrings.Project_BaseSkinName,既定,Default
 DomainStrings.Project_CannotBakeLockedLayerEffects,ロックされたレイヤーにはエフェクトを確定適用できません。,Effects can't be applied permanently to a locked layer.
 DomainStrings.Project_CannotDeleteLastFrame,最後のフレームは削除できません。,The last frame can't be deleted.
 DomainStrings.Project_CannotDeleteLastLayer,最後のレイヤーは削除できません。,The last layer can't be deleted.
@@ -7530,6 +7526,8 @@ DomainStrings.Script_ReservedSettingKey,{key} は設定キーに使用できま�
 DomainStrings.Script_RuntimeError,実行時エラー: {detail},Runtime error: {detail}
 DomainStrings.Script_StarterLanguage,ja,en
 DomainStrings.Script_StarterName,新しいエフェクト,New effect
+DomainStrings.Script_StarterRedComment,赤に近づける,shift toward red
+DomainStrings.Script_StarterSkipComment,透明なピクセルは飛ばす,skip transparent pixels
 DomainStrings.Script_StarterStrength,強さ,Strength
 DomainStrings.Script_StatementLimit,実行した文が {count} 個を超えたため停止しました。,Stopped: ran more than {count} statements.
 DomainStrings.Script_SyntaxError,構文エラー: {detail},Syntax error: {detail}
@@ -7605,7 +7603,7 @@ DomainStrings.Tile_FloorFront,前景,Front
 DomainStrings.Tile_FloorGround,地面,Ground
 DomainStrings.Tile_FloorObjects,オブジェクト,Objects
 DomainStrings.Tile_FloorPaved,舗装,Paving
-DomainStrings.Tile_FloorState,階の表示/ロック,Floor visibility/lock
+DomainStrings.Tile_FloorState,フロアの表示/ロック,Floor visibility/lock
 DomainStrings.Tile_FloorTop,上,Top
 DomainStrings.Tile_FloorWall,背景の壁,Background wall
 DomainStrings.Tile_FloorWalls,壁,Walls
@@ -7717,13 +7715,13 @@ ScriptApiStrings.Api_effect_area_global,フレームごとに画像全体で1回
 ScriptApiStrings.Api_effect_area_local,タイルごとに呼ばれます（周囲 radius px を含む）。,Called per tile (with radius px around it).
 ScriptApiStrings.Api_effect_author,作者名（任意）。実行確認ウィンドウに表示されます。,Author name (optional). Shown in the run confirmation window.
 ScriptApiStrings.Api_effect_deferred,true の場合、リスト内の位置に関係なく他のすべてのエフェクトの後に描画します（残像のように）。このようなエフェクトだけが ctx.renderedFrameSource で他のエフェクト適用済みの他フレームを取得できます。,"When true, the effect draws after all other effects regardless of its place in the list (like Afterimage). Only such effects get other frames with the other effects applied through ctx.renderedFrameSource."
-ScriptApiStrings.Api_effect_description,短い説明（任意、200文字まで）。Effect Maker の説明欄と、公開時の短い説明に使われます。,"Short description (optional, up to 200 characters). Used by the Effect Maker's description field and as the short description when you publish."
+ScriptApiStrings.Api_effect_description,短い説明（任意、200文字まで）。エフェクトメーカーの説明欄と、公開時の短い説明に使われます。,"Short description (optional, up to 200 characters). Used by the Effect Maker's description field and as the short description when you publish."
 ScriptApiStrings.Api_effect_easing,"新しく追加したエフェクトのイージングの初期値（既定 ""Linear""）。","Initial easing of a newly added effect (default ""Linear"")."
 ScriptApiStrings.Api_effect_easing_EaseIn,ゆっくり始まる。,Starts slowly.
 ScriptApiStrings.Api_effect_easing_EaseInOut,ゆっくり始まり、ゆっくり終わる。,Starts and ends slowly.
 ScriptApiStrings.Api_effect_easing_EaseOut,ゆっくり終わる。,Ends slowly.
 ScriptApiStrings.Api_effect_easing_Linear,一定の速さ。,Even speed.
-ScriptApiStrings.Api_effect_gradients,"色設定のグラデーション初期値（任意）: 各カラースロット（""key""、リスト項目 ""key[0]""、ペアの ""key[0].from"" または ""key[0].to""）ごとに { stops: [{ position: 0〜1, color: ""#RRGGBB"" }, ...], alphaStops: [{ position, alpha: 0〜255 }, ...], interpolation: ""Smooth""|""Steps"", colorSpace: ""OkLch""|""OkLab""|""Rgb""|""Hsl"", dither, shape: ""Linear""|""Radial""|""Square""|""Angular""|""Uniform"", angle, reverse, cycles, animated, easing, pingPong }。必須は stops のみで、省略したキーは初期値（OkLch 色空間、線形、スムーズ）になります。エフェクトは追加時にこのグラデーションで始まり、ユーザーは変更や単色への戻しができます。Effect Maker の「既定に設定」は選んだグラデーションをここに書き込みます。","Initial gradients of color settings (optional): for each color slot (""key"", list item ""key[0]"", pair side ""key[0].from"" or ""key[0].to"") a { stops: [{ position: 0-1, color: ""#RRGGBB"" }, ...], alphaStops: [{ position, alpha: 0-255 }, ...], interpolation: ""Smooth""|""Steps"", colorSpace: ""OkLch""|""OkLab""|""Rgb""|""Hsl"", dither, shape: ""Linear""|""Radial""|""Square""|""Angular""|""Uniform"", angle, reverse, cycles, animated, easing, pingPong }. Only stops is required; left-out keys take the initial values (OkLch color space, linear, smooth). The effect starts with these gradients when added, and the user can change them or go back to the solid color. The Effect Maker's ""Set as default"" writes the chosen gradients here."
+ScriptApiStrings.Api_effect_gradients,"色設定のグラデーション初期値（任意）: 各カラースロット（""key""、リスト項目 ""key[0]""、ペアの ""key[0].from"" または ""key[0].to""）ごとに { stops: [{ position: 0〜1, color: ""#RRGGBB"" }, ...], alphaStops: [{ position, alpha: 0〜255 }, ...], interpolation: ""Smooth""|""Steps"", colorSpace: ""OkLch""|""OkLab""|""Rgb""|""Hsl"", dither, shape: ""Linear""|""Radial""|""Square""|""Angular""|""Uniform"", angle, reverse, cycles, animated, easing, pingPong }。必須は stops のみで、省略したキーは初期値（OkLch 色空間、線形、スムーズ）になります。エフェクトは追加時にこのグラデーションで始まり、ユーザーは変更や単色への戻しができます。エフェクトメーカーの「既定に設定」は選んだグラデーションをここに書き込みます。","Initial gradients of color settings (optional): for each color slot (""key"", list item ""key[0]"", pair side ""key[0].from"" or ""key[0].to"") a { stops: [{ position: 0-1, color: ""#RRGGBB"" }, ...], alphaStops: [{ position, alpha: 0-255 }, ...], interpolation: ""Smooth""|""Steps"", colorSpace: ""OkLch""|""OkLab""|""Rgb""|""Hsl"", dither, shape: ""Linear""|""Radial""|""Square""|""Angular""|""Uniform"", angle, reverse, cycles, animated, easing, pingPong }. Only stops is required; left-out keys take the initial values (OkLch color space, linear, smooth). The effect starts with these gradients when added, and the user can change them or go back to the solid color. The Effect Maker's ""Set as default"" writes the chosen gradients here."
 ScriptApiStrings.Api_effect_language,"宣言した名前・説明・設定ラベルの言語コード（任意、例: ""ko""、""en""、""zh-Hans""）。UI がこの言語のとき、翻訳の代わりに宣言した値が表示されます。","Language code of the declared name, description and setting labels (optional, e.g. ""ko"", ""en"", ""zh-Hans""). When the UI is in this language the declared values are shown instead of a translation."
 ScriptApiStrings.Api_effect_motion,false の場合、アニメーションするエフェクトでもイージングや繰り返しを使わず（フレーム数で決める点滅など）、エフェクトウィンドウでその欄を隠します。既定 true。,"When false, an animated effect doesn't use easing or repeat (for example blinking timed in frames), so the effects window hides those fields. Default true."
 ScriptApiStrings.Api_effect_movePivot,false の場合、新しく追加したエフェクトは「ピボットも移動」がオフで始まります（既定 true）。ctx.movePivot で移動量を報告するエフェクトにのみ関係します。,"When false, a newly added effect starts with ""Move pivot along"" off (default true). Only matters for effects that report their movement with ctx.movePivot."
@@ -7829,7 +7827,7 @@ ScriptGuideStrings.Guide_RuleAnimated,時間とともに見た目が変わる場
 ScriptGuideStrings.Guide_RuleClipping,ユーザーがエフェクトウィンドウでエフェクトの「上のエフェクトでクリップ」をオンにすると、`img` にはその上にある最も近いクリップされていないエフェクトが描いたピクセルだけが入り（それ以外は透明）、結果はそのピクセルの外に広がってもそのまま画像に重ねられます（雨エフェクトにクリップした炎は雨粒から燃え上がる）。そのため、別のエフェクトの結果から広がるエフェクトは `img` の見えているピクセルを基準に描くだけでよく、クリップのために宣言するものはありません（旧 `clipsBySource` と `erasesSource` は無視されます）。,"When the user turns on ""Clip to effect above"" for an effect in the effects window, `img` holds only the pixels drawn by the nearest non-clipped effect above it (everything else transparent), and the result is laid over the picture even where it spreads outside those pixels (flames clipped to a rain effect grow from the raindrops). So an effect meant to grow from another effect's result just draws from the visible pixels of `img`; nothing has to be declared for clipping (the old `clipsBySource` and `erasesSource` are ignored)."
 ScriptGuideStrings.Guide_RuleDeclaration,"`name`（エフェクト名、1〜{nameMax} 文字）は必須です。必ず `description`（エフェクトを説明する短い 1 文、{descriptionMax} 文字まで）と `tags`（検索に使われそうな英小文字のタグ 3〜6 個。例: `tags: [""neon"", ""glow"", ""outline""]`。英小文字・数字・途中のハイフンのみ、重複なし）も書きます。公開時はこの説明とタグがそのまま使われます。エフェクトがよく分かるサンプル `previewChick`（次のいずれか: {chicks}）も書きます。雨や雪のようにひよこなしで単独で描くエフェクトは `previewChick: ""none""` で空のキャンバスに表示します。動くエフェクトは `previewFrames`（{framesMin}〜{framesMax}、既定 {framesDefault}）で 1 周期を表示するプレビューのフレーム数を指定できます。","`name` (the effect name, 1-{nameMax} characters) is required. Always also write `description` (one short sentence about the effect, up to {descriptionMax} characters) and `tags` (3-6 lowercase English tags people would search for, e.g. `tags: [""neon"", ""glow"", ""outline""]`: lowercase letters, digits and inner hyphens, no repeats). Publishing uses this description and these tags as they are. Also write a `previewChick` sample that shows the effect well (one of: {chicks}). An effect that draws on its own without a chick, such as rain or snow, uses `previewChick: ""none""` to be shown on an empty canvas. For a moving effect, `previewFrames` ({framesMin}-{framesMax}, default {framesDefault}) sets how many preview frames show one cycle."
 ScriptGuideStrings.Guide_RuleDeterministic,"同じ画像・フレーム・設定なら常に同じ結果にする必要があります。`Date`、`Math.random`（代わりに `ctx.hash(x, y, seed, salt?)` または `ctx.random(seed)` を使用）、`eval`/`Function`、ファイル、ネットワーク、タイマー、console は使えません。","The same image, frame and settings must always give the same result. `Date`, `Math.random` (use `ctx.hash(x, y, seed, salt?)` or `ctx.random(seed)` instead), `eval`/`Function`, files, network, timers and console are not available."
-ScriptGuideStrings.Guide_RuleFast,"高速パスで動くように書きます（必須）。アプリは `render`（とそこから呼ばれるヘルパー）を .NET コードに変換してコンパイルします。1 か所でも変換できない部分があると、エフェクト全体がずっと遅い Jint インタープリターで実行されます（結果は同じで、はるかに遅い）。原則は 1 つ：変数には数値と真偽値だけを入れます。だから最初からこう書きます。(1) 数値テーブルは `new Float64Array(n)`、`Int32Array`、`Uint8Array`（または `img.data.slice()`）に入れ、render では `[…]` 配列リテラルを使いません（数値配列も文字列配列も不可。宣言と `padding` では可）。(2) choice 設定は文字列リテラルと直接比較して数値に変換します：`const kind = s.shape === ""circle"" ? 1 : s.shape === ""heart"" ? 2 : 0;`。文字列を変数・配列・オブジェクトに入れたり、ヘルパー関数に渡したり、名前リストで検索したりしません。(3) オブジェクトリテラルを変数に入れません。`ctx.color`、`ctx.colorAt`、`ctx.pairColor` の範囲（x, y, w, h）は変数で渡さず、呼び出し箇所にリテラルで直接書きます。(4) アプリから渡される値（`img`、`img.data`、`ctx.frameSource(i)` や `ctx.layer(…)` が返す画像、`ctx.position(…)`、`ctx.color(…)` や `ctx.gradientAt(…)` が返す色）は `const` に入れてプロパティを読んでも構いませんが、条件式で 2 つのうち 1 つを選ばないでください：`build(other ? other : img)` ではなく `other ? build(other) : build(img)` と書きます。(5) ヘルパーは `function` 宣言か `const` アロー関数で書きます。呼び出し箇所に展開されるので外側の変数を読めますが、再帰や関数を値として渡す・返すことはできません。(6) 文は `let`/`const`、`if`、`for`、`while`、`do … while`、ラベルなしの `break`/`continue`、`return` だけを使います（`switch`、`for … of`、`for … in`、`try`、ラベルは不可）。1 つの変数に数値と `undefined`/`null` を混在させないでください。エフェクトメーカーのステータス（および AI ツールの `execution_path`）が、高速パスで動いているか、または最初に引っかかった箇所（行と理由）を示します。一度に 1 か所しか示さないため、Jint と表示されたらその行をこの方法で直して再確認し、高速パスと表示されるまで繰り返します。高速な方法があれば、コードが長くなっても必ずそちらを使い、高速パスにない機能（`ctx.layerEffects` など）が本当に必要な場合だけ Jint のままにします。","Write for the fast path (required). The app converts `render` (and the helpers it calls) into .NET code and compiles it; if even one spot can't be converted, the whole effect runs on the much slower Jint interpreter (same result, much slower). The principle is one rule: variables hold only numbers and booleans. So write it this way from the start. (1) Keep number tables in `new Float64Array(n)`, `Int32Array` or `Uint8Array` (or `img.data.slice()`); never use an `[…]` array literal in render (neither number nor string arrays; they're fine in the declaration and `padding`). (2) Turn choice settings into numbers by comparing them with string literals directly: `const kind = s.shape === ""circle"" ? 1 : s.shape === ""heart"" ? 2 : 0;`. Don't put strings in variables, arrays or objects, pass them to helper functions, or look them up in a name list. (3) Don't put object literals in variables; write the bounds (x, y, w, h) of `ctx.color`, `ctx.colorAt` and `ctx.pairColor` as a literal right in the call instead of passing a variable. (4) Values the app gives you (`img`, `img.data`, images returned by `ctx.frameSource(i)` or `ctx.layer(…)`, `ctx.position(…)`, colors returned by `ctx.color(…)` or `ctx.gradientAt(…)`) may be kept in a `const` and have their properties read, but don't pick one of two with a conditional: write `other ? build(other) : build(img)`, not `build(other ? other : img)`. (5) Write helpers as `function` declarations or `const` arrow functions. They are inlined where they're called, so they may read outer variables, but no recursion and no passing or returning functions as values. (6) Use only `let`/`const`, `if`, `for`, `while`, `do … while`, unlabeled `break`/`continue` and `return` statements (no `switch`, `for … of`, `for … in`, `try` or labels). Don't let one variable hold a number at one time and `undefined`/`null` at another. The Effect Maker status (and the AI tools' `execution_path`) says whether it runs on the fast path or names the first blocking spot (line and reason). It names one spot at a time, so when it says Jint, fix that line this way and check again, repeating until it says fast path. Whenever a fast way exists, always take it even if the code gets longer; leave it on Jint only when the effect truly needs something the fast path lacks (such as `ctx.layerEffects`)."
+ScriptGuideStrings.Guide_RuleFast,"高速パスで動くように書きます（必須）。アプリは `render`（とそこから呼ばれるヘルパー）を .NET コードに変換してコンパイルします。1 か所でも変換できない部分があると、エフェクト全体がずっと遅い Jint インタープリターで実行されます（結果は同じで、はるかに遅い）。原則は 1 つ：変数には数値と真偽値だけを入れます。だから最初からこう書きます。(1) 数値テーブルは、数値だけの配列リテラル（最上位の `const PALETTE = [0x1d2b53, 0x7e2553];`、または render 内の `[x, y * 2, -1]` のように各要素が数値の式）か、`new Float64Array(n)`、`Int32Array`、`Uint8Array`（または `img.data.slice()`）に入れます。真偽値・文字列・オブジェクト・配列を要素にした配列、空き（`[1, , 2]`）、スプレッド（`[...a]`）は高速パスでは読めません（宣言と `padding` では可）。(2) choice 設定は文字列リテラルと直接比較して数値に変換します：`const kind = s.shape === ""circle"" ? 1 : s.shape === ""heart"" ? 2 : 0;`。文字列を変数・配列・オブジェクトに入れたり、ヘルパー関数に渡したり、名前リストで検索したりしません。(3) オブジェクトリテラルを変数に入れません。`ctx.color`、`ctx.colorAt`、`ctx.pairColor` の範囲（x, y, w, h）は変数で渡さず、呼び出し箇所にリテラルで直接書きます。(4) アプリから渡される値（`img`、`img.data`、`ctx.frameSource(i)` や `ctx.layer(…)` が返す画像、`ctx.position(…)`、`ctx.color(…)` や `ctx.gradientAt(…)` が返す色）は `const` に入れてプロパティを読んでも構いませんが、条件式で 2 つのうち 1 つを選ばないでください：`build(other ? other : img)` ではなく `other ? build(other) : build(img)` と書きます。(5) ヘルパーは `function` 宣言か `const` アロー関数で書きます。呼び出し箇所に展開されるので外側の変数を読めますが、再帰や関数を値として渡す・返すことはできません。(6) 文は `let`/`const`、`if`、`for`、`while`、`do … while`、ラベルなしの `break`/`continue`、`return` だけを使います（`switch`、`for … of`、`for … in`、`try`、ラベルは不可）。1 つの変数に数値と `undefined`/`null` を混在させないでください。エフェクトメーカーのステータス（および AI ツールの `execution_path`）が、高速パスで動いているか、または最初に引っかかった箇所（行と理由）を示します。一度に 1 か所しか示さないため、Jint と表示されたらその行をこの方法で直して再確認し、高速パスと表示されるまで繰り返します。高速な方法があれば、コードが長くなっても必ずそちらを使い、高速パスにない機能（`ctx.layerEffects` など）が本当に必要な場合だけ Jint のままにします。","Write for the fast path (required). The app converts `render` (and the helpers it calls) into .NET code and compiles it; if even one spot can't be converted, the whole effect runs on the much slower Jint interpreter (same result, much slower). The principle is one rule: variables hold only numbers and booleans. So write it this way from the start. (1) Keep number tables in array literals of numbers only (a top-level `const PALETTE = [0x1d2b53, 0x7e2553];` or `[x, y * 2, -1]` inside render, where every item is a number expression) or in `new Float64Array(n)`, `Int32Array` or `Uint8Array` (or `img.data.slice()`). Arrays holding booleans, strings, objects or other arrays, holes (`[1, , 2]`) and spreads (`[...a]`) can't be read on the fast path (they're fine in the declaration and `padding`). (2) Turn choice settings into numbers by comparing them with string literals directly: `const kind = s.shape === ""circle"" ? 1 : s.shape === ""heart"" ? 2 : 0;`. Don't put strings in variables, arrays or objects, pass them to helper functions, or look them up in a name list. (3) Don't put object literals in variables; write the bounds (x, y, w, h) of `ctx.color`, `ctx.colorAt` and `ctx.pairColor` as a literal right in the call instead of passing a variable. (4) Values the app gives you (`img`, `img.data`, images returned by `ctx.frameSource(i)` or `ctx.layer(…)`, `ctx.position(…)`, colors returned by `ctx.color(…)` or `ctx.gradientAt(…)`) may be kept in a `const` and have their properties read, but don't pick one of two with a conditional: write `other ? build(other) : build(img)`, not `build(other ? other : img)`. (5) Write helpers as `function` declarations or `const` arrow functions. They are inlined where they're called, so they may read outer variables, but no recursion and no passing or returning functions as values. (6) Use only `let`/`const`, `if`, `for`, `while`, `do … while`, unlabeled `break`/`continue` and `return` statements (no `switch`, `for … of`, `for … in`, `try` or labels). Don't let one variable hold a number at one time and `undefined`/`null` at another. The Effect Maker status (and the AI tools' `execution_path`) says whether it runs on the fast path or names the first blocking spot (line and reason). It names one spot at a time, so when it says Jint, fix that line this way and check again, repeating until it says fast path. Whenever a fast way exists, always take it even if the code gets longer; leave it on Jint only when the effect truly needs something the fast path lacks (such as `ctx.layerEffects`)."
 ScriptGuideStrings.Guide_RuleFrames,"他のフレームの画像を使うエフェクト（ある画像を別の画像に変えるモーフ、残像など）は、`ctx.frameSource(i)` でフレーム i のエフェクト適用前の画像を読みます（ない場合やサイズが違う場合は null なので必ず確認）。エフェクト範囲の最初と最後のフレーム番号は `ctx.rangeStart` と `ctx.rangeEnd`、現在のフレームが属するフレームタグ名は `ctx.frameTag`（なければ """"）です。2 つの画像のピクセルを対応させて移動するには `ctx.matchPixels(a, b)`（位置順。色順にするには第 3 引数に `""color""`）でペアを作り、返された `data` の各ペア `[ax, ay, bx, by]` を `ctx.progress` に沿って描きます（先に `img.data` をクリアし、各ペアの色は a と b のその位置から読んで混ぜます）。`ctx.frameSource` を呼ぶエフェクトはセルのないフレームにも（空の画像上に）描くので、モーフは最初と最後のフレームにだけ画像があれば十分です。モーフでは宣言の `previewEndChick` に終了時のひよこを設定すると、プレビューの最後のフレームがそのひよこになり、`ctx.frameSource(ctx.rangeEnd)` で読めます。2 つの画像の位置や中心が異なる場合に意味があるエフェクトは、`previewEndOffset: [x, y]`（終了時のひよこを移動）と `previewPivot` / `previewEndPivot: [x, y]`（他のフレーム / 最後のフレームの `ctx.pivot` をひよこの中心から移動。px、それぞれ -64〜64）も宣言してプレビューで見えるようにします。他のフレームを読むエフェクトには自動的にタグ `{tag}` が付きます。プレビューのひよこは `previewMotion` を宣言しない限り動かないため、動きに反応するエフェクト（残像、軌跡）は `previewMotion: ""right""`（または `""left""`、`""up""`、`""down""`：1 フレームに 1px、またはフレームごとに位置を指定する `[[x, y], ...]`）を宣言してプレビューで見えるようにします。","Effects that use other frames' images (a morph that turns one image into another, afterimages and so on) read frame i's image before effects with `ctx.frameSource(i)` (null if there is none or its size differs, so always check). The effect range's first and last frame numbers are `ctx.rangeStart` and `ctx.rangeEnd`, and the name of the frame tag the current frame is in is `ctx.frameTag` ("""" if none). To move the pixels of two images onto each other, pair them with `ctx.matchPixels(a, b)` (by position; pass `""color""` as the third argument to pair by color) and draw each pair `[ax, ay, bx, by]` of the returned `data` along `ctx.progress` (clear `img.data` first and blend each pair's colors read from a and b at those spots). Effects that call `ctx.frameSource` also draw on frames without a cel (on a blank image), so a morph only needs images on its first and last frames. For a morph, set `previewEndChick` in the declaration to an end chick: the preview's last frame then shows that chick and `ctx.frameSource(ctx.rangeEnd)` reads it. When the effect matters most if the two images sit in different places or have different centers, also declare `previewEndOffset: [x, y]` (moves the end chick) and `previewPivot` / `previewEndPivot: [x, y]` (moves `ctx.pivot` of the other frames / the last frame from the chick's center; px, each -64 to 64) to show it in the preview. Effects that read other frames automatically get the tag `{tag}`. The preview chick stays in place unless `previewMotion` is declared, so effects that react to movement (afterimages, trails) declare `previewMotion: ""right""` (or `""left""`, `""up""`, `""down""`: 1 px per frame, or `[[x, y], ...]` with one place per frame) to show in the preview."
 ScriptGuideStrings.Guide_RuleGradient,"ユーザーはエフェクトウィンドウで、どの色設定（`color`、および `colorList` と `colorPairs` の項目）も単色からグラデーションに切り替えられます。そのため色を使うときは、`s.key` を一度だけ読むのではなく、書き込むピクセルごとに `ctx.color(""key"", x, y)`（リストは `ctx.colorAt(""key"", i, x, y)`、ペアは `ctx.pairColor(""key"", i, ""to"", x, y)`）で取得し、グラデーションがピクセルごとに自然に変化するようにするのがおすすめです。キーを文字列リテラルで書けば高速パスのままです。グラデーションの範囲は既定でエフェクト適用前の画像の不透明範囲です。形に合わない場合は最後の引数で範囲 `{ x, y, w, h }`（例：ビーム自体の矩形やリングの範囲）を渡します。色がピクセル位置ではなく値（炎や煙の経過時間や熱、進行度など）に従う場合は、`ctx.gradientAt(""key"", t, x, y)`（リスト項目は `""key[0]""`、ペアの側は `""key[0].to""`）でグラデーションの位置 t（0〜1）の色を取得します。形や角度は無視され、グラデーションがなければ単色がそのまま返るので、色をハードコードせずこの設定から取得します。エフェクト追加時からグラデーションにしたい場合（炎や夕焼けのパレットなど）は、`gradients: { key: { stops: [{ position: 0, color: ""#fff8e0"" }, { position: 1, color: ""#c02020"" }] } }` で初期グラデーションを宣言し（リスト項目は `""key[0]""`、ペアの側は `""key[0].to""`。その他のキー `alphaStops`、`interpolation`、`colorSpace`、`dither`、`shape`、`angle`、`reverse`、`cycles` は省略すると初期値）、単色の `default` にもそのグラデーションに合う色を設定します。エフェクトが本当に単色を必要とする場合だけ `s.key` の単色を使います。例：あまり良くない — ループの外で `const c = s.glow;` を一度読み、`d[i] = c.r;` / 良い — ピクセルループの中で `const c = ctx.color(""glow"", x, y); d[i] = c.r;`。エフェクトメーカーのチェックは、グラデーションにしても単色のままになる色設定を一覧表示します（推奨であり、エラーではありません）。","The user can switch any color setting (`color`, and the items of `colorList` and `colorPairs`) from a solid color to a gradient in the effects window. So when you use a color, it is best to pick it at every pixel you write with `ctx.color(""key"", x, y)` (lists: `ctx.colorAt(""key"", i, x, y)`, pairs: `ctx.pairColor(""key"", i, ""to"", x, y)`) instead of reading `s.key` once, so a gradient shows as a natural per-pixel variation. String-literal keys keep the fast path. The gradient spans the opaque bounds of the image before the effect by default; when that doesn't fit the shape, pass bounds `{ x, y, w, h }` as the last argument (e.g. a beam's own rectangle or a ring's bounds). When the color follows a value rather than the pixel position (the age or heat of fire and smoke, progress…), pick the color at position t (0-1) of the gradient with `ctx.gradientAt(""key"", t, x, y)` (list item `""key[0]""`, pair side `""key[0].to""`): it ignores the shape and angle and gives the solid color without a gradient, so take the colors from this setting instead of hard-coding them. When a color should already be a gradient when the effect is added (a fire or sunset palette…), declare the initial gradient with `gradients: { key: { stops: [{ position: 0, color: ""#fff8e0"" }, { position: 1, color: ""#c02020"" }] } }` (list item `""key[0]""`, pair side `""key[0].to""`; the other keys `alphaStops`, `interpolation`, `colorSpace`, `dither`, `shape`, `angle`, `reverse`, `cycles` take their initial values when left out), and still give the solid `default` a color that fits that gradient. Keep a flat `s.key` color only when the effect really needs one solid color. Example: less good: `const c = s.glow;` read once outside the loop, then `d[i] = c.r;` / good: inside the pixel loop, `const c = ctx.color(""glow"", x, y); d[i] = c.r;`. The Effect Maker check lists color settings that stay one flat color with a gradient (a recommendation, not an error)."
 ScriptGuideStrings.Guide_RuleLanguage,"名前、説明、設定ラベル、選択肢ラベルはユーザーの言語で書き（`tags` は常に英語）、必ず `language` にその言語のコード（例：`language: ""en""`、`""ko""`、`""ja""`、`""zh-Hans""`）を設定します。宣言した名前・説明・ラベルを別の言語で書き直した場合は `language` も変更します。ユーザーの言語が英語でない場合は、必ず `translations.en` に英語の `name`、`description`、すべての設定と選択肢の `labels`（`labels: { key: ""…"", ""key.choiceValue"": ""…"" }`）も書きます。エフェクトを変更するたびに `description` と `tags` が合っているか確認して更新し、名前・説明・設定・選択肢を変更したら `translations.en` と既存の他の翻訳もすべて合わせて更新します。 必ずアプリの全言語（`en`, `ko`, `ja`, `zh-Hans`, `zh-Hant`, `es`, `fr`, `de`, `pt-BR`, `ru`, `tr`, `id`, `vi`, `th`）のうち `language` 以外の各言語について `translations` に `name`・`description`・すべての `labels` も書き、どの表示言語でもエフェクトがその言語で表示されるようにします。","Write the name, description, setting labels and choice labels in the user's language (`tags` are always English), and always set `language` to the code of that language (e.g. `language: ""en""`, `""ko""`, `""ja""`, `""zh-Hans""`). If you rewrite the declared name, description or labels in another language, change `language` too. If the user's language is not English, always also write `translations.en` with an English `name`, `description` and `labels` for every setting and choice (`labels: { key: ""…"", ""key.choiceValue"": ""…"" }`). Whenever you change the effect, check that `description` and `tags` still fit it and update them; whenever you change the name, description, settings or choices, update `translations.en` and every other existing translation to match. Always also write `translations` with `name`, `description` and every `labels` entry for each app language other than `language` (`en`, `ko`, `ja`, `zh-Hans`, `zh-Hant`, `es`, `fr`, `de`, `pt-BR`, `ru`, `tr`, `id`, `vi`, `th`), so the effect shows in every UI language."
@@ -8141,10 +8139,6 @@ UiStrings.AssetMenu_UpdateTo,最新版({version})に更新,Update to the latest 
 UiStrings.AssetMenu_UpToDate,最新版です({version}),Up to date ({version})
 UiStrings.AssetMenu_Updating,「{name}」の最新版を受け取り中…,Downloading the latest '{name}'…
 UiStrings.AssetMenu_Updated,「{name}」を {version} に更新しました。,Updated '{name}' to {version}.
-UiStrings.BrushMaker_CopyToMine,自分のブラシにコピー,Copy to my brushes
-UiStrings.BrushMaker_CopyToMineTip,受け取ったブラシを直せる自分のブラシにコピーします（元はそのまま）。,Copies the received brush into your editable brushes (the original stays as is).
-UiStrings.ShapeMaker_CopyToMine,自分のセットにコピー,Copy to my sets
-UiStrings.ShapeMaker_CopyToMineTip,受け取った元はそのままにして、編集できる自分のセットにコピーします。,Keeps the received original and makes an editable copy among your sets.
 UiStrings.Prefs_Perf_Tab,パフォーマンス,Performance
 UiStrings.Prefs_Perf_MemoryTitle,メモリ,Memory
 UiStrings.Prefs_Perf_Release,大きな配列を再利用し、使っていないメモリを返す,Reuse large arrays and give back unused memory
@@ -8716,7 +8710,7 @@ UiStrings.BatchExport_Nothing,書き出すものがありません,Nothing to ex
 UiStrings.Cli_PresetFileTooLarge,プリセットファイルが大きすぎます（最大 {mb} MB）。,The preset file is too large (up to {mb} MB).
 UiStrings.Cli_PresetFileNotObject,プリセット JSON ではありません（プリセットオブジェクトまたはステップ設定オブジェクトである必要があります）。,This is not a preset JSON (it must be a preset object or a step settings object).
 UiStrings.Export_EngineTiled,Tiled（.tmj マップ + .tsj タイルセット）,Tiled (.tmj map + .tsj tilesets)
-UiStrings.Export_EngineTiledTip,タイルマップレイヤーを Tiled JSON マップ（.tmj）とタイルセット（.tsj + タイルシート PNG）としても書き出します。グリッドフロアはタイルレイヤーに、フリーフロアはオブジェクトレイヤー上のタイルオブジェクトになり、反転、回転、アニメーションタイル、大きなタイルも引き継がれます。Tiled 1.10 以降、および Tiled JSON を読めるエンジン（Phaser など）で開けます。,"Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others)."
+UiStrings.Export_EngineTiledTip,タイルマップレイヤーを Tiled JSON マップ（.tmj）とタイルセット（.tsj + タイルシート PNG）としても書き出します。グリッドフロアはタイルレイヤーに、自由フロアはオブジェクトレイヤー上のタイルオブジェクトになり、反転、回転、アニメーションタイル、大きなタイルも引き継がれます。Tiled 1.10 以降、および Tiled JSON を読めるエンジン（Phaser など）で開けます。,"Also writes the tilemap layers as a Tiled JSON map (.tmj) with tilesets (.tsj + tile sheet PNG). Grid floors become tile layers and free floors become tile objects on object layers; flips, rotation, animated tiles and large tiles carry over. Opens in Tiled 1.10 or later and in engines that read Tiled JSON (Phaser and others)."
 UiStrings.Export_TilemapGroup,タイルマップ,Tilemap
 UiStrings.Export_Tilemap,タイルマップも書き出す,Also export tilemaps
 UiStrings.Export_TilemapUnityTip,タイルマップレイヤーを Unity の Tilemap としても書き出します: スプライト付きのタイルシート PNG（.meta）、タイルセットごとのタイルアセット（.asset）、Grid とフロアごとに 1 つの Tilemap を持つプレハブ（シート名 + _tilemap.prefab）。,"Also writes the tilemap layers as a Unity Tilemap: tile sheet PNGs with sprites (.meta), a tile asset (.asset) per tileset, and a prefab (sheet name + _tilemap.prefab) with a Grid and one Tilemap per floor."
@@ -9491,3 +9485,121 @@ UiStrings.Terminal_TipClear,画面を消してスタート画面を表示,Clear 
 UiStrings.Terminal_TipQuit,終了,Quit
 UiStrings.Terminal_HelpOutside,この画面の外では、/ を付けずに同じコマンドを使います: chickxel call hero.chickxel get_image,"Outside this screen, use the same commands without /: chickxel call hero.chickxel get_image"
 UiStrings.Terminal_Command,コマンド,command
+UiStrings.Model_Motions,基本モーション,Motions
+UiStrings.Model_MotionsTip,アプリ内蔵の歩き・走り・攻撃などの動きを、このモデルのボーンに付けます（ボーン名が違っても人型なら対応）。モデルがなければマネキンで始めます。,"Attaches a built-in motion (walk, run, attack and more) to this model's bones. Any humanoid skeleton works, even with different bone names. Without a model it starts with a mannequin."
+UiStrings.Model_Mannequin,マネキンで始める,Start with the mannequin
+UiStrings.Model_MotionNoSkeleton,このモデルには人型のボーンがないため、基本モーションを付けられません。腕と脚のボーンがあるモデル（GLB・FBX）を開いてください。,"This model has no humanoid skeleton, so a built-in motion can't be attached. Open a model with arm and leg bones (GLB or FBX)."
+UiStrings.Model_Directions,方向数,Directions
+UiStrings.Model_DirectionsTip,同じ動きを、一周をこの数で分けた方向から描きます（8 = 8方向の歩き）。方向ごとにタグが付き、シートは方向ごとに1行で書き出します。,Draws the same motion from this many directions around the model (8 = an 8-direction walk). Each direction gets its own tag and its own row in the exported sheet.
+UiStrings.Model_InPlace,その場,In place
+UiStrings.Model_InPlaceTip,前に進むアニメーションも、その場で動かします（上下の揺れはそのまま）。,Keeps an animation that moves forward in one spot (the bobbing stays).
+UiStrings.Model_CycleFrames,枚数で分ける,Fixed frame count
+UiStrings.Model_CycleFramesTip,フレーム/秒の代わりに、アニメーション1回分をこの枚数で均等に分けます。ループする動きは、最後と最初が重なりません。,Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
+UiStrings.Rig_Menu,ボーンを入れて動かす…,Rig and Animate…
+UiStrings.Rig_Title,ボーンを入れて動かす,Rig and Animate
+UiStrings.Rig_Make,アニメーションを作成,Make Animation
+UiStrings.Rig_Source,部位とボーン,Parts and Bones
+UiStrings.Rig_SourceTip,"横向きの絵から見つけた部位（色）とボーンです。関節をドラッグして動かすか、下で部位を選んで塗って直します。
+ホイール: 拡大 · 中ボタンでドラッグ: 移動 · 関節の移動中に何もない所をダブルクリック: 合わせる","The parts (colors) and bones found in the side-view picture. Drag a joint to move it, or pick a part below and paint to fix it.
+Wheel: zoom · Middle-drag: pan · Double-click empty space while moving joints: fit"
+UiStrings.Rig_Preview,動く様子,Motion Preview
+UiStrings.Rig_PreviewTip,地面の目盛りが、進んだ分だけ後ろへ流れます。着いた足が目盛りと一緒に動けば、滑らない歩きです。クリックで停止、もう一度で再開します。,"The ground marks flow back by the distance walked. If a planted foot moves with the marks, the walk does not slide. Click to pause, click again to resume."
+UiStrings.Rig_Paused,停止中,Paused
+UiStrings.Rig_FrameOf,{frame}/{count},{frame}/{count}
+UiStrings.Rig_GroupEdit,直す,Edit
+UiStrings.Rig_ToolJoints,関節を動かす,Move joints
+UiStrings.Rig_ToolJointsTip,関節（丸）をドラッグして動かします。腰・ひざ・足首が脚の真ん中に来ると自然になります。,"Drag the joints (circles). Keep the hip, knee and ankle in the middle of the leg for a natural walk."
+UiStrings.Rig_PaintTip,この部位として塗ります。右ボタンで塗ると体に戻します。,Paint pixels into this part. Paint with the right button to give them back to the body.
+UiStrings.Rig_PartBody,体,Body
+UiStrings.Rig_PartTail,しっぽ,Tail
+UiStrings.Rig_PartNearHind,手前の後ろ足,Near hind leg
+UiStrings.Rig_PartNearFore,手前の前足,Near foreleg
+UiStrings.Rig_PartFarHind,奥の後ろ足,Far hind leg
+UiStrings.Rig_PartFarFore,奥の前足,Far foreleg
+UiStrings.Rig_PartNearLeg,手前の脚,Near leg
+UiStrings.Rig_PartFarLeg,奥の脚,Far leg
+UiStrings.Rig_PartNearArm,手前の腕,Near arm
+UiStrings.Rig_PartFarArm,奥の腕,Far arm
+UiStrings.Rig_PartUnder,隠れた体,Hidden body
+UiStrings.Rig_PartUnderTip,手前の脚の後ろにも体が続く所（黄色）を塗ります。脚がどいたとき、ここが体の色で埋まります。右ボタンで消します。,Paint where the body continues behind a near leg (yellow). It is filled with body color when the leg moves away. Erase with the right button.
+UiStrings.Rig_Brush,ブラシ,Brush
+UiStrings.Rig_Undo,元に戻す,Undo
+UiStrings.Rig_UndoTip,最後に直したことを元に戻します。,Undoes the last edit.
+UiStrings.Rig_EditTip,奥の脚を塗らなければ、手前の脚を写して暗く描きます。しっぽや腕を新しく塗ると、塗った形どおりにボーンができます。,"If no far leg is painted, the near leg is copied and darkened. Painting a new tail or arm creates its bones from the painted shape."
+UiStrings.Rig_GroupShape,形,Shape
+UiStrings.Rig_Kind,種類,Type
+UiStrings.Rig_KindTip,ヒョウ・犬・馬のように4本足で動くか、人・鳥のように2本足で動きます。変えると、ボーンと動きの設定を合わせ直します。,"Moves on four legs like a leopard, dog or horse, or on two like a person or bird. Changing it refits the bones and motion settings."
+UiStrings.Rig_Quadruped,4本足,Four legs
+UiStrings.Rig_Biped,2本足,Two legs
+UiStrings.Rig_Facing,向き,Facing
+UiStrings.Rig_FacesRight,右,Right
+UiStrings.Rig_FacesLeft,左,Left
+UiStrings.Rig_Refit,ボーンを探し直す,Find Bones Again
+UiStrings.Rig_RefitTip,直した内容を捨て、絵から部位とボーンを探し直します（元に戻せます）。,Discards your edits and finds the parts and bones again (can be undone).
+UiStrings.Rig_GroupWalk,動き,Motion
+UiStrings.Rig_Motion,動作,Action
+UiStrings.Rig_MotionTip,待機: 足はそのままで、体だけが呼吸するように上下します（足のない絵でも可）。歩き: いつも片足は地面に着いています。走り: すべての足が浮く瞬間があります。設定は動作ごとに覚えます。,Idle: the feet stay put and the body rises and falls as if breathing (works without legs too). Walk: at least one foot is always on the ground. Run: there are moments when every foot is in the air. Settings are remembered per action.
+UiStrings.Rig_All,3つの動作をすべて作成,Make all three
+UiStrings.Rig_AllTip,待機・歩き・走りを1つのドキュメントに続けて作り、idle・walk・run タグで分けます。プレイテストですぐに動かせます。,"Makes Idle, Walk and Run in one document, split by the tags idle, walk and run. You can move the character right away in Play Test."
+UiStrings.Rig_Frames,フレーム数,Frames
+UiStrings.Rig_Cycle,1周期,Cycle
+UiStrings.Rig_CycleTip,動作1回の時間です。歩きと走りは同じ足がもう一度地面に着くまで、待機は1呼吸です。,"How long one cycle takes. For Walk and Run, until the same foot lands again; for Idle, one breath."
+UiStrings.Rig_Stride,歩幅,Stride
+UiStrings.Rig_StrideTip,1周期に進む距離（脚の長さに対する割合）です。脚が届かなければ、届く分まで縮めます。,"Distance walked in one cycle, relative to leg length. It is shortened when the legs cannot reach."
+UiStrings.Rig_Lift,足を上げる高さ,Foot lift
+UiStrings.Rig_LiftTip,足を運ぶときに地面から上げる高さ（脚の長さに対する割合、最低1px）です。,"How high a foot lifts while it swings, relative to leg length (at least 1px)."
+UiStrings.Rig_Bob,体の上下,Body bob
+UiStrings.Rig_BobTip,体が上下に動く高さです。脚の長さの1/5（待機は胴の高さの1/8）までです。,How far the body moves up and down. Limited to one fifth of the leg length (one eighth of the body height for Idle).
+UiStrings.Rig_GroupExtra,揺れと奥の脚,Swing and Far Legs
+UiStrings.Rig_TailSwing,しっぽの揺れ,Tail swing
+UiStrings.Rig_ArmSwing,腕の振り,Arm swing
+UiStrings.Rig_FarShade,奥の脚を暗く,Far leg shade
+UiStrings.Rig_FarShadeTip,絵に奥の脚がなく写して描くとき、前後を見分けられるように暗くします。,Darkens the copied far legs so front and back can be told apart when the picture has none.
+UiStrings.Rig_Reset,既定,Defaults
+UiStrings.Rig_GroupCheck,チェック結果,Check
+UiStrings.Rig_Working,作成中…,Working…
+UiStrings.Rig_Busy,アニメーションを作成中…,Making the animation…
+UiStrings.Rig_Passed,滑り・浮き・途切れなしで動きます。,"Moves without sliding, floating or tearing."
+UiStrings.Rig_Guessed,脚が見つからず、ボーンを推測で置きました。関節と部位を直してください。,"No legs were found, so the bones are a guess. Please fix the joints and parts."
+UiStrings.Rig_Airborne,地面に着いた脚がないフレームが {count} 個あります — 脚を塗ってください。,{count} frames with no leg on the ground — paint the legs.
+UiStrings.Rig_Error,アニメーションを作成できませんでした: {message},Could not make the animation: {message}
+UiStrings.Rig_Slips,着いた足が滑るフレーム {count} 個,{count} frames where a planted foot slides
+UiStrings.Rig_Floating,着いた足が地面から浮くフレーム {count} 個,{count} frames where a planted foot floats
+UiStrings.Rig_Unreached,脚が地面に届かない所 {count} か所 — 歩幅を縮めるか、関節を直してください。,{count} places where a leg cannot reach — reduce the stride or fix the joints.
+UiStrings.Rig_Broken,脚の絵が途切れる所 {count} か所 — 部位を直してください。,{count} places where a leg is torn — fix the parts.
+UiStrings.Rig_Speed,1周期で {stride}px 進みます。ゲームでの移動速度は 1秒に {speed}px です。,Moves {stride}px per cycle. The matching speed in your game is {speed}px per second.
+UiStrings.Rig_Empty,現在のフレーム（選択範囲があればその中）に絵がありません。,There is no picture in the current frame (or inside the selection).
+UiStrings.Rig_TooSmall,絵が小さすぎます（5×6px 以上）。,The picture is too small (at least 5×6px).
+UiStrings.Rig_TooLarge,絵が大きすぎます（1辺 {size}px まで）。,The picture is too large (up to {size}px per side).
+UiStrings.Rig_Done,{frames} フレームのアニメーションを新しいドキュメントに作成しました。,Made a {frames}-frame animation in a new document.
+UiStrings.Rig_SpeedOf,{motion} {speed}px,{motion} {speed}px
+UiStrings.Rig_DoneSpeed,ゲームでの移動速度は 1秒に {list} です。,Matching speed in your game per second: {list}.
+CoreStrings.AnimImport_Note_Humanoid,ボーン名が違うため、人型の部位で対応させて移しました（ボーン {count} 本）。,"Bone names differ, so the motion was matched by body part ({count} bones)."
+CoreStrings.ModelFrames_TooLarge,{frames} フレーム × {width}×{height}px は一度に描くには大きすぎます。サイズ・方向数・フレーム数を減らしてください。,"{frames} frames at {width}×{height} px are too large to draw at once. Reduce the size, directions or frame count."
+CoreStrings.ModelPreset_Walk8,8方向の歩きシート 64px,"8-direction walk sheet, 64 px"
+CoreStrings.Motion_Idle,待機,Idle
+CoreStrings.Motion_Walk,歩き,Walk
+CoreStrings.Motion_WalkProud,堂々と歩く,Proud walk
+CoreStrings.Motion_Run,走り,Run
+CoreStrings.Motion_Sprint,全力疾走,Sprint
+CoreStrings.Motion_Sneak,忍び歩き,Sneak
+CoreStrings.Motion_Carry,運び歩き,Carry walk
+CoreStrings.Motion_ZombieWalk,ゾンビ歩き,Zombie walk
+CoreStrings.Motion_JumpStart,ジャンプ開始,Jump start
+CoreStrings.Motion_JumpAir,空中,In the air
+CoreStrings.Motion_JumpLand,着地,Landing
+CoreStrings.Motion_Roll,前転,Roll
+CoreStrings.Motion_Slash,剣を振る,Sword slash
+CoreStrings.Motion_SlashCombo,剣の連続攻撃,Sword combo
+CoreStrings.Motion_Block,防御,Block
+CoreStrings.Motion_Punch,パンチ,Punch
+CoreStrings.Motion_Cast,魔法,Cast spell
+CoreStrings.Motion_Throw,投げる,Throw
+CoreStrings.Motion_Hit,被弾,Take a hit
+CoreStrings.Motion_Death,倒れる,Death
+CoreStrings.Motion_PickUp,拾う,Pick up
+CoreStrings.Motion_Chop,木を切る,Chop wood
+CoreStrings.Motion_Push,押す,Push
+CoreStrings.Motion_Swim,泳ぐ,Swim
+CoreStrings.Motion_Sit,座る,Sit
+CoreStrings.Motion_Dance,踊る,Dance

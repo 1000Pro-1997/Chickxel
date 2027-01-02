@@ -152,7 +152,7 @@ public sealed partial class VfxSimulation
         get => _look;
         set
         {
-            if (value != VfxLook.Chickxel && LookRules is null) throw new InvalidOperationException("엔진 모습 규칙(VfxSimulation.LookRules)이 없습니다");
+            if (value != VfxLook.Chickxel && LookRules is null) throw new InvalidOperationException("Engine look rules (VfxSimulation.LookRules) are not set.");
             _look = value;
             LinearBlending = value == VfxLook.Unity;
             if (Time == 0) _primed = false;
@@ -353,7 +353,7 @@ public sealed partial class VfxSimulation
     private bool Shown(EmitterState s) => _look == VfxLook.Chickxel || Rules.Exported(s.Emitter);
 
     /// <summary>엔진 모습의 규칙(<see cref="LookRules"/>) — 엔진 모습에서만 부르므로 없으면 잘못 쓴 것.</summary>
-    private static IVfxLookRules Rules => LookRules ?? throw new InvalidOperationException("엔진 모습 규칙(VfxSimulation.LookRules)이 없습니다");
+    private static IVfxLookRules Rules => LookRules ?? throw new InvalidOperationException("Engine look rules (VfxSimulation.LookRules) are not set.");
 
     /// <summary>
     /// 엔진 모습: 엔진은 0초 순간 방출을 첫 프레임에 그리므로, 아직 걷지 않았으면(시간 0) 0초 순간 방출을 효과의 처음 자리에서 미리 낸다

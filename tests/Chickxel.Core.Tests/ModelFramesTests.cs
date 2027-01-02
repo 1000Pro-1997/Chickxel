@@ -40,7 +40,7 @@ public class ModelFramesTests
         Assert.Equal(12, anim.Count);
         Assert.Equal(11 / 12f, anim[^1].Time, 4);
         Assert.Equal(5, ModelFrames.Plan(scene, new ModelFrameOptions { Mode = ModelFrameMode.Animation, Fps = 12, MaxFrames = 5 }).Count);
-        Assert.Equal(83, ModelFrames.DurationMs(new ModelFrameOptions { Mode = ModelFrameMode.Animation, Fps = 12 }));
+        Assert.Equal(83, ModelFrames.DurationMs(scene, new ModelFrameOptions { Mode = ModelFrameMode.Animation, Fps = 12 }));
 
         // 없는 애니메이션 번호는 쉬는 자세 한 장.
         var none = ModelFrames.Plan(scene, new ModelFrameOptions { Mode = ModelFrameMode.Animation, Animation = 3 });

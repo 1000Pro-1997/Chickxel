@@ -79,6 +79,35 @@
   <data name="AnimImport_Warning_UnmatchedBones" xml:space="preserve"><value>캐릭터에 없는 뼈 {count}개의 움직임은 버립니다: {bones}</value><comment>count = 뼈 수, bones = 뼈 이름 몇 개(쉼표로 구분).</comment></data>
   <data name="AnimImport_Warning_MatrixNode" xml:space="preserve"><value>행렬로 고정된 노드라 움직일 수 없습니다: {bone}</value><comment>bone = 캐릭터 노드 이름.</comment></data>
   <data name="AnimImport_Warning_EmptyClip" xml:space="preserve"><value>캐릭터에 맞는 뼈 움직임이 없어 건너뜁니다: {clip}</value><comment>clip = 애니메이션 이름.</comment></data>
+  <data name="AnimImport_Note_Humanoid" xml:space="preserve"><value>뼈 이름이 달라 사람 뼈대로 짝지어 옮겼습니다(뼈 {count}개).</value><comment>count = 짝지은 캐릭터 뼈 수.</comment></data>
+  <data name="ModelFrames_TooLarge" xml:space="preserve"><value>프레임 {frames}장 × {width}×{height}px는 한 번에 그리기에 너무 큽니다. 크기·방향 수·프레임 수를 줄이세요.</value></data>
+  <data name="ModelPreset_Walk8" xml:space="preserve"><value>8방향 걷기 시트 64px</value></data>
+  <data name="Motion_Idle" xml:space="preserve"><value>서 있기</value></data>
+  <data name="Motion_Walk" xml:space="preserve"><value>걷기</value></data>
+  <data name="Motion_WalkProud" xml:space="preserve"><value>당당하게 걷기</value></data>
+  <data name="Motion_Run" xml:space="preserve"><value>달리기</value></data>
+  <data name="Motion_Sprint" xml:space="preserve"><value>전력 질주</value></data>
+  <data name="Motion_Sneak" xml:space="preserve"><value>웅크려 걷기</value></data>
+  <data name="Motion_Carry" xml:space="preserve"><value>들고 걷기</value></data>
+  <data name="Motion_ZombieWalk" xml:space="preserve"><value>좀비 걷기</value></data>
+  <data name="Motion_JumpStart" xml:space="preserve"><value>점프 시작</value></data>
+  <data name="Motion_JumpAir" xml:space="preserve"><value>공중에 떠 있기</value></data>
+  <data name="Motion_JumpLand" xml:space="preserve"><value>착지</value></data>
+  <data name="Motion_Roll" xml:space="preserve"><value>구르기</value></data>
+  <data name="Motion_Slash" xml:space="preserve"><value>칼 휘두르기</value></data>
+  <data name="Motion_SlashCombo" xml:space="preserve"><value>칼 연속 공격</value></data>
+  <data name="Motion_Block" xml:space="preserve"><value>막기</value></data>
+  <data name="Motion_Punch" xml:space="preserve"><value>주먹 지르기</value></data>
+  <data name="Motion_Cast" xml:space="preserve"><value>마법 쏘기</value></data>
+  <data name="Motion_Throw" xml:space="preserve"><value>던지기</value></data>
+  <data name="Motion_Hit" xml:space="preserve"><value>맞기</value></data>
+  <data name="Motion_Death" xml:space="preserve"><value>쓰러지기</value></data>
+  <data name="Motion_PickUp" xml:space="preserve"><value>물건 줍기</value></data>
+  <data name="Motion_Chop" xml:space="preserve"><value>나무 베기</value></data>
+  <data name="Motion_Push" xml:space="preserve"><value>밀기</value></data>
+  <data name="Motion_Swim" xml:space="preserve"><value>헤엄치기</value></data>
+  <data name="Motion_Sit" xml:space="preserve"><value>앉아 있기</value></data>
+  <data name="Motion_Dance" xml:space="preserve"><value>춤추기</value></data>
   <data name="Model_NoAnimations" xml:space="preserve"><value>이 파일에는 애니메이션이 없습니다.</value></data>
   <data name="Fbx_AsciiNotSupported" xml:space="preserve"><value>글자(ASCII) FBX는 읽지 못합니다. 'FBX Binary'로 다시 내보내 주세요(Mixamo의 기본 형식).</value></data>
   <data name="Fbx_InvalidFile" xml:space="preserve"><value>FBX 파일이 아니거나 머리글이 잘못되었습니다.</value></data>

@@ -14,24 +14,7 @@ public static class ModelPose
     {
         var nodes = scene.Nodes;
         int n = nodes.Count;
-        var t = new Vector3[n];
-        var r = new Quaternion[n];
-        var s = new Vector3[n];
-        for (int i = 0; i < n; i++)
-        {
-            t[i] = nodes[i].Translation;
-            r[i] = nodes[i].Rotation;
-            s[i] = nodes[i].Scale;
-        }
-        if ((uint)animation < (uint)scene.Animations.Count)
-            foreach (var channel in scene.Animations[animation].Channels)
-                if ((uint)channel.Node < (uint)n && nodes[channel.Node].Matrix == null)
-                    Apply(channel, time, t, r, s);
-
-        var local = new Matrix4x4[n];
-        for (int i = 0; i < n; i++)
-            local[i] = nodes[i].Matrix ?? Matrix4x4.CreateScale(s[i]) * Matrix4x4.CreateFromQuaternion(Normalize(r[i])) * Matrix4x4.CreateTranslation(t[i]);
-        var world = Worlds(nodes, local);
+        var world = NodeWorlds(scene, animation, time);
 
         var skins = new SkinMatrices?[scene.Skins.Count];
         var result = new List<PosedPrimitive>();
@@ -56,6 +39,32 @@ public static class ModelPose
             for (int c = node.Children.Count - 1; c >= 0; c--) stack.Push(node.Children[c]);
         }
         return new PosedMesh(result);
+    }
+
+    /// <summary>그 자세의 노드마다 월드 행렬(뼈대 맞추기 등 — 메시는 옮기지 않음). 인수는 <see cref="Pose"/>와 같다.</summary>
+    public static Matrix4x4[] NodeWorlds(ModelScene scene, int animation = -1, float time = 0)
+    {
+        ArgumentNullException.ThrowIfNull(scene);
+        var nodes = scene.Nodes;
+        int n = nodes.Count;
+        var t = new Vector3[n];
+        var r = new Quaternion[n];
+        var s = new Vector3[n];
+        for (int i = 0; i < n; i++)
+        {
+            t[i] = nodes[i].Translation;
+            r[i] = nodes[i].Rotation;
+            s[i] = nodes[i].Scale;
+        }
+        if ((uint)animation < (uint)scene.Animations.Count)
+            foreach (var channel in scene.Animations[animation].Channels)
+                if ((uint)channel.Node < (uint)n && nodes[channel.Node].Matrix == null)
+                    Apply(channel, time, t, r, s);
+
+        var local = new Matrix4x4[n];
+        for (int i = 0; i < n; i++)
+            local[i] = nodes[i].Matrix ?? Matrix4x4.CreateScale(s[i]) * Matrix4x4.CreateFromQuaternion(Normalize(r[i])) * Matrix4x4.CreateTranslation(t[i]);
+        return Worlds(nodes, local);
     }
 
     // ---- 애니메이션 표본 ----
