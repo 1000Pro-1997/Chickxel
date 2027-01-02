@@ -256,7 +256,7 @@ UiStrings.AiTools_Effects_Tip,"Dış çizgi, gölge, parlama ve sarsıntı gibi 
 UiStrings.AiTools_FolderImages,Açık klasördeki çizimleri oku,Read drawings in the open folder
 UiStrings.AiTools_FolderImages_Tip,Dosya tarayıcısında açık olan üst klasör altındaki (alt klasörler dahil) projeleri ve resimleri açmadan bul ve incele. Dosyalar asla değiştirilmez ve o klasörün dışında hiçbir şey okunmaz.,Find and look at projects and images under the top folder open in the file browser (including subfolders) without opening them. Files are never changed and nothing outside that folder is read.
 UiStrings.AiTools_Frames,"Kareler, etiketler ve bağlı hücreler","Frames, tags and linked cels"
-UiStrings.AiTools_Frames_Tip,"Kare ekle, sil ve zamanla; animasyon etiketleri ekle ve hücreleri bağla.","Add, delete and time frames, add animation tags and link cels."
+UiStrings.AiTools_Frames_Tip,"Kare ekle, sil ve zamanla; animasyon etiketleri ekle ve hücreleri bağla. Yandan görünen bir resme kemik yerleştirip onu hareket ettirir.","Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move."
 UiStrings.AiTools_Generate,"Resim üretimi (kendi Codex'inizle, Codex kotanızı kullanır)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Kendi Codex oturumunuzla bir resim üretip piksel sanatına dönüştürün. Codex kotanızı kullanır.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
 UiStrings.AiTools_StoreAssets,Web sitesinde varlık bul,Find assets on the website
@@ -1133,6 +1133,7 @@ UiStrings.Chat_FileOnly_Tip,"Açıkken yapay zekâ yalnızca şu anda açık ola
 UiStrings.Chat_Help_Close,Yardımı kapat,Close help
 UiStrings.Chat_Help_Example1,"16×16 bir balçık karakteri çiz. Saydam arka plan, 4 yeşil tonu, koyu dış çizgi.","Draw a 16×16 slime character. Transparent background, 4 shades of green, dark outline."
 UiStrings.Chat_Help_Example10,Referanslardaki balçık gibi 32px bir yarasa çiz.,Draw a 32px bat like the slime in the references.
+UiStrings.Chat_Help_ExampleRig,"Bu karaktere kemik yerleştir, yürüme ve koşma animasyonları yap.",Put bones in this character and make walk and run animations.
 UiStrings.Chat_Help_Example2,Dış çizgiyi şimdikinden bir ton koyu yap.,Make the outline one step darker than it is now.
 UiStrings.Chat_Help_Example3,Bu karakterin 4 karelik yürüme animasyonunu yap ve walk olarak etiketle (kare başına 120 ms).,Make a 4-frame walk animation of this character and tag it walk (120 ms per frame).
 UiStrings.Chat_Help_Example4,Yalnızca geçerli paletteki renkleri kullanarak yeniden renklendir.,Recolor it using only the colors in the current palette.
@@ -1159,6 +1160,7 @@ UiStrings.Chat_Help_GroupFiles,Dosyalar,Files
 UiStrings.Chat_Help_GroupFiles_Text,"Yeni çizim oluşturur, kaydedilmemiş yeni çizimin geçici başlığını ayarlar, kaydeder ve dosya açar (""Yalnızca geçerli dosya"" açıkken açma ve oluşturma engellenir).","Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while ""Current file only"" is on)."
 UiStrings.Chat_Help_GroupFrames,Kareler ve animasyon,Frames and animation
 UiStrings.Chat_Help_GroupFrames_Text,"Kare ekler (isteğe bağlı olarak kopya şeklinde) veya siler; kare sürelerini ve animasyon etiketlerini ayarlar. Kareler arasında hücreleri bağlar, bağlantıyı kaldırır ve bağlantıları yeniden renklendirir.","Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links."
+UiStrings.Chat_Help_GroupRig_Text,"Yandan görünen tek bir resme kemik yerleştirir; bekleme, yürüme ve koşma animasyonlarını yeni bir belge olarak yapar. Sonuca bakıp yanlış parçaları ve eklemleri düzeltir.","Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off."
 UiStrings.Chat_Help_GroupGenerate,Görüntü üret → piksele dönüştür,Generate image → pixelate
 UiStrings.Chat_Help_GroupGenerate_Text,"Codex görüntü üretimiyle karakterler, eşyalar ve animasyonlar (tüm kareler tek sayfada) çizer ve bunları piksel sanatına dönüştürür. Modu ve seçenekleri başlıktaki Çizim ayarları'ndan seçin.","Draws characters, items and animations (all frames on one sheet) with Codex image generation and converts them to pixel art. Choose the mode and options in Drawing settings in the header."
 UiStrings.Chat_Help_GroupLayers,Katmanlar,Layers
@@ -9495,8 +9497,8 @@ UiStrings.Model_InPlace,Yerinde,In place
 UiStrings.Model_InPlaceTip,İleri giden bir animasyonu yerinde tutar (iniş çıkış aynı kalır).,Keeps an animation that moves forward in one spot (the bobbing stays).
 UiStrings.Model_CycleFrames,Sabit kare sayısı,Fixed frame count
 UiStrings.Model_CycleFramesTip,Saniyedeki kare yerine animasyonun bir turunu bu kadar kareye eşit böler. Döngülü hareket sonunda ilk pozu tekrarlamaz.,Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
-UiStrings.Rig_Menu,Kemik yerleştir ve canlandır…,Rig and Animate…
-UiStrings.Rig_Title,Kemik yerleştir ve canlandır,Rig and Animate
+UiStrings.Rig_Menu,Kemik yerleştir ve canlandır (beta)…,Rig and Animate (beta)…
+UiStrings.Rig_Title,Kemik yerleştir ve canlandır (beta),Rig and Animate (beta)
 UiStrings.Rig_Make,Animasyon oluştur,Make Animation
 UiStrings.Rig_Source,Parçalar ve kemikler,Parts and Bones
 UiStrings.Rig_SourceTip,"Yandan görünüm resminde bulunan parçalar (renkler) ve kemikler. Taşımak için eklemi sürükleyin ya da aşağıdan bir parça seçip boyayarak düzeltin.

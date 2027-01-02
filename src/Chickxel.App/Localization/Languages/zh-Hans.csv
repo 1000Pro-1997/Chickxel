@@ -256,7 +256,7 @@ UiStrings.AiTools_Effects_Tip,添加、更改、移除和烘焙轮廓、阴影�
 UiStrings.AiTools_FolderImages,读取已打开文件夹中的图像,Read drawings in the open folder
 UiStrings.AiTools_FolderImages_Tip,在文件浏览器中打开的顶层文件夹（含子文件夹）下查找并查看项目和图像，无需打开它们。不会修改文件，也不会读取该文件夹以外的内容。,Find and look at projects and images under the top folder open in the file browser (including subfolders) without opening them. Files are never changed and nothing outside that folder is read.
 UiStrings.AiTools_Frames,帧、标签和链接单元格,"Frames, tags and linked cels"
-UiStrings.AiTools_Frames_Tip,添加、删除帧并设置帧时长，添加动画标签并链接单元格。,"Add, delete and time frames, add animation tags and link cels."
+UiStrings.AiTools_Frames_Tip,添加、删除帧并设置帧时长，添加动画标签并链接单元格。还可以在侧面图中植入骨骼让它动起来。,"Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move."
 UiStrings.AiTools_Generate,图像生成（使用你的 Codex，消耗 Codex 配额）,"Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,使用你自己的 Codex 登录生成图片并转换为像素画。会消耗你的 Codex 配额。,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
 UiStrings.AiTools_StoreAssets,在网站上查找资源,Find assets on the website
@@ -1133,6 +1133,7 @@ UiStrings.Chat_FileOnly_Tip,开启后，AI 只在当前打开的文件中绘制�
 UiStrings.Chat_Help_Close,关闭帮助,Close help
 UiStrings.Chat_Help_Example1,画一个 16×16 的史莱姆角色。透明背景，4 种绿色调，深色轮廓线。,"Draw a 16×16 slime character. Transparent background, 4 shades of green, dark outline."
 UiStrings.Chat_Help_Example10,参照参考资料中的史莱姆，画一只 32px 的蝙蝠。,Draw a 32px bat like the slime in the references.
+UiStrings.Chat_Help_ExampleRig,给这个角色植入骨骼，制作行走和奔跑动画。,Put bones in this character and make walk and run animations.
 UiStrings.Chat_Help_Example2,把轮廓线再调暗一级。,Make the outline one step darker than it is now.
 UiStrings.Chat_Help_Example3,用这个角色制作 4 帧行走动画，并添加 walk 标签（每帧 120 ms）。,Make a 4-frame walk animation of this character and tag it walk (120 ms per frame).
 UiStrings.Chat_Help_Example4,只使用当前调色板中的颜色重新上色。,Recolor it using only the colors in the current palette.
@@ -1159,6 +1160,7 @@ UiStrings.Chat_Help_GroupFiles,文件,Files
 UiStrings.Chat_Help_GroupFiles_Text,新建绘图、为未保存的新绘图设置临时标题、保存和打开文件（开启“仅当前文件”时，无法打开和新建）。,"Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while ""Current file only"" is on)."
 UiStrings.Chat_Help_GroupFrames,帧与动画,Frames and animation
 UiStrings.Chat_Help_GroupFrames_Text,添加帧（可作为副本）或删除帧，设置帧时长和动画标签。跨帧链接单元格、取消链接以及更改链接颜色。,"Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links."
+UiStrings.Chat_Help_GroupRig_Text,在一张侧面图中植入骨骼，把待机、行走和奔跑动画做成新文档。会查看结果图像，并修正有偏差的部位和关节。,"Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off."
 UiStrings.Chat_Help_GroupGenerate,生成图像 → 像素化,Generate image → pixelate
 UiStrings.Chat_Help_GroupGenerate_Text,使用 Codex 图像生成绘制角色、物品和动画（所有帧在一张图上），并转换为像素画。请在标题栏的绘制设置中选择模式和选项。,"Draws characters, items and animations (all frames on one sheet) with Codex image generation and converts them to pixel art. Choose the mode and options in Drawing settings in the header."
 UiStrings.Chat_Help_GroupLayers,图层,Layers
@@ -9495,8 +9497,8 @@ UiStrings.Model_InPlace,原地,In place
 UiStrings.Model_InPlaceTip,让向前移动的动画也停留在原地（上下起伏不变）。,Keeps an animation that moves forward in one spot (the bobbing stays).
 UiStrings.Model_CycleFrames,固定帧数,Fixed frame count
 UiStrings.Model_CycleFramesTip,不用每秒帧数，而是把动画的一遍均分成这么多帧。循环动作的结尾不会与开头重复。,Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
-UiStrings.Rig_Menu,植入骨骼并制作动画…,Rig and Animate…
-UiStrings.Rig_Title,植入骨骼并制作动画,Rig and Animate
+UiStrings.Rig_Menu,植入骨骼并制作动画（测试版）…,Rig and Animate (beta)…
+UiStrings.Rig_Title,植入骨骼并制作动画（测试版）,Rig and Animate (beta)
 UiStrings.Rig_Make,生成动画,Make Animation
 UiStrings.Rig_Source,部位与骨骼,Parts and Bones
 UiStrings.Rig_SourceTip,"从侧面图中找到的部位（颜色）和骨骼。拖动关节来移动，或在下方选择部位后涂画来修正。

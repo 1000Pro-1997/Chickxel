@@ -378,6 +378,7 @@ public sealed partial class PixelTools
             new JsonObject { ["path"] = Str("File path.") },
             "path"),
         .. LinkToolDefinitions(),
+        .. RigToolDefinitions(),
         .. EffectToolDefinitions(),
         .. EffectMakerToolDefinitions(),
         .. ModelMakerToolDefinitions(),

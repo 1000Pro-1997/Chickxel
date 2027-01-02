@@ -31,6 +31,9 @@ public interface IAiHost
     /// </summary>
     bool CreateProject(int width, int height, string? fileName, string? title, Color32? background, out string message);
 
+    /// <summary>다 만든 문서를 저장하지 않은 새 탭으로 연다(그리기 탭으로 바꿈, 열린 문서는 그대로). <paramref name="title"/> = 임시 제목(없으면 null).</summary>
+    void OpenDocument(SpriteProject project, string? title);
+
     /// <summary>
     /// 지금 문서의 임시 제목을 바꾼다(빈 값이면 지운다). 저장한 적 없는 새 프로젝트만 — 파일이 있는(저장했거나 파일에서 연) 문서와
     /// 저장하지 않는 문서(효과 만들기 미리보기 장면)는 실패.

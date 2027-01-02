@@ -256,7 +256,7 @@ UiStrings.AiTools_Effects_Tip,"Добавление, изменение, уда�
 UiStrings.AiTools_FolderImages,Чтение рисунков в открытой папке,Read drawings in the open folder
 UiStrings.AiTools_FolderImages_Tip,"Поиск и просмотр проектов и изображений в верхней папке, открытой в браузере файлов (включая подпапки), без их открытия. Файлы не изменяются, и ничего за пределами этой папки не читается.",Find and look at projects and images under the top folder open in the file browser (including subfolders) without opening them. Files are never changed and nothing outside that folder is read.
 UiStrings.AiTools_Frames,"Кадры, теги и связанные cels","Frames, tags and linked cels"
-UiStrings.AiTools_Frames_Tip,"Добавление и удаление кадров, их длительность, теги анимации и связывание селей.","Add, delete and time frames, add animation tags and link cels."
+UiStrings.AiTools_Frames_Tip,"Добавление и удаление кадров, их длительность, теги анимации и связывание селей. Также вставляет кости в рисунок сбоку, чтобы он двигался.","Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move."
 UiStrings.AiTools_Generate,"Генерация изображений (через ваш Codex, расходует лимит Codex)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Генерация изображения через ваш вход в Codex и преобразование в пиксель-арт. Расходует ваш лимит Codex.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
 UiStrings.AiTools_StoreAssets,Искать ассеты на сайте,Find assets on the website
@@ -1133,6 +1133,7 @@ UiStrings.Chat_FileOnly_Tip,"Если включено, ИИ рисует тол
 UiStrings.Chat_Help_Close,Закрыть справку,Close help
 UiStrings.Chat_Help_Example1,"Нарисуй персонажа-слайма 16×16. Прозрачный фон, 4 оттенка зелёного, тёмный контур.","Draw a 16×16 slime character. Transparent background, 4 shades of green, dark outline."
 UiStrings.Chat_Help_Example10,Нарисуй летучую мышь 32px в стиле слайма из референсов.,Draw a 32px bat like the slime in the references.
+UiStrings.Chat_Help_ExampleRig,Вставь кости этому персонажу и сделай анимации ходьбы и бега.,Put bones in this character and make walk and run animations.
 UiStrings.Chat_Help_Example2,"Сделай контур на один тон темнее, чем сейчас.",Make the outline one step darker than it is now.
 UiStrings.Chat_Help_Example3,Сделай анимацию ходьбы этого персонажа из 4 кадров и добавь тег walk (120 мс на кадр).,Make a 4-frame walk animation of this character and tag it walk (120 ms per frame).
 UiStrings.Chat_Help_Example4,"Перекрась, используя только цвета текущей палитры.",Recolor it using only the colors in the current palette.
@@ -1159,6 +1160,7 @@ UiStrings.Chat_Help_GroupFiles,Файлы,Files
 UiStrings.Chat_Help_GroupFiles_Text,"Создаёт новый рисунок, задаёт временное название несохранённого рисунка, сохраняет и открывает файлы (открытие и создание запрещены, пока включено «Только текущий файл»).","Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while ""Current file only"" is on)."
 UiStrings.Chat_Help_GroupFrames,Кадры и анимация,Frames and animation
 UiStrings.Chat_Help_GroupFrames_Text,"Добавляет кадры (в т. ч. копиями) или удаляет их, задаёт длительность кадров и теги анимации. Связывает cel'ы между кадрами, разрывает связи и меняет цвет связей.","Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links."
+UiStrings.Chat_Help_GroupRig_Text,"Вставляет кости в один рисунок сбоку и создаёт анимации покоя, ходьбы и бега в новом документе. Проверяет результат и исправляет неверные части и суставы.","Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off."
 UiStrings.Chat_Help_GroupGenerate,Генерация изображения → пикселизация,Generate image → pixelate
 UiStrings.Chat_Help_GroupGenerate_Text,"Рисует персонажей, предметы и анимации (все кадры на одном листе) с помощью генерации изображений Codex и преобразует их в пиксель-арт. Режим и параметры выбираются в настройках рисования в заголовке.","Draws characters, items and animations (all frames on one sheet) with Codex image generation and converts them to pixel art. Choose the mode and options in Drawing settings in the header."
 UiStrings.Chat_Help_GroupLayers,Слои,Layers
@@ -9495,8 +9497,8 @@ UiStrings.Model_InPlace,На месте,In place
 UiStrings.Model_InPlaceTip,"Оставляет на месте анимацию, которая движется вперёд (покачивание сохраняется).",Keeps an animation that moves forward in one spot (the bobbing stays).
 UiStrings.Model_CycleFrames,Фиксированное число кадров,Fixed frame count
 UiStrings.Model_CycleFramesTip,Делит один проход анимации поровну на это число кадров вместо кадров в секунду. Зацикленное движение не повторяет первую позу в конце.,Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
-UiStrings.Rig_Menu,Вставить кости и оживить…,Rig and Animate…
-UiStrings.Rig_Title,Вставить кости и оживить,Rig and Animate
+UiStrings.Rig_Menu,Вставить кости и оживить (бета)…,Rig and Animate (beta)…
+UiStrings.Rig_Title,Вставить кости и оживить (бета),Rig and Animate (beta)
 UiStrings.Rig_Make,Создать анимацию,Make Animation
 UiStrings.Rig_Source,Части и кости,Parts and Bones
 UiStrings.Rig_SourceTip,"Части (цвета) и кости, найденные на рисунке сбоку. Перетащите сустав, чтобы сдвинуть его, или выберите часть ниже и закрасьте, чтобы исправить.

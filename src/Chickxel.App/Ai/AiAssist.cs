@@ -47,7 +47,8 @@ public static class AiToolGroups
     /// <summary>묶음의 도구 이름(MCP 도구 목록과 같은 이름).</summary>
     public static IReadOnlyList<string> ToolsOf(AiToolGroup g) => g switch
     {
-        AiToolGroup.Frames => ["add_frame", "delete_frame", "set_frame_duration", "add_tag", "link_cels", "unlink_cels", "set_link_color"],
+        AiToolGroup.Frames => ["add_frame", "delete_frame", "set_frame_duration", "add_tag", "link_cels", "unlink_cels", "set_link_color",
+            "preview_rig_animation", "create_rig_animation"],
         AiToolGroup.Layers => ["add_layer", "set_layer", "add_empty_layer", "add_part", "set_part", "move_layer", "delete_layer"],
         AiToolGroup.Skins => ["list_skins", "add_skin", "set_skin", "edit_skin", "list_skin_presets", "save_skin_preset", "apply_skin_preset", "import_image_as_skin"],
         AiToolGroup.Effects => ["list_effect_types", "get_effects", "add_effect", "set_effect", "remove_effect", "apply_effects", "expand_canvas_for_effects", "preview_effects"],
@@ -130,7 +131,7 @@ public static class AiToolGroups
     /// <summary>모델에게 알리는 묶음 이름(영어).</summary>
     internal static string ModelName(AiToolGroup g) => g switch
     {
-        AiToolGroup.Frames => "frames, tags and linked cels",
+        AiToolGroup.Frames => "frames, tags, linked cels and Rig and Animate (bones)",
         AiToolGroup.Layers => "layers and child layers",
         AiToolGroup.Skins => "skins and skin presets",
         AiToolGroup.Effects => "layer effects",
@@ -245,6 +246,7 @@ public static class AiGuides
         AiGuide.Motion =>
             """
             - Choose the frame count by motion unless the user gave one: idle 4, walk 6-8, run 6-8, attack 4-6 (anticipation → strike → impact → recovery), jump 4-6, hurt 2-3, death 5-8.
+            - For idle, walk or run of one finished side-view character, try preview_rig_animation first (it puts bones into the picture and moves the original pixels); draw the frames by hand for other views and motions, or when the rigged result does not look right.
             - Draw the key poses (contact/extreme poses) first, then the breakdowns. Each frame goes in its own frame: add_frame with duplicate=true from the previous pose, then redraw only what moves. Use link_cels for layers that do not change.
             - Keep the character's volume, palette, outline and pixel size identical in every frame. Move body parts in whole pixels along arcs with a clear line of action; add a 1 px up/down bob for walk and idle; secondary motion (hair, cape, tail) follows one frame later.
             - Set durations (e.g. 80-120 ms per walk frame, longer holds on anticipation and impact) and name the range with add_tag. Check each frame with get_image and that the last frame loops back into the first.

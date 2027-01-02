@@ -7649,6 +7649,7 @@ Chickxel.app을 응용 프로그램 폴더 등으로 옮긴 뒤 다시 실행하
   <data name="Chat_Help_GroupDraw_Text" xml:space="preserve"><value>픽셀 블록 칠하기, 점 찍기, 선·사각형·원, 채우기, 지우기, 색 바꾸기.</value></data>
   <data name="Chat_Help_GroupFrames" xml:space="preserve"><value>프레임·애니메이션</value></data>
   <data name="Chat_Help_GroupFrames_Text" xml:space="preserve"><value>프레임을 더하거나(복사 포함) 지우고, 프레임 시간과 애니메이션 태그를 정합니다. 여러 프레임의 셀을 링크로 묶거나 풀고 링크 색을 바꿉니다.</value></data>
+  <data name="Chat_Help_GroupRig_Text" xml:space="preserve"><value>옆모습 그림 한 장에 뼈를 심어 서 있기·걷기·달리기 애니메이션을 새 문서로 만듭니다. 결과를 그림으로 확인하고 어긋난 부위와 관절을 고칩니다.</value></data>
   <data name="Chat_Help_GroupLayers" xml:space="preserve"><value>레이어</value></data>
   <data name="Chat_Help_GroupLayers_Text" xml:space="preserve"><value>레이어를 더하고 이름·보이기·불투명도·피벗을 바꾸며, 편집기에서 보는 프레임·레이어를 고릅니다.</value></data>
   <data name="Chat_Help_GroupParts" xml:space="preserve"><value>레이어 나무</value></data>
@@ -7703,6 +7704,7 @@ Chickxel.app을 응용 프로그램 폴더 등으로 옮긴 뒤 다시 실행하
   <data name="Chat_Help_GroupReferences" xml:space="preserve"><value>참고 자료</value></data>
   <data name="Chat_Help_GroupReferences_Text" xml:space="preserve"><value>참고 자료 폴더의 그림·메모·그림 규칙과 사용 가이드를 찾아보고, 지금 그림을 참고 자료로 넣거나 자료에 설명을 붙입니다.</value></data>
   <data name="Chat_Help_Example10" xml:space="preserve"><value>참고 자료의 슬라임처럼 32px 박쥐 그려 줘.</value></data>
+  <data name="Chat_Help_ExampleRig" xml:space="preserve"><value>이 캐릭터에 뼈 심어서 걷기랑 달리기 애니메이션 만들어 줘.</value></data>
   <data name="Chat_Help_Tip8" xml:space="preserve"><value>AI 메뉴 &gt; 참고 자료…에 내 그림·메모를 넣어 두면 AI가 그리기 전에 찾아보고 비율·팔레트·기법을 따라 합니다. rules.md(규칙 편집)에 적은 규칙도 지킵니다.</value></data>
   <data name="Refs_Window_Title" xml:space="preserve"><value>AI 참고 자료</value></data>
   <data name="Refs_AddFiles" xml:space="preserve"><value>파일 추가…</value></data>
@@ -10249,7 +10251,7 @@ CIEDE2000: 눈에 보이는 색차 ΔE00으로 잽니다(100% ≈ ΔE 120). 더 
   <data name="AiTools_Title_Tip" xml:space="preserve"><value>AI가 쓸 수 있는 편집기 도구 묶음입니다. 끈 묶음의 도구는 AI의 도구 목록에서 빠지고, 불러도 실행하지 않고 거부합니다. 문서 읽기·그림 보기·픽셀 그리기는 늘 켜져 있습니다.</value></data>
   <data name="AiTools_ToolList" xml:space="preserve"><value>도구: {tools}</value><comment>tools = 쉼표로 이은 MCP 도구 이름.</comment></data>
   <data name="AiTools_Frames" xml:space="preserve"><value>프레임·태그·셀 연결</value></data>
-  <data name="AiTools_Frames_Tip" xml:space="preserve"><value>프레임 넣기·지우기·길이, 애니메이션 태그, 셀 연결을 바꿉니다.</value></data>
+  <data name="AiTools_Frames_Tip" xml:space="preserve"><value>프레임 넣기·지우기·길이, 애니메이션 태그, 셀 연결을 바꿉니다. 옆모습 그림에 뼈를 심어 움직이게도 합니다.</value></data>
   <data name="AiTools_Layers" xml:space="preserve"><value>레이어</value></data>
   <data name="AiTools_Layers_Tip" xml:space="preserve"><value>레이어를 더하거나 이름·보이기·불투명도·피벗을 바꾸고, 빈 레이어와 자식 레이어를 만들어 옮깁니다.</value></data>
   <data name="AiTools_Skins" xml:space="preserve"><value>스킨·스킨 프리셋</value></data>
@@ -10478,8 +10480,8 @@ CIEDE2000: 눈에 보이는 색차 ΔE00으로 잽니다(100% ≈ ΔE 120). 더 
   <data name="Model_InPlaceTip" xml:space="preserve"><value>앞으로 나아가는 애니메이션도 제자리에서 움직이게 합니다(들썩임은 그대로).</value></data>
   <data name="Model_CycleFrames" xml:space="preserve"><value>장 수로 나누기</value></data>
   <data name="Model_CycleFramesTip" xml:space="preserve"><value>초당 프레임 대신 애니메이션 한 번을 이 수의 프레임으로 고르게 나눕니다. 되풀이 동작은 마지막과 처음이 겹치지 않습니다.</value></data>
-  <data name="Rig_Menu" xml:space="preserve"><value>뼈 심어 움직이기…</value></data>
-  <data name="Rig_Title" xml:space="preserve"><value>뼈 심어 움직이기</value></data>
+  <data name="Rig_Menu" xml:space="preserve"><value>뼈 심어 움직이기 (베타)…</value></data>
+  <data name="Rig_Title" xml:space="preserve"><value>뼈 심어 움직이기 (베타)</value></data>
   <data name="Rig_Make" xml:space="preserve"><value>애니메이션 만들기</value></data>
   <data name="Rig_Source" xml:space="preserve"><value>부위와 뼈</value></data>
   <data name="Rig_SourceTip" xml:space="preserve"><value>옆모습 그림에서 찾은 부위(색)와 뼈입니다. 관절을 끌어 옮기거나, 아래에서 부위를 골라 칠해 고칩니다.

@@ -256,7 +256,7 @@ UiStrings.AiTools_Effects_Tip,เพิ่ม เปลี่ยน ลบ แ�
 UiStrings.AiTools_FolderImages,อ่านภาพวาดในโฟลเดอร์ที่เปิดอยู่,Read drawings in the open folder
 UiStrings.AiTools_FolderImages_Tip,ค้นหาและดูโปรเจกต์และภาพภายใต้โฟลเดอร์บนสุดที่เปิดในตัวเรียกดูไฟล์ (รวมโฟลเดอร์ย่อย) โดยไม่ต้องเปิด ไฟล์จะไม่ถูกเปลี่ยนแปลงและจะไม่อ่านสิ่งใดนอกโฟลเดอร์นั้น,Find and look at projects and images under the top folder open in the file browser (including subfolders) without opening them. Files are never changed and nothing outside that folder is read.
 UiStrings.AiTools_Frames,เฟรม แท็ก และเซลที่ลิงก์,"Frames, tags and linked cels"
-UiStrings.AiTools_Frames_Tip,เพิ่ม ลบ และกำหนดเวลาเฟรม เพิ่มแท็กแอนิเมชัน และลิงก์เซล,"Add, delete and time frames, add animation tags and link cels."
+UiStrings.AiTools_Frames_Tip,เพิ่ม ลบ และกำหนดเวลาเฟรม เพิ่มแท็กแอนิเมชัน และลิงก์เซล และใส่กระดูกในภาพด้านข้างเพื่อให้ขยับได้,"Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move."
 UiStrings.AiTools_Generate,การสร้างภาพ (ด้วย Codex ของคุณ ใช้โควตา Codex ของคุณ),"Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,สร้างภาพด้วยการเข้าสู่ระบบ Codex ของคุณเองและแปลงเป็นพิกเซลอาร์ต ใช้โควตา Codex ของคุณ,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
 UiStrings.AiTools_StoreAssets,ค้นหาแอสเซทบนเว็บไซต์,Find assets on the website
@@ -1110,6 +1110,7 @@ UiStrings.Chat_FileOnly_Tip,เมื่อเปิด AI จะวาดเฉ
 UiStrings.Chat_Help_Close,ปิดความช่วยเหลือ,Close help
 UiStrings.Chat_Help_Example1,วาดตัวละครสไลม์ขนาด 16×16 พื้นหลังโปร่งใส สีเขียว 4 ระดับ เส้นขอบสีเข้ม,"Draw a 16×16 slime character. Transparent background, 4 shades of green, dark outline."
 UiStrings.Chat_Help_Example10,วาดค้างคาวขนาด 32px แบบเดียวกับสไลม์ในภาพอ้างอิง,Draw a 32px bat like the slime in the references.
+UiStrings.Chat_Help_ExampleRig,ใส่กระดูกให้ตัวละครนี้ แล้วทำแอนิเมชันเดินกับวิ่งให้หน่อย,Put bones in this character and make walk and run animations.
 UiStrings.Chat_Help_Example2,ทำให้เส้นขอบเข้มขึ้นกว่าตอนนี้หนึ่งระดับ,Make the outline one step darker than it is now.
 UiStrings.Chat_Help_Example3,สร้างแอนิเมชันเดิน 4 เฟรมของตัวละครนี้และติดแท็ก walk (120 ms ต่อเฟรม),Make a 4-frame walk animation of this character and tag it walk (120 ms per frame).
 UiStrings.Chat_Help_Example4,เปลี่ยนสีโดยใช้เฉพาะสีในจานสีปัจจุบัน,Recolor it using only the colors in the current palette.
@@ -1136,6 +1137,7 @@ UiStrings.Chat_Help_GroupFiles,ไฟล์,Files
 UiStrings.Chat_Help_GroupFiles_Text,"สร้างภาพวาดใหม่ ตั้งชื่อชั่วคราวของภาพวาดใหม่ที่ยังไม่บันทึก บันทึก และเปิดไฟล์ (การเปิดและสร้างจะถูกบล็อกขณะเปิด ""ไฟล์ปัจจุบันเท่านั้น"")","Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while ""Current file only"" is on)."
 UiStrings.Chat_Help_GroupFrames,เฟรมและแอนิเมชัน,Frames and animation
 UiStrings.Chat_Help_GroupFrames_Text,เพิ่มเฟรม (เป็นสำเนาได้) หรือลบเฟรม และตั้งระยะเวลาเฟรมและแท็กแอนิเมชัน ลิงก์เซลข้ามเฟรม ยกเลิกลิงก์ และเปลี่ยนสีลิงก์,"Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links."
+UiStrings.Chat_Help_GroupRig_Text,ใส่กระดูกในภาพด้านข้างหนึ่งภาพ แล้วสร้างแอนิเมชันยืน เดิน และวิ่งเป็นเอกสารใหม่ ดูผลลัพธ์และแก้ส่วนกับข้อต่อที่คลาดเคลื่อน,"Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off."
 UiStrings.Chat_Help_GroupGenerate,สร้างภาพ → ทำเป็นพิกเซล,Generate image → pixelate
 UiStrings.Chat_Help_GroupGenerate_Text,วาดตัวละคร ไอเทม และแอนิเมชัน (ทุกเฟรมในชีตเดียว) ด้วยการสร้างภาพของ Codex และแปลงเป็นพิกเซลอาร์ต เลือกโหมดและตัวเลือกในการตั้งค่าการวาดที่ส่วนหัว,"Draws characters, items and animations (all frames on one sheet) with Codex image generation and converts them to pixel art. Choose the mode and options in Drawing settings in the header."
 UiStrings.Chat_Help_GroupLayers,เลเยอร์,Layers
@@ -9495,8 +9497,8 @@ UiStrings.Model_InPlace,อยู่กับที่,In place
 UiStrings.Model_InPlaceTip,ให้แอนิเมชันที่เคลื่อนไปข้างหน้าอยู่กับที่ (การขยับขึ้นลงยังคงเดิม),Keeps an animation that moves forward in one spot (the bobbing stays).
 UiStrings.Model_CycleFrames,กำหนดจำนวนเฟรม,Fixed frame count
 UiStrings.Model_CycleFramesTip,แบ่งแอนิเมชันหนึ่งรอบเป็นเฟรมเท่า ๆ กันตามจำนวนนี้แทนเฟรมต่อวินาที ท่าที่วนซ้ำจะไม่มีท่าแรกซ้ำตอนท้าย,Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
-UiStrings.Rig_Menu,ใส่กระดูกแล้วให้ขยับ…,Rig and Animate…
-UiStrings.Rig_Title,ใส่กระดูกแล้วให้ขยับ,Rig and Animate
+UiStrings.Rig_Menu,ใส่กระดูกแล้วให้ขยับ (เบต้า)…,Rig and Animate (beta)…
+UiStrings.Rig_Title,ใส่กระดูกแล้วให้ขยับ (เบต้า),Rig and Animate (beta)
 UiStrings.Rig_Make,สร้างแอนิเมชัน,Make Animation
 UiStrings.Rig_Source,ส่วนและกระดูก,Parts and Bones
 UiStrings.Rig_SourceTip,"ส่วน (สี) และกระดูกที่พบในภาพด้านข้าง ลากข้อต่อเพื่อย้าย หรือเลือกส่วนด้านล่างแล้วระบายเพื่อแก้ไข

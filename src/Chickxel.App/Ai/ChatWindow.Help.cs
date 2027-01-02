@@ -166,6 +166,7 @@ public sealed partial class ChatWindow
         (UiStrings.Chat_Help_GroupView, UiStrings.Chat_Help_GroupView_Text, ["get_document", "get_image", "get_pixels"]),
         (UiStrings.Chat_Help_GroupDraw, UiStrings.Chat_Help_GroupDraw_Text, ["draw_pixels", "set_pixels", "draw_shape", "fill", "clear", "replace_color"]),
         (UiStrings.Chat_Help_GroupFrames, UiStrings.Chat_Help_GroupFrames_Text, ["add_frame", "delete_frame", "set_frame_duration", "add_tag", "link_cels", "unlink_cels", "set_link_color"]),
+        (UiStrings.Rig_Title, UiStrings.Chat_Help_GroupRig_Text, ["preview_rig_animation", "create_rig_animation"]),
         (UiStrings.Chat_Help_GroupLayers, UiStrings.Chat_Help_GroupLayers_Text, ["add_layer", "set_layer", "set_current"]),
         (UiStrings.Chat_Help_GroupParts, UiStrings.Chat_Help_GroupParts_Text, ["add_empty_layer", "add_part", "set_part", "move_layer", "delete_layer"]),
         (UiStrings.Chat_Help_GroupTilemap, UiStrings.Chat_Help_GroupTilemap_Text,
@@ -212,7 +213,7 @@ public sealed partial class ChatWindow
         [
             UiStrings.Chat_Help_Example1, UiStrings.Chat_Help_Example2, UiStrings.Chat_Help_Example3, UiStrings.Chat_Help_Example4,
             UiStrings.Chat_Help_Example5, UiStrings.Chat_Help_Example6, UiStrings.Chat_Help_ExampleSkinSet, UiStrings.Chat_Help_Example7, UiStrings.Chat_Help_Example8,
-            UiStrings.Chat_Help_Example9, UiStrings.Chat_Help_Example10, UiStrings.Chat_Help_ExampleEffectMaker,
+            UiStrings.Chat_Help_Example9, UiStrings.Chat_Help_Example10, UiStrings.Chat_Help_ExampleRig, UiStrings.Chat_Help_ExampleEffectMaker,
         ];
         foreach (var example in examples)
         {

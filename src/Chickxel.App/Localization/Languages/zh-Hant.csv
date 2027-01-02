@@ -256,7 +256,7 @@ UiStrings.AiTools_Effects_Tip,新增、變更、移除及烘焙外框、陰影�
 UiStrings.AiTools_FolderImages,讀取已開啟資料夾中的圖,Read drawings in the open folder
 UiStrings.AiTools_FolderImages_Tip,在檔案瀏覽器開啟的最上層資料夾（含子資料夾）中尋找並檢視專案與圖片，而不開啟它們。絕不會變更檔案，也不會讀取該資料夾以外的內容。,Find and look at projects and images under the top folder open in the file browser (including subfolders) without opening them. Files are never changed and nothing outside that folder is read.
 UiStrings.AiTools_Frames,影格、標籤與連結儲存格,"Frames, tags and linked cels"
-UiStrings.AiTools_Frames_Tip,新增、刪除影格及設定影格時間、新增動畫標籤並連結儲存格。,"Add, delete and time frames, add animation tags and link cels."
+UiStrings.AiTools_Frames_Tip,新增、刪除影格及設定影格時間、新增動畫標籤並連結儲存格。還可以在側面圖中植入骨骼讓它動起來。,"Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move."
 UiStrings.AiTools_Generate,圖片生成（使用你的 Codex，消耗 Codex 額度）,"Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,使用你自己的 Codex 登入生成圖片並轉換為像素藝術。會消耗你的 Codex 額度。,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
 UiStrings.AiTools_StoreAssets,在網站上尋找素材,Find assets on the website
@@ -1133,6 +1133,7 @@ UiStrings.Chat_FileOnly_Tip,開啟時，AI 只會在目前開啟的檔案中繪�
 UiStrings.Chat_Help_Close,關閉說明,Close help
 UiStrings.Chat_Help_Example1,畫一個 16×16 的史萊姆角色。透明背景、4 種綠色色階、深色外框。,"Draw a 16×16 slime character. Transparent background, 4 shades of green, dark outline."
 UiStrings.Chat_Help_Example10,參考資料中的史萊姆風格，畫一隻 32px 的蝙蝠。,Draw a 32px bat like the slime in the references.
+UiStrings.Chat_Help_ExampleRig,幫這個角色植入骨骼，製作行走和奔跑動畫。,Put bones in this character and make walk and run animations.
 UiStrings.Chat_Help_Example2,把外框調得比現在再深一階。,Make the outline one step darker than it is now.
 UiStrings.Chat_Help_Example3,用這個角色製作 4 影格的行走動畫，並加上 walk 標籤（每影格 120 ms）。,Make a 4-frame walk animation of this character and tag it walk (120 ms per frame).
 UiStrings.Chat_Help_Example4,只用目前調色盤中的顏色重新上色。,Recolor it using only the colors in the current palette.
@@ -1159,6 +1160,7 @@ UiStrings.Chat_Help_GroupFiles,檔案,Files
 UiStrings.Chat_Help_GroupFiles_Text,建立新圖畫、為未儲存的新圖畫設定暫時標題、儲存及開啟檔案（開啟「僅目前檔案」時，無法開啟或建立檔案）。,"Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while ""Current file only"" is on)."
 UiStrings.Chat_Help_GroupFrames,影格與動畫,Frames and animation
 UiStrings.Chat_Help_GroupFrames_Text,新增影格（可複製）或刪除影格，並設定影格時間與動畫標籤。可跨影格連結儲存格、解除連結及變更連結顏色。,"Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links."
+UiStrings.Chat_Help_GroupRig_Text,在一張側面圖中植入骨骼，把待機、行走和奔跑動畫做成新文件。會查看結果圖像，並修正有偏差的部位和關節。,"Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off."
 UiStrings.Chat_Help_GroupGenerate,生成圖片 → 像素化,Generate image → pixelate
 UiStrings.Chat_Help_GroupGenerate_Text,使用 Codex 圖片生成繪製角色、道具與動畫（所有影格在同一張圖上），並轉換為像素圖。請在標頭的繪圖設定中選擇模式與選項。,"Draws characters, items and animations (all frames on one sheet) with Codex image generation and converts them to pixel art. Choose the mode and options in Drawing settings in the header."
 UiStrings.Chat_Help_GroupLayers,圖層,Layers
@@ -9495,8 +9497,8 @@ UiStrings.Model_InPlace,原地,In place
 UiStrings.Model_InPlaceTip,讓向前移動的動畫也停留在原地（上下起伏不變）。,Keeps an animation that moves forward in one spot (the bobbing stays).
 UiStrings.Model_CycleFrames,固定影格數,Fixed frame count
 UiStrings.Model_CycleFramesTip,不用每秒影格數，而是把動畫的一遍均分成這麼多影格。循環動作的結尾不會與開頭重複。,Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
-UiStrings.Rig_Menu,植入骨骼並製作動畫…,Rig and Animate…
-UiStrings.Rig_Title,植入骨骼並製作動畫,Rig and Animate
+UiStrings.Rig_Menu,植入骨骼並製作動畫（測試版）…,Rig and Animate (beta)…
+UiStrings.Rig_Title,植入骨骼並製作動畫（測試版）,Rig and Animate (beta)
 UiStrings.Rig_Make,產生動畫,Make Animation
 UiStrings.Rig_Source,部位與骨骼,Parts and Bones
 UiStrings.Rig_SourceTip,"從側面圖中找到的部位（顏色）和骨骼。拖曳關節來移動，或在下方選擇部位後塗畫來修正。

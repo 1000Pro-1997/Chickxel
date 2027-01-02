@@ -256,7 +256,7 @@ UiStrings.AiTools_Effects_Tip,"Tambah, ubah, hapus, dan terapkan permanen efek l
 UiStrings.AiTools_FolderImages,Baca gambar di folder yang terbuka,Read drawings in the open folder
 UiStrings.AiTools_FolderImages_Tip,Temukan dan lihat proyek serta gambar di bawah folder teratas yang terbuka di browser file (termasuk subfolder) tanpa membukanya. File tidak pernah diubah dan tidak ada yang dibaca di luar folder tersebut.,Find and look at projects and images under the top folder open in the file browser (including subfolders) without opening them. Files are never changed and nothing outside that folder is read.
 UiStrings.AiTools_Frames,"Frame, tag, dan cel tertaut","Frames, tags and linked cels"
-UiStrings.AiTools_Frames_Tip,"Tambah, hapus, dan atur waktu frame, tambahkan tag animasi, dan tautkan cel.","Add, delete and time frames, add animation tags and link cels."
+UiStrings.AiTools_Frames_Tip,"Tambah, hapus, dan atur waktu frame, tambahkan tag animasi, dan tautkan cel. Juga memasang tulang pada gambar tampak samping agar bergerak.","Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move."
 UiStrings.AiTools_Generate,"Pembuatan gambar (dengan Codex Anda, memakai kuota Codex Anda)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Buat gambar dengan login Codex Anda sendiri dan konversikan menjadi pixel art. Memakai kuota Codex Anda.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
 UiStrings.AiTools_StoreAssets,Cari aset di situs web,Find assets on the website
@@ -1110,6 +1110,7 @@ UiStrings.Chat_FileOnly_Tip,"Jika aktif, AI hanya menggambar di file yang sedang
 UiStrings.Chat_Help_Close,Tutup bantuan,Close help
 UiStrings.Chat_Help_Example1,"Gambar karakter slime 16×16. Latar transparan, 4 gradasi hijau, garis luar gelap.","Draw a 16×16 slime character. Transparent background, 4 shades of green, dark outline."
 UiStrings.Chat_Help_Example10,Gambar kelelawar 32px seperti slime di referensi.,Draw a 32px bat like the slime in the references.
+UiStrings.Chat_Help_ExampleRig,Pasang tulang pada karakter ini dan buat animasi berjalan dan berlari.,Put bones in this character and make walk and run animations.
 UiStrings.Chat_Help_Example2,Buat garis luar satu tingkat lebih gelap dari sekarang.,Make the outline one step darker than it is now.
 UiStrings.Chat_Help_Example3,Buat animasi berjalan 4 frame untuk karakter ini dan beri tag walk (120 ms per frame).,Make a 4-frame walk animation of this character and tag it walk (120 ms per frame).
 UiStrings.Chat_Help_Example4,Warnai ulang hanya dengan warna di palet saat ini.,Recolor it using only the colors in the current palette.
@@ -1136,6 +1137,7 @@ UiStrings.Chat_Help_GroupFiles,File,Files
 UiStrings.Chat_Help_GroupFiles_Text,"Membuat gambar baru, mengatur judul sementara gambar baru yang belum disimpan, menyimpan, dan membuka file (membuka dan membuat diblokir saat ""Hanya file saat ini"" aktif).","Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while ""Current file only"" is on)."
 UiStrings.Chat_Help_GroupFrames,Frame dan animasi,Frames and animation
 UiStrings.Chat_Help_GroupFrames_Text,"Menambah frame (opsional sebagai salinan) atau menghapusnya, serta mengatur durasi frame dan tag animasi. Menautkan cel antar frame, melepas tautannya, dan mewarnai ulang tautan.","Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links."
+UiStrings.Chat_Help_GroupRig_Text,"Memasang tulang pada satu gambar tampak samping dan membuat animasi diam, berjalan, dan berlari sebagai dokumen baru. Memeriksa hasilnya dan memperbaiki bagian serta sendi yang meleset.","Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off."
 UiStrings.Chat_Help_GroupGenerate,Buat gambar → pikselkan,Generate image → pixelate
 UiStrings.Chat_Help_GroupGenerate_Text,"Menggambar karakter, item, dan animasi (semua frame dalam satu sheet) dengan pembuatan gambar Codex dan mengubahnya menjadi pixel art. Pilih mode dan opsi di Pengaturan gambar pada header.","Draws characters, items and animations (all frames on one sheet) with Codex image generation and converts them to pixel art. Choose the mode and options in Drawing settings in the header."
 UiStrings.Chat_Help_GroupLayers,Layer,Layers
@@ -9495,8 +9497,8 @@ UiStrings.Model_InPlace,Di tempat,In place
 UiStrings.Model_InPlaceTip,Menahan animasi yang bergerak maju tetap di tempat (naik turunnya tetap).,Keeps an animation that moves forward in one spot (the bobbing stays).
 UiStrings.Model_CycleFrames,Jumlah frame tetap,Fixed frame count
 UiStrings.Model_CycleFramesTip,"Membagi satu putaran animasi rata menjadi sejumlah frame ini, bukan memakai frame per detik. Gerakan berulang tidak mengulang pose pertama di akhir.",Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
-UiStrings.Rig_Menu,Pasang Tulang dan Gerakkan…,Rig and Animate…
-UiStrings.Rig_Title,Pasang Tulang dan Gerakkan,Rig and Animate
+UiStrings.Rig_Menu,Pasang Tulang dan Gerakkan (beta)…,Rig and Animate (beta)…
+UiStrings.Rig_Title,Pasang Tulang dan Gerakkan (beta),Rig and Animate (beta)
 UiStrings.Rig_Make,Buat Animasi,Make Animation
 UiStrings.Rig_Source,Bagian dan Tulang,Parts and Bones
 UiStrings.Rig_SourceTip,"Bagian (warna) dan tulang yang ditemukan di gambar tampak samping. Seret sendi untuk memindahkannya, atau pilih bagian di bawah lalu cat untuk memperbaikinya.

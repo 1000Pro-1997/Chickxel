@@ -65,7 +65,8 @@ public sealed partial class PixelTools
     /// </summary>
     public async Task<JsonObject> CallAsync(string name, JsonObject? arguments, Action<string>? progress, CancellationToken ct, bool external = false)
     {
-        if (name is not (GenerateTool or AskTool or CheckMakerTool or RenderModelTool or ListFolderTool or GetFolderImageTool or SearchStoreTool or OfferStoreTool))
+        if (name is not (GenerateTool or AskTool or CheckMakerTool or RenderModelTool or ListFolderTool or GetFolderImageTool or SearchStoreTool or OfferStoreTool
+            or PreviewRigTool or RigTool))
             return Call(name, arguments, external);
         try
         {
@@ -78,6 +79,7 @@ public sealed partial class PixelTools
                 GetFolderImageTool => await GetFolderImageAsync(arguments),
                 SearchStoreTool => await SearchStoreAsync(arguments, ct),
                 OfferStoreTool => await OfferStoreAsync(arguments, ct),
+                PreviewRigTool or RigTool => await RigAnimationAsync(name, arguments, ct, external),
                 _ => await GeneratePixelArtAsync(arguments, progress, ct, external),
             };
         }

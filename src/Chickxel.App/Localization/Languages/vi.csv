@@ -256,7 +256,7 @@ UiStrings.AiTools_Effects_Tip,"Thêm, thay đổi, xóa và áp dụng cố đ�
 UiStrings.AiTools_FolderImages,Đọc bức vẽ trong thư mục đang mở,Read drawings in the open folder
 UiStrings.AiTools_FolderImages_Tip,Tìm và xem dự án và ảnh trong thư mục gốc đang mở ở trình duyệt tệp (kể cả thư mục con) mà không mở chúng. Tệp không bao giờ bị thay đổi và không đọc gì bên ngoài thư mục đó.,Find and look at projects and images under the top folder open in the file browser (including subfolders) without opening them. Files are never changed and nothing outside that folder is read.
 UiStrings.AiTools_Frames,"Khung hình, tag và cel liên kết","Frames, tags and linked cels"
-UiStrings.AiTools_Frames_Tip,"Thêm, xóa và đặt thời lượng khung hình, thêm tag hoạt ảnh và liên kết cel.","Add, delete and time frames, add animation tags and link cels."
+UiStrings.AiTools_Frames_Tip,"Thêm, xóa và đặt thời lượng khung hình, thêm tag hoạt ảnh và liên kết cel. Cũng có thể gắn xương vào hình nhìn ngang để hình chuyển động.","Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move."
 UiStrings.AiTools_Generate,"Tạo ảnh (bằng Codex của bạn, dùng hạn mức Codex của bạn)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Tạo ảnh bằng tài khoản Codex của chính bạn và chuyển thành pixel art. Dùng hạn mức Codex của bạn.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
 UiStrings.AiTools_StoreAssets,Tìm tài nguyên trên trang web,Find assets on the website
@@ -1110,6 +1110,7 @@ UiStrings.Chat_FileOnly_Tip,"Khi bật, AI chỉ vẽ trong tệp đang mở. AI
 UiStrings.Chat_Help_Close,Đóng trợ giúp,Close help
 UiStrings.Chat_Help_Example1,"Vẽ một nhân vật slime 16×16. Nền trong suốt, 4 sắc độ xanh lá, viền tối.","Draw a 16×16 slime character. Transparent background, 4 shades of green, dark outline."
 UiStrings.Chat_Help_Example10,Vẽ một con dơi 32px giống slime trong tham chiếu.,Draw a 32px bat like the slime in the references.
+UiStrings.Chat_Help_ExampleRig,Gắn xương cho nhân vật này rồi tạo hoạt ảnh đi bộ và chạy.,Put bones in this character and make walk and run animations.
 UiStrings.Chat_Help_Example2,Làm viền tối hơn một bậc so với hiện tại.,Make the outline one step darker than it is now.
 UiStrings.Chat_Help_Example3,Tạo hoạt ảnh đi bộ 4 khung hình cho nhân vật này và gắn thẻ walk (120 ms mỗi khung hình).,Make a 4-frame walk animation of this character and tag it walk (120 ms per frame).
 UiStrings.Chat_Help_Example4,Tô lại màu chỉ dùng các màu trong bảng màu hiện tại.,Recolor it using only the colors in the current palette.
@@ -1136,6 +1137,7 @@ UiStrings.Chat_Help_GroupFiles,Tệp,Files
 UiStrings.Chat_Help_GroupFiles_Text,"Tạo bản vẽ mới, đặt tiêu đề tạm thời cho bản vẽ mới chưa lưu, lưu và mở tệp (việc mở và tạo bị chặn khi ""Chỉ tệp hiện tại"" đang bật).","Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while ""Current file only"" is on)."
 UiStrings.Chat_Help_GroupFrames,Khung hình và hoạt ảnh,Frames and animation
 UiStrings.Chat_Help_GroupFrames_Text,"Thêm khung hình (có thể dưới dạng bản sao) hoặc xóa chúng, và đặt thời lượng khung hình cùng thẻ hoạt ảnh. Liên kết cel giữa các khung hình, hủy liên kết và đổi màu liên kết.","Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links."
+UiStrings.Chat_Help_GroupRig_Text,"Gắn xương vào một hình nhìn ngang và tạo hoạt ảnh đứng yên, đi bộ và chạy trong một tài liệu mới. Xem lại kết quả và sửa các phần, khớp bị lệch.","Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off."
 UiStrings.Chat_Help_GroupGenerate,Tạo hình ảnh → pixel hóa,Generate image → pixelate
 UiStrings.Chat_Help_GroupGenerate_Text,"Vẽ nhân vật, vật phẩm và hoạt ảnh (mọi khung hình trên một sheet) bằng tính năng tạo hình ảnh của Codex và chuyển chúng thành pixel art. Chọn chế độ và tùy chọn trong Cài đặt vẽ ở thanh tiêu đề.","Draws characters, items and animations (all frames on one sheet) with Codex image generation and converts them to pixel art. Choose the mode and options in Drawing settings in the header."
 UiStrings.Chat_Help_GroupLayers,Lớp,Layers
@@ -9495,8 +9497,8 @@ UiStrings.Model_InPlace,Tại chỗ,In place
 UiStrings.Model_InPlaceTip,Giữ hoạt ảnh tiến về phía trước ở yên một chỗ (vẫn nhún lên xuống).,Keeps an animation that moves forward in one spot (the bobbing stays).
 UiStrings.Model_CycleFrames,Số khung cố định,Fixed frame count
 UiStrings.Model_CycleFramesTip,Chia đều một lượt hoạt ảnh thành bấy nhiêu khung thay vì dùng khung hình mỗi giây. Chuyển động lặp không lặp lại tư thế đầu ở cuối.,Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
-UiStrings.Rig_Menu,Gắn xương và cho chuyển động…,Rig and Animate…
-UiStrings.Rig_Title,Gắn xương và cho chuyển động,Rig and Animate
+UiStrings.Rig_Menu,Gắn xương và cho chuyển động (beta)…,Rig and Animate (beta)…
+UiStrings.Rig_Title,Gắn xương và cho chuyển động (beta),Rig and Animate (beta)
 UiStrings.Rig_Make,Tạo hoạt ảnh,Make Animation
 UiStrings.Rig_Source,Bộ phận và xương,Parts and Bones
 UiStrings.Rig_SourceTip,"Các bộ phận (màu) và xương tìm được trong hình nhìn ngang. Kéo khớp để di chuyển, hoặc chọn bộ phận bên dưới rồi tô để sửa.

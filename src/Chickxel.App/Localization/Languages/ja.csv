@@ -256,7 +256,7 @@ UiStrings.AiTools_Effects_Tip,アウトライン・影・グロー・揺れな�
 UiStrings.AiTools_FolderImages,開いているフォルダーの絵を読む,Read drawings in the open folder
 UiStrings.AiTools_FolderImages_Tip,ファイルブラウザーで開いている最上位フォルダー(サブフォルダーを含む)内のプロジェクトや画像を、開かずに検索・閲覧します。ファイルは変更せず、そのフォルダー外は読み取りません。,Find and look at projects and images under the top folder open in the file browser (including subfolders) without opening them. Files are never changed and nothing outside that folder is read.
 UiStrings.AiTools_Frames,フレーム・タグ・リンクセル,"Frames, tags and linked cels"
-UiStrings.AiTools_Frames_Tip,フレームの追加・削除・長さ変更、アニメーションタグの追加、セルのリンクを行います。,"Add, delete and time frames, add animation tags and link cels."
+UiStrings.AiTools_Frames_Tip,フレームの追加・削除・長さ変更、アニメーションタグの追加、セルのリンクを行います。横向きの絵にボーンを入れて動かすこともできます。,"Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move."
 UiStrings.AiTools_Generate,画像生成(自分のCodexを使用、Codexの使用量を消費),"Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,自分のCodexログインで画像を生成し、ピクセルアートに変換します。Codexの使用量を消費します。,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
 UiStrings.AiTools_StoreAssets,ホームページのアセットを探して使う,Find assets on the website
@@ -1133,6 +1133,7 @@ UiStrings.Chat_FileOnly_Tip,オンにすると、AIは現在開いているフ�
 UiStrings.Chat_Help_Close,ヘルプを閉じる,Close help
 UiStrings.Chat_Help_Example1,16×16のスライムキャラクターを描いて。背景は透明、緑系4色、暗いアウトライン。,"Draw a 16×16 slime character. Transparent background, 4 shades of green, dark outline."
 UiStrings.Chat_Help_Example10,参考資料のスライムのような32pxのコウモリを描いて。,Draw a 32px bat like the slime in the references.
+UiStrings.Chat_Help_ExampleRig,このキャラクターにボーンを入れて、歩きと走りのアニメーションを作って。,Put bones in this character and make walk and run animations.
 UiStrings.Chat_Help_Example2,アウトラインを今より1段階暗くして。,Make the outline one step darker than it is now.
 UiStrings.Chat_Help_Example3,このキャラクターで4フレームの歩きアニメーションを作って、walkタグを付けて(1フレーム120ms)。,Make a 4-frame walk animation of this character and tag it walk (120 ms per frame).
 UiStrings.Chat_Help_Example4,現在のパレットの色だけを使って塗り直して。,Recolor it using only the colors in the current palette.
@@ -1159,6 +1160,7 @@ UiStrings.Chat_Help_GroupFiles,ファイル,Files
 UiStrings.Chat_Help_GroupFiles_Text,新規作成、未保存の新規ファイルの仮タイトル設定、保存、ファイルを開く操作を行います(「現在のファイルのみ」がオンの間は、開く・作成はできません)。,"Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while ""Current file only"" is on)."
 UiStrings.Chat_Help_GroupFrames,フレームとアニメーション,Frames and animation
 UiStrings.Chat_Help_GroupFrames_Text,フレームを追加(コピーも可)・削除し、フレームの表示時間とアニメーションタグを設定します。フレーム間でセルをリンク・リンク解除し、リンクの色を変更します。,"Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links."
+UiStrings.Chat_Help_GroupRig_Text,横向きの絵1枚にボーンを入れ、待機・歩き・走りのアニメーションを新しいドキュメントとして作ります。結果を画像で確認し、ずれた部位や関節を直します。,"Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off."
 UiStrings.Chat_Help_GroupGenerate,画像生成 → ピクセル化,Generate image → pixelate
 UiStrings.Chat_Help_GroupGenerate_Text,Codexの画像生成でキャラクター、アイテム、アニメーション(全フレームを1枚のシートに)を描き、ピクセルアートに変換します。モードとオプションはヘッダーの描画設定で選択します。,"Draws characters, items and animations (all frames on one sheet) with Codex image generation and converts them to pixel art. Choose the mode and options in Drawing settings in the header."
 UiStrings.Chat_Help_GroupLayers,レイヤー,Layers
@@ -9495,8 +9497,8 @@ UiStrings.Model_InPlace,その場,In place
 UiStrings.Model_InPlaceTip,前に進むアニメーションも、その場で動かします（上下の揺れはそのまま）。,Keeps an animation that moves forward in one spot (the bobbing stays).
 UiStrings.Model_CycleFrames,枚数で分ける,Fixed frame count
 UiStrings.Model_CycleFramesTip,フレーム/秒の代わりに、アニメーション1回分をこの枚数で均等に分けます。ループする動きは、最後と最初が重なりません。,Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
-UiStrings.Rig_Menu,ボーンを入れて動かす…,Rig and Animate…
-UiStrings.Rig_Title,ボーンを入れて動かす,Rig and Animate
+UiStrings.Rig_Menu,ボーンを入れて動かす (ベータ)…,Rig and Animate (beta)…
+UiStrings.Rig_Title,ボーンを入れて動かす (ベータ),Rig and Animate (beta)
 UiStrings.Rig_Make,アニメーションを作成,Make Animation
 UiStrings.Rig_Source,部位とボーン,Parts and Bones
 UiStrings.Rig_SourceTip,"横向きの絵から見つけた部位（色）とボーンです。関節をドラッグして動かすか、下で部位を選んで塗って直します。

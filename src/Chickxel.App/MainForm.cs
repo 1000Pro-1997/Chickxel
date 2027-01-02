@@ -3810,11 +3810,23 @@ public sealed partial class MainForm : Window, Ai.IAiHost
             return;
         }
         var sheet = SpriteWalk.Join(made);
-        var doc = SpriteProject.FromFrames(sheet.Images, sheet.DurationsMs, null, sheet.Tags);
+        OpenMadeDocument(SpriteProject.FromFrames(sheet.Images, sheet.DurationsMs, null, sheet.Tags));
+        ShowMessage(SpriteRigDialog.DoneMessage(made));
+    }
+
+    /// <summary>만든 문서를 저장하지 않은 새 탭으로 열고 그리기 탭을 보인다.</summary>
+    private void OpenMadeDocument(SpriteProject doc)
+    {
         OpenInNewTab(new OpenDocument(doc, null));
         doc.IsDirty = true;
         ShowWorkspace(Workspace.Draw);
-        ShowMessage(SpriteRigDialog.DoneMessage(made));
+    }
+
+    void Ai.IAiHost.OpenDocument(SpriteProject project, string? title)
+    {
+        project.TempTitle = title;
+        OpenMadeDocument(project);
+        ShowMessage(UiStrings.FormatRig_Done(frames: project.Frames.Count));
     }
 
     /// <summary>현재 레이어의 스킨을 앞뒤로 바꾼다(실행취소 기록 없음).</summary>

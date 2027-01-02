@@ -256,7 +256,7 @@ UiStrings.AiTools_Effects_Tip,"Ebeneneffekte wie Kontur, Schatten, Leuchten und 
 UiStrings.AiTools_FolderImages,Bilder im geöffneten Ordner lesen,Read drawings in the open folder
 UiStrings.AiTools_FolderImages_Tip,"Projekte und Bilder im obersten im Dateibrowser geöffneten Ordner (inkl. Unterordner) finden und ansehen, ohne sie zu öffnen. Dateien werden nie geändert und nichts außerhalb dieses Ordners wird gelesen.",Find and look at projects and images under the top folder open in the file browser (including subfolders) without opening them. Files are never changed and nothing outside that folder is read.
 UiStrings.AiTools_Frames,"Frames, Tags und verknüpfte Cels","Frames, tags and linked cels"
-UiStrings.AiTools_Frames_Tip,"Frames hinzufügen, löschen und timen, Animations-Tags hinzufügen und Cels verknüpfen.","Add, delete and time frames, add animation tags and link cels."
+UiStrings.AiTools_Frames_Tip,"Frames hinzufügen, löschen und timen, Animations-Tags hinzufügen und Cels verknüpfen. Setzt auch Knochen in ein Bild in Seitenansicht, damit es sich bewegt.","Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move."
 UiStrings.AiTools_Generate,"Bildgenerierung (mit deinem Codex, nutzt dein Codex-Kontingent)","Image generation (with your Codex, uses your Codex quota)"
 UiStrings.AiTools_Generate_Tip,Mit deinem eigenen Codex-Login ein Bild generieren und in Pixel-Art umwandeln. Nutzt dein Codex-Kontingent.,Generate a picture with your own Codex login and convert it to pixel art. Uses your Codex quota.
 UiStrings.AiTools_StoreAssets,Assets auf der Website suchen,Find assets on the website
@@ -1156,6 +1156,7 @@ UiStrings.Chat_FileOnly_Tip,"Wenn aktiviert, zeichnet die KI nur in der aktuell 
 UiStrings.Chat_Help_Close,Hilfe schließen,Close help
 UiStrings.Chat_Help_Example1,"Zeichne eine 16×16-Schleimfigur. Transparenter Hintergrund, 4 Grüntöne, dunkle Kontur.","Draw a 16×16 slime character. Transparent background, 4 shades of green, dark outline."
 UiStrings.Chat_Help_Example10,Zeichne eine 32px-Fledermaus wie den Schleim in den Referenzen.,Draw a 32px bat like the slime in the references.
+UiStrings.Chat_Help_ExampleRig,Setz dieser Figur Knochen ein und mach eine Geh- und eine Laufanimation.,Put bones in this character and make walk and run animations.
 UiStrings.Chat_Help_Example2,Mach die Kontur eine Stufe dunkler als jetzt.,Make the outline one step darker than it is now.
 UiStrings.Chat_Help_Example3,Erstelle aus dieser Figur eine Laufanimation mit 4 Frames und versieh sie mit dem Tag walk (120 ms pro Frame).,Make a 4-frame walk animation of this character and tag it walk (120 ms per frame).
 UiStrings.Chat_Help_Example4,Färbe es nur mit den Farben der aktuellen Palette neu ein.,Recolor it using only the colors in the current palette.
@@ -1182,6 +1183,7 @@ UiStrings.Chat_Help_GroupFiles,Dateien,Files
 UiStrings.Chat_Help_GroupFiles_Text,"Erstellt eine neue Zeichnung, legt den vorläufigen Titel einer ungespeicherten neuen Zeichnung fest, speichert und öffnet Dateien (Öffnen und Erstellen sind gesperrt, solange „Nur aktuelle Datei“ aktiv ist).","Creates a new drawing, sets the temporary title of an unsaved new drawing, saves, and opens files (opening and creating are blocked while ""Current file only"" is on)."
 UiStrings.Chat_Help_GroupFrames,Frames und Animation,Frames and animation
 UiStrings.Chat_Help_GroupFrames_Text,"Fügt Frames hinzu (optional als Kopien) oder löscht sie und legt Frame-Dauern und Animations-Tags fest. Verknüpft Cels über Frames hinweg, hebt Verknüpfungen auf und färbt sie um.","Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links."
+UiStrings.Chat_Help_GroupRig_Text,"Setzt Knochen in ein Bild in Seitenansicht und erstellt Steh-, Geh- und Laufanimationen als neues Dokument. Prüft das Ergebnis und korrigiert falsche Teile und Gelenke.","Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off."
 UiStrings.Chat_Help_GroupGenerate,Bild generieren → pixeln,Generate image → pixelate
 UiStrings.Chat_Help_GroupGenerate_Text,"Zeichnet Figuren, Gegenstände und Animationen (alle Frames auf einem Blatt) mit der Codex-Bildgenerierung und wandelt sie in Pixel-Art um. Modus und Optionen wählst du in den Zeichnungseinstellungen in der Kopfzeile.","Draws characters, items and animations (all frames on one sheet) with Codex image generation and converts them to pixel art. Choose the mode and options in Drawing settings in the header."
 UiStrings.Chat_Help_GroupLayers,Ebenen,Layers
@@ -9495,8 +9497,8 @@ UiStrings.Model_InPlace,Auf der Stelle,In place
 UiStrings.Model_InPlaceTip,"Hält eine Animation, die sich vorwärtsbewegt, auf der Stelle (das Wippen bleibt).",Keeps an animation that moves forward in one spot (the bobbing stays).
 UiStrings.Model_CycleFrames,Feste Frame-Anzahl,Fixed frame count
 UiStrings.Model_CycleFramesTip,"Teilt einen Durchlauf der Animation gleichmäßig in so viele Frames, statt Frames pro Sekunde zu verwenden. Bei Schleifen wiederholt sich die erste Pose am Ende nicht.",Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.
-UiStrings.Rig_Menu,Knochen setzen und animieren…,Rig and Animate…
-UiStrings.Rig_Title,Knochen setzen und animieren,Rig and Animate
+UiStrings.Rig_Menu,Knochen setzen und animieren (Beta)…,Rig and Animate (beta)…
+UiStrings.Rig_Title,Knochen setzen und animieren (Beta),Rig and Animate (beta)
 UiStrings.Rig_Make,Animation erstellen,Make Animation
 UiStrings.Rig_Source,Teile und Knochen,Parts and Bones
 UiStrings.Rig_SourceTip,"Die Teile (Farben) und Knochen, die in der Seitenansicht gefunden wurden. Ziehe ein Gelenk, um es zu verschieben, oder wähle unten ein Teil und male, um es zu korrigieren.

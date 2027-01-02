@@ -64,6 +64,22 @@ internal sealed class HeadlessAiHost : IAiHost, IVfxHost, IDisposable
         return true;
     }
 
+    /// <summary>
+    /// 만든 문서를 대상으로 바꾼다: 원본 파일을 덮지 않게 그 옆의 새 이름(<c>이름-rig.chickxel</c>, 있으면 -2, -3…)으로 저장된다.
+    /// 앞 호출에서 고치고 저장하지 않은 것이 있으면 잃지 않게 거부한다.
+    /// </summary>
+    public void OpenDocument(SpriteProject project, string? title)
+    {
+        if (Context.Project is { IsDirty: true }) throw new ToolError("the source document has unsaved changes from earlier calls; save them in a separate run first.");
+        var folder = CurrentFolder ?? Environment.CurrentDirectory;
+        var name = Path.GetFileNameWithoutExtension(Context.Project?.Path ?? "animation") + "-rig";
+        var path = Path.Combine(folder, name + SpriteProject.FileExtension);
+        for (int n = 2; File.Exists(path); n++) path = Path.Combine(folder, $"{name}-{n}{SpriteProject.FileExtension}");
+        project.Path = path;
+        Context.SetProject(project);
+        project.IsDirty = true;
+    }
+
     /// <summary>빈 프로젝트(배경색이 있으면 첫 셀을 그 색으로).</summary>
     public static SpriteProject NewProject(int width, int height, Color32? background)
     {

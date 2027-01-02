@@ -2348,6 +2348,7 @@ Press the question mark button at the top right to see what the AI can do, with 
   <data name="Chat_Help_GroupDraw_Text" xml:space="preserve"><value>Paints blocks of pixels or single pixels, lines, rectangles, ellipses, fills, clears, and replaces colors.</value></data>
   <data name="Chat_Help_GroupFrames" xml:space="preserve"><value>Frames and animation</value></data>
   <data name="Chat_Help_GroupFrames_Text" xml:space="preserve"><value>Adds frames (optionally as copies) or deletes them, and sets frame durations and animation tags. Links cels across frames, unlinks them and recolors links.</value></data>
+  <data name="Chat_Help_GroupRig_Text" xml:space="preserve"><value>Puts bones into one side-view picture and makes idle, walk and run animations as a new document. Looks at the result and fixes parts and joints that are off.</value></data>
   <data name="Chat_Help_GroupLayers" xml:space="preserve"><value>Layers</value></data>
   <data name="Chat_Help_GroupLayers_Text" xml:space="preserve"><value>Adds layers, changes their name, visibility, opacity, and pivot, and picks the frame and layer shown in the editor.</value></data>
   <data name="Chat_Help_GroupParts" xml:space="preserve"><value>Layer tree</value></data>
@@ -2402,6 +2403,7 @@ Press the question mark button at the top right to see what the AI can do, with 
   <data name="Chat_Help_GroupReferences" xml:space="preserve"><value>References</value></data>
   <data name="Chat_Help_GroupReferences_Text" xml:space="preserve"><value>Searches the images, notes and style rules in your reference folder and the user guide, saves the current drawing as a reference, and captions references.</value></data>
   <data name="Chat_Help_Example10" xml:space="preserve"><value>Draw a 32px bat like the slime in the references.</value></data>
+  <data name="Chat_Help_ExampleRig" xml:space="preserve"><value>Put bones in this character and make walk and run animations.</value></data>
   <data name="Chat_Help_Tip8" xml:space="preserve"><value>Put your own art and notes in AI menu &gt; References… and the AI looks them up before drawing, following their proportions, palette and technique. It also follows the rules you write in rules.md (Edit rules).</value></data>
   <data name="Refs_Window_Title" xml:space="preserve"><value>AI references</value></data>
   <data name="Refs_AddFiles" xml:space="preserve"><value>Add files…</value></data>
@@ -4948,7 +4950,7 @@ Same compositing as the frame sheet (layer effects, current skins; hidden and ex
   <data name="AiTools_Title_Tip" xml:space="preserve"><value>Groups of editor tools the AI may use. Tools in a group you turn off are removed from the AI's tool list and refused if called. Reading the document, viewing the image and drawing pixels are always available.</value></data>
   <data name="AiTools_ToolList" xml:space="preserve"><value>Tools: {tools}</value></data>
   <data name="AiTools_Frames" xml:space="preserve"><value>Frames, tags and linked cels</value></data>
-  <data name="AiTools_Frames_Tip" xml:space="preserve"><value>Add, delete and time frames, add animation tags and link cels.</value></data>
+  <data name="AiTools_Frames_Tip" xml:space="preserve"><value>Add, delete and time frames, add animation tags and link cels. Also puts bones into a side-view picture to make it move.</value></data>
   <data name="AiTools_Layers" xml:space="preserve"><value>Layers</value></data>
   <data name="AiTools_Layers_Tip" xml:space="preserve"><value>Add layers, change their name, visibility, opacity and pivot, and create and move empty layers and child layers.</value></data>
   <data name="AiTools_Skins" xml:space="preserve"><value>Skins and skin presets</value></data>
@@ -5177,8 +5179,8 @@ Brightness is measured the way the eye sees it (linear luminance), so blue, red 
   <data name="Model_InPlaceTip" xml:space="preserve"><value>Keeps an animation that moves forward in one spot (the bobbing stays).</value></data>
   <data name="Model_CycleFrames" xml:space="preserve"><value>Fixed frame count</value></data>
   <data name="Model_CycleFramesTip" xml:space="preserve"><value>Splits one pass of the animation evenly into this many frames instead of using frames per second. A looping motion doesn't repeat its first pose at the end.</value></data>
-  <data name="Rig_Menu" xml:space="preserve"><value>Rig and Animate…</value></data>
-  <data name="Rig_Title" xml:space="preserve"><value>Rig and Animate</value></data>
+  <data name="Rig_Menu" xml:space="preserve"><value>Rig and Animate (beta)…</value></data>
+  <data name="Rig_Title" xml:space="preserve"><value>Rig and Animate (beta)</value></data>
   <data name="Rig_Make" xml:space="preserve"><value>Make Animation</value></data>
   <data name="Rig_Source" xml:space="preserve"><value>Parts and Bones</value></data>
   <data name="Rig_SourceTip" xml:space="preserve"><value>The parts (colors) and bones found in the side-view picture. Drag a joint to move it, or pick a part below and paint to fix it.
