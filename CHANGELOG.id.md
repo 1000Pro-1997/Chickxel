@@ -2,13 +2,7 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
-## v1.14.179 (2027-01-02)
-
-### Google Antigravity di daftar AI (beta)
-- Pilih **Antigravity (beta)** di daftar AI untuk menggambar dan mengedit dengan akun Google Anda (gratis, atau paket seperti Google AI Pro atau Ultra). Kunci API tidak diperlukan.
-- Fitur ini memakai Antigravity CLI (`agy`) yang terpasang di komputer Anda. Jika belum ada, jendela chat membantu Anda memasangnya dan masuk ke akun.
-- Pilih model (Gemini, Claude, dan lainnya yang tersedia di akun Anda) serta upayanya. Cincin di bagian atas menunjukkan seberapa banyak batas paket yang sudah terpakai.
-- Yang bisa dipakai hanya alat Chickxel dan, jika Anda minta, pencarian web. AI ini tidak bisa menyentuh file Anda atau menjalankan perintah, dan pengaturan serta riwayat Antigravity Anda sendiri tetap terpisah.
+## v1.14.180 (2027-01-02)
 
 ### Pasang tulang pada satu gambar tampak samping lalu buat jalan dan lari
 - **Edit > Pasang Tulang dan Gerakkan…** menemukan badan, ekor, lengan, kaki, dan tulang dalam satu gambar tampak samping, lalu membuat gerakan yang dipilih (Diam, Jalan, atau Lari) sebagai dokumen baru. Jika **Buat ketiganya** aktif, ketiganya dibuat berurutan dalam satu dokumen dengan tag `idle`, `walk`, dan `run`, siap dicoba di Uji gerakan.
@@ -24,6 +18,25 @@ File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang 
 
 ![Manekin berjalan ke 8 arah](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
 
+### Panduan menjelaskan fitur baru dan mendaftar efek serta kuas resmi di toko
+- Panduan (situs web dan F1) kini menjelaskan Pasang Tulang dan Gerakkan, gerakan 3D bawaan, dan sheet per arah, serta mendaftar efek dan kuas resmi di toko, dengan gambar dan animasi baru.
+- Teks panduan menampilkan ikon yang sama dengan tombol aplikasi, dengan warna yang sama, sehingga tombol tanpa tulisan mudah ditemukan.
+
+### Perbaikan dan peningkatan lainnya
+- Nama tombol dan menu dirapikan di banyak bahasa.
+- Kepala panel AI di Bengkel, Model 3D, dan VFX kini dua baris, sehingga judul tidak lagi bertumpuk dengan pemilih AI dan model.
+- Komentar di kode awal skrip baru kini memakai bahasa antarmuka.
+- Jendela status AI tidak lagi menyembunyikan baris bawahnya saat ada empat kartu CLI; hanya daftar kartu yang bergulir.
+- Petunjuk pemasangan Antigravity tidak lagi mengulang kata sebelum nama akun (di beberapa bahasa).
+
+## v1.14.179 (2027-01-02)
+
+### Google Antigravity di daftar AI (beta)
+- Pilih **Antigravity (beta)** di daftar AI untuk menggambar dan mengedit dengan akun Google Anda (gratis, atau paket seperti Google AI Pro atau Ultra). Kunci API tidak diperlukan.
+- Fitur ini memakai Antigravity CLI (`agy`) yang terpasang di komputer Anda. Jika belum ada, jendela chat membantu Anda memasangnya dan masuk ke akun.
+- Pilih model (Gemini, Claude, dan lainnya yang tersedia di akun Anda) serta upayanya. Cincin di bagian atas menunjukkan seberapa banyak batas paket yang sudah terpakai.
+- Yang bisa dipakai hanya alat Chickxel dan, jika Anda minta, pencarian web. AI ini tidak bisa menyentuh file Anda atau menjalankan perintah, dan pengaturan serta riwayat Antigravity Anda sendiri tetap terpisah.
+
 ### 20 efek resmi baru di toko
 - Toko online punya 20 efek skrip resmi baru: Bintang pusing, Zzz tidur, Emote muncul, Aura penyembuhan, Percikan pukulan, Asap puf kartun, Debu mendarat, Garis kecepatan, Gelembung perisai, Lingkaran sihir, Jiwa keluar, Papan neon, Urutkan piksel, Blur gerak, Palet retro, Siklus siang-malam, Semut berbaris, Jam cooldown, Sulur tumbuh, dan Berendam di air.
 - Masing-masing punya pengaturan sendiri (posisi, ukuran, kecepatan, dan warna yang bisa dijadikan gradien), serta nama, deskripsi, dan nama pengaturan dalam semua bahasa aplikasi.
@@ -34,15 +47,6 @@ File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang 
 ### Efek skrip dengan tabel angka jadi lebih cepat
 - Efek skrip yang menyimpan angka dalam literal array, seperti tabel warna di atas (`const PALETTE = [0x1d2b53, …]`) atau `[x, y, -1]` di dalam `render`, kini berjalan di jalur cepat, bukan di interpreter yang lebih lambat, dengan hasil yang sama.
 - Efek seperti Palet retro, Emote muncul, dan Bintang pusing digambar 30 sampai 300 kali lebih cepat.
-
-### Panduan menjelaskan fitur baru dan mendaftar efek serta kuas resmi di toko
-- Panduan (situs web dan F1) kini menjelaskan Pasang Tulang dan Gerakkan, gerakan 3D bawaan, dan sheet per arah, serta mendaftar efek dan kuas resmi di toko, dengan gambar dan animasi baru.
-- Teks panduan menampilkan ikon yang sama dengan tombol aplikasi, dengan warna yang sama, sehingga tombol tanpa tulisan mudah ditemukan.
-
-### Perbaikan dan peningkatan lainnya
-- Nama tombol dan menu dirapikan di banyak bahasa.
-- Kepala panel AI di Bengkel, Model 3D, dan VFX kini dua baris, sehingga judul tidak lagi bertumpuk dengan pemilih AI dan model.
-- Komentar di kode awal skrip baru kini memakai bahasa antarmuka.
 
 ## v1.14.178 (2027-01-01)
 

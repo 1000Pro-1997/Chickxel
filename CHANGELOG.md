@@ -2,13 +2,7 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
-## v1.14.179 (2027-01-02)
-
-### Google Antigravity in the AI list (beta)
-- Pick **Antigravity (beta)** in the AI list to draw and edit with your Google account (free, or a plan such as Google AI Pro or Ultra). No API key is needed.
-- It uses the Antigravity CLI (`agy`) installed on your computer. If it isn't there yet, the chat window helps you install it and sign in.
-- Choose the model (Gemini, Claude and others your account offers) and the effort. The ring at the top shows how much of your plan's limit you have used.
-- It can use only Chickxel's tools and, when you ask, web search. It can't touch your files or run commands, and your own Antigravity settings and history stay separate.
+## v1.14.180 (2027-01-02)
 
 ### Rig and animate a single side-view drawing
 - **Edit > Rig and Animate…** finds the body, tail, arms, legs and bones in one side-view drawing and makes the motion you pick (Idle, Walk or Run) as a new document. With **Make all three** on, it makes all three in one document with `idle`, `walk` and `run` tags, ready to try in the Movement test.
@@ -24,6 +18,25 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 
 ![An 8-direction walk of the mannequin](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
 
+### Guide: new features and the store's official effects and brushes
+- The guide (website and F1) now covers Rig and Animate and the built-in 3D motions and per-direction sheets, and lists the official effects and brushes in the store, with new pictures and clips.
+- Guide text shows the same icons as the app's buttons, in the same colors, so icon-only buttons are easy to find.
+
+### Other fixes and improvements
+- Button and menu names were polished in many languages.
+- The AI panel header in Maker, 3D model and VFX now has two rows, so the title no longer overlaps the AI and model pickers.
+- The comments in a new script's starter source are now in the UI language.
+- The AI status window no longer pushes its bottom rows out of view with four CLI cards; only the card list scrolls.
+- The Antigravity install prompt no longer says "your your Google account" (and the same doubled word in other languages).
+
+## v1.14.179 (2027-01-02)
+
+### Google Antigravity in the AI list (beta)
+- Pick **Antigravity (beta)** in the AI list to draw and edit with your Google account (free, or a plan such as Google AI Pro or Ultra). No API key is needed.
+- It uses the Antigravity CLI (`agy`) installed on your computer. If it isn't there yet, the chat window helps you install it and sign in.
+- Choose the model (Gemini, Claude and others your account offers) and the effort. The ring at the top shows how much of your plan's limit you have used.
+- It can use only Chickxel's tools and, when you ask, web search. It can't touch your files or run commands, and your own Antigravity settings and history stay separate.
+
 ### 20 new official effects in the store
 - The online store has 20 new official script effects: Dizzy stars, Sleepy Zzz, Emote pop, Heal aura, Hit spark, Cartoon poof, Landing dust, Speed lines, Shield bubble, Magic circle, Soul rise, Neon sign, Pixel sort, Motion blur, Retro palette, Day-night cycle, Marching ants, Cooldown clock, Vine growth and Wading in water.
 - Each comes with its own settings (placement, size, speed, and colors you can turn into gradients) and with its name, description and setting names in every app language.
@@ -34,15 +47,6 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 ### Script effects with number tables run faster
 - Script effects that keep numbers in array literals, such as a color table at the top (`const PALETTE = [0x1d2b53, …]`) or `[x, y, -1]` inside `render`, now run on the fast path instead of the slower interpreter, with the same result.
 - Effects such as Retro palette, Emote pop and Dizzy stars draw 30 to 300 times faster.
-
-### Guide: new features and the store's official effects and brushes
-- The guide (website and F1) now covers Rig and Animate and the built-in 3D motions and per-direction sheets, and lists the official effects and brushes in the store, with new pictures and clips.
-- Guide text shows the same icons as the app's buttons, in the same colors, so icon-only buttons are easy to find.
-
-### Other fixes and improvements
-- Button and menu names were polished in many languages.
-- The AI panel header in Maker, 3D model and VFX now has two rows, so the title no longer overlaps the AI and model pickers.
-- The comments in a new script's starter source are now in the UI language.
 
 ## v1.14.178 (2027-01-01)
 

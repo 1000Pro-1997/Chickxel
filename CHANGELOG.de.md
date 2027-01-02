@@ -2,13 +2,7 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
-## v1.14.179 (2027-01-02)
-
-### Google Antigravity in der KI-Liste (Beta)
-- Wähle **Antigravity (Beta)** in der KI-Liste, um mit deinem Google-Konto (kostenlos oder mit einem Tarif wie Google AI Pro oder Ultra) zu zeichnen und zu bearbeiten. Ein API-Schlüssel ist nicht nötig.
-- Verwendet wird die auf deinem Computer installierte Antigravity CLI (`agy`). Falls sie noch fehlt, hilft dir das Chatfenster bei Installation und Anmeldung.
-- Wähle das Modell (Gemini, Claude und weitere, die dein Konto anbietet) und den Aufwand. Der Ring oben zeigt, wie viel vom Limit deines Tarifs verbraucht ist.
-- Nutzbar sind nur die Werkzeuge von Chickxel und, wenn du darum bittest, die Websuche. Deine Dateien bleiben unberührt, Befehle werden nicht ausgeführt, und deine eigenen Antigravity-Einstellungen und dein Verlauf bleiben getrennt.
+## v1.14.180 (2027-01-02)
 
 ### Eine einzelne Seitenansicht mit Knochen versehen und gehen und laufen lassen
 - **Bearbeiten > Knochen setzen und animieren…** findet Körper, Schwanz, Arme, Beine und Knochen in einer einzigen Seitenansicht und erstellt die gewählte Bewegung (Stehen, Gehen oder Laufen) als neues Dokument. Mit **Alle drei erstellen** entstehen alle drei in einem Dokument mit den Tags `idle`, `walk` und `run`, bereit für den Bewegungstest.
@@ -24,6 +18,25 @@ Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben 
 
 ![Gehen der Gliederpuppe in 8 Richtungen](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
 
+### Die Anleitung erklärt die Neuerungen und listet die offiziellen Effekte und Pinsel im Store
+- Die Anleitung (Website und F1) erklärt jetzt Knochen setzen und animieren, die eingebauten 3D-Bewegungen und die Sheets je Richtung und listet die offiziellen Effekte und Pinsel im Store, mit neuen Bildern und Clips.
+- Im Anleitungstext erscheinen dieselben Symbole wie auf den Schaltflächen der App in denselben Farben, sodass man Schaltflächen ohne Beschriftung leicht findet.
+
+### Weitere Korrekturen und Verbesserungen
+- Schaltflächen- und Menünamen wurden in vielen Sprachen überarbeitet.
+- Die Kopfzeile des KI-Bereichs in Werkstatt, 3D-Modell und VFX hat jetzt zwei Zeilen, sodass der Titel die KI- und Modellauswahl nicht mehr überdeckt.
+- Die Kommentare im Startcode eines neuen Skripts erscheinen jetzt in der Sprache der Oberfläche.
+- Das KI-Statusfenster schiebt bei vier CLI-Karten seine unteren Zeilen nicht mehr aus dem Blick; nur die Kartenliste scrollt.
+- Der Installationshinweis für Antigravity wiederholt das Possessivpronomen vor dem Konto nicht mehr („dein dein Google-Konto“ und Ähnliches in anderen Sprachen).
+
+## v1.14.179 (2027-01-02)
+
+### Google Antigravity in der KI-Liste (Beta)
+- Wähle **Antigravity (Beta)** in der KI-Liste, um mit deinem Google-Konto (kostenlos oder mit einem Tarif wie Google AI Pro oder Ultra) zu zeichnen und zu bearbeiten. Ein API-Schlüssel ist nicht nötig.
+- Verwendet wird die auf deinem Computer installierte Antigravity CLI (`agy`). Falls sie noch fehlt, hilft dir das Chatfenster bei Installation und Anmeldung.
+- Wähle das Modell (Gemini, Claude und weitere, die dein Konto anbietet) und den Aufwand. Der Ring oben zeigt, wie viel vom Limit deines Tarifs verbraucht ist.
+- Nutzbar sind nur die Werkzeuge von Chickxel und, wenn du darum bittest, die Websuche. Deine Dateien bleiben unberührt, Befehle werden nicht ausgeführt, und deine eigenen Antigravity-Einstellungen und dein Verlauf bleiben getrennt.
+
 ### 20 neue offizielle Effekte im Store
 - Der Online-Store hat 20 neue offizielle Skript-Effekte: Schwindelsterne, Schlafende Zzz, Emote-Pop, Heilaura, Trefferfunke, Cartoon-Puff, Landestaub, Speedlines, Schildblase, Magischer Kreis, Seele entweicht, Neonschild, Pixel-Sortierung, Bewegungsunschärfe, Retro-Palette, Tag-Nacht-Zyklus, Laufende Ameisen, Abklingzeit-Uhr, Rankenwuchs und Im Wasser stehen.
 - Jeder hat eigene Einstellungen (Position, Größe, Tempo und Farben, die du in Verläufe umwandeln kannst) sowie Name, Beschreibung und Einstellungsnamen in jeder App-Sprache.
@@ -34,15 +47,6 @@ Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben 
 ### Skript-Effekte mit Zahlentabellen laufen schneller
 - Skript-Effekte, die Zahlen in Array-Literalen halten, etwa eine Farbtabelle oben (`const PALETTE = [0x1d2b53, …]`) oder `[x, y, -1]` in `render`, laufen jetzt auf dem schnellen Pfad statt im langsameren Interpreter, mit demselben Ergebnis.
 - Effekte wie Retro-Palette, Emote-Pop und Schwindelsterne zeichnen 30- bis 300-mal schneller.
-
-### Die Anleitung erklärt die Neuerungen und listet die offiziellen Effekte und Pinsel im Store
-- Die Anleitung (Website und F1) erklärt jetzt Knochen setzen und animieren, die eingebauten 3D-Bewegungen und die Sheets je Richtung und listet die offiziellen Effekte und Pinsel im Store, mit neuen Bildern und Clips.
-- Im Anleitungstext erscheinen dieselben Symbole wie auf den Schaltflächen der App in denselben Farben, sodass man Schaltflächen ohne Beschriftung leicht findet.
-
-### Weitere Korrekturen und Verbesserungen
-- Schaltflächen- und Menünamen wurden in vielen Sprachen überarbeitet.
-- Die Kopfzeile des KI-Bereichs in Werkstatt, 3D-Modell und VFX hat jetzt zwei Zeilen, sodass der Titel die KI- und Modellauswahl nicht mehr überdeckt.
-- Die Kommentare im Startcode eines neuen Skripts erscheinen jetzt in der Sprache der Oberfläche.
 
 ## v1.14.178 (2027-01-01)
 

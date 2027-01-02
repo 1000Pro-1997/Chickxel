@@ -2,13 +2,7 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
-## v1.14.179 (2027-01-02)
-
-### Google Antigravity trong danh sách AI (beta)
-- Chọn **Antigravity (beta)** trong danh sách AI để vẽ và chỉnh sửa bằng tài khoản Google của bạn (miễn phí hoặc gói như Google AI Pro, Ultra). Không cần khóa API.
-- Tính năng này dùng Antigravity CLI (`agy`) được cài trên máy tính của bạn. Nếu chưa có, cửa sổ trò chuyện sẽ giúp bạn cài đặt và đăng nhập.
-- Chọn mô hình (Gemini, Claude và các mô hình khác mà tài khoản có) cùng mức suy nghĩ. Vòng tròn ở trên cho biết bạn đã dùng bao nhiêu hạn mức của gói.
-- AI này chỉ dùng được công cụ của Chickxel và tìm kiếm web khi bạn yêu cầu. Nó không thể đụng đến tệp của bạn hay chạy lệnh, và cài đặt cùng lịch sử Antigravity của riêng bạn vẫn tách biệt.
+## v1.14.180 (2027-01-02)
 
 ### Gắn xương cho một hình nhìn nghiêng và cho đi bộ, chạy
 - **Chỉnh sửa > Gắn xương và cho chuyển động…** tìm thân, đuôi, tay, chân và xương trong một hình nhìn nghiêng rồi tạo chuyển động bạn chọn (Đứng yên, Đi bộ hoặc Chạy) thành tài liệu mới. Khi bật **Tạo cả ba**, cả ba được tạo nối tiếp trong một tài liệu với thẻ `idle`, `walk` và `run`, thử ngay được trong Thử chuyển động.
@@ -24,6 +18,25 @@ Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dù
 
 ![Ma-nơ-canh đi bộ 8 hướng](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
 
+### Hướng dẫn có phần tính năng mới và danh sách hiệu ứng, cọ chính thức của cửa hàng
+- Hướng dẫn (trang web và F1) nay giải thích Gắn xương và cho chuyển động, chuyển động 3D có sẵn và sheet theo hướng, đồng thời liệt kê hiệu ứng và cọ chính thức trong cửa hàng, kèm hình và ảnh động mới.
+- Chữ trong hướng dẫn hiện cùng biểu tượng với nút của ứng dụng, cùng màu, nên dễ tìm các nút không có chữ.
+
+### Các sửa lỗi và cải tiến khác
+- Tên nút và menu được chỉnh lại ở nhiều ngôn ngữ.
+- Đầu khung AI trong Xưởng chế tạo, Mô hình 3D và VFX nay có hai dòng, nên tiêu đề không còn đè lên ô chọn AI và mô hình.
+- Chú thích trong mã khởi đầu của script mới nay theo ngôn ngữ giao diện.
+- Cửa sổ trạng thái AI không còn che mất các hàng dưới khi có bốn thẻ CLI; giờ chỉ danh sách thẻ cuộn.
+- Lời nhắc cài Antigravity không còn lặp lại từ đứng trước tên tài khoản (ở một số ngôn ngữ).
+
+## v1.14.179 (2027-01-02)
+
+### Google Antigravity trong danh sách AI (beta)
+- Chọn **Antigravity (beta)** trong danh sách AI để vẽ và chỉnh sửa bằng tài khoản Google của bạn (miễn phí hoặc gói như Google AI Pro, Ultra). Không cần khóa API.
+- Tính năng này dùng Antigravity CLI (`agy`) được cài trên máy tính của bạn. Nếu chưa có, cửa sổ trò chuyện sẽ giúp bạn cài đặt và đăng nhập.
+- Chọn mô hình (Gemini, Claude và các mô hình khác mà tài khoản có) cùng mức suy nghĩ. Vòng tròn ở trên cho biết bạn đã dùng bao nhiêu hạn mức của gói.
+- AI này chỉ dùng được công cụ của Chickxel và tìm kiếm web khi bạn yêu cầu. Nó không thể đụng đến tệp của bạn hay chạy lệnh, và cài đặt cùng lịch sử Antigravity của riêng bạn vẫn tách biệt.
+
 ### 20 hiệu ứng chính thức mới trong cửa hàng
 - Cửa hàng trực tuyến có 20 hiệu ứng script chính thức mới: Sao choáng váng, Ngủ khò Zzz, Biểu cảm bật lên, Hào quang hồi máu, Tia lửa va chạm, Khói bụp hoạt hình, Bụi tiếp đất, Vệt tốc độ, Bong bóng khiên, Vòng phép thuật, Hồn lìa khỏi xác, Biển hiệu neon, Sắp xếp điểm ảnh, Làm mờ chuyển động, Bảng màu cổ điển, Chu kỳ ngày đêm, Viền nét đứt chạy, Đồng hồ hồi chiêu, Dây leo mọc và Lội nước.
 - Mỗi hiệu ứng có thiết lập riêng (vị trí, kích thước, tốc độ và màu có thể đổi thành dải chuyển màu), cùng tên, mô tả và tên thiết lập bằng mọi ngôn ngữ của ứng dụng.
@@ -34,15 +47,6 @@ Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dù
 ### Hiệu ứng script dùng bảng số chạy nhanh hơn
 - Hiệu ứng script lưu số trong literal mảng, như bảng màu ở đầu (`const PALETTE = [0x1d2b53, …]`) hay `[x, y, -1]` trong `render`, giờ chạy trên đường nhanh thay cho trình thông dịch chậm hơn, kết quả vẫn như cũ.
 - Các hiệu ứng như Bảng màu cổ điển, Biểu cảm bật lên và Sao choáng váng vẽ nhanh hơn 30 đến 300 lần.
-
-### Hướng dẫn có phần tính năng mới và danh sách hiệu ứng, cọ chính thức của cửa hàng
-- Hướng dẫn (trang web và F1) nay giải thích Gắn xương và cho chuyển động, chuyển động 3D có sẵn và sheet theo hướng, đồng thời liệt kê hiệu ứng và cọ chính thức trong cửa hàng, kèm hình và ảnh động mới.
-- Chữ trong hướng dẫn hiện cùng biểu tượng với nút của ứng dụng, cùng màu, nên dễ tìm các nút không có chữ.
-
-### Các sửa lỗi và cải tiến khác
-- Tên nút và menu được chỉnh lại ở nhiều ngôn ngữ.
-- Đầu khung AI trong Xưởng chế tạo, Mô hình 3D và VFX nay có hai dòng, nên tiêu đề không còn đè lên ô chọn AI và mô hình.
-- Chú thích trong mã khởi đầu của script mới nay theo ngôn ngữ giao diện.
 
 ## v1.14.178 (2027-01-01)
 

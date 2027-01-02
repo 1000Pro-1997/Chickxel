@@ -2,13 +2,7 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
-## v1.14.179 (2027-01-02)
-
-### Google Antigravity en la lista de IA (beta)
-- Elige **Antigravity (beta)** en la lista de IA para dibujar y editar con tu cuenta de Google (gratuita o con un plan como Google AI Pro o Ultra). No hace falta ninguna clave de API.
-- Usa la CLI de Antigravity (`agy`) instalada en tu ordenador. Si aún no está, la ventana de chat te ayuda a instalarla e iniciar sesión.
-- Elige el modelo (Gemini, Claude y otros que ofrezca tu cuenta) y el esfuerzo. El anillo de la parte superior muestra cuánto has usado del límite de tu plan.
-- Solo puede usar las herramientas de Chickxel y, cuando se lo pides, la búsqueda web. No puede tocar tus archivos ni ejecutar comandos, y no se mezcla con tus propios ajustes ni tu historial de Antigravity.
+## v1.14.180 (2027-01-02)
 
 ### Pon huesos a un solo dibujo de perfil y anímalo para caminar y correr
 - **Editar > Poner huesos y animar…** encuentra el cuerpo, la cola, los brazos, las piernas y los huesos en un dibujo de perfil y crea el movimiento que elijas (En reposo, Caminar o Correr) como un documento nuevo. Con **Crear las tres** activado, crea las tres en un documento con las etiquetas `idle`, `walk` y `run`, listas para probar en la Prueba de movimiento.
@@ -24,6 +18,25 @@ Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos enc
 
 ![Caminata en 8 direcciones del maniquí](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
 
+### La guía explica las novedades y lista los efectos y pinceles oficiales de la tienda
+- La guía (web y F1) ahora explica Poner huesos y animar, los movimientos 3D integrados y las hojas por dirección, y lista los efectos y pinceles oficiales de la tienda, con imágenes y animaciones nuevas.
+- El texto de la guía muestra los mismos iconos que los botones de la app, con los mismos colores, para encontrar fácilmente los botones sin texto.
+
+### Otras correcciones y mejoras
+- Se pulieron los nombres de botones y menús en muchos idiomas.
+- La cabecera del panel de IA en Taller, Modelo 3D y VFX ahora tiene dos filas, así que el título ya no se superpone con los selectores de IA y modelo.
+- Los comentarios del código inicial de un script nuevo ahora están en el idioma de la interfaz.
+- La ventana de estado de la IA ya no deja fuera de la vista sus filas inferiores con cuatro tarjetas de CLI; solo se desplaza la lista de tarjetas.
+- El aviso de instalación de Antigravity ya no repite el posesivo delante de la cuenta («tu tu cuenta de Google» y similares en otros idiomas).
+
+## v1.14.179 (2027-01-02)
+
+### Google Antigravity en la lista de IA (beta)
+- Elige **Antigravity (beta)** en la lista de IA para dibujar y editar con tu cuenta de Google (gratuita o con un plan como Google AI Pro o Ultra). No hace falta ninguna clave de API.
+- Usa la CLI de Antigravity (`agy`) instalada en tu ordenador. Si aún no está, la ventana de chat te ayuda a instalarla e iniciar sesión.
+- Elige el modelo (Gemini, Claude y otros que ofrezca tu cuenta) y el esfuerzo. El anillo de la parte superior muestra cuánto has usado del límite de tu plan.
+- Solo puede usar las herramientas de Chickxel y, cuando se lo pides, la búsqueda web. No puede tocar tus archivos ni ejecutar comandos, y no se mezcla con tus propios ajustes ni tu historial de Antigravity.
+
 ### 20 efectos oficiales nuevos en la tienda
 - La tienda en línea tiene 20 efectos de script oficiales nuevos: Estrellas de mareo, Zzz dormido, Emote emergente, Aura de curación, Chispa de impacto, Puf de humo, Polvo de aterrizaje, Líneas de velocidad, Burbuja escudo, Círculo mágico, Alma que sale, Letrero de neón, Ordenar píxeles, Desenfoque de movimiento, Paleta retro, Ciclo día-noche, Hormigas en marcha, Reloj de recarga, Enredadera creciente y Metido en el agua.
 - Cada uno tiene sus propios ajustes (posición, tamaño, velocidad y colores que puedes convertir en degradados) y su nombre, descripción y ajustes en todos los idiomas de la app.
@@ -34,15 +47,6 @@ Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos enc
 ### Los efectos de script con tablas de números son más rápidos
 - Los efectos de script que guardan números en literales de arreglo, como una tabla de colores al principio (`const PALETTE = [0x1d2b53, …]`) o `[x, y, -1]` dentro de `render`, ahora usan la ruta rápida en lugar del intérprete lento, con el mismo resultado.
 - Efectos como Paleta retro, Emote emergente y Estrellas de mareo se dibujan de 30 a 300 veces más rápido.
-
-### La guía explica las novedades y lista los efectos y pinceles oficiales de la tienda
-- La guía (web y F1) ahora explica Poner huesos y animar, los movimientos 3D integrados y las hojas por dirección, y lista los efectos y pinceles oficiales de la tienda, con imágenes y animaciones nuevas.
-- El texto de la guía muestra los mismos iconos que los botones de la app, con los mismos colores, para encontrar fácilmente los botones sin texto.
-
-### Otras correcciones y mejoras
-- Se pulieron los nombres de botones y menús en muchos idiomas.
-- La cabecera del panel de IA en Taller, Modelo 3D y VFX ahora tiene dos filas, así que el título ya no se superpone con los selectores de IA y modelo.
-- Los comentarios del código inicial de un script nuevo ahora están en el idioma de la interfaz.
 
 ## v1.14.178 (2027-01-01)
 
