@@ -42,7 +42,8 @@ public static partial class AiUpdateCheck
     {
         try
         {
-            var latestTask = LatestAsync(provider.NpmPackage);
+            if (provider.NpmPackage is not { } package) return null;
+            var latestTask = LatestAsync(package);
             var run = await AiCli.RunAsync(path, ["--version"], CancellationToken.None, timeoutSeconds: 10).ConfigureAwait(false);
             var latest = await latestTask.ConfigureAwait(false);
             if (run.Error is not null || run.ExitCode != 0 || ParseVersion(run.Stdout) is not { } installed || latest is null) return null;

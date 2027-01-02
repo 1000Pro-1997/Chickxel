@@ -103,7 +103,7 @@ UiStrings.AiDraw_Generated,Đã tạo ảnh gốc '{name}'. Nhấn Chuyển đ�
 UiStrings.AiDraw_Job_Missing,Bản ghi tạo ảnh của kết quả này đã bị xóa nên không thể mở cửa sổ Pixel hóa.,"The generation record for this result was deleted, so the Pixelate window can't be opened."
 UiStrings.AiDraw_Mode_Auto,Tự động,Auto
 UiStrings.AiDraw_Mode_Auto_Text,"Trong Codex, ""Chỉ tệp hiện tại"" sẽ chỉnh pixel trực tiếp; ngược lại sẽ thử tạo ảnh trước. Ảnh gốc được tạo sẽ hiện trong chat; nhấn Chuyển đổi để tự chuyển nó thành pixel art trong cửa sổ Pixel hóa. Với hoạt ảnh, các khung hình được tạo sẽ ghép thành GIF động và xếp thành một ảnh gốc. Nếu tạo ảnh thất bại, cùng yêu cầu đó sẽ được vẽ bằng công cụ pixel. Claude vẽ pixel trực tiếp.","In Codex, ""Current file only"" edits pixels directly; otherwise image generation is tried first. The generated original appears in the chat; press Convert to turn it into pixel art yourself in the Pixelate window. For animations, the generated frames are assembled into an animated GIF and lined up as one original. If generation fails, the same request is drawn with pixel tools. Claude draws pixels directly."
-UiStrings.AiDraw_Mode_ClaudeWarning,Claude không thể tạo ảnh nên sẽ vẽ pixel trực tiếp. Tính năng tạo ảnh có ở thẻ Codex và thẻ Gemini (beta).,"Claude can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
+UiStrings.AiDraw_Mode_ClaudeWarning,AI này không thể tạo ảnh nên sẽ vẽ pixel trực tiếp. Tính năng tạo ảnh có ở thẻ Codex và thẻ Gemini (beta).,"This AI can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
 UiStrings.AiDraw_Mode_Direct,Vẽ pixel trực tiếp,Draw pixels directly
 UiStrings.AiDraw_Mode_Direct_Text,AI đặt từng pixel bằng công cụ pixel. Phù hợp nhất cho sửa nhỏ và chỉnh sửa chính xác đến từng pixel.,The AI places pixels one by one with the pixel tools. Best for small fixes and exact pixel-level edits.
 UiStrings.AiDraw_Mode_Generate,Tạo ảnh → pixel hóa,Generate image → pixelate
@@ -307,6 +307,13 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: đã di chuyển lớp ""{name}"" cù
 UiStrings.AiTree_NoLayerNamed,"parent: không có lớp nào tên ""{name}"" — hãy kiểm tra tên lớp bằng get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,cấp cao nhất (không có cha),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Đã lưu thành hiệu ứng script cá nhân ""{name}"" ({id}) và mở trong Effect Maker. Người dùng xuất bản trực tuyến bằng nút Tải lên trong cửa sổ đó.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Antigravity_AccountText,"tài khoản Google của bạn (miễn phí hoặc gói như Google AI Pro, Ultra)","your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_Auth_Google,Tài khoản Google,Google account
+UiStrings.Antigravity_ChooserTip,"Antigravity (beta): trò chuyện qua Antigravity CLI (agy) trên máy tính này và phiên đăng nhập Google của nó, dùng hạn mức Antigravity của tài khoản đó. Đây là chương trình khác với Gemini CLI. Chickxel không bao giờ đọc thông tin đăng nhập của bạn.","Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
+UiStrings.Antigravity_Model_Default,Mặc định · mô hình mặc định của tài khoản,Default · your account's default model
+UiStrings.Antigravity_Model_DefaultTip,Dùng mô hình mặc định mà Antigravity đặt cho tài khoản của bạn. Các mô hình có thể dùng tùy thuộc vào gói của bạn.,Uses the default model Antigravity sets for your account. Available models depend on your plan.
+UiStrings.Antigravity_PathExample,ví dụ: {path},e.g. {path}
+UiStrings.Antigravity_ToolBlocked,Đã chặn công cụ bên ngoài Chickxel: {tool},Blocked a tool outside Chickxel: {tool}
 UiStrings.Assets_ContentsBrushes,Cọ: {0},Brushes: {0}
 UiStrings.Assets_FilterBrushes,Cọ,Brushes
 UiStrings.Assets_KindBrush,Cọ,Brush

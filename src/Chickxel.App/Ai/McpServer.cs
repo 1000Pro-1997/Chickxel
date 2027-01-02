@@ -649,11 +649,7 @@ public sealed class McpServer : IDisposable
                 case "tools/list":
                     // 채팅의 연결 확인(ToolsListedSince)은 CLI가 받아 간 것만 센다.
                     if (scope != McpScope.External) Interlocked.Increment(ref _toolLists);
-                    var tools = _tools.ListTools();
-                    foreach (var tool in tools.ToList())
-                        if (AsString(tool?["name"]) is not { } listed || !Allows(scope, listed)) tools.Remove(tool);
-                    if (scope == McpScope.External) PixelTools.AdaptForExternal(tools);
-                    return Result(id, new JsonObject { ["tools"] = tools });
+                    return Result(id, new JsonObject { ["tools"] = ListTools(scope) });
                 case "tools/call":
                     var name = AsString(parameters?["name"]);
                     if (string.IsNullOrEmpty(name)) return ErrorResponse(id, -32602, "Invalid params: tool name is required");
@@ -669,6 +665,16 @@ public sealed class McpServer : IDisposable
         {
             return ErrorResponse(id, -32603, "Internal error: " + e.Message);
         }
+    }
+
+    /// <summary><paramref name="scope"/>에서 쓸 수 있는 도구 설명(<c>tools/list</c>와 같은 것, 부를 때마다 새로 만듦).</summary>
+    internal JsonArray ListTools(McpScope scope)
+    {
+        var tools = _tools.ListTools();
+        foreach (var tool in tools.ToList())
+            if (AsString(tool?["name"]) is not { } listed || !Allows(scope, listed)) tools.Remove(tool);
+        if (scope == McpScope.External) PixelTools.AdaptForExternal(tools);
+        return tools;
     }
 
     /// <summary>

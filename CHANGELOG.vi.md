@@ -4,6 +4,12 @@ Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dù
 
 ## v1.14.179 (2027-01-02)
 
+### Google Antigravity trong danh sách AI (beta)
+- Chọn **Antigravity (beta)** trong danh sách AI để vẽ và chỉnh sửa bằng tài khoản Google của bạn (miễn phí hoặc gói như Google AI Pro, Ultra). Không cần khóa API.
+- Tính năng này dùng Antigravity CLI (`agy`) được cài trên máy tính của bạn. Nếu chưa có, cửa sổ trò chuyện sẽ giúp bạn cài đặt và đăng nhập.
+- Chọn mô hình (Gemini, Claude và các mô hình khác mà tài khoản có) cùng mức suy nghĩ. Vòng tròn ở trên cho biết bạn đã dùng bao nhiêu hạn mức của gói.
+- AI này chỉ dùng được công cụ của Chickxel và tìm kiếm web khi bạn yêu cầu. Nó không thể đụng đến tệp của bạn hay chạy lệnh, và cài đặt cùng lịch sử Antigravity của riêng bạn vẫn tách biệt.
+
 ### 20 hiệu ứng chính thức mới trong cửa hàng
 - Cửa hàng trực tuyến có 20 hiệu ứng script chính thức mới: Sao choáng váng, Ngủ khò Zzz, Biểu cảm bật lên, Hào quang hồi máu, Tia lửa va chạm, Khói bụp hoạt hình, Bụi tiếp đất, Vệt tốc độ, Bong bóng khiên, Vòng phép thuật, Hồn lìa khỏi xác, Biển hiệu neon, Sắp xếp điểm ảnh, Làm mờ chuyển động, Bảng màu cổ điển, Chu kỳ ngày đêm, Viền nét đứt chạy, Đồng hồ hồi chiêu, Dây leo mọc và Lội nước.
 - Mỗi hiệu ứng có thiết lập riêng (vị trí, kích thước, tốc độ và màu có thể đổi thành dải chuyển màu), cùng tên, mô tả và tên thiết lập bằng mọi ngôn ngữ của ứng dụng.

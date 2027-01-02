@@ -8245,7 +8245,7 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="AiDraw_Mode_Generate_Text" xml:space="preserve"><value>Codex가 이미지 생성으로 그림을 만들면 채팅에 원본과 변환하기 단추가 나옵니다. 변환하기를 누르면 픽셀로 정리 창이 열리고, 거기서 직접 변환해 넣습니다(자동으로 변환하지 않음). 애니메이션은 아래에서 고른 방식으로 생성합니다(기본값: 한 장의 스프라이트 시트). 한 장에 30초~1분 30초쯤 걸립니다. Claude 탭은 직접 찍기로 그리며, "Codex에 맡겨"처럼 부탁하면 그 그림만 Codex로 생성합니다.</value></data>
   <data name="AiDraw_Mode_Direct" xml:space="preserve"><value>직접 찍기</value></data>
   <data name="AiDraw_Mode_Direct_Text" xml:space="preserve"><value>AI가 픽셀 도구로 한 점씩 그립니다. 작은 수정이나 점 단위로 정확히 고칠 때 알맞습니다.</value></data>
-  <data name="AiDraw_Mode_ClaudeWarning" xml:space="preserve"><value>Claude는 그림을 만들 수 없어 직접 찍기로 그립니다. 그림 생성은 Codex 탭이나 Gemini(베타) 탭에서 쓸 수 있습니다.</value></data>
+  <data name="AiDraw_Mode_ClaudeWarning" xml:space="preserve"><value>이 AI는 그림을 만들 수 없어 직접 찍기로 그립니다. 그림 생성은 Codex 탭이나 Gemini(베타) 탭에서 쓸 수 있습니다.</value></data>
   <data name="AiDraw_Codex_Checking" xml:space="preserve"><value>Codex CLI 상태 확인 중…</value></data>
   <data name="AiDraw_Codex_Ready" xml:space="preserve"><value>Codex CLI: 로그인됨 — 그림을 생성할 수 있습니다.</value></data>
   <data name="AiDraw_Codex_NotInstalled" xml:space="preserve"><value>Codex CLI가 없어 그림을 생성할 수 없습니다(직접 찍기로 그립니다). Codex 탭에서 설치할 수 있습니다.</value></data>
@@ -8837,6 +8837,13 @@ Esc·바깥 누르기: 닫기</value></data>
   <data name="ImageMarkup_SketchLine" xml:space="preserve"><value>{0} 사용자가 그린 그림</value><comment>AI에게 보내는 글. 0 = 그림판에서 그린 그림 칩.</comment></data>
   <data name="ImageMarkup_RatioTip" xml:space="preserve"><value>그림의 가로:세로 비율. 바꾸면 이미 그린 선과 댓글은 새 비율에 맞춰 늘어납니다.</value></data>
   <data name="BetaName" xml:space="preserve"><value>{0} (베타)</value><comment>시험 중인 기능 이름 꼬리표(AI 목록·애니메이션 효과). 0 = 이름.</comment></data>
+  <data name="Antigravity_AccountText" xml:space="preserve"><value>Google 계정(무료 또는 Google AI Pro·Ultra 같은 요금제)</value></data>
+  <data name="Antigravity_Auth_Google" xml:space="preserve"><value>Google 계정</value></data>
+  <data name="Antigravity_ChooserTip" xml:space="preserve"><value>Antigravity(베타): 이 컴퓨터의 Antigravity CLI(agy)와 그 Google 로그인으로 대화하며, 그 계정의 Antigravity 사용 한도를 씁니다. Gemini CLI와는 다른 프로그램입니다. Chickxel은 로그인 정보를 읽지 않습니다.</value></data>
+  <data name="Antigravity_Model_Default" xml:space="preserve"><value>기본 · 계정의 기본 모델</value></data>
+  <data name="Antigravity_Model_DefaultTip" xml:space="preserve"><value>Antigravity가 계정에 정해 둔 기본 모델을 씁니다. 쓸 수 있는 모델은 요금제에 따라 다릅니다.</value></data>
+  <data name="Antigravity_PathExample" xml:space="preserve"><value>예: {path}</value><comment>path = 실행 파일 경로.</comment></data>
+  <data name="Antigravity_ToolBlocked" xml:space="preserve"><value>Chickxel 밖의 도구라서 막았습니다: {tool}</value><comment>tool = 도구 이름.</comment></data>
   <data name="Gemini_AccountText" xml:space="preserve"><value>유료 Gemini API 키·Vertex AI·기업용 Gemini Code Assist 인증(개인 Google 계정 로그인은 2026년 6월부터 Gemini CLI에서 막혔습니다)</value></data>
   <data name="Gemini_ChooserTip" xml:space="preserve"><value>Gemini(베타): 이 컴퓨터의 Gemini CLI와 그 인증(유료 Gemini API 키 등)으로 대화합니다. Chickxel은 키를 받지 않습니다. 개인 Google 계정 로그인은 Gemini CLI가 더 이상 받지 않습니다.</value></data>
   <data name="Gemini_PathExample" xml:space="preserve"><value>예: /opt/homebrew/bin/gemini</value></data>

@@ -4,6 +4,12 @@ Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben 
 
 ## v1.14.179 (2027-01-02)
 
+### Google Antigravity in der KI-Liste (Beta)
+- Wähle **Antigravity (Beta)** in der KI-Liste, um mit deinem Google-Konto (kostenlos oder mit einem Tarif wie Google AI Pro oder Ultra) zu zeichnen und zu bearbeiten. Ein API-Schlüssel ist nicht nötig.
+- Verwendet wird die auf deinem Computer installierte Antigravity CLI (`agy`). Falls sie noch fehlt, hilft dir das Chatfenster bei Installation und Anmeldung.
+- Wähle das Modell (Gemini, Claude und weitere, die dein Konto anbietet) und den Aufwand. Der Ring oben zeigt, wie viel vom Limit deines Tarifs verbraucht ist.
+- Nutzbar sind nur die Werkzeuge von Chickxel und, wenn du darum bittest, die Websuche. Deine Dateien bleiben unberührt, Befehle werden nicht ausgeführt, und deine eigenen Antigravity-Einstellungen und dein Verlauf bleiben getrennt.
+
 ### 20 neue offizielle Effekte im Store
 - Der Online-Store hat 20 neue offizielle Skript-Effekte: Schwindelsterne, Schlafende Zzz, Emote-Pop, Heilaura, Trefferfunke, Cartoon-Puff, Landestaub, Speedlines, Schildblase, Magischer Kreis, Seele entweicht, Neonschild, Pixel-Sortierung, Bewegungsunschärfe, Retro-Palette, Tag-Nacht-Zyklus, Laufende Ameisen, Abklingzeit-Uhr, Rankenwuchs und Im Wasser stehen.
 - Jeder hat eigene Einstellungen (Position, Größe, Tempo und Farben, die du in Verläufe umwandeln kannst) sowie Name, Beschreibung und Einstellungsnamen in jeder App-Sprache.

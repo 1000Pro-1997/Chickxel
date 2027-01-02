@@ -4,6 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
 using Chickxel.App.Localization;
+using Chickxel.Core.IO;
 
 namespace Chickxel.App.Ai;
 
@@ -162,6 +163,8 @@ internal static class AiStatusProbe
             return await CheckClaudeMcpAsync(path, mcp, cancellationToken).ConfigureAwait(false);
         if (provider.Id == "gemini")
             return await CheckGeminiMcpAsync(path, mcp, cancellationToken).ConfigureAwait(false);
+        if (provider.Id == "antigravity")
+            return await Dispatcher.UIThread.InvokeAsync(() => CheckAntigravityMcpAsync(path, mcp, cancellationToken)).ConfigureAwait(false);
 
         try { mcp.Start(); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidOperationException)
@@ -220,6 +223,54 @@ internal static class AiStatusProbe
         return line.EndsWith("- Connected", StringComparison.Ordinal)
             ? (AiHealthLevel.Ok, null)
             : (AiHealthLevel.Error, line);
+    }
+
+    /// <summary>
+    /// 채팅과 같은 방식(<see cref="AcpConnection"/>)으로 agy를 띄워 빈 세션을 열고 Chickxel 서버의 도구 목록을 받아 가는지 본다. 메시지를 보내지 않으므로 사용량이 들지 않고,
+    /// 빈 대화가 대화 기록에 남지 않게 잠깐 쓸 폴더에서 돌린 뒤 지운다. UI 스레드에서 부른다.
+    /// </summary>
+    private static async Task<(AiHealthLevel Level, string? Error)> CheckAntigravityMcpAsync(
+        string path, McpServer mcp, CancellationToken cancellationToken)
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "chickxel-antigravity-check-" + Guid.NewGuid().ToString("N"));
+        var opened = new TaskCompletionSource<(AiHealthLevel, string?)>(TaskCreationOptions.RunContinuationsAsynchronously);
+        AcpConnection? connection = null;
+        var since = mcp.Counters;
+        try
+        {
+            mcp.Start();
+            AntigravityConfig.WriteAgents();
+            AntigravityConfig.WriteMcpConfig(folder, mcp, McpScope.Full);
+            connection = new AcpConnection(path, AntigravityProtocol.AgentName(false), folder, _ => { }, _ => false,
+                (code, tail) => opened.TrySetResult((AiHealthLevel.Error, tail.Length > 0 ? tail : UiStrings.FormatAiStatus_CliExitNoOutput(code: code))));
+            connection.Initialize((_, error) =>
+            {
+                if (error is not null) opened.TrySetResult((AiHealthLevel.Error, error.Message));
+                else
+                    connection.Request("session/new", new JsonObject { ["cwd"] = AntigravityConfig.WorkFolder, ["mcpServers"] = new JsonArray() }, (_, failure) =>
+                    {
+                        // 로그인 전이면 세션을 열 수 없다: 로그인은 따로 보이므로 연결 오류로 치지 않는다.
+                        if (failure is not null)
+                            opened.TrySetResult(AntigravityConfig.IsAuthError(failure.Code, failure.Message) ? (AiHealthLevel.Info, null) : (AiHealthLevel.Error, failure.Message));
+                        else opened.TrySetResult(mcp.ToolsListedSince(since) ? (AiHealthLevel.Ok, null) : (AiHealthLevel.Error, mcp.DescribeProblem(since, null)));
+                    });
+            });
+            return await opened.Task.WaitAsync(TimeSpan.FromSeconds(30), cancellationToken).ConfigureAwait(true);
+        }
+        catch (TimeoutException)
+        {
+            return (AiHealthLevel.Error, mcp.DescribeProblem(since, null));
+        }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            return (AiHealthLevel.Error, e.Message);
+        }
+        finally
+        {
+            if (connection is not null) await connection.CloseAsync().ConfigureAwait(true);
+            try { if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { /* 임시 폴더라 남아도 괜찮다 */ }
+        }
     }
 
     /// <summary>

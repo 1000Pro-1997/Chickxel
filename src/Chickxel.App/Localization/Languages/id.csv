@@ -103,7 +103,7 @@ UiStrings.AiDraw_Generated,Gambar asli '{name}' telah dibuat. Tekan Konversi unt
 UiStrings.AiDraw_Job_Missing,"Catatan pembuatan untuk hasil ini telah dihapus, sehingga jendela Pikselkan tidak dapat dibuka.","The generation record for this result was deleted, so the Pixelate window can't be opened."
 UiStrings.AiDraw_Mode_Auto,Otomatis,Auto
 UiStrings.AiDraw_Mode_Auto_Text,"Di Codex, ""Hanya file saat ini"" mengedit piksel secara langsung; selain itu, pembuatan gambar dicoba terlebih dahulu. Gambar asli yang dibuat muncul di obrolan; tekan Konversi untuk mengubahnya sendiri menjadi pixel art di jendela Pikselkan. Untuk animasi, frame yang dibuat dirangkai menjadi GIF animasi dan disusun sebagai satu gambar asli. Jika pembuatan gagal, permintaan yang sama digambar dengan alat piksel. Claude menggambar piksel secara langsung.","In Codex, ""Current file only"" edits pixels directly; otherwise image generation is tried first. The generated original appears in the chat; press Convert to turn it into pixel art yourself in the Pixelate window. For animations, the generated frames are assembled into an animated GIF and lined up as one original. If generation fails, the same request is drawn with pixel tools. Claude draws pixels directly."
-UiStrings.AiDraw_Mode_ClaudeWarning,"Claude tidak dapat membuat gambar, sehingga ia menggambar piksel secara langsung. Pembuatan gambar tersedia di tab Codex dan tab Gemini (beta).","Claude can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
+UiStrings.AiDraw_Mode_ClaudeWarning,"AI ini tidak dapat membuat gambar, sehingga ia menggambar piksel secara langsung. Pembuatan gambar tersedia di tab Codex dan tab Gemini (beta).","This AI can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
 UiStrings.AiDraw_Mode_Direct,Gambar piksel secara langsung,Draw pixels directly
 UiStrings.AiDraw_Mode_Direct_Text,AI menempatkan piksel satu per satu dengan alat piksel. Paling cocok untuk perbaikan kecil dan pengeditan presisi tingkat piksel.,The AI places pixels one by one with the pixel tools. Best for small fixes and exact pixel-level edits.
 UiStrings.AiDraw_Mode_Generate,Buat gambar → pikselkan,Generate image → pixelate
@@ -307,6 +307,13 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: memindahkan layer ""{name}"" beserta 
 UiStrings.AiTree_NoLayerNamed,"parent: tidak ada layer bernama ""{name}"" — periksa nama layer dengan get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,tingkat teratas (tanpa induk),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Disimpan sebagai efek skrip pribadi ""{name}"" ({id}) dan dibuka di Effect Maker. Pengguna menerbitkannya secara online dengan Unggah di jendela tersebut.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Antigravity_AccountText,"akun Google Anda (gratis, atau paket seperti Google AI Pro atau Ultra)","your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_Auth_Google,Akun Google,Google account
+UiStrings.Antigravity_ChooserTip,"Antigravity (beta): mengobrol melalui Antigravity CLI (agy) di komputer ini dan login Google-nya, memakai batas Antigravity akun tersebut. Program ini berbeda dari Gemini CLI. Chickxel tidak pernah membaca data login Anda.","Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
+UiStrings.Antigravity_Model_Default,Default · model default akun Anda,Default · your account's default model
+UiStrings.Antigravity_Model_DefaultTip,Memakai model default yang ditetapkan Antigravity untuk akun Anda. Model yang tersedia bergantung pada paket Anda.,Uses the default model Antigravity sets for your account. Available models depend on your plan.
+UiStrings.Antigravity_PathExample,mis. {path},e.g. {path}
+UiStrings.Antigravity_ToolBlocked,Alat di luar Chickxel diblokir: {tool},Blocked a tool outside Chickxel: {tool}
 UiStrings.Assets_ContentsBrushes,Kuas: {0},Brushes: {0}
 UiStrings.Assets_FilterBrushes,Kuas,Brushes
 UiStrings.Assets_KindBrush,Kuas,Brush

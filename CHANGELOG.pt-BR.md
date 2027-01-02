@@ -4,6 +4,12 @@ Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títu
 
 ## v1.14.179 (2027-01-02)
 
+### Google Antigravity na lista de IA (beta)
+- Escolha **Antigravity (beta)** na lista de IA para desenhar e editar com sua conta do Google (gratuita ou com um plano como Google AI Pro ou Ultra). Não é preciso chave de API.
+- Ele usa a CLI do Antigravity (`agy`) instalada no seu computador. Se ela ainda não estiver instalada, a janela de chat ajuda a instalar e a entrar na conta.
+- Escolha o modelo (Gemini, Claude e outros que sua conta oferecer) e o esforço. O anel no topo mostra quanto do limite do seu plano já foi usado.
+- Ele só pode usar as ferramentas do Chickxel e, quando você pede, a pesquisa na web. Não mexe nos seus arquivos nem executa comandos, e não se mistura com as suas configurações e o seu histórico do Antigravity.
+
 ### 20 novos efeitos oficiais na loja
 - A loja online tem 20 novos efeitos de script oficiais: Estrelas de tontura, Zzz dormindo, Emote saltitante, Aura de cura, Faísca de impacto, Puf de fumaça, Poeira de aterrissagem, Linhas de velocidade, Bolha de escudo, Círculo mágico, Alma saindo, Letreiro neon, Ordenação de pixels, Desfoque de movimento, Paleta retrô, Ciclo dia e noite, Formigas marchando, Relógio de recarga, Trepadeira crescendo e Dentro d'água.
 - Cada um tem suas próprias configurações (posição, tamanho, velocidade e cores que podem virar degradês) e nome, descrição e configurações em todos os idiomas do app.

@@ -103,7 +103,7 @@ UiStrings.AiDraw_Generated,Se generó el original de '{name}'. Pulsa Convertir p
 UiStrings.AiDraw_Job_Missing,"Se eliminó el registro de generación de este resultado, así que no se puede abrir la ventana Pixelar.","The generation record for this result was deleted, so the Pixelate window can't be opened."
 UiStrings.AiDraw_Mode_Auto,Automático,Auto
 UiStrings.AiDraw_Mode_Auto_Text,"En Codex, con ""Solo el archivo actual"" se editan los píxeles directamente; si no, primero se intenta generar una imagen. El original generado aparece en el chat; pulsa Convertir para pasarlo tú mismo a pixel art en la ventana Pixelar. En las animaciones, los frames generados se combinan en un GIF animado y se alinean como un solo original. Si la generación falla, la misma petición se dibuja con las herramientas de píxeles. Claude dibuja los píxeles directamente.","In Codex, ""Current file only"" edits pixels directly; otherwise image generation is tried first. The generated original appears in the chat; press Convert to turn it into pixel art yourself in the Pixelate window. For animations, the generated frames are assembled into an animated GIF and lined up as one original. If generation fails, the same request is drawn with pixel tools. Claude draws pixels directly."
-UiStrings.AiDraw_Mode_ClaudeWarning,"Claude no puede crear imágenes, así que dibuja los píxeles directamente. La generación de imágenes está disponible en la pestaña Codex y en la pestaña Gemini (beta).","Claude can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
+UiStrings.AiDraw_Mode_ClaudeWarning,"Esta IA no puede crear imágenes, así que dibuja los píxeles directamente. La generación de imágenes está disponible en la pestaña Codex y en la pestaña Gemini (beta).","This AI can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
 UiStrings.AiDraw_Mode_Direct,Dibujar píxeles directamente,Draw pixels directly
 UiStrings.AiDraw_Mode_Direct_Text,La IA coloca los píxeles uno a uno con las herramientas de píxeles. Ideal para pequeños retoques y ediciones exactas a nivel de píxel.,The AI places pixels one by one with the pixel tools. Best for small fixes and exact pixel-level edits.
 UiStrings.AiDraw_Mode_Generate,Generar imagen → pixelar,Generate image → pixelate
@@ -307,6 +307,13 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: capa ""{name}"" movida junto con sus 
 UiStrings.AiTree_NoLayerNamed,"parent: no hay ninguna capa llamada ""{name}""; revisa los nombres de capa con get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,el nivel superior (sin padre),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Guardado como efecto de script personal ""{name}"" ({id}) y abierto en el Creador de efectos. El usuario lo publica en línea con Subir en esa ventana.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Antigravity_AccountText,tu cuenta de Google (gratuita o con un plan como Google AI Pro o Ultra),"your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_Auth_Google,Cuenta de Google,Google account
+UiStrings.Antigravity_ChooserTip,"Antigravity (beta): conversa mediante la Antigravity CLI (agy) de este equipo y su inicio de sesión de Google, y usa los límites de Antigravity de esa cuenta. Es un programa distinto de Gemini CLI. Chickxel nunca lee tus datos de inicio de sesión.","Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
+UiStrings.Antigravity_Model_Default,Predeterminado · modelo predeterminado de tu cuenta,Default · your account's default model
+UiStrings.Antigravity_Model_DefaultTip,Usa el modelo predeterminado que Antigravity asigna a tu cuenta. Los modelos disponibles dependen de tu plan.,Uses the default model Antigravity sets for your account. Available models depend on your plan.
+UiStrings.Antigravity_PathExample,p. ej. {path},e.g. {path}
+UiStrings.Antigravity_ToolBlocked,Se bloqueó una herramienta ajena a Chickxel: {tool},Blocked a tool outside Chickxel: {tool}
 UiStrings.Assets_ContentsBrushes,Pinceles: {0},Brushes: {0}
 UiStrings.Assets_FilterBrushes,Pinceles,Brushes
 UiStrings.Assets_KindBrush,Pincel,Brush

@@ -4,6 +4,12 @@ File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang 
 
 ## v1.14.179 (2027-01-02)
 
+### Google Antigravity di daftar AI (beta)
+- Pilih **Antigravity (beta)** di daftar AI untuk menggambar dan mengedit dengan akun Google Anda (gratis, atau paket seperti Google AI Pro atau Ultra). Kunci API tidak diperlukan.
+- Fitur ini memakai Antigravity CLI (`agy`) yang terpasang di komputer Anda. Jika belum ada, jendela chat membantu Anda memasangnya dan masuk ke akun.
+- Pilih model (Gemini, Claude, dan lainnya yang tersedia di akun Anda) serta upayanya. Cincin di bagian atas menunjukkan seberapa banyak batas paket yang sudah terpakai.
+- Yang bisa dipakai hanya alat Chickxel dan, jika Anda minta, pencarian web. AI ini tidak bisa menyentuh file Anda atau menjalankan perintah, dan pengaturan serta riwayat Antigravity Anda sendiri tetap terpisah.
+
 ### 20 efek resmi baru di toko
 - Toko online punya 20 efek skrip resmi baru: Bintang pusing, Zzz tidur, Emote muncul, Aura penyembuhan, Percikan pukulan, Asap puf kartun, Debu mendarat, Garis kecepatan, Gelembung perisai, Lingkaran sihir, Jiwa keluar, Papan neon, Urutkan piksel, Blur gerak, Palet retro, Siklus siang-malam, Semut berbaris, Jam cooldown, Sulur tumbuh, dan Berendam di air.
 - Masing-masing punya pengaturan sendiri (posisi, ukuran, kecepatan, dan warna yang bisa dijadikan gradien), serta nama, deskripsi, dan nama pengaturan dalam semua bahasa aplikasi.

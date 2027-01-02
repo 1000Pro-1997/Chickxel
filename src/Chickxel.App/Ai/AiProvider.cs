@@ -95,20 +95,21 @@ public interface IChatSession : IDisposable
 }
 
 /// <summary>
-/// 채팅에 쓰는 AI CLI 하나(Claude Code / Codex / Gemini CLI): 찾기·설치 안내·로그인·모델 목록·대화 만들기.
+/// 채팅에 쓰는 AI CLI 하나(Claude Code / Codex / Antigravity CLI / Gemini CLI): 찾기·설치 안내·로그인·모델 목록·대화 만들기.
 /// 로그인 정보는 각 CLI가 보관하며 Chickxel은 읽지 않는다.
 /// </summary>
 public abstract class AiProvider
 {
     public static readonly AiProvider Claude = new ClaudeProvider();
     public static readonly AiProvider Codex = new CodexProvider();
+    public static readonly AiProvider Antigravity = new AntigravityProvider();
     public static readonly AiProvider Gemini = new GeminiProvider();
 
-    /// <summary>채팅 창 AI 목록 순서: CLI 셋, 그 뒤에 API로 직접 부르는 AI(베타 — <see cref="ApiProvider"/>).</summary>
-    public static IReadOnlyList<AiProvider> All { get; } = [Claude, Codex, Gemini, .. ApiProvider.All];
+    /// <summary>채팅 창 AI 목록 순서: CLI 넷, 그 뒤에 API로 직접 부르는 AI(베타 — <see cref="ApiProvider"/>).</summary>
+    public static IReadOnlyList<AiProvider> All { get; } = [Claude, Codex, Antigravity, Gemini, .. ApiProvider.All];
 
     /// <summary>CLI로 부르는 AI(설치·로그인·업데이트 점검 대상).</summary>
-    public static IReadOnlyList<AiProvider> Clis { get; } = [Claude, Codex, Gemini];
+    public static IReadOnlyList<AiProvider> Clis { get; } = [Claude, Codex, Antigravity, Gemini];
 
     /// <summary>설정 값으로 찾는다(모르는 값·null = Claude).</summary>
     public static AiProvider FromId(string? id) => All.FirstOrDefault(p => p.Id == id) ?? Claude;
@@ -142,8 +143,8 @@ public abstract class AiProvider
     public abstract IReadOnlyList<(string Title, string Command)> InstallCommands { get; }
     /// <summary>경로 직접 지정 칸의 예.</summary>
     public abstract string PathExample { get; }
-    /// <summary>최신 버전을 확인할 npm 패키지(<see cref="AiUpdateCheck"/>).</summary>
-    public abstract string NpmPackage { get; }
+    /// <summary>최신 버전을 확인할 npm 패키지(<see cref="AiUpdateCheck"/>). null = 스스로 업데이트하는 CLI라 확인하지 않음.</summary>
+    public abstract string? NpmPackage { get; }
 
     public abstract string? GetPathOverride(AppSettings settings);
     public abstract void SetPathOverride(AppSettings settings, string? path);

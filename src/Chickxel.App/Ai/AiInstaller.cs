@@ -13,8 +13,10 @@ internal static partial class AiInstaller
     /// <summary>터미널에서 실행할 일(확인 창에 보임). <paramref name="login"/>이 아니면 마지막 "설치 성공 후: … login" 줄을 뺀다.</summary>
     internal static string Preview(AiProvider provider, bool login = true)
     {
-        var text = provider.Id == "claude"
-            ? OperatingSystem.IsWindows() ? UiStrings.S_AiInstaller_Preview_A6B5B3079B : UiStrings.S_AiInstaller_Preview_91DCED206B
+        if (provider == AiProvider.Antigravity && provider.LocateAutomatically() is not null)
+            return login ? AntigravityUpdate + "\n" + AfterInstall(provider) : AntigravityUpdate;
+        var text = HasOwnInstaller(provider)
+            ? OperatingSystem.IsWindows() ? ForProvider(provider, UiStrings.S_AiInstaller_Preview_A6B5B3079B) : ForProvider(provider, UiStrings.S_AiInstaller_Preview_91DCED206B)
             : ForProvider(provider, OperatingSystem.IsWindows() ? UiStrings.S_AiInstaller_Preview_AD9D1D8075 : UiStrings.S_AiInstaller_Preview_425F99142F);
         return login ? text : text[..Math.Max(0, text.TrimEnd().LastIndexOf('\n'))].TrimEnd();
     }
@@ -34,7 +36,7 @@ internal static partial class AiInstaller
             Directory.CreateDirectory(dir);
             // 한 번 연 설치 창의 스크립트를 다음 설치 시 덮어쓰지 않는다.
             var script = Path.Combine(dir, $"install-{provider.Id}-{Guid.NewGuid():N}" + (OperatingSystem.IsWindows() ? ".cmd" : ".command"));
-            if (OperatingSystem.IsWindows() && provider.Id != "claude")
+            if (OperatingSystem.IsWindows() && !HasOwnInstaller(provider))
                 File.WriteAllText(script + ".ps1", WindowsNodeScript
                     .Replace("__NODE_FOLDER_EXISTS__", PowerShellLiteral(UiStrings.AiInstaller_NodeFolderExists).Replace("{path}", "' + $target + '"))
                     .Replace("__NODE_LTS_MISSING__", PowerShellLiteral(UiStrings.AiInstaller_NodeLtsMissing))
@@ -71,13 +73,30 @@ internal static partial class AiInstaller
 
     private static string PowerShellLiteral(string text) => "'" + text.Replace("'", "''") + "'";
 
+    /// <summary>이미 깔린 Antigravity CLI의 업데이트 명령(공식 설치 스크립트는 이미 있으면 아무 일도 하지 않음).</summary>
+    private const string AntigravityUpdate = "agy update";
+
+    /// <summary>npm이 아니라 공식 설치 스크립트로 까는 CLI인지.</summary>
+    private static bool HasOwnInstaller(AiProvider provider) => provider.Id is "claude" or "antigravity";
+
+    /// <summary>설치 안내의 마지막 줄("설치 성공 후: … login").</summary>
+    private static string AfterInstall(AiProvider provider)
+        => ForProvider(provider, UiStrings.S_AiInstaller_Preview_91DCED206B).TrimEnd() is var text ? text[(text.LastIndexOf('\n') + 1)..] : "";
+
     /// <summary>
-    /// npm으로 까는 CLI의 설치 글: Codex 글 그대로, Gemini CLI는 패키지·명령 이름만 바꾸고 로그인 명령 대신 대화형 <c>gemini</c>를 띄운다
-    /// (Gemini CLI는 처음 띄울 때 인증 방식을 묻는다).
+    /// 설치 글을 그 CLI에 맞춘다: Claude Code·Codex 글은 그대로, Gemini CLI는 Codex 글에서 패키지·명령 이름만 바꾸고 로그인 명령 대신 대화형 <c>gemini</c>를 띄운다
+    /// (Gemini CLI는 처음 띄울 때 인증 방식을 묻는다). Antigravity CLI는 Claude Code 글에서 설치 주소·폴더·명령을 바꾸고, 이미 로그인돼 있으면 로그인을 건너뛴다.
     /// </summary>
-    private static string ForProvider(AiProvider provider, string codexText) => provider.Id != "gemini" ? codexText
-        : codexText.Replace("@openai/codex", "@google/gemini-cli").Replace("codex login", "gemini")
-            .Replace("where codex", "where gemini").Replace("command -v codex", "command -v gemini");
+    private static string ForProvider(AiProvider provider, string text) => provider.Id switch
+    {
+        "gemini" => text.Replace("@openai/codex", "@google/gemini-cli").Replace("codex login", "gemini")
+            .Replace("where codex", "where gemini").Replace("command -v codex", "command -v gemini"),
+        "antigravity" => text.Replace("https://claude.ai/install.", "https://antigravity.google/cli/install.")
+            .Replace(@"%USERPROFILE%\.local\bin", @"%LOCALAPPDATA%\agy\bin")
+            .Replace("call claude auth login", "call agy login --status >nul 2>nul || call agy login").Replace("claude auth login", "agy login")
+            .Replace("where claude", "where agy").Replace("command -v claude", "command -v agy"),
+        _ => text,
+    };
 
     private static string ShellQuote(string text) => "'" + text.Replace("'", "'\\''") + "'";
 
@@ -95,8 +114,10 @@ internal static partial class AiInstaller
     private static string WindowsScript(AiProvider provider, bool login)
     {
         var script = ForProvider(provider, UiStrings.ResourceManager.GetString(
-            provider.Id == "claude" ? "S_AiInstaller_WindowsScript_CF3206EDC2" : "S_AiInstaller_WindowsScript_60DF0BBF87",
+            HasOwnInstaller(provider) ? "S_AiInstaller_WindowsScript_CF3206EDC2" : "S_AiInstaller_WindowsScript_60DF0BBF87",
             System.Globalization.CultureInfo.InvariantCulture)!.ReplaceLineEndings("\n"));
+        if (provider == AiProvider.Antigravity && provider.LocateAutomatically() is { } installed)
+            script = InstallLine().Replace(script, _ => $"call \"{installed}\" update\n");
         if (!login) script = LoginLines().Replace(script, "");
         var start = "chcp 65001 >nul\n";
         script = script.Replace(start, start + "set \"PSModulePath=\"\n" + BatchMessage(UiStrings.FormatAiInstaller_Starting(product: provider.ProductName)) + "\n");
@@ -105,8 +126,12 @@ internal static partial class AiInstaller
     }
 
     /// <summary>Windows 설치 스크립트의 로그인 두 줄(로그인 명령과 실패 검사).</summary>
-    [System.Text.RegularExpressions.GeneratedRegex(@"^call (?:claude auth login|codex login|gemini)\r?\nif errorlevel 1 goto failed\r?\n", System.Text.RegularExpressions.RegexOptions.Multiline)]
+    [System.Text.RegularExpressions.GeneratedRegex(@"^call (?:claude auth login|codex login|gemini|agy login --status [^\r\n]*)\r?\nif errorlevel 1 goto failed\r?\n", System.Text.RegularExpressions.RegexOptions.Multiline)]
     private static partial System.Text.RegularExpressions.Regex LoginLines();
+
+    /// <summary>공식 설치 스크립트를 돌리는 줄.</summary>
+    [System.Text.RegularExpressions.GeneratedRegex(@"^powershell -NoProfile -Command ""irm [^\r\n]*\r?\n", System.Text.RegularExpressions.RegexOptions.Multiline)]
+    private static partial System.Text.RegularExpressions.Regex InstallLine();
 
     /// <summary>winget이 없는 Windows에서도 관리자 권한 없이 공식 Node.js LTS와 npm을 설치한다.</summary>
     private const string WindowsNodeScript = """
@@ -146,6 +171,16 @@ internal static partial class AiInstaller
               command -v claude >/dev/null 2>&1 || fail
               claude auth login || fail
               """
+            : provider.Id == "antigravity"
+            ? $$"""
+              if command -v agy >/dev/null 2>&1; then
+                {{AntigravityUpdate}} || fail
+              else
+                {{AntigravityConfig.UnixInstall}} || fail
+              fi
+              command -v agy >/dev/null 2>&1 || fail
+              agy login --status >/dev/null 2>&1 || agy login || fail
+              """
             : ForProvider(provider, """
               if ! command -v npm >/dev/null 2>&1; then
                 if command -v brew >/dev/null 2>&1; then
@@ -166,7 +201,8 @@ internal static partial class AiInstaller
               """);
         // 업데이트는 로그인 줄을 빼고 업데이트 안내로 끝낸다. 원문 줄 끝은 체크아웃에 따라 CRLF일 수 있어 LF로 맞춘다(bash는 CR을 명령의 일부로 읽음).
         if (!login) setup = string.Join('\n', setup.ReplaceLineEndings("\n").Split('\n').Where(l => l.TrimStart() is var t
-            && !t.StartsWith("claude auth login", StringComparison.Ordinal) && !t.StartsWith("codex login", StringComparison.Ordinal) && !t.StartsWith("gemini ||", StringComparison.Ordinal)));
+            && !t.StartsWith("claude auth login", StringComparison.Ordinal) && !t.StartsWith("codex login", StringComparison.Ordinal) && !t.StartsWith("gemini ||", StringComparison.Ordinal)
+            && !t.StartsWith("agy login", StringComparison.Ordinal)));
         return ("#!/bin/bash\nexport PATH=\"$HOME/.local/bin:$HOME/.npm-global/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\"\n" +
                 "fail() { printf '%s\\n' " + ShellQuote(login ? UiStrings.AiInstaller_LoginFailed : UiStrings.AiInstaller_UpdateFailed) + "; exit 1; }\n" +
                 "printf '%s\\n' " + ShellQuote(UiStrings.FormatAiInstaller_Starting(product: provider.ProductName)) + "\n" +

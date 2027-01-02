@@ -4,6 +4,12 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 
 ## v1.14.179 (2027-01-02)
 
+### Google Antigravity in the AI list (beta)
+- Pick **Antigravity (beta)** in the AI list to draw and edit with your Google account (free, or a plan such as Google AI Pro or Ultra). No API key is needed.
+- It uses the Antigravity CLI (`agy`) installed on your computer. If it isn't there yet, the chat window helps you install it and sign in.
+- Choose the model (Gemini, Claude and others your account offers) and the effort. The ring at the top shows how much of your plan's limit you have used.
+- It can use only Chickxel's tools and, when you ask, web search. It can't touch your files or run commands, and your own Antigravity settings and history stay separate.
+
 ### 20 new official effects in the store
 - The online store has 20 new official script effects: Dizzy stars, Sleepy Zzz, Emote pop, Heal aura, Hit spark, Cartoon poof, Landing dust, Speed lines, Shield bubble, Magic circle, Soul rise, Neon sign, Pixel sort, Motion blur, Retro palette, Day-night cycle, Marching ants, Cooldown clock, Vine growth and Wading in water.
 - Each comes with its own settings (placement, size, speed, and colors you can turn into gradients) and with its name, description and setting names in every app language.

@@ -103,7 +103,7 @@ UiStrings.AiDraw_Generated,'{name}' orijinali üretildi. Piksel sanatına dönü
 UiStrings.AiDraw_Job_Missing,Bu sonucun üretim kaydı silindiği için Piksele Dönüştür penceresi açılamıyor.,"The generation record for this result was deleted, so the Pixelate window can't be opened."
 UiStrings.AiDraw_Mode_Auto,Otomatik,Auto
 UiStrings.AiDraw_Mode_Auto_Text,"Codex'te ""Yalnızca geçerli dosya"" pikselleri doğrudan düzenler; aksi halde önce resim üretimi denenir. Üretilen orijinal sohbette görünür; Piksele Dönüştür penceresinde kendiniz piksel sanatına dönüştürmek için Dönüştür'e basın. Animasyonlarda üretilen kareler animasyonlu bir GIF olarak birleştirilip tek bir orijinal halinde sıralanır. Üretim başarısız olursa aynı istek piksel araçlarıyla çizilir. Claude pikselleri doğrudan çizer.","In Codex, ""Current file only"" edits pixels directly; otherwise image generation is tried first. The generated original appears in the chat; press Convert to turn it into pixel art yourself in the Pixelate window. For animations, the generated frames are assembled into an animated GIF and lined up as one original. If generation fails, the same request is drawn with pixel tools. Claude draws pixels directly."
-UiStrings.AiDraw_Mode_ClaudeWarning,"Claude resim oluşturamaz, bu yüzden pikselleri doğrudan çizer. Resim üretimi Codex sekmesinde ve Gemini (beta) sekmesinde kullanılabilir.","Claude can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
+UiStrings.AiDraw_Mode_ClaudeWarning,"Bu yapay zekâ resim oluşturamaz, bu yüzden pikselleri doğrudan çizer. Resim üretimi Codex sekmesinde ve Gemini (beta) sekmesinde kullanılabilir.","This AI can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
 UiStrings.AiDraw_Mode_Direct,Pikselleri doğrudan çiz,Draw pixels directly
 UiStrings.AiDraw_Mode_Direct_Text,Yapay zekâ pikselleri piksel araçlarıyla tek tek yerleştirir. Küçük düzeltmeler ve piksel düzeyinde kesin düzenlemeler için en iyisidir.,The AI places pixels one by one with the pixel tools. Best for small fixes and exact pixel-level edits.
 UiStrings.AiDraw_Mode_Generate,Resim üret → piksele dönüştür,Generate image → pixelate
@@ -307,6 +307,13 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: ""{name}"" katmanı {descendants} alt
 UiStrings.AiTree_NoLayerNamed,"parent: ""{name}"" adlı katman yok — katman adlarını get_document ile kontrol edin","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,en üst düzey (üst öğe yok),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"""{name}"" ({id}) kişisel betik efekti olarak kaydedildi ve Efekt Oluşturucu'da açıldı. Kullanıcı onu o penceredeki Yükle ile çevrimiçi yayımlar.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Antigravity_AccountText,Google hesabınız (ücretsiz veya Google AI Pro ya da Ultra gibi bir plan),"your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_Auth_Google,Google hesabı,Google account
+UiStrings.Antigravity_ChooserTip,"Antigravity (beta): bu bilgisayardaki Antigravity CLI (agy) ve onun Google oturumu üzerinden sohbet eder, o hesabın Antigravity sınırlarını kullanır. Gemini CLI'den farklı bir programdır. Chickxel oturum bilgilerinizi asla okumaz.","Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
+UiStrings.Antigravity_Model_Default,Varsayılan · hesabınızın varsayılan modeli,Default · your account's default model
+UiStrings.Antigravity_Model_DefaultTip,Antigravity'nin hesabınız için belirlediği varsayılan modeli kullanır. Kullanılabilir modeller planınıza bağlıdır.,Uses the default model Antigravity sets for your account. Available models depend on your plan.
+UiStrings.Antigravity_PathExample,ör. {path},e.g. {path}
+UiStrings.Antigravity_ToolBlocked,Chickxel dışındaki bir araç engellendi: {tool},Blocked a tool outside Chickxel: {tool}
 UiStrings.Assets_ContentsBrushes,Fırçalar: {0},Brushes: {0}
 UiStrings.Assets_FilterBrushes,Fırçalar,Brushes
 UiStrings.Assets_KindBrush,Fırça,Brush

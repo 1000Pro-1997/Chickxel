@@ -103,7 +103,7 @@ UiStrings.AiDraw_Generated,「{name}」の元画像を生成しました。[変�
 UiStrings.AiDraw_Job_Missing,この結果の生成記録が削除されたため、ピクセル化ウィンドウを開けません。,"The generation record for this result was deleted, so the Pixelate window can't be opened."
 UiStrings.AiDraw_Mode_Auto,自動,Auto
 UiStrings.AiDraw_Mode_Auto_Text,Codex では、「現在のファイルのみ」がオンのときはピクセルを直接編集し、それ以外は画像生成を先に試みます。生成した元画像はチャットに表示され、[変換] を押すとピクセル化ウィンドウで自分でピクセルアートに変換できます。アニメーションは生成したフレームをアニメーション GIF にまとめ、1 つの元画像として並べます。生成に失敗した場合は、同じリクエストをピクセルツールで描きます。Claude はピクセルを直接描きます。,"In Codex, ""Current file only"" edits pixels directly; otherwise image generation is tried first. The generated original appears in the chat; press Convert to turn it into pixel art yourself in the Pixelate window. For animations, the generated frames are assembled into an animated GIF and lined up as one original. If generation fails, the same request is drawn with pixel tools. Claude draws pixels directly."
-UiStrings.AiDraw_Mode_ClaudeWarning,Claude は画像を生成できないため、ピクセルを直接描きます。画像生成は Codex タブと Gemini（ベータ）タブで利用できます。,"Claude can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
+UiStrings.AiDraw_Mode_ClaudeWarning,この AI は画像を生成できないため、ピクセルを直接描きます。画像生成は Codex タブと Gemini（ベータ）タブで利用できます。,"This AI can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
 UiStrings.AiDraw_Mode_Direct,ピクセルを直接描く,Draw pixels directly
 UiStrings.AiDraw_Mode_Direct_Text,AI がピクセルツールで 1 ピクセルずつ配置します。小さな修正やピクセル単位の正確な編集に最適です。,The AI places pixels one by one with the pixel tools. Best for small fixes and exact pixel-level edits.
 UiStrings.AiDraw_Mode_Generate,画像生成 → ピクセル化,Generate image → pixelate
@@ -307,6 +307,13 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: レイヤー ""{name}"" を子孫 {de
 UiStrings.AiTree_NoLayerNamed,"parent: ""{name}"" という名前のレイヤーはありません — get_document でレイヤー名を確認してください","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,最上位(親なし),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"個人用スクリプトエフェクト ""{name}"" ({id}) として保存し、Effect Makerで開きました。オンラインへの公開は、ユーザーがそのウィンドウのアップロードで行います。","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Antigravity_AccountText,Googleアカウント（無料、またはGoogle AI Pro・Ultraなどのプラン）,"your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_Auth_Google,Googleアカウント,Google account
+UiStrings.Antigravity_ChooserTip,Antigravity（ベータ）：このコンピューターのAntigravity CLI（agy）とそのGoogleログインで会話し、そのアカウントのAntigravityの利用上限を使います。Gemini CLIとは別のプログラムです。Chickxelがログイン情報を読み取ることはありません。,"Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
+UiStrings.Antigravity_Model_Default,既定 · アカウントの既定モデル,Default · your account's default model
+UiStrings.Antigravity_Model_DefaultTip,Antigravityがアカウントに設定している既定のモデルを使います。利用できるモデルはプランによって異なります。,Uses the default model Antigravity sets for your account. Available models depend on your plan.
+UiStrings.Antigravity_PathExample,例: {path},e.g. {path}
+UiStrings.Antigravity_ToolBlocked,Chickxelの外のツールのためブロックしました: {tool},Blocked a tool outside Chickxel: {tool}
 UiStrings.Assets_ContentsBrushes,ブラシ: {0},Brushes: {0}
 UiStrings.Assets_FilterBrushes,ブラシ,Brushes
 UiStrings.Assets_KindBrush,ブラシ,Brush

@@ -4,6 +4,12 @@ Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başl
 
 ## v1.14.179 (2027-01-02)
 
+### Yapay zekâ listesinde Google Antigravity (beta)
+- Google hesabınızla (ücretsiz veya Google AI Pro ya da Ultra gibi bir plan) çizmek ve düzenlemek için yapay zekâ listesinden **Antigravity (beta)** seçeneğini seçin. API anahtarı gerekmez.
+- Bilgisayarınızda kurulu olan Antigravity CLI'yi (`agy`) kullanır. Henüz kurulu değilse sohbet penceresi kurmanıza ve oturum açmanıza yardımcı olur.
+- Modeli (Gemini, Claude ve hesabınızın sunduğu diğerleri) ve eforu seçin. Üstteki halka, planınızın sınırının ne kadarını kullandığınızı gösterir.
+- Yalnızca Chickxel'in araçlarını ve siz istediğinizde web aramasını kullanabilir. Dosyalarınıza dokunamaz, komut çalıştıramaz; kendi Antigravity ayarlarınız ve geçmişiniz ayrı kalır.
+
 ### Mağazada 20 yeni resmî efekt
 - Çevrimiçi mağazada 20 yeni resmî betik efekti var: Sersemlik yıldızları, Uykulu Zzz, Duygu simgesi, İyileşme aurası, Vuruş kıvılcımı, Çizgi film pufu, İniş tozu, Hız çizgileri, Kalkan balonu, Büyü çemberi, Ruh çıkışı, Neon tabela, Piksel sıralama, Hareket bulanıklığı, Retro palet, Gece-gündüz döngüsü, Yürüyen karıncalar, Bekleme saati, Büyüyen sarmaşık ve Suya girmiş.
 - Her birinin kendi ayarları (konum, boyut, hız ve gradyana çevrilebilen renkler) vardır; adı, açıklaması ve ayar adları uygulamanın tüm dillerinde görünür.

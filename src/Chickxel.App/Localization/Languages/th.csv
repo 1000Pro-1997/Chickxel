@@ -103,7 +103,7 @@ UiStrings.AiDraw_Generated,สร้างต้นฉบับ '{name}' แล�
 UiStrings.AiDraw_Job_Missing,บันทึกการสร้างของผลลัพธ์นี้ถูกลบแล้ว จึงไม่สามารถเปิดหน้าต่างทำเป็นพิกเซลได้,"The generation record for this result was deleted, so the Pixelate window can't be opened."
 UiStrings.AiDraw_Mode_Auto,อัตโนมัติ,Auto
 UiStrings.AiDraw_Mode_Auto_Text,"ใน Codex หากเลือก ""เฉพาะไฟล์ปัจจุบัน"" จะแก้ไขพิกเซลโดยตรง มิฉะนั้นจะลองสร้างภาพก่อน ต้นฉบับที่สร้างจะแสดงในแชต กด แปลง เพื่อเปลี่ยนเป็นพิกเซลอาร์ตด้วยตัวเองในหน้าต่างทำเป็นพิกเซล สำหรับแอนิเมชัน เฟรมที่สร้างจะถูกรวมเป็น GIF เคลื่อนไหวและเรียงเป็นต้นฉบับเดียว หากการสร้างล้มเหลว คำขอเดียวกันจะถูกวาดด้วยเครื่องมือพิกเซล Claude วาดพิกเซลโดยตรง","In Codex, ""Current file only"" edits pixels directly; otherwise image generation is tried first. The generated original appears in the chat; press Convert to turn it into pixel art yourself in the Pixelate window. For animations, the generated frames are assembled into an animated GIF and lined up as one original. If generation fails, the same request is drawn with pixel tools. Claude draws pixels directly."
-UiStrings.AiDraw_Mode_ClaudeWarning,Claude สร้างภาพไม่ได้ จึงวาดพิกเซลโดยตรง การสร้างภาพใช้ได้ในแท็บ Codex และแท็บ Gemini (เบต้า),"Claude can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
+UiStrings.AiDraw_Mode_ClaudeWarning,AI นี้สร้างภาพไม่ได้ จึงวาดพิกเซลโดยตรง การสร้างภาพใช้ได้ในแท็บ Codex และแท็บ Gemini (เบต้า),"This AI can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
 UiStrings.AiDraw_Mode_Direct,วาดพิกเซลโดยตรง,Draw pixels directly
 UiStrings.AiDraw_Mode_Direct_Text,AI วางพิกเซลทีละจุดด้วยเครื่องมือพิกเซล เหมาะสำหรับการแก้ไขเล็กน้อยและการแก้ไขระดับพิกเซลที่แม่นยำ,The AI places pixels one by one with the pixel tools. Best for small fixes and exact pixel-level edits.
 UiStrings.AiDraw_Mode_Generate,สร้างภาพ → ทำเป็นพิกเซล,Generate image → pixelate
@@ -307,6 +307,13 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: ย้ายเลเยอร์ ""{
 UiStrings.AiTree_NoLayerNamed,"parent: ไม่มีเลเยอร์ชื่อ ""{name}"" — ตรวจสอบชื่อเลเยอร์ด้วย get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,ระดับบนสุด (ไม่มีพาเรนต์),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"บันทึกเป็นเอฟเฟกต์สคริปต์ส่วนตัว ""{name}"" ({id}) และเปิดใน Effect Maker แล้ว ผู้ใช้เผยแพร่ทางออนไลน์ได้ด้วยปุ่มอัปโหลดในหน้าต่างนั้น","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Antigravity_AccountText,บัญชี Google ของคุณ (ฟรี หรือแพ็กเกจอย่าง Google AI Pro หรือ Ultra),"your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_Auth_Google,บัญชี Google,Google account
+UiStrings.Antigravity_ChooserTip,Antigravity (เบต้า): สนทนาผ่าน Antigravity CLI (agy) บนคอมพิวเตอร์เครื่องนี้และการลงชื่อเข้าใช้ Google ของโปรแกรมนั้น โดยใช้ขีดจำกัด Antigravity ของบัญชีนั้น เป็นคนละโปรแกรมกับ Gemini CLI Chickxel จะไม่อ่านข้อมูลการลงชื่อเข้าใช้ของคุณ,"Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
+UiStrings.Antigravity_Model_Default,ค่าเริ่มต้น · โมเดลเริ่มต้นของบัญชี,Default · your account's default model
+UiStrings.Antigravity_Model_DefaultTip,ใช้โมเดลเริ่มต้นที่ Antigravity กำหนดให้บัญชีของคุณ โมเดลที่ใช้ได้ขึ้นอยู่กับแพ็กเกจของคุณ,Uses the default model Antigravity sets for your account. Available models depend on your plan.
+UiStrings.Antigravity_PathExample,เช่น {path},e.g. {path}
+UiStrings.Antigravity_ToolBlocked,บล็อกเครื่องมือภายนอก Chickxel แล้ว: {tool},Blocked a tool outside Chickxel: {tool}
 UiStrings.Assets_ContentsBrushes,แปรง: {0},Brushes: {0}
 UiStrings.Assets_FilterBrushes,แปรง,Brushes
 UiStrings.Assets_KindBrush,แปรง,Brush

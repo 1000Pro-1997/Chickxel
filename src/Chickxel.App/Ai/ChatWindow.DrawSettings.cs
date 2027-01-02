@@ -246,7 +246,7 @@ public sealed partial class ChatWindow
     };
 
     /// <summary>
-    /// 설정 칸을 설정 값과 보이는 탭에 맞춘다(Claude 탭이면 생성 선택지 옆 경고). <paramref name="checkCodex"/>면 Codex 설치·로그인 상태를 다시 본다.
+    /// 설정 칸을 설정 값과 보이는 탭에 맞춘다(그림을 만들지 못하는 AI면 생성 선택지 옆 경고). <paramref name="checkCodex"/>면 Codex 설치·로그인 상태를 다시 본다.
     /// </summary>
     private void RefreshDrawSettings(bool checkCodex = false)
     {

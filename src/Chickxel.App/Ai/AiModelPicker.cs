@@ -28,7 +28,7 @@ internal enum AiReadiness
 internal sealed class AiModelPicker : Button
 {
     /// <summary>칸 크기: 왼쪽 AI 목록 + 모델 목록 폭은 Flyout 틀의 최대 폭(테마 456px, 안쪽 여백 포함) 안에 들어가야 가로 스크롤이 생기지 않는다.</summary>
-    private const double RailWidth = 136, ListWidth = 290, ListHeight = 300;
+    private const double RailWidth = 160, ListWidth = 266, ListHeight = 300;
 
     private readonly AppSettings _settings;
     private readonly IReadOnlyList<AiProvider> _providers;

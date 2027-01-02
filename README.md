@@ -86,4 +86,4 @@
 
 Chickxel 자체 라이선스([LICENSE](LICENSE)): 소스는 공개하지만 오픈 소스는 아닙니다. 공식 릴리스는 상업적 작업을 포함해 누구나 무료로 쓸 수 있고, Chickxel로 만든 그림·에셋은 만든 사람의 것입니다. 소스는 읽고 빌드하고 개인용으로 고칠 수 있지만, 원본이나 고친 판을 다시 배포하거나 팔 수는 없습니다(허락받은 경우 제외). 기여한 코드·에셋은 저작권자가 Chickxel에 쓰고 라이선스를 정할 수 있습니다. v1.14.60까지와 이 라이선스로 바꾸기 전에 공개한 것은 MIT 그대로입니다. 영어 원문이 기준입니다.
 
-함께 쓰는 오픈 소스 구성 요소와 그 라이선스는 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)에 있습니다. AI 채팅 기능은 사용자의 Claude Code·Codex CLI 설치·로그인을 쓰며 Anthropic·OpenAI 이용 약관을 따릅니다.
+함께 쓰는 오픈 소스 구성 요소와 그 라이선스는 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)에 있습니다. AI 채팅 기능은 사용자의 Claude Code·Codex CLI·Antigravity CLI 설치·로그인을 쓰며 Anthropic·OpenAI·Google 이용 약관을 따릅니다.

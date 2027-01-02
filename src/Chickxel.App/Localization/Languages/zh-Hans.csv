@@ -103,7 +103,7 @@ UiStrings.AiDraw_Generated,已生成“{name}”原图。按“转换”将其�
 UiStrings.AiDraw_Job_Missing,此结果的生成记录已删除，无法打开像素化窗口。,"The generation record for this result was deleted, so the Pixelate window can't be opened."
 UiStrings.AiDraw_Mode_Auto,自动,Auto
 UiStrings.AiDraw_Mode_Auto_Text,在 Codex 中，开启“仅当前文件”时直接编辑像素；否则会先尝试生成图像。生成的原图显示在聊天中；按“转换”即可在像素化窗口中自行转为像素画。动画会将生成的帧组合成 GIF 动图，并排列为一张原图。生成失败时，会用像素工具绘制同一请求。Claude 直接绘制像素。,"In Codex, ""Current file only"" edits pixels directly; otherwise image generation is tried first. The generated original appears in the chat; press Convert to turn it into pixel art yourself in the Pixelate window. For animations, the generated frames are assembled into an animated GIF and lined up as one original. If generation fails, the same request is drawn with pixel tools. Claude draws pixels directly."
-UiStrings.AiDraw_Mode_ClaudeWarning,Claude 无法创建图像，因此会直接绘制像素。图像生成可在 Codex 标签页和 Gemini（测试版）标签页中使用。,"Claude can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
+UiStrings.AiDraw_Mode_ClaudeWarning,此 AI 无法创建图像，因此会直接绘制像素。图像生成可在 Codex 标签页和 Gemini（测试版）标签页中使用。,"This AI can't create images, so it draws pixels directly. Image generation is available in the Codex tab and the Gemini (beta) tab."
 UiStrings.AiDraw_Mode_Direct,直接绘制像素,Draw pixels directly
 UiStrings.AiDraw_Mode_Direct_Text,AI 使用像素工具逐个放置像素。最适合小修改和精确的像素级编辑。,The AI places pixels one by one with the pixel tools. Best for small fixes and exact pixel-level edits.
 UiStrings.AiDraw_Mode_Generate,生成图像 → 像素化,Generate image → pixelate
@@ -307,6 +307,13 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}：已将图层“{name}”连同其 {d
 UiStrings.AiTree_NoLayerNamed,parent：没有名为“{name}”的图层——请用 get_document 检查图层名称,"parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,顶层（无父级）,the top level (no parent)
 UiStrings.Ai_Asset_Saved,已保存为个人脚本效果“{name}”（{id}），并在效果制作器中打开。用户可通过该窗口中的“上传”将其发布到网上。,"Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
+UiStrings.Antigravity_AccountText,你的 Google 账号（免费版，或 Google AI Pro、Ultra 等套餐）,"your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_Auth_Google,Google 账号,Google account
+UiStrings.Antigravity_ChooserTip,Antigravity（测试版）：通过这台电脑上的 Antigravity CLI（agy）及其 Google 登录进行对话，使用该账号的 Antigravity 用量额度。它与 Gemini CLI 是不同的程序。Chickxel 不会读取你的登录信息。,"Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
+UiStrings.Antigravity_Model_Default,默认 · 账号的默认模型,Default · your account's default model
+UiStrings.Antigravity_Model_DefaultTip,使用 Antigravity 为你的账号设定的默认模型。可用模型因套餐而异。,Uses the default model Antigravity sets for your account. Available models depend on your plan.
+UiStrings.Antigravity_PathExample,例如：{path},e.g. {path}
+UiStrings.Antigravity_ToolBlocked,已阻止 Chickxel 之外的工具：{tool},Blocked a tool outside Chickxel: {tool}
 UiStrings.Assets_ContentsBrushes,画笔：{0},Brushes: {0}
 UiStrings.Assets_FilterBrushes,画笔,Brushes
 UiStrings.Assets_KindBrush,画笔,Brush
