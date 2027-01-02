@@ -2,6 +2,13 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.181 (2027-01-02)
+
+### Gắn xương và cho chuyển động bằng cách nhờ AI
+- Hãy nhờ trong khung trò chuyện AI, ví dụ "Gắn xương cho nhân vật này rồi tạo hoạt ảnh đi bộ và chạy", AI sẽ gắn xương vào một hình nhìn ngang và tạo hoạt ảnh đứng yên, đi bộ và chạy trong một tài liệu mới. Hình gốc không thay đổi.
+- Trước khi tạo hoạt ảnh, AI có thể xem xương và các khung hình dưới dạng ảnh, rồi sửa các phần bị chia sai và khớp bị lệch.
+- Tính năng này vẫn đang được hoàn thiện nên tên của nó nay có nhãn beta: **Chỉnh sửa > Gắn xương và cho chuyển động (beta)…**
+
 ## v1.14.180 (2027-01-02)
 
 ### Gắn xương cho một hình nhìn nghiêng và cho đi bộ, chạy

@@ -2,6 +2,13 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.181 (2027-01-02)
+
+### Yapay zekâdan isteyerek kemik yerleştirme ve canlandırma
+- Yapay zekâ sohbetine örneğin "Bu karaktere kemik yerleştir, yürüme ve koşma animasyonları yap" yazın; yapay zekâ yandan görünen tek bir resme kemik yerleştirir ve bekleme, yürüme ve koşma animasyonlarını yeni bir belge olarak yapar. Özgün resim değişmez.
+- Yapay zekâ, animasyonu yapmadan önce kemikleri ve kareleri resim olarak görüp yanlış ayrılmış parçaları ve kaymış eklemleri düzeltebilir.
+- Bu özellik hâlâ geliştirildiği için adına beta etiketi eklendi: **Düzen > Kemik yerleştir ve canlandır (beta)…**
+
 ## v1.14.180 (2027-01-02)
 
 ### Tek bir yandan görünüş çizimine kemik yerleştirip yürütme ve koşturma

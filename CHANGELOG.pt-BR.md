@@ -2,6 +2,13 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.181 (2027-01-02)
+
+### Colocar ossos e animar pedindo à IA
+- Peça no chat de IA, por exemplo, "Coloque ossos neste personagem e faça animações de andar e correr", e a IA coloca ossos em um desenho de perfil e cria animações de parado, andar e correr em um novo documento. O desenho original não muda.
+- Antes de criar a animação, a IA pode ver os ossos e os quadros como imagens e corrigir partes mal divididas e articulações fora do lugar.
+- O recurso ainda está sendo aprimorado, por isso o nome agora traz a marca beta: **Editar > Colocar ossos e animar (beta)…**
+
 ## v1.14.180 (2027-01-02)
 
 ### Coloque ossos em um único desenho de perfil e anime para andar e correr

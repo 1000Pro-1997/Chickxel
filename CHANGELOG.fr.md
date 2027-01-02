@@ -2,6 +2,13 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.181 (2027-01-02)
+
+### Poser des os et animer en le demandant à l’IA
+- Demandez dans le chat IA, par exemple « Pose des os à ce personnage et fais des animations de marche et de course », et l’IA pose des os dans un dessin de profil et crée des animations de repos, de marche et de course dans un nouveau document. Le dessin d’origine ne change pas.
+- Avant de créer l’animation, l’IA peut voir les os et les images de l’animation, puis corriger les parties mal découpées et les articulations mal placées.
+- Cette fonction est encore en cours d’amélioration ; son nom porte donc la mention bêta : **Édition > Poser des os et animer (bêta)…**
+
 ## v1.14.180 (2027-01-02)
 
 ### Poser des os sur un seul dessin de profil et le faire marcher et courir

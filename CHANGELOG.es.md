@@ -2,6 +2,13 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.181 (2027-01-02)
+
+### Poner huesos y animar pidiéndoselo a la IA
+- Pide en el chat de IA, por ejemplo, «Pon huesos a este personaje y haz animaciones de caminar y correr», y la IA pone huesos en un dibujo de perfil y crea animaciones de reposo, caminar y correr en un documento nuevo. El dibujo original no cambia.
+- Antes de crear la animación, la IA puede ver los huesos y los fotogramas como imágenes y corregir partes mal separadas y articulaciones desplazadas.
+- Esta función aún se está puliendo, así que su nombre lleva ahora la etiqueta beta: **Editar > Poner huesos y animar (beta)…**
+
 ## v1.14.180 (2027-01-02)
 
 ### Pon huesos a un solo dibujo de perfil y anímalo para caminar y correr

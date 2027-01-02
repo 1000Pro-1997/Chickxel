@@ -2,6 +2,13 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.181 (2027-01-02)
+
+### Knochen setzen und animieren per KI-Chat
+- Schreib im KI-Chat zum Beispiel „Setz dieser Figur Knochen ein und mach eine Geh- und eine Laufanimation“, und die KI setzt Knochen in ein Bild in Seitenansicht und erstellt Steh-, Geh- und Laufanimationen als neues Dokument. Das Originalbild bleibt unverändert.
+- Vor dem Erstellen kann die KI Knochen und Frames als Bilder prüfen und falsch aufgeteilte Teile und verschobene Gelenke korrigieren.
+- Die Funktion wird noch verfeinert, deshalb trägt ihr Name jetzt den Zusatz Beta: **Bearbeiten > Knochen setzen und animieren (Beta)…**
+
 ## v1.14.180 (2027-01-02)
 
 ### Eine einzelne Seitenansicht mit Knochen versehen und gehen und laufen lassen

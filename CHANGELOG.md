@@ -2,6 +2,13 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.181 (2027-01-02)
+
+### Rig and animate by asking the AI
+- Ask in the AI chat, for example "Put bones in this character and make walk and run animations", and the AI puts bones into one side-view picture and makes idle, walk and run animations as a new document. The original picture stays as it is.
+- Before making the animation, the AI can look at the bones and frames as pictures and fix wrongly split parts and misplaced joints.
+- Rigging is still being refined, so its name now carries a beta label: **Edit > Rig and Animate (beta)…**
+
 ## v1.14.180 (2027-01-02)
 
 ### Rig and animate a single side-view drawing

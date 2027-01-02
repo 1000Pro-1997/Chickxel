@@ -2,6 +2,13 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.181 (2027-01-02)
+
+### Pasang tulang dan gerakkan dengan meminta AI
+- Minta di obrolan AI, misalnya "Pasang tulang pada karakter ini dan buat animasi berjalan dan berlari", lalu AI memasang tulang pada satu gambar tampak samping dan membuat animasi diam, berjalan, dan berlari sebagai dokumen baru. Gambar aslinya tidak berubah.
+- Sebelum membuat animasi, AI dapat melihat tulang dan frame sebagai gambar, lalu memperbaiki bagian yang salah terbagi dan sendi yang meleset.
+- Fitur ini masih disempurnakan, jadi namanya kini diberi label beta: **Edit > Pasang Tulang dan Gerakkan (beta)…**
+
 ## v1.14.180 (2027-01-02)
 
 ### Pasang tulang pada satu gambar tampak samping lalu buat jalan dan lari
