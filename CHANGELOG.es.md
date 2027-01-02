@@ -10,14 +10,39 @@ Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos enc
 - Elige el modelo (Gemini, Claude y otros que ofrezca tu cuenta) y el esfuerzo. El anillo de la parte superior muestra cuánto has usado del límite de tu plan.
 - Solo puede usar las herramientas de Chickxel y, cuando se lo pides, la búsqueda web. No puede tocar tus archivos ni ejecutar comandos, y no se mezcla con tus propios ajustes ni tu historial de Antigravity.
 
+### Pon huesos a un solo dibujo de perfil y anímalo para caminar y correr
+- **Editar > Poner huesos y animar…** encuentra el cuerpo, la cola, los brazos, las piernas y los huesos en un dibujo de perfil y crea el movimiento que elijas (En reposo, Caminar o Correr) como un documento nuevo. Con **Crear las tres** activado, crea las tres en un documento con las etiquetas `idle`, `walk` y `run`, listas para probar en la Prueba de movimiento.
+- Distingue por sí solo entre cuatro patas y dos y hacia dónde mira el personaje, y copia la pierna cercana, más oscura, cuando la lejana no está dibujada. Arrastra articulaciones o pinta partes para corregir el resultado.
+- Mueve los píxeles originales sin crear colores nuevos, y los pies apoyados no resbalan. Los resultados de la revisión muestran deslizamientos, pies en el aire y cortes, y a qué velocidad mover el personaje en un juego (px por segundo).
+
+![Caminar y correr hechos con un pollito de perfil](https://1000pro-1997.github.io/Chickxel/assets/changelog/sprite-rig.gif)
+
+### Movimientos integrados y hojas por dirección al importar modelos 3D
+- El botón **Movimientos** de la ventana de importación aplica movimientos integrados como caminar, correr y atacar a un modelo con esqueleto humanoide, aunque sus huesos tengan otros nombres. Sin modelo, empieza con el maniquí.
+- **Direcciones** (1–16) renderiza el mismo movimiento desde varias direcciones con una etiqueta por dirección (`walk_down`, `walk_left` …), y la hoja se exporta con una fila por dirección. Nuevo preajuste **Hoja de caminata en 8 direcciones, 64 px**.
+- **En el sitio** mantiene en su lugar los movimientos que avanzan, y **Número fijo de frames** reparte un ciclo en ese número de frames por igual, sin repetir el primero al final.
+
+![Caminata en 8 direcciones del maniquí](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
+
 ### 20 efectos oficiales nuevos en la tienda
 - La tienda en línea tiene 20 efectos de script oficiales nuevos: Estrellas de mareo, Zzz dormido, Emote emergente, Aura de curación, Chispa de impacto, Puf de humo, Polvo de aterrizaje, Líneas de velocidad, Burbuja escudo, Círculo mágico, Alma que sale, Letrero de neón, Ordenar píxeles, Desenfoque de movimiento, Paleta retro, Ciclo día-noche, Hormigas en marcha, Reloj de recarga, Enredadera creciente y Metido en el agua.
 - Cada uno tiene sus propios ajustes (posición, tamaño, velocidad y colores que puedes convertir en degradados) y su nombre, descripción y ajustes en todos los idiomas de la app.
 - También se instalan y funcionan en la versión anterior.
 
+![Pollitos con efectos oficiales de la tienda](https://1000pro-1997.github.io/Chickxel/assets/changelog/store-effects.gif)
+
 ### Los efectos de script con tablas de números son más rápidos
 - Los efectos de script que guardan números en literales de arreglo, como una tabla de colores al principio (`const PALETTE = [0x1d2b53, …]`) o `[x, y, -1]` dentro de `render`, ahora usan la ruta rápida en lugar del intérprete lento, con el mismo resultado.
 - Efectos como Paleta retro, Emote emergente y Estrellas de mareo se dibujan de 30 a 300 veces más rápido.
+
+### La guía explica las novedades y lista los efectos y pinceles oficiales de la tienda
+- La guía (web y F1) ahora explica Poner huesos y animar, los movimientos 3D integrados y las hojas por dirección, y lista los efectos y pinceles oficiales de la tienda, con imágenes y animaciones nuevas.
+- El texto de la guía muestra los mismos iconos que los botones de la app, con los mismos colores, para encontrar fácilmente los botones sin texto.
+
+### Otras correcciones y mejoras
+- Se pulieron los nombres de botones y menús en muchos idiomas.
+- La cabecera del panel de IA en Taller, Modelo 3D y VFX ahora tiene dos filas, así que el título ya no se superpone con los selectores de IA y modelo.
+- Los comentarios del código inicial de un script nuevo ahora están en el idioma de la interfaz.
 
 ## v1.14.178 (2027-01-01)
 

@@ -10,14 +10,39 @@ Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben 
 - Wähle das Modell (Gemini, Claude und weitere, die dein Konto anbietet) und den Aufwand. Der Ring oben zeigt, wie viel vom Limit deines Tarifs verbraucht ist.
 - Nutzbar sind nur die Werkzeuge von Chickxel und, wenn du darum bittest, die Websuche. Deine Dateien bleiben unberührt, Befehle werden nicht ausgeführt, und deine eigenen Antigravity-Einstellungen und dein Verlauf bleiben getrennt.
 
+### Eine einzelne Seitenansicht mit Knochen versehen und gehen und laufen lassen
+- **Bearbeiten > Knochen setzen und animieren…** findet Körper, Schwanz, Arme, Beine und Knochen in einer einzigen Seitenansicht und erstellt die gewählte Bewegung (Stehen, Gehen oder Laufen) als neues Dokument. Mit **Alle drei erstellen** entstehen alle drei in einem Dokument mit den Tags `idle`, `walk` und `run`, bereit für den Bewegungstest.
+- Es erkennt selbst, ob die Figur vier oder zwei Beine hat und wohin sie schaut, und kopiert das nahe Bein abgedunkelt, wenn das ferne Bein nicht gezeichnet ist. Gelenke ziehen oder Teile bemalen korrigiert das Ergebnis.
+- Es bewegt die Originalpixel, ohne neue Farben zu erzeugen, und aufgesetzte Füße rutschen nicht. Die Prüfergebnisse zeigen Rutschen, Schweben und Brüche und wie schnell die Figur im Spiel laufen soll (px pro Sekunde).
+
+![Gehen und Laufen aus einem Küken in Seitenansicht](https://1000pro-1997.github.io/Chickxel/assets/changelog/sprite-rig.gif)
+
+### Eingebaute Bewegungen und Sheets je Richtung beim 3D-Modell-Import
+- Die Schaltfläche **Bewegungen** im Importfenster hängt eingebaute Bewegungen wie Gehen, Laufen und Angriffe an ein Modell mit menschenähnlichem Skelett, auch wenn die Knochen anders heißen. Ohne Modell beginnt es mit der Gliederpuppe.
+- **Richtungen** (1–16) rendert dieselbe Bewegung aus mehreren Richtungen mit einem Tag je Richtung (`walk_down`, `walk_left` …), und das Sheet wird mit einer Zeile je Richtung exportiert. Neue Vorgabe **Geh-Sheet in 8 Richtungen, 64 px**.
+- **Auf der Stelle** hält vorwärts laufende Bewegungen am Platz, und **Feste Frame-Anzahl** teilt einen Zyklus gleichmäßig in so viele Frames, ohne den ersten am Ende zu wiederholen.
+
+![Gehen der Gliederpuppe in 8 Richtungen](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
+
 ### 20 neue offizielle Effekte im Store
 - Der Online-Store hat 20 neue offizielle Skript-Effekte: Schwindelsterne, Schlafende Zzz, Emote-Pop, Heilaura, Trefferfunke, Cartoon-Puff, Landestaub, Speedlines, Schildblase, Magischer Kreis, Seele entweicht, Neonschild, Pixel-Sortierung, Bewegungsunschärfe, Retro-Palette, Tag-Nacht-Zyklus, Laufende Ameisen, Abklingzeit-Uhr, Rankenwuchs und Im Wasser stehen.
 - Jeder hat eigene Einstellungen (Position, Größe, Tempo und Farben, die du in Verläufe umwandeln kannst) sowie Name, Beschreibung und Einstellungsnamen in jeder App-Sprache.
 - Sie lassen sich auch in der vorigen Version installieren und nutzen.
 
+![Küken mit offiziellen Store-Effekten](https://1000pro-1997.github.io/Chickxel/assets/changelog/store-effects.gif)
+
 ### Skript-Effekte mit Zahlentabellen laufen schneller
 - Skript-Effekte, die Zahlen in Array-Literalen halten, etwa eine Farbtabelle oben (`const PALETTE = [0x1d2b53, …]`) oder `[x, y, -1]` in `render`, laufen jetzt auf dem schnellen Pfad statt im langsameren Interpreter, mit demselben Ergebnis.
 - Effekte wie Retro-Palette, Emote-Pop und Schwindelsterne zeichnen 30- bis 300-mal schneller.
+
+### Die Anleitung erklärt die Neuerungen und listet die offiziellen Effekte und Pinsel im Store
+- Die Anleitung (Website und F1) erklärt jetzt Knochen setzen und animieren, die eingebauten 3D-Bewegungen und die Sheets je Richtung und listet die offiziellen Effekte und Pinsel im Store, mit neuen Bildern und Clips.
+- Im Anleitungstext erscheinen dieselben Symbole wie auf den Schaltflächen der App in denselben Farben, sodass man Schaltflächen ohne Beschriftung leicht findet.
+
+### Weitere Korrekturen und Verbesserungen
+- Schaltflächen- und Menünamen wurden in vielen Sprachen überarbeitet.
+- Die Kopfzeile des KI-Bereichs in Werkstatt, 3D-Modell und VFX hat jetzt zwei Zeilen, sodass der Titel die KI- und Modellauswahl nicht mehr überdeckt.
+- Die Kommentare im Startcode eines neuen Skripts erscheinen jetzt in der Sprache der Oberfläche.
 
 ## v1.14.178 (2027-01-01)
 

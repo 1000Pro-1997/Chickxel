@@ -10,14 +10,39 @@ File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang 
 - Pilih model (Gemini, Claude, dan lainnya yang tersedia di akun Anda) serta upayanya. Cincin di bagian atas menunjukkan seberapa banyak batas paket yang sudah terpakai.
 - Yang bisa dipakai hanya alat Chickxel dan, jika Anda minta, pencarian web. AI ini tidak bisa menyentuh file Anda atau menjalankan perintah, dan pengaturan serta riwayat Antigravity Anda sendiri tetap terpisah.
 
+### Pasang tulang pada satu gambar tampak samping lalu buat jalan dan lari
+- **Edit > Pasang Tulang dan Gerakkan…** menemukan badan, ekor, lengan, kaki, dan tulang dalam satu gambar tampak samping, lalu membuat gerakan yang dipilih (Diam, Jalan, atau Lari) sebagai dokumen baru. Jika **Buat ketiganya** aktif, ketiganya dibuat berurutan dalam satu dokumen dengan tag `idle`, `walk`, dan `run`, siap dicoba di Uji gerakan.
+- Ia mengenali sendiri apakah karakter berkaki empat atau dua dan ke mana ia menghadap, lalu menyalin kaki dekat yang digelapkan jika kaki jauh tidak digambar. Seret sendi atau cat bagian untuk memperbaiki hasilnya.
+- Ia memindahkan piksel asli tanpa membuat warna baru, dan kaki yang menapak tidak tergelincir. Hasil pemeriksaan menunjukkan tergelincir, melayang, dan putus, serta kecepatan menggerakkan karakter di game (px per detik).
+
+![Jalan dan lari dari anak ayam tampak samping](https://1000pro-1997.github.io/Chickxel/assets/changelog/sprite-rig.gif)
+
+### Gerakan bawaan dan sheet per arah saat impor model 3D
+- Tombol **Gerakan** di jendela impor memasang gerakan bawaan seperti jalan, lari, dan serangan ke model dengan kerangka humanoid, meski nama tulangnya berbeda. Tanpa model, dimulai dengan manekin.
+- **Jumlah arah** (1–16) merender gerakan yang sama dari beberapa arah dengan tag per arah (`walk_down`, `walk_left` …), dan sheet diekspor satu baris per arah. Preset baru **Sheet jalan 8 arah, 64 px**.
+- **Di tempat** membuat gerakan yang maju tetap di tempat, dan **Jumlah frame tetap** membagi satu siklus rata ke jumlah frame itu tanpa mengulang frame pertama di akhir.
+
+![Manekin berjalan ke 8 arah](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
+
 ### 20 efek resmi baru di toko
 - Toko online punya 20 efek skrip resmi baru: Bintang pusing, Zzz tidur, Emote muncul, Aura penyembuhan, Percikan pukulan, Asap puf kartun, Debu mendarat, Garis kecepatan, Gelembung perisai, Lingkaran sihir, Jiwa keluar, Papan neon, Urutkan piksel, Blur gerak, Palet retro, Siklus siang-malam, Semut berbaris, Jam cooldown, Sulur tumbuh, dan Berendam di air.
 - Masing-masing punya pengaturan sendiri (posisi, ukuran, kecepatan, dan warna yang bisa dijadikan gradien), serta nama, deskripsi, dan nama pengaturan dalam semua bahasa aplikasi.
 - Efek ini juga bisa dipasang dan dipakai di versi sebelumnya.
 
+![Anak ayam dengan efek resmi dari toko](https://1000pro-1997.github.io/Chickxel/assets/changelog/store-effects.gif)
+
 ### Efek skrip dengan tabel angka jadi lebih cepat
 - Efek skrip yang menyimpan angka dalam literal array, seperti tabel warna di atas (`const PALETTE = [0x1d2b53, …]`) atau `[x, y, -1]` di dalam `render`, kini berjalan di jalur cepat, bukan di interpreter yang lebih lambat, dengan hasil yang sama.
 - Efek seperti Palet retro, Emote muncul, dan Bintang pusing digambar 30 sampai 300 kali lebih cepat.
+
+### Panduan menjelaskan fitur baru dan mendaftar efek serta kuas resmi di toko
+- Panduan (situs web dan F1) kini menjelaskan Pasang Tulang dan Gerakkan, gerakan 3D bawaan, dan sheet per arah, serta mendaftar efek dan kuas resmi di toko, dengan gambar dan animasi baru.
+- Teks panduan menampilkan ikon yang sama dengan tombol aplikasi, dengan warna yang sama, sehingga tombol tanpa tulisan mudah ditemukan.
+
+### Perbaikan dan peningkatan lainnya
+- Nama tombol dan menu dirapikan di banyak bahasa.
+- Kepala panel AI di Bengkel, Model 3D, dan VFX kini dua baris, sehingga judul tidak lagi bertumpuk dengan pemilih AI dan model.
+- Komentar di kode awal skrip baru kini memakai bahasa antarmuka.
 
 ## v1.14.178 (2027-01-01)
 

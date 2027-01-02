@@ -10,14 +10,39 @@ Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títu
 - Escolha o modelo (Gemini, Claude e outros que sua conta oferecer) e o esforço. O anel no topo mostra quanto do limite do seu plano já foi usado.
 - Ele só pode usar as ferramentas do Chickxel e, quando você pede, a pesquisa na web. Não mexe nos seus arquivos nem executa comandos, e não se mistura com as suas configurações e o seu histórico do Antigravity.
 
+### Coloque ossos em um único desenho de perfil e anime para andar e correr
+- **Editar > Colocar ossos e animar…** encontra o corpo, a cauda, os braços, as pernas e os ossos em um desenho de perfil e cria o movimento escolhido (Parado, Andar ou Correr) como um novo documento. Com **Criar as três** ligado, cria as três em um só documento com as tags `idle`, `walk` e `run`, prontas para testar no Teste de movimento.
+- Ele distingue sozinho quatro patas de duas e para que lado o personagem olha, e copia a perna próxima, escurecida, quando a perna distante não foi desenhada. Arraste articulações ou pinte partes para corrigir o resultado.
+- Ele move os pixels originais sem criar cores novas, e os pés apoiados não escorregam. Os resultados da verificação mostram escorregões, pés no ar e quebras, e a velocidade para mover o personagem num jogo (px por segundo).
+
+![Andar e correr feitos com um pintinho de perfil](https://1000pro-1997.github.io/Chickxel/assets/changelog/sprite-rig.gif)
+
+### Movimentos embutidos e folhas por direção na importação de modelos 3D
+- O botão **Movimentos** da janela de importação aplica movimentos embutidos como andar, correr e atacar a um modelo com esqueleto humanoide, mesmo com nomes de ossos diferentes. Sem modelo, começa com o manequim.
+- **Direções** (1–16) renderiza o mesmo movimento de várias direções com uma tag por direção (`walk_down`, `walk_left` …), e a folha é exportada com uma linha por direção. Nova predefinição **Folha de caminhada em 8 direções, 64 px**.
+- **No lugar** mantém parados os movimentos que avançam, e **Número fixo de frames** divide um ciclo igualmente nesse número de frames, sem repetir o primeiro no final.
+
+![Caminhada em 8 direções do manequim](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
+
 ### 20 novos efeitos oficiais na loja
 - A loja online tem 20 novos efeitos de script oficiais: Estrelas de tontura, Zzz dormindo, Emote saltitante, Aura de cura, Faísca de impacto, Puf de fumaça, Poeira de aterrissagem, Linhas de velocidade, Bolha de escudo, Círculo mágico, Alma saindo, Letreiro neon, Ordenação de pixels, Desfoque de movimento, Paleta retrô, Ciclo dia e noite, Formigas marchando, Relógio de recarga, Trepadeira crescendo e Dentro d'água.
 - Cada um tem suas próprias configurações (posição, tamanho, velocidade e cores que podem virar degradês) e nome, descrição e configurações em todos os idiomas do app.
 - Eles também podem ser instalados e usados na versão anterior.
 
+![Pintinhos com efeitos oficiais da loja](https://1000pro-1997.github.io/Chickxel/assets/changelog/store-effects.gif)
+
 ### Efeitos de script com tabelas de números ficaram mais rápidos
 - Efeitos de script que guardam números em literais de array, como uma tabela de cores no topo (`const PALETTE = [0x1d2b53, …]`) ou `[x, y, -1]` dentro de `render`, agora rodam no caminho rápido em vez do interpretador mais lento, com o mesmo resultado.
 - Efeitos como Paleta retrô, Emote saltitante e Estrelas de tontura desenham de 30 a 300 vezes mais rápido.
+
+### O guia explica as novidades e lista os efeitos e pincéis oficiais da loja
+- O guia (site e F1) agora explica Colocar ossos e animar, os movimentos 3D embutidos e as folhas por direção, e lista os efeitos e pincéis oficiais da loja, com novas imagens e animações.
+- O texto do guia mostra os mesmos ícones dos botões do app, nas mesmas cores, para achar fácil os botões sem texto.
+
+### Outras correções e melhorias
+- Os nomes de botões e menus foram revisados em vários idiomas.
+- O cabeçalho do painel de IA em Oficina, Modelo 3D e VFX agora tem duas linhas, e o título não se sobrepõe mais aos seletores de IA e modelo.
+- Os comentários do código inicial de um novo script agora aparecem no idioma da interface.
 
 ## v1.14.178 (2027-01-01)
 

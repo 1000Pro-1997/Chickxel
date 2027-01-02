@@ -10,14 +10,39 @@ Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes ti
 - Choisissez le modèle (Gemini, Claude et d'autres proposés par votre compte) et l'effort. L'anneau en haut indique quelle part de la limite de votre forfait est utilisée.
 - Il ne peut utiliser que les outils de Chickxel et, quand vous le demandez, la recherche web. Il ne peut ni toucher à vos fichiers ni exécuter de commandes, et vos propres réglages et votre historique Antigravity restent séparés.
 
+### Poser des os sur un seul dessin de profil et le faire marcher et courir
+- **Édition > Poser des os et animer…** trouve le corps, la queue, les bras, les jambes et les os dans un seul dessin de profil et crée le mouvement choisi (Repos, Marche ou Course) dans un nouveau document. Avec **Créer les trois** coché, il crée les trois dans un même document avec les tags `idle`, `walk` et `run`, prêts à essayer dans le Test de mouvement.
+- Il reconnaît seul un personnage à quatre ou deux pattes et le côté vers lequel il regarde, et recopie la jambe proche, assombrie, quand la jambe éloignée n'est pas dessinée. Faites glisser les articulations ou peignez les parties pour corriger le résultat.
+- Il déplace les pixels d'origine sans créer de nouvelles couleurs, et les pieds posés ne glissent pas. Les résultats de la vérification montrent glissements, pieds en l'air et coupures, ainsi que la vitesse à donner au personnage dans un jeu (px par seconde).
+
+![Marche et course faites à partir d'un poussin de profil](https://1000pro-1997.github.io/Chickxel/assets/changelog/sprite-rig.gif)
+
+### Mouvements intégrés et planches par direction à l'import de modèles 3D
+- Le bouton **Mouvements** de la fenêtre d'import applique des mouvements intégrés comme la marche, la course et les attaques à un modèle au squelette humanoïde, même si ses os portent d'autres noms. Sans modèle, il commence avec le mannequin.
+- **Directions** (1–16) rend le même mouvement sous plusieurs directions avec un tag par direction (`walk_down`, `walk_left` …), et la planche s'exporte avec une ligne par direction. Nouveau préréglage **Planche de marche en 8 directions, 64 px**.
+- **Sur place** garde sur place les mouvements qui avancent, et **Nombre de frames fixe** répartit un cycle également sur ce nombre de frames, sans répéter la première à la fin.
+
+![Marche du mannequin en 8 directions](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
+
 ### 20 nouveaux effets officiels dans la boutique
 - La boutique en ligne propose 20 nouveaux effets de script officiels : Étoiles d'étourdissement, Zzz endormi, Émote surgissante, Aura de soin, Étincelle d'impact, Pouf de fumée, Poussière d'atterrissage, Lignes de vitesse, Bulle bouclier, Cercle magique, Âme qui s'envole, Enseigne néon, Tri de pixels, Flou de mouvement, Palette rétro, Cycle jour-nuit, Pointillés animés, Horloge de recharge, Lianes qui poussent et Les pieds dans l'eau.
 - Chacun a ses propres réglages (position, taille, vitesse et couleurs transformables en dégradés) ainsi que son nom, sa description et ses réglages dans toutes les langues de l'application.
 - Ils s'installent et fonctionnent aussi dans la version précédente.
 
+![Des poussins avec des effets officiels de la boutique](https://1000pro-1997.github.io/Chickxel/assets/changelog/store-effects.gif)
+
 ### Les effets de script avec des tables de nombres sont plus rapides
 - Les effets de script qui rangent des nombres dans des littéraux de tableau, comme une table de couleurs en haut (`const PALETTE = [0x1d2b53, …]`) ou `[x, y, -1]` dans `render`, passent désormais par le chemin rapide au lieu de l'interpréteur plus lent, avec le même résultat.
 - Des effets comme Palette rétro, Émote surgissante et Étoiles d'étourdissement se dessinent 30 à 300 fois plus vite.
+
+### Le guide présente les nouveautés et liste les effets et pinceaux officiels de la boutique
+- Le guide (site et F1) présente désormais Poser des os et animer, les mouvements 3D intégrés et les planches par direction, et liste les effets et pinceaux officiels de la boutique, avec de nouvelles images et animations.
+- Le texte du guide affiche les mêmes icônes que les boutons de l'app, dans les mêmes couleurs, pour trouver facilement les boutons sans texte.
+
+### Autres corrections et améliorations
+- Les noms de boutons et de menus ont été revus dans de nombreuses langues.
+- L'en-tête du panneau IA dans Atelier, Modèle 3D et VFX tient maintenant sur deux lignes, et le titre ne chevauche plus les sélecteurs d'IA et de modèle.
+- Les commentaires du code de départ d'un nouveau script sont maintenant dans la langue de l'interface.
 
 ## v1.14.178 (2027-01-01)
 

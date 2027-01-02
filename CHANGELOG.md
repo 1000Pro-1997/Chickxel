@@ -10,14 +10,39 @@ When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This 
 - Choose the model (Gemini, Claude and others your account offers) and the effort. The ring at the top shows how much of your plan's limit you have used.
 - It can use only Chickxel's tools and, when you ask, web search. It can't touch your files or run commands, and your own Antigravity settings and history stay separate.
 
+### Rig and animate a single side-view drawing
+- **Edit > Rig and Animate…** finds the body, tail, arms, legs and bones in one side-view drawing and makes the motion you pick (Idle, Walk or Run) as a new document. With **Make all three** on, it makes all three in one document with `idle`, `walk` and `run` tags, ready to try in the Movement test.
+- It tells four legs from two and which way the character faces by itself, and copies the near leg, darkened, when the far leg isn't drawn. Drag joints or paint parts to fix the result.
+- It moves the original pixels without making new colors, and planted feet don't slide. The check results show sliding, floating and breaks, and how fast to move the character in a game (px per second).
+
+![Walk and run made from a side-view chick](https://1000pro-1997.github.io/Chickxel/assets/changelog/sprite-rig.gif)
+
+### Built-in motions and per-direction sheets in 3D model import
+- The **Motions** button of the import window attaches built-in motions such as walking, running and attacks to a model with a humanoid skeleton, even when its bone names differ. Without a model it starts with the mannequin.
+- **Directions** (1–16) renders the same motion from several directions with a tag per direction (`walk_down`, `walk_left` …), and the sheet exports one row per direction. New preset **8-direction walk sheet, 64 px**.
+- **In place** keeps motions that move forward on the spot, and **Fixed frame count** splits one cycle evenly into that many frames, without repeating the first frame at the end.
+
+![An 8-direction walk of the mannequin](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
+
 ### 20 new official effects in the store
 - The online store has 20 new official script effects: Dizzy stars, Sleepy Zzz, Emote pop, Heal aura, Hit spark, Cartoon poof, Landing dust, Speed lines, Shield bubble, Magic circle, Soul rise, Neon sign, Pixel sort, Motion blur, Retro palette, Day-night cycle, Marching ants, Cooldown clock, Vine growth and Wading in water.
 - Each comes with its own settings (placement, size, speed, and colors you can turn into gradients) and with its name, description and setting names in every app language.
 - They also install and work in the previous version.
 
+![Chicks with official store effects](https://1000pro-1997.github.io/Chickxel/assets/changelog/store-effects.gif)
+
 ### Script effects with number tables run faster
 - Script effects that keep numbers in array literals, such as a color table at the top (`const PALETTE = [0x1d2b53, …]`) or `[x, y, -1]` inside `render`, now run on the fast path instead of the slower interpreter, with the same result.
 - Effects such as Retro palette, Emote pop and Dizzy stars draw 30 to 300 times faster.
+
+### Guide: new features and the store's official effects and brushes
+- The guide (website and F1) now covers Rig and Animate and the built-in 3D motions and per-direction sheets, and lists the official effects and brushes in the store, with new pictures and clips.
+- Guide text shows the same icons as the app's buttons, in the same colors, so icon-only buttons are easy to find.
+
+### Other fixes and improvements
+- Button and menu names were polished in many languages.
+- The AI panel header in Maker, 3D model and VFX now has two rows, so the title no longer overlaps the AI and model pickers.
+- The comments in a new script's starter source are now in the UI language.
 
 ## v1.14.178 (2027-01-01)
 

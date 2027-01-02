@@ -10,14 +10,39 @@ Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başl
 - Modeli (Gemini, Claude ve hesabınızın sunduğu diğerleri) ve eforu seçin. Üstteki halka, planınızın sınırının ne kadarını kullandığınızı gösterir.
 - Yalnızca Chickxel'in araçlarını ve siz istediğinizde web aramasını kullanabilir. Dosyalarınıza dokunamaz, komut çalıştıramaz; kendi Antigravity ayarlarınız ve geçmişiniz ayrı kalır.
 
+### Tek bir yandan görünüş çizimine kemik yerleştirip yürütme ve koşturma
+- **Düzen > Kemik yerleştir ve canlandır…** tek bir yandan görünüş çizimindeki gövdeyi, kuyruğu, kolları, bacakları ve kemikleri bulur ve seçtiğin hareketi (Bekleme, Yürüme veya Koşma) yeni bir belge olarak oluşturur. **Üçünü de oluştur** açıkken üçünü `idle`, `walk` ve `run` etiketleriyle tek belgede art arda oluşturur; Hareket testinde hemen deneyebilirsin.
+- Karakterin dört mü iki ayaklı mı olduğunu ve hangi yöne baktığını kendisi anlar; uzak bacak çizilmemişse yakın bacağı koyulaştırıp kopyalar. Sonucu eklemleri sürükleyerek veya parçaları boyayarak düzeltebilirsin.
+- Özgün pikselleri yeni renk üretmeden taşır ve yere basan ayaklar kaymaz. Denetim sonuçları kayma, havada kalma ve kopmaları ve karakteri oyunda hangi hızla yürütmen gerektiğini (saniyede px) gösterir.
+
+![Yandan görünüşlü civcivden yapılan yürüme ve koşma](https://1000pro-1997.github.io/Chickxel/assets/changelog/sprite-rig.gif)
+
+### 3D model içe aktarmada hazır hareketler ve yön başına sayfalar
+- İçe aktarma penceresindeki **Hareketler** düğmesi yürüme, koşma ve saldırı gibi hazır hareketleri insansı iskeletli bir modele uygular; kemik adları farklı olsa bile eşler. Model yoksa mankenle başlar.
+- **Yön sayısı** (1–16) aynı hareketi birkaç yönden çizer ve her yöne bir etiket koyar (`walk_down`, `walk_left` …); sayfa her yön için bir satır olarak dışa aktarılır. Yeni hazır ayar **8 yönlü yürüme sayfası, 64 px**.
+- **Yerinde** ileri giden hareketleri yerinde tutar, **Sabit kare sayısı** bir döngüyü bu sayıda kareye eşit böler ve sonda ilk kareyi tekrarlamaz.
+
+![Mankenin 8 yönlü yürüyüşü](https://1000pro-1997.github.io/Chickxel/assets/changelog/model-directions.gif)
+
 ### Mağazada 20 yeni resmî efekt
 - Çevrimiçi mağazada 20 yeni resmî betik efekti var: Sersemlik yıldızları, Uykulu Zzz, Duygu simgesi, İyileşme aurası, Vuruş kıvılcımı, Çizgi film pufu, İniş tozu, Hız çizgileri, Kalkan balonu, Büyü çemberi, Ruh çıkışı, Neon tabela, Piksel sıralama, Hareket bulanıklığı, Retro palet, Gece-gündüz döngüsü, Yürüyen karıncalar, Bekleme saati, Büyüyen sarmaşık ve Suya girmiş.
 - Her birinin kendi ayarları (konum, boyut, hız ve gradyana çevrilebilen renkler) vardır; adı, açıklaması ve ayar adları uygulamanın tüm dillerinde görünür.
 - Önceki sürümde de kurulup kullanılabilirler.
 
+![Mağazanın resmî efektlerini taşıyan civcivler](https://1000pro-1997.github.io/Chickxel/assets/changelog/store-effects.gif)
+
 ### Sayı tabloları kullanan betik efektleri hızlandı
 - Sayıları dizi değişmezlerinde tutan betik efektleri — örneğin en üstteki bir renk tablosu (`const PALETTE = [0x1d2b53, …]`) ya da `render` içindeki `[x, y, -1]` — artık yavaş yorumlayıcı yerine hızlı yolda çalışır; sonuç aynıdır.
 - Retro palet, Duygu simgesi ve Sersemlik yıldızları gibi efektler 30 ila 300 kat daha hızlı çizilir.
+
+### Kılavuz yenilikleri anlatıyor, mağazanın resmî efekt ve fırçalarını listeliyor
+- Kılavuz (web sitesi ve F1) artık Kemik yerleştir ve canlandır'ı, hazır 3D hareketleri ve yön başına sayfaları anlatıyor; mağazadaki resmî efektleri ve fırçaları yeni resim ve animasyonlarla listeliyor.
+- Kılavuz metninde uygulamanın düğmeleriyle aynı simgeler aynı renklerle görünür; yazısız düğmeleri bulmak kolaylaşır.
+
+### Diğer düzeltmeler ve iyileştirmeler
+- Birçok dilde düğme ve menü adları gözden geçirildi.
+- Atölye, 3D model ve VFX'teki yapay zeka panelinin başlığı artık iki satır; başlık yapay zeka ve model seçicilerinin üstüne binmiyor.
+- Yeni bir betiğin başlangıç kodundaki yorumlar artık arayüz dilinde.
 
 ## v1.14.178 (2027-01-01)
 
