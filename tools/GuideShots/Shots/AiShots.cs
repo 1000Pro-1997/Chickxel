@@ -300,7 +300,7 @@ internal static class AiShots
         });
 
         // ⑦~⑨ 첫 사용 때 먼저 뜨는 AI 상태 창(예시 결과: Claude Code 준비됨, Codex CLI 설치 안 됨).
-        StatusDialog(k, main, chat.Mcp, "ai-setup-3", firstNumber: 7);
+        StatusDialog(k, main, chat.Mcp, "ai-setup-3", "ai-setup-8", firstNumber: 7);
 
         // ⑩⑪ 설치는 됐지만 로그인 전(Codex).
         chat.Show(Codex);
@@ -326,10 +326,26 @@ internal static class AiShots
         var recheckApi = VisibleButton(w, UiStrings.S_ChatWindow_ShowLogin_E9BFEE873E);
         k.Save(w, "ai-setup-7", crop: new Rect(0, 0, w.Bounds.Width, Math.Min(w.Bounds.Height, ShotKit.Bounds(recheckApi, w).Bottom + 12)),
             marks: [Union(w, 2, url, connect), download, pull], firstNumber: 16);
+
+        // ⑲ Antigravity CLI(베타)를 못 찾은 화면: 공식 설치 명령 둘(Windows·macOS·Linux).
+        const string antigravity = "antigravity";
+        chat.Show(antigravity);
+        chat.ShowSetup(antigravity, "ShowNoCli");
+        var agyCommands = ShotKit.All<TextBlock>(w).Where(t => t.IsEffectivelyVisible && t.Text is { } s
+            && (s.Contains("antigravity.google/cli/install.ps1", StringComparison.Ordinal) || s.Contains("antigravity.google/cli/install.sh", StringComparison.Ordinal)))
+            .Select(t => t.GetVisualAncestors().OfType<GroupBox>().First()).ToArray();
+        var agyRecheck = VisibleButton(w, UiStrings.S_ChatWindow_ShowNoCli_2736EF27CC);
+        k.Save(w, "ai-setup-9", crop: new Rect(0, 0, w.Bounds.Width, Math.Min(w.Bounds.Height, ShotKit.Bounds(agyRecheck, w).Bottom + 12)),
+            marks: [Union(w, 2, agyCommands)], firstNumber: 19);
+
+        // ⑳ 설치는 됐지만 로그인 전(Antigravity): 터미널에서 로그인만 있고 API 키 묶음은 없다.
+        chat.ShowSetup(antigravity, "ShowLogin", AiProvider.Antigravity.Command, new AuthStatus(false, null, null, null, null));
+        var agyTerminal = VisibleButton(w, UiStrings.S_ChatWindow_ShowLogin_F93C9FEC46);
+        k.Save(w, "ai-setup-10", crop: new Rect(0, 0, w.Bounds.Width, ShotKit.Bounds(agyTerminal, w).Bottom + 12), marks: [agyTerminal], firstNumber: 20);
     }
 
     /// <summary>AI 상태 창을 점검(CLI 실행) 없이 예시 결과로 채워 찍는다.</summary>
-    private static void StatusDialog(ShotKit k, MainForm main, McpServer mcp, string name, int firstNumber)
+    private static void StatusDialog(ShotKit k, MainForm main, McpServer mcp, string name, string secondName, int firstNumber)
     {
         var asm = typeof(ChatWindow).Assembly;
         var dlgType = asm.GetType("Chickxel.App.Ai.AiStatusDialog")!;
@@ -357,6 +373,13 @@ internal static class AiShots
             ShotKit.Call(cards["gemini"]!, "Apply", gemini);
             ShotKit.Call(dlg, "SetStatus", ShotKit.Get<Control>(cards["gemini"]!, "_cliIcon"), ShotKit.Get<TextBlock>(cards["gemini"]!, "_cliText"), Level("Ok"),
                 UiStrings.AiStatus_VersionPath.Replace("{version}", "0.9.0", StringComparison.Ordinal).Replace("{path}", @"%APPDATA%\npm\gemini.cmd", StringComparison.Ordinal));
+            // Antigravity CLI(베타): 공식 설치 스크립트가 넣은 곳에 설치되어 Google 계정으로 로그인됨(예시 계정).
+            const string agyPath = @"%LOCALAPPDATA%\agy\bin\agy.exe", agyVersion = "1.0.3";
+            var antigravity = Activator.CreateInstance(healthType, AiProvider.Antigravity, agyPath, agyVersion, null,
+                new AuthStatus(true, "you@example.com", null, UiStrings.Antigravity_Auth_Google, null), Level("Ok"), null)!;
+            ShotKit.Call(cards["antigravity"]!, "Apply", antigravity);
+            ShotKit.Call(dlg, "SetStatus", ShotKit.Get<Control>(cards["antigravity"]!, "_cliIcon"), ShotKit.Get<TextBlock>(cards["antigravity"]!, "_cliText"), Level("Ok"),
+                UiStrings.AiStatus_VersionPath.Replace("{version}", agyVersion, StringComparison.Ordinal).Replace("{path}", agyPath, StringComparison.Ordinal));
             ShotKit.Get<ProgressBar>(dlg, "_progress").IsVisible = false;
             ShotKit.Get<TextBlock>(dlg, "_message").Text = UiStrings.AiStatus_CheckComplete;
             ShotKit.Get<Button>(dlg, "_recheck").IsEnabled = true;
@@ -366,9 +389,19 @@ internal static class AiShots
             // 줄 앞의 상태 아이콘까지 담는다(번호가 글을 가리지 않게). Claude Code: 실행·버전 · 로그인 · 실제 CLI 연결.
             var claudeRows = Room(Union(w, 2, Line("2.1.4"), Line(UiStrings.AiStatus_McpConnected)), left: 22, up: 0);
             var codexRow = Room(Line(AiProvider.Codex.ProductName + " was not found"), w, left: 22, up: 0);
-            // API 연결(베타) 묶음: 키 상태와 키 지우기.
+            k.Save(w, name, marks: [claudeRows, codexRow, ShotKit.Get<Button>(dlg, "OkButton")], firstNumber: firstNumber);
+
+            // 카드 목록만 스크롤된다: 끝까지 내리면 Antigravity CLI 카드와 API 연결(베타) 묶음(키 상태와 키 지우기).
             var apiGroup = ShotKit.FindText(w, UiStrings.AiKey_StatusGroup).GetVisualAncestors().OfType<GroupBox>().First();
-            k.Save(w, name, marks: [claudeRows, codexRow, ShotKit.Get<Button>(dlg, "OkButton"), apiGroup], firstNumber: firstNumber);
+            var scroll = apiGroup.GetVisualAncestors().OfType<ScrollViewer>().First();
+            // Antigravity CLI 카드의 제목이 맨 위에 오게 내린다(끝까지 내리면 제목이 가려짐).
+            var agyCard = Line(agyVersion).GetVisualAncestors().OfType<GroupBox>().First();
+            var agyTop = agyCard.TranslatePoint(new Point(0, 0), (Visual)scroll.Content!)!.Value.Y;
+            scroll.Offset = new Vector(0, Math.Min(agyTop - 2, scroll.Extent.Height - scroll.Viewport.Height));
+            ShotKit.Pump(400);
+            var agyRows = Room(Union(w, 2, Line(agyVersion), Line("you@example.com · " + UiStrings.Antigravity_Auth_Google)), left: 22, up: 0);
+            var apiVisible = ShotKit.Bounds(apiGroup, w).Intersect(ShotKit.Bounds(scroll, w));
+            k.Save(w, secondName, marks: [agyRows, apiVisible], firstNumber: firstNumber + 3);
         });
     }
 

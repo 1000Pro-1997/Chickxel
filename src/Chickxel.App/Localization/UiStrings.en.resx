@@ -3533,7 +3533,7 @@ Built-in presets get their original checkboxes, main preset and values back (inc
   <data name="ImageMarkup_SketchLine" xml:space="preserve"><value>{0} sketch drawn by the user</value></data>
   <data name="ImageMarkup_RatioTip" xml:space="preserve"><value>Width:height of the image. Changing it stretches lines and comments already drawn to the new ratio.</value></data>
   <data name="BetaName" xml:space="preserve"><value>{0} (beta)</value></data>
-  <data name="Antigravity_AccountText" xml:space="preserve"><value>your Google account (free, or a plan such as Google AI Pro or Ultra)</value></data>
+  <data name="Antigravity_AccountText" xml:space="preserve"><value>Google account (free, or a plan such as Google AI Pro or Ultra)</value></data>
   <data name="Antigravity_Auth_Google" xml:space="preserve"><value>Google account</value></data>
   <data name="Antigravity_ChooserTip" xml:space="preserve"><value>Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details.</value></data>
   <data name="Antigravity_Model_Default" xml:space="preserve"><value>Default · your account's default model</value></data>

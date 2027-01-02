@@ -307,7 +307,7 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: đã di chuyển lớp ""{name}"" cù
 UiStrings.AiTree_NoLayerNamed,"parent: không có lớp nào tên ""{name}"" — hãy kiểm tra tên lớp bằng get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,cấp cao nhất (không có cha),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Đã lưu thành hiệu ứng script cá nhân ""{name}"" ({id}) và mở trong Trình tạo hiệu ứng. Người dùng xuất bản trực tuyến bằng nút Tải lên trong cửa sổ đó.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
-UiStrings.Antigravity_AccountText,"tài khoản Google của bạn (miễn phí hoặc gói như Google AI Pro, Ultra)","your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_AccountText,"tài khoản Google (miễn phí hoặc gói như Google AI Pro, Ultra)","Google account (free, or a plan such as Google AI Pro or Ultra)"
 UiStrings.Antigravity_Auth_Google,Tài khoản Google,Google account
 UiStrings.Antigravity_ChooserTip,"Antigravity (beta): trò chuyện qua Antigravity CLI (agy) trên máy tính này và phiên đăng nhập Google của nó, dùng hạn mức Antigravity của tài khoản đó. Đây là chương trình khác với Gemini CLI. Chickxel không bao giờ đọc thông tin đăng nhập của bạn.","Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
 UiStrings.Antigravity_Model_Default,Mặc định · mô hình mặc định của tài khoản,Default · your account's default model

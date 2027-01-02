@@ -9486,8 +9486,8 @@ chickxel call --help</code></pre>
 </section>
 
 <section class="doc" id="ai">
-<h2>AI 聊天（Claude · Codex · Gemini）</h2>
-<p>AI 聊天是一个窗口，你可以用日常语言让本机安装的 <strong><a class="term" href="#ai-setup">Claude Code</a></strong>、<strong><a class="term" href="#ai-setup">Codex CLI</a></strong> 或 <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong>（测试版）编辑当前打开的图像。AI 可以放置像素，处理<a class="term" href="#screen-timeline">帧</a>、<a class="term" href="#screen-timeline">图层</a>、<a class="term" href="#parts-skins">皮肤</a>和<a class="term" href="#screen-layer-effects">图层效果</a>，还能用 Codex 或 Gemini 生成来源图片。Claude 和 Codex 无需 API 密钥，用量计入你自己的 Claude 或 ChatGPT 订阅。</p>
+<h2>AI 聊天（Claude · Codex · Antigravity · Gemini）</h2>
+<p>AI 聊天是一个窗口，你可以用日常语言让本机安装的 <strong><a class="term" href="#ai-setup">Claude Code</a></strong>、<strong><a class="term" href="#ai-setup">Codex CLI</a></strong>、<strong><a class="term" href="#ai-setup">Antigravity CLI</a></strong>（测试版）或 <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong>（测试版）编辑当前打开的图像。AI 可以放置像素，处理<a class="term" href="#screen-timeline">帧</a>、<a class="term" href="#screen-timeline">图层</a>、<a class="term" href="#parts-skins">皮肤</a>和<a class="term" href="#screen-layer-effects">图层效果</a>，还能用 Codex 或 Gemini 生成来源图片。Claude 和 Codex 无需 API 密钥，用量计入你自己的 Claude 或 ChatGPT 订阅。Antigravity 同样无需 API 密钥，使用你的 Google 账号（免费版，或 Google AI Pro、Ultra 等套餐）登录。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>分类</th><th>页面</th></tr></thead>
 <tbody>
@@ -9525,10 +9525,10 @@ chickxel call --help</code></pre>
 </tbody>
 </table></div>
 <h4>准备工作</h4>
-<p>Claude 和 Codex 无需 API 密钥：Chickxel 使用电脑上安装的 <strong><a class="term" href="#ai-setup">Claude Code</a></strong>（Claude 订阅）或 <strong><a class="term" href="#ai-setup">Codex CLI</a></strong>（ChatGPT 订阅），用量从该订阅中扣除（也可以改用 API 密钥）。<strong><a class="term" href="#ai-setup">Gemini CLI</a></strong>（测试版）需要付费 Gemini API 密钥等认证。OpenRouter、Grok、DeepSeek 和 Ollama（测试版）无需 CLI，使用 API 密钥或本机的 Ollama。在 ③ 列表中选择要用的 AI。</p>
+<p>Claude 和 Codex 无需 API 密钥：Chickxel 使用电脑上安装的 <strong><a class="term" href="#ai-setup">Claude Code</a></strong>（Claude 订阅）或 <strong><a class="term" href="#ai-setup">Codex CLI</a></strong>（ChatGPT 订阅），用量从该订阅中扣除（也可以改用 API 密钥）。<strong><a class="term" href="#ai-setup">Antigravity CLI</a></strong>（测试版）同样无需 API 密钥：使用你的 Google 账号（免费版，或 Google AI Pro、Ultra 等套餐）登录，并使用该账号的用量额度。<strong><a class="term" href="#ai-setup">Gemini CLI</a></strong>（测试版）需要付费 Gemini API 密钥等认证。OpenRouter、Grok、DeepSeek 和 Ollama（测试版）无需 CLI，使用 API 密钥或本机的 Ollama。在 ③ 列表中选择要用的 AI。</p>
 
 <h3 id="ai-setup">一次性设置：安装并登录</h3>
-<p>Chickxel 不内置 Claude Code、Codex CLI 或 Gemini CLI，因此需要安装其中之一并登录一次。可通过聊天窗口中的按钮完成。</p>
+<p>Chickxel 不内置 Claude Code、Codex CLI、Antigravity CLI 或 Gemini CLI，因此需要安装其中之一并登录一次。可通过聊天窗口中的按钮完成。</p>
 <h4>安装 CLI</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup.png" alt="未找到 Claude Code 时的聊天窗口：安装按钮、带“复制”按钮的安装命令、手动设置路径和“再次检查”" width="520" height="672" loading="lazy"><figcaption>① 通过终端安装并登录 · ② 复制命令 · ③ 手动设置路径 · ④ 再次检查</figcaption></figure>
 <figure class="shot"><img src="../assets/guide/ai-setup-2.png" alt="按下安装按钮后显示的“安装 AI”确认窗口：要运行的命令和“确定”" width="514" height="192" loading="lazy"><figcaption>⑤ 要运行的命令 · ⑥ 批准（确定）</figcaption></figure>
@@ -9543,7 +9543,7 @@ chickxel call --help</code></pre>
 </ul>
 <h4>登录</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup-4.png" alt="已安装但未登录时的 Codex 标签页：“使用 Codex 登录”和“通过终端登录”按钮" width="520" height="200" loading="lazy"><figcaption>⑩ 使用 Codex 登录 · ⑪ 通过终端登录</figcaption></figure>
-<figure class="shot"><img src="../assets/guide/ai-setup-5.png" alt="聊天窗口顶部显示的已登录账户" width="760" height="37" loading="lazy"><figcaption>⑫ 已登录账户</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-5.png" alt="聊天窗口顶部显示的已登录账户" width="760" height="36" loading="lazy"><figcaption>⑫ 已登录账户</figcaption></figure>
 <p>如果已安装但未登录，请点击 ⑩ <strong>使用 Claude 登录 / 使用 Codex 登录</strong>或 ⑪ <strong>通过终端登录</strong>。已登录的账户会显示在窗口顶部（⑫）。</p>
 <h4>使用 API 密钥</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup-6.png" alt="Codex 登录界面下方的 API 密钥分组：密钥输入框、保存并连接按钮、打开获取密钥页面的按钮" width="504" height="158" loading="lazy"><figcaption>⑬ API 密钥框 · ⑭ 保存并连接 · ⑮ 获取密钥</figcaption></figure>
@@ -9553,7 +9553,7 @@ chickxel call --help</code></pre>
 <li>密钥只保存在本机 Chickxel <a class="term" href="#files-settings">设置文件夹</a>中的 <code>ai-keys.json</code> 里。要删除，请在 <a href="#ai-setup-status">AI 状态和设置</a>窗口中按该 AI 的 <strong>退出登录</strong>。</li>
 </ul>
 <h4>直接通过 API 使用的 AI（测试版）</h4>
-<figure class="shot"><img src="../assets/guide/ai-setup-7.png" alt="在 AI 列表中选择 Ollama（测试版）后的连接界面：Ollama 地址框与保存并连接按钮、下载 Ollama 按钮、拉取模型的命令与复制按钮" width="520" height="338" loading="lazy"><figcaption>⑯ Ollama 地址 · 保存并连接 · ⑰ 下载 Ollama · ⑱ 拉取模型（终端）</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-7.png" alt="在 AI 列表中选择 Ollama（测试版）后的连接界面：Ollama 地址框与保存并连接按钮、下载 Ollama 按钮、拉取模型的命令与复制按钮" width="520" height="368" loading="lazy"><figcaption>⑯ Ollama 地址 · 保存并连接 · ⑰ 下载 Ollama · ⑱ 拉取模型（终端）</figcaption></figure>
 <p>AI 列表中的 <strong>OpenRouter</strong>、<strong>Grok</strong>、<strong>DeepSeek</strong> 和 <strong>Ollama</strong>（均为测试版）无需 CLI，由 Chickxel 直接调用 API 对话。无需安装任何程序；首次选择时会显示连接界面而不是登录界面。有些模型可能不太会使用编辑器工具。</p>
 <ul>
 <li>OpenRouter、Grok、DeepSeek：在连接界面的 <strong>使用 API 密钥</strong> 分组（与 ⑬–⑮ 相同）中输入该公司的 API 密钥。按用量向该公司付费。</li>
@@ -9565,10 +9565,20 @@ chickxel call --help</code></pre>
 <h4>更新 CLI</h4>
 <p>当您使用的 CLI 有新版本时，聊天输入框上方会出现通知。按下 <strong>更新</strong> 并确认：终端只会更新 CLI，下一条消息起即使用新版本。</p>
 <p>登录状态会保留。正在接收回复时无法更新；离线时不会显示通知。</p>
+<h4>Antigravity（测试版）</h4>
+<figure class="shot"><img src="../assets/guide/ai-setup-9.png" alt="找不到 Antigravity CLI 时的聊天窗口：安装按钮，以及 Windows 和 macOS·Linux 的官方安装命令" width="520" height="412" loading="lazy"><figcaption>⑲ 官方安装命令（Windows · macOS·Linux）</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-10.png" alt="已安装但未登录时的 Antigravity 画面：只有在终端中登录按钮，没有 API 密钥栏" width="520" height="200" loading="lazy"><figcaption>⑳ <strong>通过终端登录</strong></figcaption></figure>
+<ul>
+<li>Antigravity CLI（命令 <code>agy</code>）是 Google 的 Antigravity 命令行工具，与 Gemini CLI 是不同的程序，用量额度也分开。使用你的 Google 账号（免费版，或 Google AI Pro、Ultra 等套餐）登录，不使用 API 密钥。</li>
+<li>⑲ 安装命令在 Windows（PowerShell）上是 <code>irm https://antigravity.google/cli/install.ps1 | iex</code>，在 macOS·Linux 上是 <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code>；安装按钮也运行同一个官方脚本。如果已安装 <code>agy</code>，该按钮会改为运行 <code>agy update</code>。</li>
+<li>登录画面只有 ⑳ <strong>通过终端登录</strong>（运行 <code>agy login</code>），没有 API 密钥栏。在打开的终端中完成登录。Chickxel 不会读取登录信息，也不会传递为 Gemini CLI 设置的 API 密钥（<code>GEMINI_API_KEY</code>、<code>GOOGLE_API_KEY</code>），因此用量始终计入已登录的账号。</li>
+<li>Antigravity CLI 会自行更新，因此输入框上方不会出现更新通知。如需手动更新，请在 <a class="term" href="#ai-setup-status">AI 状态窗口</a>中按 <strong>安装或更新</strong>。</li>
+<li>Chickxel 使用 Chickxel 设置文件夹中的专用文件夹启动 Antigravity CLI，因此不会使用或修改你自己的 Antigravity 设置、<a class="term" href="#ai-how">MCP</a> 服务器和对话记录。</li>
+</ul>
 <h4>Gemini（测试版）</h4>
 <ul>
 <li>Gemini CLI 通过 <code>npm install -g @google/gemini-cli</code> 安装；安装按钮也会运行此命令。</li>
-<li>自 2026 年 6 月 18 日起，Gemini CLI 不再支持个人 Google 帐户登录（免费、AI Pro、Ultra）。需要付费的 Gemini API 密钥、Vertex AI 或企业版 Gemini Code Assist。</li>
+<li>自 2026 年 6 月 18 日起，Gemini CLI 不再支持个人 Google 帐户登录（免费、AI Pro、Ultra）。需要付费的 Gemini API 密钥、Vertex AI 或企业版 Gemini Code Assist。如需使用个人 Google 帐户或 Google AI 套餐，请改选 <strong>Antigravity（测试版）</strong>。</li>
 <li>登录界面只有<strong>通过终端登录</strong>。请在终端中打开的 <code>gemini</code> 里选择登录方式，或在下方 <strong>使用 API 密钥</strong> 分组中输入 Gemini API 密钥。</li>
 <li>登录状态根据 Gemini CLI 设置中的登录方式、环境变量、<code>~/.gemini/.env</code> 中的密钥以及保存在 Chickxel 中的密钥判断。</li>
 </ul>
@@ -9581,9 +9591,11 @@ chickxel call --help</code></pre>
 </ul>
 
 <h3 id="ai-setup-status">AI 状态和设置窗口</h3>
-<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="首次使用时显示的 AI 状态窗口：Claude Code 已安装、已登录且实际 CLI 连接检查通过，Codex CLI 未安装，Gemini CLI 已通过 Gemini API 密钥就绪（无退出登录按钮），最下方的 API 连接（测试版）分组（无密钥）" width="724" height="796" loading="lazy"><figcaption>⑦ Claude Code 已安装、已登录并通过 MCP 连接 · ⑧ Codex CLI 未安装 · ⑨ 继续使用 AI · ⑩ API 连接（测试版）</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="首次使用时显示的 AI 状态窗口：Claude Code 已安装、已登录且实际 CLI 连接检查通过，Codex CLI 未安装，Antigravity CLI 已用 Google 账号登录；卡片列表可以滚动，Gemini CLI 在下方" width="724" height="732" loading="lazy"><figcaption>⑦ Claude Code 已安装、已登录并通过 MCP 连接 · ⑧ Codex CLI 未安装 · ⑨ 继续使用 AI</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-8.png" alt="卡片列表向下滚动后的同一窗口：Antigravity CLI 已安装并用 Google 账号登录，Gemini CLI 已通过 Gemini API 密钥就绪（无退出登录按钮），最下方的 API 连接（测试版）分组（无密钥）" width="724" height="732" loading="lazy"><figcaption>⑩ Antigravity CLI 已安装并用 Google 账号登录 · ⑪ API 连接（测试版）</figcaption></figure>
 <p><strong>AI 状态和设置</strong>窗口检查 CLI 安装、登录和编辑器连接。它不向模型发送请求，因此不消耗 AI 用量。</p>
 <p>Chickxel 检查安装和登录状态（⑦ 就绪，⑧ 未安装）；⑨ <strong>继续使用 AI</strong> 打开聊天。</p>
+<p>为了让窗口也能放进小屏幕，只有 AI 卡片列表会滚动。向下滚动可看到 ⑩ <a class="term" href="#ai-setup">Antigravity CLI</a>、<a class="term" href="#ai-setup">Gemini CLI</a> 和 ⑪ API 连接分组。</p>
 <p>每次打开聊天窗口时会先显示此窗口。也可随时通过 <strong>AI &gt; 打开 AI 状态…</strong> 或 <strong>首选项 &gt; AI 状态</strong> 中的 <strong>打开 AI 状态和设置</strong> 打开。</p>
 <h4>状态行</h4>
 <div class="table-wrap"><table>
@@ -9592,7 +9604,7 @@ chickxel call --help</code></pre>
 <tr><td><strong><a class="term" href="#ai-how">MCP</a> 服务器</strong></td><td>检查 Chickxel 内置的 MCP 服务器是否响应。正常时显示工具数量。</td></tr>
 <tr><td><strong>CLI/版本</strong></td><td>运行所选 CLI，显示其版本和完整路径。如果 PATH 中有其他可执行文件，也会显示该路径。</td></tr>
 <tr><td><strong>登录</strong></td><td>显示是否已登录以及帐户（或登录方式）。</td></tr>
-<tr><td><strong>MCP 连接</strong></td><td><a class="term" href="#ai-setup">Claude Code</a> 以与聊天相同的设置启动，收到工具列表后显示 ⑦ <strong>实际 CLI 连接正常 · 已获取工具列表</strong>。失败时，该行显示中断的步骤和 CLI 错误（<a href="#ai-troubleshoot">故障排除</a>）。对于 <a class="term" href="#ai-setup">Codex CLI</a>，仅检查能否读取设置；工具连接在发送第一条消息时确认。</td></tr>
+<tr><td><strong>MCP 连接</strong></td><td><a class="term" href="#ai-setup">Claude Code</a> 以与聊天相同的设置启动，收到工具列表后显示 ⑦ <strong>实际 CLI 连接正常 · 已获取工具列表</strong>。失败时，该行显示中断的步骤和 CLI 错误（<a href="#ai-troubleshoot">故障排除</a>）。对于 <a class="term" href="#ai-setup">Codex CLI</a>，仅检查能否读取设置；工具连接在发送第一条消息时确认。Antigravity CLI 以与聊天相同的方式启动，不发送消息，只打开一个空会话；取得 Chickxel 的工具列表即为通过（该空会话不会保留）。</td></tr>
 </tbody>
 </table></div>
 <h4>按钮</h4>
@@ -9601,7 +9613,7 @@ chickxel call --help</code></pre>
 <tbody>
 <tr><td><strong>安装或更新</strong></td><td>显示要运行的命令，经你同意后在终端中安装或更新并登录。完成后自动重新检查。</td></tr>
 <tr><td><strong>登录</strong></td><td>在终端中打开 CLI 的登录命令，完成后自动重新检查。</td></tr>
-<tr><td><strong>退出登录</strong></td><td>确认后退出登录。Chickxel 不保存密码或令牌。如果该 CLI 正在使用已保存的 API 密钥，则只删除该密钥（CLI 自身的登录保持不变）。Gemini 卡片仅在保存了密钥时显示此按钮（<a class="term" href="#ai-setup">Gemini CLI</a> 没有退出登录命令）。</td></tr>
+<tr><td><strong>退出登录</strong></td><td>确认后退出登录。Chickxel 不保存密码或令牌。如果该 CLI 正在使用已保存的 API 密钥，则只删除该密钥（CLI 自身的登录保持不变）。Gemini 卡片仅在保存了密钥时显示此按钮（Gemini CLI 没有退出登录命令）。</td></tr>
 <tr><td><strong>更改可执行文件</strong></td><td>手动选择要使用的 CLI 可执行文件。</td></tr>
 <tr><td><strong>自动查找</strong></td><td>清除手动选择的路径，并在已知位置重新查找。</td></tr>
 <tr><td><strong>全部重新检查</strong></td><td>重新检查所有行。</td></tr>
@@ -9616,7 +9628,7 @@ chickxel call --help</code></pre>
 </tbody>
 </table></div>
 <h4>API 连接（测试版）</h4>
-<p>⑩ 分组列出每个无需 CLI、通过 API 调用的 AI（测试版），显示密钥状态（<strong>密钥已保存</strong> 或 <strong>无密钥</strong>）和 <strong>删除密钥</strong> 按钮。Ollama 显示的是连接地址而不是密钥。在 <a class="term" href="#ai">AI 聊天</a>窗口中选择该 AI 即可输入密钥（<a href="#ai-setup">一次性设置：安装并登录</a>）。</p>
+<p>⑪ 分组列出每个无需 CLI、通过 API 调用的 AI（测试版），显示密钥状态（<strong>密钥已保存</strong> 或 <strong>无密钥</strong>）和 <strong>删除密钥</strong> 按钮。Ollama 显示的是连接地址而不是密钥。在 <a class="term" href="#ai">AI 聊天</a>窗口中选择该 AI 即可输入密钥（<a href="#ai-setup">一次性设置：安装并登录</a>）。</p>
 
 <h3 id="ai-open">打开聊天窗口与选择 AI</h3>
 <p>打开 <a class="term" href="#ai">AI 聊天</a>窗口有三种方式。如果窗口已打开，执行同一命令会将其置于最前。</p>
@@ -9627,7 +9639,7 @@ chickxel call --help</code></pre>
 <li><span class="key" data-cmd="AI/AI 채팅"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>（显示在 ③ 旁边）</li>
 </ul>
 <p>聊天是一个独立窗口，会记住其大小；如果退出时窗口处于打开状态，下次启动会重新打开。窗口位置取决于 <a href="#ai-setup-status">AI 状态和设置</a>中的 <strong>在中间打开</strong>。</p>
-<h4>选择 AI：Claude、Codex、Gemini 与 API AI</h4>
+<h4>选择 AI：Claude、Codex、Antigravity、Gemini 与 API AI</h4>
 <figure class="shot"><img src="../assets/guide/ai-tabs.png" alt="Codex 工作时展开标题栏中的 AI 与模型选择面板（左侧为 AI 列表，右侧为 Claude 的模型列表），切换到 Claude 后发送的消息在输入框上方的队列中等待" width="520" height="672" loading="lazy"><figcaption>④ AI 与模型选择面板（左侧为 AI 列表 — 当前 AI 后有蓝点，右侧为所选 AI 的模型列表） · ⑤ 在队列中等待的消息</figcaption></figure>
 <p>点击标题栏中的 ④ AI 与模型选择按钮，选择要用的 AI 和模型。对话与 AI 无关，始终只有一个，因此在对话中途切换 AI 也会继续同一个对话。</p>
 <ul>
@@ -9655,6 +9667,7 @@ chickxel call --help</code></pre>
 <tbody>
 <tr><td><a class="term" href="#ai-setup">Claude Code</a></td><td>除网页搜索和网页读取外，内置工具均关闭。不会使用你设置中的其他工具服务器。</td></tr>
 <tr><td><a class="term" href="#ai-setup">Codex CLI</a></td><td>关闭 Shell、浏览器和图像生成，并在无权修改文件的状态下运行。不读取 <code>AGENTS.md</code> 等项目文档。</td></tr>
+<tr><td><a class="term" href="#ai-setup">Antigravity CLI</a></td><td>只使用 Chickxel 的工具，以及在你要求查找时的网页搜索（仅搜索，不打开网页）。没有文件或命令工具。它使用专用的<a class="term" href="#files-settings">设置文件夹</a>运行，与你自己的 Antigravity 设置、MCP 服务器和对话记录互不影响。</td></tr>
 <tr><td><a class="term" href="#ai-setup">Gemini CLI</a></td><td>只允许 Chickxel 的工具，内置工具仅保留网页搜索或读取。不读取 <code>GEMINI.md</code> 等项目文档。</td></tr>
 </tbody>
 </table></div>
@@ -9693,9 +9706,10 @@ chickxel call --help</code></pre>
 <figure class="shot"><img src="../assets/guide/ai-chat-3.png" alt="展开的 AI 与模型选择面板：顶部为搜索框，左侧为 AI 列表，右侧为模型列表（第一项是默认和实际使用的模型），底部为思考程度条" width="520" height="447" loading="lazy"><figcaption>⑨ 默认 · 实际使用的模型</figcaption></figure>
 <p>④ 按钮是无边框的扁平按钮，显示 AI 名称（浅色）、模型名称（粗体）和思考程度（非默认时，浅色）。点击即可打开面板：顶部搜索框按名称或值查找所有 AI 的模型（<kbd>Enter</kbd> = 最上面的结果），左侧 AI 列表中当前 AI 带蓝点、未登录的 AI 显示为浅色，右侧是该 AI 的模型列表（当前模型带勾）。</p>
 <p>⑨ <strong>默认</strong>是该 CLI 中设置的模型，并显示其实际名称。将鼠标悬停在模型上可查看说明。</p>
-<p>面板底部的 <strong>思考强度</strong> 条用于选择思考多久。Claude 可选 默认·低·中·高·超高·最大，Codex 可选 默认~超高，默认 即 CLI 的设置值。越高回答可能越好，但会更慢、用量更多。Gemini 和 API AI 没有此项。</p>
-<p>④ 按钮右侧的用量圆环会按当前对话已用上下文的比例填充蓝色（超过 80% 时变为警告色）；不知道上下文时，显示用得最多的用量限额。鼠标悬停可看到“上下文已用 56%（112K / 200K 词元）”以及 5 小时和每周限额的使用比例和重置时间。Claude 在每次回复时、Codex 在每轮结束后从 Codex 记录文件读取；Gemini 和 API AI 不显示。切换对话时上下文会清空（首次回复后再次显示），限额保留。</p>
+<p>面板底部的 <strong>思考强度</strong> 条用于选择思考多久。Claude 可选 默认·低·中·高·超高·最大，Codex 可选 默认~超高，默认 即 CLI 的设置值。越高回答可能越好，但会更慢、用量更多。Gemini 和 API AI 没有此项。Antigravity（测试版）可选 默认、低、中、高、超高；模型不支持的级别会降到它支持的最接近级别（若没有则使用模型默认值）。</p>
+<p>④ 按钮右侧的用量圆环会按当前对话已用上下文的比例填充蓝色（超过 80% 时变为警告色）；不知道上下文时，显示用得最多的用量限额。鼠标悬停可看到“上下文已用 56%（112K / 200K 词元）”以及 5 小时和每周限额的使用比例和重置时间。Claude 在每次回复时、Codex 在每轮结束后从 Codex 记录文件读取；Gemini 和 API AI 不显示。切换对话时上下文会清空（首次回复后再次显示），限额保留。Antigravity（测试版）显示上下文，以及通过 <code>agy usage</code> 读取的 5 小时和 7 天限额；限额按模型系列分别计算（Gemini 模型与 Claude 等其他模型分开）。</p>
 <p>Gemini（测试版）的模型有 <strong>默认 (auto)</strong>、Pro、Flash 和 Flash Lite。</p>
+<p>Antigravity（测试版）的模型列表通过 <code>agy models</code> 读取，显示该账号可用的模型（多个 Gemini 模型、Claude Opus、Sonnet 等，取决于套餐）。</p>
 <p>选中的模型和思考程度会按 AI 分别记住。工具 AI 面板（<a class="term" href="#screen-effect-maker">功能制作</a>中的效果、<a class="term" href="#tools-brush">画笔形状</a>、画笔，3D 模型，<a class="term" href="#vfx-page">VFX</a>）的标题栏中也有相同的选择按钮和用量圆环，切换 AI 时该面板的对话会继续。面板中的登录按钮会在该 AI 的登录界面打开 <a class="term" href="#ai">AI 聊天</a>窗口。</p>
 <h4>附加图像：图像标签</h4>
 <figure class="shot"><img src="../assets/guide/ai-chat-4.png" alt="将鼠标悬停在输入框中的图像标签（#1）上时显示小预览" width="520" height="256" loading="lazy"><figcaption>⑩ 输入框中的图像标签（#1） · ⑪ 悬停预览</figcaption></figure>
@@ -9940,7 +9954,7 @@ rows:
 <p>最多保留最近 40 条生成记录。记录已删除的图像会显示<a href="#ai-undo">添加为新图层</a>，而非“转换”。</p>
 <h4>在 Claude 标签页中</h4>
 <figure class="shot"><img src="../assets/guide/ai-generate-5.png" alt="Claude 标签页中的绘制设置：生成图像旁的红色警告图标及其提示" width="422" height="191" loading="lazy"><figcaption>㉑ 红色警告图标及其提示</figcaption></figure>
-<p>Claude 无法创建图像，因此始终直接绘制像素，<a class="term" href="#ai-generate-settings">绘制设置</a>中图像生成旁会显示 ㉑ 红色警告图标。如需生成图像，请在 Codex 或 Gemini (beta) 中使用。明确要求“交给 Codex 做”，即可用 Codex 生成该图像。</p>
+<p>Claude、Antigravity（测试版）和 API AI 无法创建图像，因此始终直接绘制像素，<a class="term" href="#ai-generate-settings">绘制设置</a>中图像生成旁会显示 ㉑ 红色警告图标（“此 AI 无法创建图像……”）。如需生成图像，请在 Codex 或 Gemini (beta) 中使用。明确要求“交给 Codex 做”，即可用 Codex 生成该图像。</p>
 <h4>生成提示词卡片</h4>
 <figure class="shot"><img src="../assets/guide/ai-generate-6.png" alt="在请求将附加图片转为 48 px 像素画的对话轮次中，展开的“生成提示词”卡片" width="468" height="516" loading="lazy"><figcaption>㉒ 生成提示词卡片 · ㉓ 展开的完整指令</figcaption></figure>
 <ul class="marks">
@@ -10659,9 +10673,10 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#ai-setup-status">AI 状态窗口</a> <span class="term-aka nolink">(AI 状态和设置)</span></td><td>用于检查 CLI 安装、版本、登录和 MCP 连接，并进行安装或登录的窗口。</td></tr>
 <tr><td><a href="#ai-generate-tips">AI 绘制技巧</a> <span class="term-aka nolink">(绘制技巧)</span></td><td>预先告诉 AI 的分任务技巧，让粗略的请求也能画出好的像素画；每条都可以开启、关闭和编辑。</td></tr>
 <tr><td><a href="#ai">AI 聊天</a> <span class="term-aka nolink">(AI 对话)</span></td><td>通过文字请 Claude 或 Codex 修改画作的窗口。</td></tr>
+<tr><td><a href="#ai-setup">Antigravity CLI</a></td><td>Google 的 Antigravity 命令行工具（<code>agy</code>）。用你的 Google 账号登录后，在 <a class="term" href="#ai">AI 聊天</a>的 Antigravity（测试版）中使用。</td></tr>
 <tr><td><a href="#export-terminal">Chickxel 终端</a> <span class="term-aka nolink">(chickxel 命令)</span></td><td>在终端输入 chickxel 打开的 Chickxel 界面和命令，可无窗口导出以及查看和编辑图片与 <a class="term" href="#vfx-page">VFX</a>。</td></tr>
 <tr><td><a href="#start-account">Chickxel 账户</a></td><td>用于上传画廊作品和素材的 chickxel.com 账户（可使用 Google、GitHub 或 Discord 登录）。</td></tr>
-<tr><td><a href="#ai-setup">Claude Code</a></td><td>Anthropic 的命令行 <a class="term" href="#ai-edits">AI 工具</a>。使用 Claude 订阅登录后，用于 <a class="term" href="#ai">AI 聊天</a>的 Claude 标签页。</td></tr>
+<tr><td><a href="#ai-setup">Claude Code</a></td><td>Anthropic 的命令行 <a class="term" href="#ai-edits">AI 工具</a>。使用 Claude 订阅登录后，用于 AI 聊天的 Claude 标签页。</td></tr>
 <tr><td><a href="#ai-setup">Codex CLI</a></td><td>OpenAI 的命令行 AI 工具。使用 ChatGPT 订阅登录后，用于 Codex 标签页和图片生成。</td></tr>
 <tr><td><a href="#files-open-media">ffmpeg</a></td><td>用于打开视频、AVIF 和 HEIC 文件的外部程序；Chickxel 未附带该程序，需要另行安装。</td></tr>
 <tr><td><a href="#ai-setup">Gemini CLI</a></td><td>Google 的命令行 AI 工具。通过付费 Gemini API 密钥等方式认证后，用于 AI 聊天中的 Gemini（测试版）。</td></tr>

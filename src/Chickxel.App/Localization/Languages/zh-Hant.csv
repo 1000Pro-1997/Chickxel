@@ -307,7 +307,7 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}：已將圖層「{name}」連同其 {d
 UiStrings.AiTree_NoLayerNamed,parent：沒有名為「{name}」的圖層 — 請用 get_document 確認圖層名稱,"parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,最上層（無父層）,the top level (no parent)
 UiStrings.Ai_Asset_Saved,已儲存為個人腳本效果「{name}」（{id}）並在效果製作器中開啟。使用者可在該視窗中按「上傳」將其發佈到線上。,"Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
-UiStrings.Antigravity_AccountText,你的 Google 帳號（免費版，或 Google AI Pro、Ultra 等方案）,"your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_AccountText,Google 帳號（免費版，或 Google AI Pro、Ultra 等方案）,"Google account (free, or a plan such as Google AI Pro or Ultra)"
 UiStrings.Antigravity_Auth_Google,Google 帳號,Google account
 UiStrings.Antigravity_ChooserTip,Antigravity（Beta）：透過這台電腦上的 Antigravity CLI（agy）及其 Google 登入進行對話，使用該帳號的 Antigravity 用量額度。它與 Gemini CLI 是不同的程式。Chickxel 不會讀取你的登入資訊。,"Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
 UiStrings.Antigravity_Model_Default,預設 · 帳號的預設模型,Default · your account's default model

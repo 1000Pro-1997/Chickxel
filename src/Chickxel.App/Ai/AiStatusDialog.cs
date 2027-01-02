@@ -32,7 +32,6 @@ internal sealed class AiStatusDialog : DialogBase
         _mcp = mcp;
         _settings = settings;
         Body.Width = 700;
-        Body.MaxHeight = 700;
         // 기본 폭 90에서는 "확인하고 AI 열기"가 잘리므로 글에 맞춘다.
         OkButton.Width = double.NaN;
         OkButton.MinWidth = 90;
@@ -83,7 +82,10 @@ internal sealed class AiStatusDialog : DialogBase
         _recheck = Ui.Button(VectorIcon.Refresh, UiStrings.AiStatus_Recheck, async (_, _) => await CheckAllAsync()).HelpAt(page, anchor: "Check all again");
         _recheck.HorizontalAlignment = HorizontalAlignment.Left;
         cards.Children.Add(ApiKeysGroup());
-        Body.Children.AddRange([intro, _progress, serverGroup, Ui.ScrollHost(cards), _message, options, note, _recheck]);
+        // 본문(StackPanel)은 칸에 높이를 정해 주지 않으므로 CLI 카드 목록에만 최대 높이를 둔다: 창 안쪽(본문 + 단추 줄)이 약 700px이라 768px 높이 화면에 들어가고, 카드만 스크롤된다.
+        var cardScroll = Ui.ScrollHost(cards);
+        cardScroll.MaxHeight = 420;
+        Body.Children.AddRange([intro, _progress, serverGroup, cardScroll, _message, options, note, _recheck]);
 
         OkButton.IsEnabled = false;
         Opened += async (_, _) => await CheckAllAsync();

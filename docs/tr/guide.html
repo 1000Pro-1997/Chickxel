@@ -9486,8 +9486,8 @@ chickxel call --help</code></pre>
 </section>
 
 <section class="doc" id="ai">
-<h2>AI sohbeti (Claude · Codex · Gemini)</h2>
-<p>AI sohbeti, bu bilgisayarda kurulu <strong><a class="term" href="#ai-setup">Claude Code</a></strong>, <strong><a class="term" href="#ai-setup">Codex CLI</a></strong> veya <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta) aracından açık görüntüyü sade bir dille düzenlemesini istediğiniz bir penceredir. Yapay zekâ piksel yerleştirir; <a class="term" href="#screen-timeline">kareler</a>, <a class="term" href="#screen-timeline">katmanlar</a>, <a class="term" href="#parts-skins">kaplamalar</a> ve katman efektleriyle çalışır, Codex veya Gemini ile kaynak resimler üretir. Claude ve Codex için API anahtarı gerekmez; kullanım kendi Claude veya ChatGPT aboneliğinizden düşülür.</p>
+<h2>AI sohbeti (Claude · Codex · Antigravity · Gemini)</h2>
+<p>AI sohbeti, bu bilgisayarda kurulu <strong><a class="term" href="#ai-setup">Claude Code</a></strong>, <strong><a class="term" href="#ai-setup">Codex CLI</a></strong>, <strong><a class="term" href="#ai-setup">Antigravity CLI</a></strong> (beta) veya <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta) aracından açık görüntüyü sade bir dille düzenlemesini istediğiniz bir penceredir. Yapay zekâ piksel yerleştirir; <a class="term" href="#screen-timeline">kareler</a>, <a class="term" href="#screen-timeline">katmanlar</a>, <a class="term" href="#parts-skins">kaplamalar</a> ve katman efektleriyle çalışır, Codex veya Gemini ile kaynak resimler üretir. Claude ve Codex için API anahtarı gerekmez; kullanım kendi Claude veya ChatGPT aboneliğinizden düşülür. Antigravity için de API anahtarı gerekmez: Google hesabınızla (ücretsiz veya Google AI Pro ya da Ultra gibi bir planla) giriş yaparsınız.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Kategori</th><th>Sayfalar</th></tr></thead>
 <tbody>
@@ -9525,10 +9525,10 @@ chickxel call --help</code></pre>
 </tbody>
 </table></div>
 <h4>Gerekenler</h4>
-<p>Claude ve Codex için API anahtarı gerekmez: Chickxel bilgisayarınızda kurulu <strong><a class="term" href="#ai-setup">Claude Code</a></strong> (Claude aboneliği) veya <strong><a class="term" href="#ai-setup">Codex CLI</a></strong> (ChatGPT aboneliği) kullanır ve kullanım bu abonelikten düşülür (isterseniz API anahtarı da kullanabilirsiniz). <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta) ücretli bir Gemini API anahtarı gibi bir kimlik doğrulama gerektirir. OpenRouter, Grok, DeepSeek ve Ollama (beta) CLI olmadan, bir API anahtarı ya da bilgisayarınızdaki Ollama ile çalışır. Yapay zekâyı ③ listesinden seçin.</p>
+<p>Claude ve Codex için API anahtarı gerekmez: Chickxel bilgisayarınızda kurulu <strong><a class="term" href="#ai-setup">Claude Code</a></strong> (Claude aboneliği) veya <strong><a class="term" href="#ai-setup">Codex CLI</a></strong> (ChatGPT aboneliği) kullanır ve kullanım bu abonelikten düşülür (isterseniz API anahtarı da kullanabilirsiniz). <strong><a class="term" href="#ai-setup">Antigravity CLI</a></strong> (beta) için de API anahtarı gerekmez: Google hesabınızla (ücretsiz veya Google AI Pro ya da Ultra gibi bir planla) giriş yapılır ve o hesabın sınırları kullanılır. <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta) ücretli bir Gemini API anahtarı gibi bir kimlik doğrulama gerektirir. OpenRouter, Grok, DeepSeek ve Ollama (beta) CLI olmadan, bir API anahtarı ya da bilgisayarınızdaki Ollama ile çalışır. Yapay zekâyı ③ listesinden seçin.</p>
 
 <h3 id="ai-setup">Tek seferlik kurulum: kurun ve giriş yapın</h3>
-<p>Chickxel, Claude Code, Codex CLI veya Gemini CLI içermez; bu yüzden birini kurup bir kez giriş yapın. Sohbet penceresindeki düğmeler bunu sizin için yapar.</p>
+<p>Chickxel, Claude Code, Codex CLI, Antigravity CLI veya Gemini CLI içermez; bu yüzden birini kurup bir kez giriş yapın. Sohbet penceresindeki düğmeler bunu sizin için yapar.</p>
 <h4>CLI kurma</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup.png" alt="Claude Code bulunamadığında sohbet penceresi: kurulum düğmesi, Kopyala düğmeli kurulum komutları, elle yol belirleme ve Yeniden denetle" width="520" height="672" loading="lazy"><figcaption>① Terminalde kur ve giriş yap · ② Komutu kopyala · ③ Yolu elle belirle · ④ Yeniden denetle</figcaption></figure>
 <figure class="shot"><img src="../assets/guide/ai-setup-2.png" alt="Kurulum düğmesine basınca gösterilen AI Kur onayı: çalıştırılacak komutlar ve Tamam" width="514" height="192" loading="lazy"><figcaption>⑤ Çalıştırılacak komutlar · ⑥ Onayla (Tamam)</figcaption></figure>
@@ -9543,7 +9543,7 @@ chickxel call --help</code></pre>
 </ul>
 <h4>Giriş yapma</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup-4.png" alt="Kurulu ama giriş yapılmamışken Codex sekmesi: Codex ile giriş yap ve Terminalde giriş yap düğmeleri" width="520" height="200" loading="lazy"><figcaption>⑩ Codex ile giriş yap · ⑪ Terminalde giriş yap</figcaption></figure>
-<figure class="shot"><img src="../assets/guide/ai-setup-5.png" alt="Sohbet penceresinin üstünde gösterilen, giriş yapılmış hesap" width="760" height="37" loading="lazy"><figcaption>⑫ Giriş yapılmış hesap</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-5.png" alt="Sohbet penceresinin üstünde gösterilen, giriş yapılmış hesap" width="760" height="36" loading="lazy"><figcaption>⑫ Giriş yapılmış hesap</figcaption></figure>
 <p>Kurulu ama giriş yapılmamışsa ⑩ <strong>Claude ile giriş yap / Codex ile giriş yap</strong> veya ⑪ <strong>Terminalde giriş yap</strong> düğmesine tıklayın. Giriş yapılan hesap pencerenin üstünde görünür (⑫).</p>
 <h4>API anahtarı kullan</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup-6.png" alt="Codex giriş ekranının altındaki API anahtarı grubu: anahtar kutusu, kaydedip bağlanma düğmesi ve anahtar alma sayfasını açan düğme" width="504" height="158" loading="lazy"><figcaption>⑬ API anahtarı kutusu · ⑭ Kaydet ve bağlan · ⑮ Anahtar al</figcaption></figure>
@@ -9553,7 +9553,7 @@ chickxel call --help</code></pre>
 <li>Anahtar yalnızca bu bilgisayardaki Chickxel ayar klasöründe <code>ai-keys.json</code> dosyasında saklanır. Silmek için <a href="#ai-setup-status">AI Durumu ve Ayarları</a> penceresinde o yapay zekânın <strong>Oturumu kapat</strong> düğmesine basın.</li>
 </ul>
 <h4>Doğrudan API ile kullanılan yapay zekâlar (beta)</h4>
-<figure class="shot"><img src="../assets/guide/ai-setup-7.png" alt="Yapay zekâ listesinde Ollama (beta) seçildiğinde açılan bağlantı ekranı: Ollama adres kutusu ve kaydedip bağlanma düğmesi, Ollama'yı indirme düğmesi, model indirme komutu ve Kopyala düğmesi" width="520" height="338" loading="lazy"><figcaption>⑯ Ollama adresi · Kaydet ve bağlan · ⑰ Ollama&#x27;yı indir · ⑱ Model indir (terminal)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-7.png" alt="Yapay zekâ listesinde Ollama (beta) seçildiğinde açılan bağlantı ekranı: Ollama adres kutusu ve kaydedip bağlanma düğmesi, Ollama'yı indirme düğmesi, model indirme komutu ve Kopyala düğmesi" width="520" height="368" loading="lazy"><figcaption>⑯ Ollama adresi · Kaydet ve bağlan · ⑰ Ollama&#x27;yı indir · ⑱ Model indir (terminal)</figcaption></figure>
 <p>Yapay zekâ listesindeki <strong>OpenRouter</strong>, <strong>Grok</strong>, <strong>DeepSeek</strong> ve <strong>Ollama</strong> (hepsi beta) CLI olmadan doğrudan API'leri üzerinden konuşur. Kurulacak bir şey yoktur; ilk seçtiğinizde giriş yerine bir bağlantı ekranı açılır. Bazı modeller düzenleyici araçlarını iyi kullanamayabilir.</p>
 <ul>
 <li>OpenRouter, Grok, DeepSeek: bağlantı ekranındaki <strong>API anahtarı kullan</strong> grubuna (⑬–⑮ ile aynı) o şirketin API anahtarını girin. Kullanım o şirket tarafından ücretlendirilir.</li>
@@ -9565,10 +9565,20 @@ chickxel call --help</code></pre>
 <h4>CLI güncelleme</h4>
 <p>Kullandığınız CLI'nin yeni bir sürümü çıktığında sohbet giriş kutusunun üstünde bir bildirim görünür. <strong>Güncelle</strong> düğmesine basıp onaylayın: bir terminal yalnızca CLI'yi günceller ve sonraki mesaj yeni sürümü kullanır.</p>
 <p>Oturumunuz açık kalır. Yanıt gelirken güncelleme yapamazsınız ve çevrimdışıyken bildirim görünmez.</p>
+<h4>Antigravity (beta)</h4>
+<figure class="shot"><img src="../assets/guide/ai-setup-9.png" alt="Antigravity CLI bulunamadığında sohbet penceresi: kurulum düğmesi ile Windows ve macOS/Linux için resmî kurulum komutları" width="520" height="412" loading="lazy"><figcaption>⑲ Resmî kurulum komutları (Windows · macOS ve Linux)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-10.png" alt="Kurulu ama giriş yapılmamış Antigravity ekranı: yalnızca terminalde giriş düğmesi var, API anahtarı kutusu yok" width="520" height="200" loading="lazy"><figcaption>⑳ <strong>Terminalden oturum aç</strong></figcaption></figure>
+<ul>
+<li>Antigravity CLI (<code>agy</code> komutu), Google'ın Antigravity için komut satırı aracıdır. Gemini CLI'den farklı bir programdır ve sınırları da ayrıdır. Google hesabınızla (ücretsiz veya Google AI Pro ya da Ultra gibi bir planla) giriş yapar; API anahtarı kullanmaz.</li>
+<li>⑲ Kurulum komutu Windows'ta (PowerShell) <code>irm https://antigravity.google/cli/install.ps1 | iex</code>, macOS ve Linux'ta <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code> şeklindedir; kurulum düğmesi de aynı resmî betiği çalıştırır. <code>agy</code> zaten kuruluysa düğme bunun yerine <code>agy update</code> çalıştırır.</li>
+<li>Giriş ekranında yalnızca <code>agy login</code> çalıştıran ⑳ <strong>Terminalden oturum aç</strong> vardır; API anahtarı kutusu yoktur. Girişi açılan terminalde tamamlayın. Chickxel giriş bilgilerinizi asla okumaz ve Gemini CLI için ayarlanmış API anahtarlarını (<code>GEMINI_API_KEY</code>, <code>GOOGLE_API_KEY</code>) aktarmaz; bu yüzden kullanım her zaman giriş yapılan hesaptan düşülür.</li>
+<li>Antigravity CLI kendini günceller; bu yüzden giriş kutusunun üstünde güncelleme bildirimi çıkmaz. Kendiniz güncellemek için <a class="term" href="#ai-setup-status">AI Durumu penceresinde</a> <strong>Yükle veya güncelle</strong> düğmesine basın.</li>
+<li>Chickxel, Antigravity CLI'yi Chickxel ayar klasöründeki kendi klasörüyle başlatır; bu yüzden kendi Antigravity ayarlarınız, <a class="term" href="#ai-how">MCP</a> sunucularınız ve sohbet geçmişiniz ne kullanılır ne de değiştirilir.</li>
+</ul>
 <h4>Gemini (beta)</h4>
 <ul>
 <li>Gemini CLI, <code>npm install -g @google/gemini-cli</code> komutuyla kurulur; kurulum düğmesi de bu komutu çalıştırır.</li>
-<li>18 Haziran 2026'dan bu yana Gemini CLI, kişisel Google hesabıyla girişi (ücretsiz, AI Pro, Ultra) engelliyor. Ücretli bir Gemini API anahtarı, Vertex AI veya kurumsal Gemini Code Assist gerekir.</li>
+<li>18 Haziran 2026'dan bu yana Gemini CLI, kişisel Google hesabıyla girişi (ücretsiz, AI Pro, Ultra) engelliyor. Ücretli bir Gemini API anahtarı, Vertex AI veya kurumsal Gemini Code Assist gerekir. Kişisel bir Google hesabı veya Google AI planı kullanmak için bunun yerine <strong>Antigravity (beta)</strong> seçin.</li>
 <li>Giriş ekranında yalnızca <strong>Terminalde giriş yap</strong> vardır. Terminalde açılan <code>gemini</code> içinde giriş yöntemini seçin veya altındaki <strong>API anahtarı kullan</strong> grubuna bir Gemini API anahtarı girin.</li>
 <li>Giriş durumu Gemini CLI ayarlarındaki giriş yönteminden, ortam değişkenlerinden, <code>~/.gemini/.env</code> içindeki anahtardan ve Chickxel'e kaydedilen anahtardan anlaşılır.</li>
 </ul>
@@ -9581,9 +9591,11 @@ chickxel call --help</code></pre>
 </ul>
 
 <h3 id="ai-setup-status">AI Durumu ve Ayarları penceresi</h3>
-<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="İlk kullanımda gösterilen AI Durumu penceresi: Claude Code kurulu, giriş yapılmış ve canlı CLI bağlantısı başarılı; Codex CLI kurulu değil; Gemini CLI bir Gemini API anahtarıyla hazır (çıkış düğmesi yok), en altta API bağlantıları (beta) grubu (anahtar yok)" width="724" height="796" loading="lazy"><figcaption>⑦ Claude Code kurulu, giriş yapılmış ve MCP üzerinden bağlı · ⑧ Codex CLI kurulu değil · ⑨ AI'ye devam et · ⑩ API bağlantıları (beta)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="İlk kullanımda gösterilen AI Durumu penceresi: Claude Code kurulu, giriş yapılmış ve canlı CLI bağlantısı başarılı; Codex CLI kurulu değil; Antigravity CLI bir Google hesabıyla giriş yapmış; kart listesi kaydırılır, Gemini CLI daha aşağıdadır" width="724" height="732" loading="lazy"><figcaption>⑦ Claude Code kurulu, giriş yapılmış ve MCP üzerinden bağlı · ⑧ Codex CLI kurulu değil · ⑨ AI'ye devam et</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-8.png" alt="Kart listesi aşağı kaydırılmış aynı pencere: Antigravity CLI kurulu ve bir Google hesabıyla giriş yapmış; Gemini CLI bir Gemini API anahtarıyla hazır (çıkış düğmesi yok); en altta API bağlantıları (beta) grubu (anahtar yok)" width="724" height="732" loading="lazy"><figcaption>⑩ Antigravity CLI kurulu ve bir Google hesabıyla giriş yapılmış · ⑪ API bağlantıları (beta)</figcaption></figure>
 <p><strong>AI Durumu ve Ayarları</strong> penceresi CLI kurulumunu, girişi ve düzenleyici bağlantısını denetler. Modele istek göndermez, bu yüzden AI kullanımınızdan düşmez.</p>
 <p>Chickxel kurulum ve giriş durumunu denetler (⑦ hazır, ⑧ kurulu değil); ⑨ <strong>AI'ye devam et</strong> sohbeti açar.</p>
+<p>Pencerenin küçük bir ekrana da sığması için yalnızca AI kartları listesi kaydırılır. Aşağı kaydırınca ⑩ <a class="term" href="#ai-setup">Antigravity CLI</a>, <a class="term" href="#ai-setup">Gemini CLI</a> ve ⑪ API bağlantıları grubu görünür.</p>
 <p>Sohbet penceresini her açtığınızda önce bu pencere görünür. İstediğiniz zaman <strong>AI &gt; AI Durumunu Aç…</strong> ile veya <strong>Tercihler &gt; AI Durumu</strong> içindeki <strong>Yapay zekâ durumunu ve ayarlarını aç</strong> ile açabilirsiniz.</p>
 <h4>Durum satırları</h4>
 <div class="table-wrap"><table>
@@ -9592,7 +9604,7 @@ chickxel call --help</code></pre>
 <tr><td><strong><a class="term" href="#ai-how">MCP</a> sunucusu</strong></td><td>Chickxel içindeki MCP sunucusunun yanıt verdiğini denetler. Çalışıyorsa araç sayısı gösterilir.</td></tr>
 <tr><td><strong>CLI/sürüm</strong></td><td>Seçilen CLI'yi çalıştırır ve sürümünü ve tam yolunu gösterir. PATH üzerinde farklı bir çalıştırılabilir dosya varsa onun yolu da gösterilir.</td></tr>
 <tr><td><strong>Oturum</strong></td><td>Giriş yapıp yapmadığınızı ve hesabı (veya giriş yöntemini) gösterir.</td></tr>
-<tr><td><strong>MCP bağlantısı</strong></td><td><a class="term" href="#ai-setup">Claude Code</a> sohbetle aynı ayarlarla başlatılır ve araç listesi geldiğinde ⑦ <strong>Canlı CLI bağlantısı başarılı · araç listesi alındı</strong> gösterilir. Başarısız olursa satır, işlemin nerede durduğunu ve CLI hatasını gösterir (<a href="#ai-troubleshoot">Sorun giderme</a>). <a class="term" href="#ai-setup">Codex CLI</a> için yalnızca ayarların okunabildiği denetlenir; araç bağlantısı ilk mesajda doğrulanır.</td></tr>
+<tr><td><strong>MCP bağlantısı</strong></td><td><a class="term" href="#ai-setup">Claude Code</a> sohbetle aynı ayarlarla başlatılır ve araç listesi geldiğinde ⑦ <strong>Canlı CLI bağlantısı başarılı · araç listesi alındı</strong> gösterilir. Başarısız olursa satır, işlemin nerede durduğunu ve CLI hatasını gösterir (<a href="#ai-troubleshoot">Sorun giderme</a>). <a class="term" href="#ai-setup">Codex CLI</a> için yalnızca ayarların okunabildiği denetlenir; araç bağlantısı ilk mesajda doğrulanır. Antigravity CLI sohbetteki gibi başlatılır ve mesaj göndermeden boş bir oturum açar; Chickxel'in araç listesini aldığında geçer (boş oturum saklanmaz).</td></tr>
 </tbody>
 </table></div>
 <h4>Düğmeler</h4>
@@ -9601,7 +9613,7 @@ chickxel call --help</code></pre>
 <tbody>
 <tr><td><strong>Yükle veya güncelle</strong></td><td>Çalıştırılacak komutları gösterir; onayladığınızda bir terminalde kurar veya günceller ve giriş yapar. Ardından otomatik olarak yeniden denetler.</td></tr>
 <tr><td><strong>Oturum aç</strong></td><td>CLI'nin giriş komutunu bir terminalde açar, ardından otomatik olarak yeniden denetler.</td></tr>
-<tr><td><strong>Oturumu kapat</strong></td><td>Sorduktan sonra oturumu kapatır. Chickxel parola veya belirteç saklamaz. O CLI kayıtlı bir API anahtarıyla çalışıyorsa yalnızca anahtar silinir (CLI'nin kendi girişi kalır). Gemini kartında yalnızca anahtar kayıtlıyken bulunur (<a class="term" href="#ai-setup">Gemini CLI</a>'nin oturum kapatma komutu yoktur).</td></tr>
+<tr><td><strong>Oturumu kapat</strong></td><td>Sorduktan sonra oturumu kapatır. Chickxel parola veya belirteç saklamaz. O CLI kayıtlı bir API anahtarıyla çalışıyorsa yalnızca anahtar silinir (CLI'nin kendi girişi kalır). Gemini kartında yalnızca anahtar kayıtlıyken bulunur (Gemini CLI'nin oturum kapatma komutu yoktur).</td></tr>
 <tr><td><strong>Yürütülebilir dosyayı değiştir</strong></td><td>Kullanılacak CLI çalıştırılabilir dosyasını seçmenizi sağlar.</td></tr>
 <tr><td><strong>Otomatik bul</strong></td><td>Seçilen yolu temizler ve bilinen konumları yeniden arar.</td></tr>
 <tr><td><strong>Tümünü yeniden denetle</strong></td><td>Tüm satırları yeniden denetler.</td></tr>
@@ -9616,7 +9628,7 @@ chickxel call --help</code></pre>
 </tbody>
 </table></div>
 <h4>API bağlantıları (beta)</h4>
-<p>⑩ grubu, CLI olmadan API ile çağrılan her yapay zekâyı (beta) anahtar durumuyla (<strong>Anahtar kaydedildi</strong> veya <strong>Anahtar yok</strong>) ve bir <strong>Anahtarı kaldır</strong> düğmesiyle gösterir. Ollama için anahtar yerine bağlanılan adres görünür. Anahtar, <a class="term" href="#ai">AI sohbet</a> penceresinde o yapay zekâ seçilerek girilir (<a href="#ai-setup">Tek seferlik kurulum: kurun ve giriş yapın</a>).</p>
+<p>⑪ grubu, CLI olmadan API ile çağrılan her yapay zekâyı (beta) anahtar durumuyla (<strong>Anahtar kaydedildi</strong> veya <strong>Anahtar yok</strong>) ve bir <strong>Anahtarı kaldır</strong> düğmesiyle gösterir. Ollama için anahtar yerine bağlanılan adres görünür. Anahtar, <a class="term" href="#ai">AI sohbet</a> penceresinde o yapay zekâ seçilerek girilir (<a href="#ai-setup">Tek seferlik kurulum: kurun ve giriş yapın</a>).</p>
 
 <h3 id="ai-open">Sohbeti açma ve yapay zekâyı seçme</h3>
 <p><a class="term" href="#ai">AI sohbet</a> penceresini açmanın üç yolu vardır. Pencere zaten açıksa aynı komut onu öne getirir.</p>
@@ -9627,7 +9639,7 @@ chickxel call --help</code></pre>
 <li><span class="key" data-cmd="AI/AI 채팅"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> (③ yanında gösterilir)</li>
 </ul>
 <p>Sohbet, boyutunu hatırlayan ayrı bir penceredir; çıkarken açıksa bir sonraki sefer yeniden açılır. Konumu, <a href="#ai-setup-status">AI Durumu ve Ayarları</a> içindeki <strong>Ortada aç</strong> seçeneğine göre belirlenir.</p>
-<h4>Yapay zekâyı seçme: Claude, Codex, Gemini ve API yapay zekâları</h4>
+<h4>Yapay zekâyı seçme: Claude, Codex, Antigravity, Gemini ve API yapay zekâları</h4>
 <figure class="shot"><img src="../assets/guide/ai-tabs.png" alt="Codex meşgulken başlıktaki AI ve model seçici paneli açık (solda AI listesi, sağda Claude'un modelleri); Claude'a geçtikten sonra gönderilen mesaj giriş kutusunun üstündeki kuyrukta bekliyor" width="520" height="672" loading="lazy"><figcaption>④ AI ve model seçici (solda AI listesi — geçerli yapay zekânın ardında mavi nokta; sağda görüntülenen yapay zekânın modelleri) · ⑤ Kuyrukta bekleyen mesaj</figcaption></figure>
 <p>Yapay zekâyı ve modeli seçmek için başlıktaki ④ AI ve model seçiciye tıklayın. Yapay zekâ ne olursa olsun tek bir konuşma vardır; bu yüzden sohbetin ortasında yapay zekâyı değiştirmek aynı konuşmayı sürdürür.</p>
 <ul>
@@ -9655,6 +9667,7 @@ chickxel call --help</code></pre>
 <tbody>
 <tr><td><a class="term" href="#ai-setup">Claude Code</a></td><td>Web araması ve web getirme dışındaki yerleşik araçlar kapalıdır. Ayarlarınızdaki diğer araç sunucuları kullanılmaz.</td></tr>
 <tr><td><a class="term" href="#ai-setup">Codex CLI</a></td><td>Kabuk, tarayıcı ve görüntü üretimi kapalıdır ve dosya değiştirme izni olmadan çalışır. <code>AGENTS.md</code> gibi proje belgeleri okunmaz.</td></tr>
+<tr><td><a class="term" href="#ai-setup">Antigravity CLI</a></td><td>Yalnızca Chickxel'in araçları ve siz istediğinizde web araması (yalnızca arama, sayfa açma yok). Dosya veya komut araçları yoktur. Kendi ayar klasörüyle çalışır; kendi Antigravity ayarlarınız, MCP sunucularınız ve sohbet geçmişinizle karışmaz.</td></tr>
 <tr><td><a class="term" href="#ai-setup">Gemini CLI</a></td><td>Yalnızca Chickxel araçlarına izin verilir; yerleşik araçlardan yalnızca web araması veya okuma kullanılabilir. <code>GEMINI.md</code> gibi proje belgeleri okunmaz.</td></tr>
 </tbody>
 </table></div>
@@ -9693,9 +9706,10 @@ chickxel call --help</code></pre>
 <figure class="shot"><img src="../assets/guide/ai-chat-3.png" alt="Açık AI ve model seçici: üstte arama kutusu, solda AI listesi, sağda model listesi (ilk satır Varsayılan ve gerçekte kullanılan model), altta efor çubuğu" width="520" height="447" loading="lazy"><figcaption>⑨ Varsayılan · gerçekte kullanılan model</figcaption></figure>
 <p>④ düğmesi kenarlıksız, düz bir düğmedir; yapay zekâ adını (soluk), model adını (kalın) ve eforu (varsayılan değilse, soluk) gösterir. Tıklayınca seçici açılır: üstteki arama kutusu tüm yapay zekâların modellerini ada veya değere göre bulur (<kbd>Enter</kbd> = en üstteki sonuç), soldaki AI listesi geçerli yapay zekâyı mavi noktayla işaretler ve giriş yapılmamış olanları soluk gösterir, sağda o yapay zekânın modelleri bulunur (geçerli olanda onay işareti).</p>
 <p>⑨ <strong>Varsayılan</strong>, o CLI'de ayarlı olan modeldir ve gerçek adıyla gösterilir. Açıklamasını görmek için imleci bir modelin üzerine getirin.</p>
-<p>Alttaki <strong>Efor</strong> çubuğu yapay zekânın ne kadar düşüneceğini belirler: Claude için Varsayılan, Düşük, Orta, Yüksek, Çok yüksek, Maksimum, Codex için Varsayılan to Çok yüksek; Varsayılan CLI'nin kendi ayarıdır. Yüksek değer daha iyi yanıt verebilir ama daha yavaştır ve kotanızdan daha çok harcar. Gemini ve API yapay zekâlarında yoktur.</p>
-<p>④ düğmesinin sağındaki kullanım halkası, bu konuşmanın kullandığı bağlam oranı kadar maviyle dolar (%80'in üstünde uyarı rengi); bağlam bilinmiyorsa en çok kullanılan kullanım sınırını gösterir. Üzerine gelince 'Bağlamın %56'sı kullanıldı (112K / 200K token)' ile 5 saatlik ve haftalık sınırların ne kadarının kullanıldığı ve ne zaman yenileneceği görünür. Claude bunu her yanıtta, Codex her turdan sonra kendi kayıt dosyasından bildirir; Gemini ve API yapay zekâlarında görünmez. Konuşma değiştirilince bağlam sıfırlanır (ilk yanıttan sonra yeniden görünür), sınırlar kalır.</p>
+<p>Alttaki <strong>Efor</strong> çubuğu yapay zekânın ne kadar düşüneceğini belirler: Claude için Varsayılan, Düşük, Orta, Yüksek, Çok yüksek, Maksimum, Codex için Varsayılan to Çok yüksek; Varsayılan CLI'nin kendi ayarıdır. Yüksek değer daha iyi yanıt verebilir ama daha yavaştır ve kotanızdan daha çok harcar. Gemini ve API yapay zekâlarında yoktur. Antigravity (beta) Varsayılan, Düşük, Orta, Yüksek ve Çok yüksek sunar; modelin kabul etmediği bir düzey, kabul ettiği en yakın düzeye indirilir (yoksa modelin varsayılanı kullanılır).</p>
+<p>④ düğmesinin sağındaki kullanım halkası, bu konuşmanın kullandığı bağlam oranı kadar maviyle dolar (%80'in üstünde uyarı rengi); bağlam bilinmiyorsa en çok kullanılan kullanım sınırını gösterir. Üzerine gelince 'Bağlamın %56'sı kullanıldı (112K / 200K token)' ile 5 saatlik ve haftalık sınırların ne kadarının kullanıldığı ve ne zaman yenileneceği görünür. Claude bunu her yanıtta, Codex her turdan sonra kendi kayıt dosyasından bildirir; Gemini ve API yapay zekâlarında görünmez. Konuşma değiştirilince bağlam sıfırlanır (ilk yanıttan sonra yeniden görünür), sınırlar kalır. Antigravity (beta) bağlamı ve <code>agy usage</code> ile okunan 5 saatlik ve 7 günlük sınırları gösterir; sınırlar model ailesine göredir (Gemini modelleri ile Claude gibi diğer modeller ayrı sayılır).</p>
 <p>Gemini (beta) modelleri <strong>Varsayılan (otomatik)</strong>, Pro, Flash ve Flash Lite'tır.</p>
+<p>Antigravity (beta), hesabınızın kullanabildiği modelleri <code>agy models</code> ile okuyup listeler (birkaç Gemini modeli, Claude Opus ve Sonnet vb.; planınıza göre değişir).</p>
 <p>Seçilen model ve efor her yapay zekâ için hatırlanır. Araçların AI panellerinde (<a class="term" href="#screen-effect-maker">Atölye</a> içindeki efektler, fırça şekilleri ve fırçalar, 3D model, <a class="term" href="#vfx-page">VFX</a>) başlıkta aynı seçici ve kullanım halkası bulunur; orada yapay zekâyı değiştirmek o panelin konuşmasını sürdürür. Bir paneldeki giriş düğmesi <a class="term" href="#ai">AI sohbet</a> penceresini o yapay zekânın giriş ekranıyla açar.</p>
 <h4>Görüntü ekleme: görüntü çipleri</h4>
 <figure class="shot"><img src="../assets/guide/ai-chat-4.png" alt="Giriş kutusundaki görüntü çipinin (#1) üzerine gelince küçük bir önizleme gösterilir" width="520" height="256" loading="lazy"><figcaption>⑩ Giriş kutusundaki görüntü çipi (#1) · ⑪ Üzerine gelince önizleme</figcaption></figure>
@@ -9940,7 +9954,7 @@ rows:
 <p>En son 40 oluşturma kaydı saklanır. Kaydı silinmiş bir görüntüde Dönüştür yerine <a href="#ai-undo">Yeni katman olarak ekle</a> görünür.</p>
 <h4>Claude sekmesinde</h4>
 <figure class="shot"><img src="../assets/guide/ai-generate-5.png" alt="Claude sekmesindeki çizim ayarları: Görüntü oluştur seçeneğinin yanındaki kırmızı uyarı simgesi ve ipucu" width="422" height="191" loading="lazy"><figcaption>㉑ Kırmızı uyarı simgesi ve ipucu</figcaption></figure>
-<p>Claude görüntü oluşturamaz; bu nedenle pikselleri her zaman doğrudan çizer ve <a class="term" href="#ai-generate-settings">çizim ayarlarında</a> görüntü oluşturmanın yanında ㉑ kırmızı bir uyarı simgesi görünür. Görüntü oluşturmayı Codex'te veya Gemini'de (beta) kullanın. O resmi Codex ile oluşturmak için açıkça "Codex yapsın" diye isteyin.</p>
+<p>Claude, Antigravity (beta) ve API yapay zekâları görüntü oluşturamaz; bu nedenle pikselleri her zaman doğrudan çizer ve <a class="term" href="#ai-generate-settings">çizim ayarlarında</a> görüntü oluşturmanın yanında ㉑ kırmızı bir uyarı simgesi ("Bu yapay zekâ görüntü oluşturamaz…") görünür. Görüntü oluşturmayı Codex'te veya Gemini'de (beta) kullanın. O resmi Codex ile oluşturmak için açıkça "Codex yapsın" diye isteyin.</p>
 <h4>Oluşturma istemi kartı</h4>
 <figure class="shot"><img src="../assets/guide/ai-generate-6.png" alt="Ekli bir resmi 48 px piksel sanatına dönüştürmeyi isteyen bir turda genişletilmiş Oluşturma istemi kartı" width="468" height="516" loading="lazy"><figcaption>㉒ Oluşturma istemi kartı · ㉓ Genişletilmiş tam talimat</figcaption></figure>
 <ul class="marks">
@@ -10672,6 +10686,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#animation-playback">animasyon klibi</a> <span class="term-aka nolink">(animasyon klipleri)</span></td><td>Bir animasyon dosyasının içerebileceği birden çok hareketten (yürüme, saldırı vb.) biri; nesneleri paylaşır, kendi anahtarları vardır ve oyun motorunda tek bir klip olur.</td></tr>
 <tr><td><a href="#animation">Animasyon sekmesi</a> <span class="term-aka nolink">(animasyon çalışma alanı, Animasyon sekmesinde, Animasyon sekmesini)</span></td><td>Resimleri bir sahneye nesne olarak yerleştirdiğiniz, anahtar karelerle canlandırdığınız ve bir oyun motoruna dışa aktardığınız çalışma alanı.</td></tr>
 <tr><td><a href="#tilemap-animated">animasyonlu karo</a> <span class="term-aka nolink">(animasyonlu karolar, animasyonlu karoyu, animasyonlu karonun)</span></td><td>Görsel başına belirlenen bir sürede birden fazla görsel arasında dönen karo.</td></tr>
+<tr><td><a href="#ai-setup">Antigravity CLI</a></td><td>Google'ın Antigravity için komut satırı aracı (<code>agy</code>). Google hesabınızla giriş yapıldığında AI sohbetindeki Antigravity'yi (beta) çalıştırır.</td></tr>
 <tr><td><a href="#ai-edits">araç satırı</a> <span class="term-aka nolink">(araç satırları, araç satırında, araç satırlarını)</span></td><td>AI'ın çağırdığı bir düzenleyici aracını, sonucunu ve ne kadar sürdüğünü gösteren sohbet satırı.</td></tr>
 <tr><td><a href="#screen-tool-settings">Araç seçenekleri</a> <span class="term-aka nolink">(araç seçenekleri, araç seçeneklerini)</span></td><td>Geçerli aracın ayarlarını değiştirdiğiniz sağ bölmedeki panel.</td></tr>
 <tr><td><a href="#screen-toolbar">araç çubuğu</a> <span class="term-aka nolink">(araç çubuğunda, araç çubuğundaki)</span></td><td>Araç seçmek için en soldaki dikey çubuk.</td></tr>

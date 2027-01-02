@@ -307,7 +307,7 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: layer ""{name}"" movido junto com seu
 UiStrings.AiTree_NoLayerNamed,"parent: nenhum layer chamado ""{name}"" — verifique os nomes com get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,o nível superior (sem pai),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Salvo como efeito de script pessoal ""{name}"" ({id}) e aberto no Criador de Efeitos. O usuário publica on-line com Enviar nessa janela.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
-UiStrings.Antigravity_AccountText,sua conta do Google (gratuita ou com um plano como Google AI Pro ou Ultra),"your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_AccountText,conta do Google (gratuita ou com um plano como Google AI Pro ou Ultra),"Google account (free, or a plan such as Google AI Pro or Ultra)"
 UiStrings.Antigravity_Auth_Google,Conta do Google,Google account
 UiStrings.Antigravity_ChooserTip,"Antigravity (beta): conversa pela Antigravity CLI (agy) deste computador e pelo login do Google dela, usando os limites do Antigravity dessa conta. É um programa diferente do Gemini CLI. O Chickxel nunca lê seus dados de login.","Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
 UiStrings.Antigravity_Model_Default,Padrão · modelo padrão da sua conta,Default · your account's default model

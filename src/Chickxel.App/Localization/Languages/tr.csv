@@ -307,7 +307,7 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: ""{name}"" katmanı {descendants} alt
 UiStrings.AiTree_NoLayerNamed,"parent: ""{name}"" adlı katman yok — katman adlarını get_document ile kontrol edin","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,en üst düzey (üst öğe yok),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"""{name}"" ({id}) kişisel betik efekti olarak kaydedildi ve Efekt Oluşturucu'da açıldı. Kullanıcı onu o penceredeki Yükle ile çevrimiçi yayımlar.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
-UiStrings.Antigravity_AccountText,Google hesabınız (ücretsiz veya Google AI Pro ya da Ultra gibi bir plan),"your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_AccountText,Google hesabınız (ücretsiz veya Google AI Pro ya da Ultra gibi bir plan),"Google account (free, or a plan such as Google AI Pro or Ultra)"
 UiStrings.Antigravity_Auth_Google,Google hesabı,Google account
 UiStrings.Antigravity_ChooserTip,"Antigravity (beta): bu bilgisayardaki Antigravity CLI (agy) ve onun Google oturumu üzerinden sohbet eder, o hesabın Antigravity sınırlarını kullanır. Gemini CLI'den farklı bir programdır. Chickxel oturum bilgilerinizi asla okumaz.","Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
 UiStrings.Antigravity_Model_Default,Varsayılan · hesabınızın varsayılan modeli,Default · your account's default model

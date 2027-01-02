@@ -307,7 +307,7 @@ UiStrings.AiTree_MoveLayer_Result,"{tool}: memindahkan layer ""{name}"" beserta 
 UiStrings.AiTree_NoLayerNamed,"parent: tidak ada layer bernama ""{name}"" — periksa nama layer dengan get_document","parent: no layer named ""{name}"" — check layer names with get_document"
 UiStrings.AiTree_TopLevel,tingkat teratas (tanpa induk),the top level (no parent)
 UiStrings.Ai_Asset_Saved,"Disimpan sebagai efek skrip pribadi ""{name}"" ({id}) dan dibuka di Pembuat Efek. Pengguna menerbitkannya secara online dengan Unggah di jendela tersebut.","Saved as personal script effect ""{name}"" ({id}) and opened it in the Effect Maker. The user publishes it online with Upload in that window."
-UiStrings.Antigravity_AccountText,"akun Google Anda (gratis, atau paket seperti Google AI Pro atau Ultra)","your Google account (free, or a plan such as Google AI Pro or Ultra)"
+UiStrings.Antigravity_AccountText,"akun Google (gratis, atau paket seperti Google AI Pro atau Ultra)","Google account (free, or a plan such as Google AI Pro or Ultra)"
 UiStrings.Antigravity_Auth_Google,Akun Google,Google account
 UiStrings.Antigravity_ChooserTip,"Antigravity (beta): mengobrol melalui Antigravity CLI (agy) di komputer ini dan login Google-nya, memakai batas Antigravity akun tersebut. Program ini berbeda dari Gemini CLI. Chickxel tidak pernah membaca data login Anda.","Antigravity (beta): chats through the Antigravity CLI (agy) on this computer and its Google sign-in, using that account's Antigravity limits. It is a different program from Gemini CLI. Chickxel never reads your sign-in details."
 UiStrings.Antigravity_Model_Default,Default · model default akun Anda,Default · your account's default model

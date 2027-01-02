@@ -9486,8 +9486,8 @@ chickxel call --help</code></pre>
 </section>
 
 <section class="doc" id="ai">
-<h2>AI チャット (Claude · Codex · Gemini)</h2>
-<p>AI チャットは、このコンピューターにインストールされた <strong><a class="term" href="#ai-setup">Claude Code</a></strong>、<strong><a class="term" href="#ai-setup">Codex CLI</a></strong>、<strong><a class="term" href="#ai-setup">Gemini CLI</a></strong>(ベータ)に、開いている画像の編集を普段の言葉で頼めるウィンドウです。AI はピク<a class="term" href="#screen-timeline">セル</a>を配置し、<a class="term" href="#screen-timeline">フレーム</a>、<a class="term" href="#screen-timeline">レイヤー</a>、<a class="term" href="#parts-skins">スキン</a>、<a class="term" href="#screen-layer-effects">レイヤーエフェクト</a>を扱い、Codex や Gemini で元画像を生成します。Claude と Codex には API キーは不要で、利用量はご自身の Claude または ChatGPT の<a class="term" href="#screen-palette">サブ</a>スクリプションから消費されます。</p>
+<h2>AI チャット (Claude · Codex · Antigravity · Gemini)</h2>
+<p>AI チャットは、このコンピューターにインストールされた <strong><a class="term" href="#ai-setup">Claude Code</a></strong>、<strong><a class="term" href="#ai-setup">Codex CLI</a></strong>、<strong><a class="term" href="#ai-setup">Antigravity CLI</a></strong>(ベータ)、<strong><a class="term" href="#ai-setup">Gemini CLI</a></strong>(ベータ)に、開いている画像の編集を普段の言葉で頼めるウィンドウです。AI はピク<a class="term" href="#screen-timeline">セル</a>を配置し、<a class="term" href="#screen-timeline">フレーム</a>、<a class="term" href="#screen-timeline">レイヤー</a>、<a class="term" href="#parts-skins">スキン</a>、<a class="term" href="#screen-layer-effects">レイヤーエフェクト</a>を扱い、Codex や Gemini で元画像を生成します。Claude と Codex には API キーは不要で、利用量はご自身の Claude または ChatGPT の<a class="term" href="#screen-palette">サブ</a>スクリプションから消費されます。Antigravity も API キーは不要で、ご自身の Google <a class="term" href="#start-account">アカウント</a>（無料、または Google AI Pro・Ultra などのプラン）で<a class="term" href="#files-crash-log">ログ</a>インして使います。</p>
 <div class="table-wrap"><table>
 <thead><tr><th>分類</th><th>ページ</th></tr></thead>
 <tbody>
@@ -9525,10 +9525,10 @@ chickxel call --help</code></pre>
 </tbody>
 </table></div>
 <h4>必要なもの</h4>
-<p>Claude と Codex には API キーは不要です。コンピューターにインストールした <strong><a class="term" href="#ai-setup">Claude Code</a></strong>（Claude <a class="term" href="#screen-palette">サブ</a>スクリプション）または <strong><a class="term" href="#ai-setup">Codex CLI</a></strong>（ChatGPT サブスクリプション）を使い、使用量はそのサブスクリプションから消費されます（API キーで使うこともできます）。<strong><a class="term" href="#ai-setup">Gemini CLI</a></strong>（ベータ）には有料の Gemini API キーなどの認証が必要です。OpenRouter・Grok・DeepSeek・Ollama（ベータ）は CLI なしで、API キーまたはこのコンピューターの Ollama で使います。使う AI は ③ のリストで選びます。</p>
+<p>Claude と Codex には API キーは不要です。コンピューターにインストールした <strong><a class="term" href="#ai-setup">Claude Code</a></strong>（Claude <a class="term" href="#screen-palette">サブ</a>スクリプション）または <strong><a class="term" href="#ai-setup">Codex CLI</a></strong>（ChatGPT サブスクリプション）を使い、使用量はそのサブスクリプションから消費されます（API キーで使うこともできます）。<strong><a class="term" href="#ai-setup">Antigravity CLI</a></strong>（ベータ）も API キーは不要で、ご自身の Google <a class="term" href="#start-account">アカウント</a>（無料、または Google AI Pro・Ultra などのプラン）で<a class="term" href="#files-crash-log">ログ</a>インし、そのアカウントの利用上限で使います。<strong><a class="term" href="#ai-setup">Gemini CLI</a></strong>（ベータ）には有料の Gemini API キーなどの認証が必要です。OpenRouter・Grok・DeepSeek・Ollama（ベータ）は CLI なしで、API キーまたはこのコンピューターの Ollama で使います。使う AI は ③ のリストで選びます。</p>
 
 <h3 id="ai-setup">初回のみ：インストールとログイン</h3>
-<p>ChickxelにはClaude Code・Codex CLI・Gemini CLIが含まれていないため、いずれかをインストールして一度サインインしてください。チャットウィンドウのボタンから行えます。</p>
+<p>ChickxelにはClaude Code・Codex CLI・Antigravity CLI・Gemini CLIが含まれていないため、いずれかをインストールして一度サインインしてください。チャットウィンドウのボタンから行えます。</p>
 <h4>CLIのインストール</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup.png" alt="Claude Code が見つからないときのチャットウィンドウ：インストールボタン、コピーボタン付きのインストールコマンド、パスの手動指定、再確認" width="520" height="672" loading="lazy"><figcaption>① ターミナルでインストールしてログイン · ② コマンドをコピー · ③ パスを手動で指定 · ④ 再確認</figcaption></figure>
 <figure class="shot"><img src="../assets/guide/ai-setup-2.png" alt="インストールボタンを押すと表示される「AIをインストール」の確認画面：実行するコマンドと OK" width="514" height="192" loading="lazy"><figcaption>⑤ 実行するコマンド · ⑥ 承認（OK）</figcaption></figure>
@@ -9543,7 +9543,7 @@ chickxel call --help</code></pre>
 </ul>
 <h4>サインイン</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup-4.png" alt="インストール済みでログインしていないときの Codex タブ：「Codex でログイン」と「ターミナルでログイン」ボタン" width="520" height="200" loading="lazy"><figcaption>⑩ Codex でログイン · ⑪ ターミナルでログイン</figcaption></figure>
-<figure class="shot"><img src="../assets/guide/ai-setup-5.png" alt="チャットウィンドウ上部に表示されるログイン中のアカウント" width="760" height="37" loading="lazy"><figcaption>⑫ ログイン中のアカウント</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-5.png" alt="チャットウィンドウ上部に表示されるログイン中のアカウント" width="760" height="36" loading="lazy"><figcaption>⑫ ログイン中のアカウント</figcaption></figure>
 <p>インストール済みでサインインしていない場合は、⑩ <strong>Claude でログイン / Codex でログイン</strong>または ⑪ <strong>ターミナルでログイン</strong>をクリックします。サインイン中の<a class="term" href="#start-account">アカウント</a>はウィンドウ上部に表示されます（⑫）。</p>
 <h4>API キーを使用</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup-6.png" alt="Codex のログイン画面の下にある API キーのグループ：キー入力欄、保存して接続するボタン、キーの取得ページを開くボタン" width="504" height="158" loading="lazy"><figcaption>⑬ API キー欄 · ⑭ 保存して接続 · ⑮ キーを取得</figcaption></figure>
@@ -9553,7 +9553,7 @@ chickxel call --help</code></pre>
 <li>キーはこのコンピューターの Chickxel <a class="term" href="#files-settings">設定フォルダー</a>にある <code>ai-keys.json</code> にだけ保存されます。消すには <a href="#ai-setup-status">AIステータスと設定</a>ウィンドウで、その AI の <strong>ログアウト</strong> を押します。</li>
 </ul>
 <h4>API で直接使う AI（ベータ）</h4>
-<figure class="shot"><img src="../assets/guide/ai-setup-7.png" alt="AI リストで Ollama（ベータ）を選んだときの接続画面：Ollama のアドレス欄と保存して接続するボタン、Ollama のダウンロードボタン、モデル取得コマンドとコピーボタン" width="520" height="338" loading="lazy"><figcaption>⑯ Ollama のアドレス · 保存して接続 · ⑰ Ollama をダウンロード · ⑱ モデルをダウンロード（ターミナル）</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-7.png" alt="AI リストで Ollama（ベータ）を選んだときの接続画面：Ollama のアドレス欄と保存して接続するボタン、Ollama のダウンロードボタン、モデル取得コマンドとコピーボタン" width="520" height="368" loading="lazy"><figcaption>⑯ Ollama のアドレス · 保存して接続 · ⑰ Ollama をダウンロード · ⑱ モデルをダウンロード（ターミナル）</figcaption></figure>
 <p>AI リストの <strong>OpenRouter</strong>・<strong>Grok</strong>・<strong>DeepSeek</strong>・<strong>Ollama</strong>（すべてベータ）は、CLI なしで Chickxel が API を直接呼び出して会話します。インストールするものはなく、初めて選ぶとログインの代わりに接続画面が表示されます。モデルによってはツールをうまく使えないことがあります。</p>
 <ul>
 <li>OpenRouter・Grok・DeepSeek：接続画面の <strong>API キーを使用</strong> グループ（⑬～⑮ と同じ）に、その会社の API キーを入れます。使った分だけその会社に料金がかかります。</li>
@@ -9565,10 +9565,20 @@ chickxel call --help</code></pre>
 <h4>CLI のアップデート</h4>
 <p>使用中の CLI に新しいバージョンがあると、チャット入力欄の上に通知が表示されます。<strong><a class="term" href="#start-update">アップデート</a></strong>を押して確認すると、ターミナルで CLI のみがアップデートされ、次のメッセージから新しいバージョンが使われます。</p>
 <p>サインイン状態はそのまま保たれます。返信の受信中はアップデートできず、オフライン時は通知が表示されません。</p>
+<h4>Antigravity（ベータ）</h4>
+<figure class="shot"><img src="../assets/guide/ai-setup-9.png" alt="Antigravity CLI が見つからないときのチャットウィンドウ：インストールボタンと Windows 用・macOS / Linux 用の公式インストールコマンド" width="520" height="412" loading="lazy"><figcaption>⑲ 公式インストールコマンド（Windows · macOS / Linux）</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-10.png" alt="インストール済みでログインしていない Antigravity の画面：ターミナルでログインボタンのみで、API キー欄はない" width="520" height="200" loading="lazy"><figcaption>⑳ <strong>ターミナルでログイン</strong></figcaption></figure>
+<ul>
+<li>Antigravity CLI（コマンド <code>agy</code>）は Google の Antigravity 用コマンドラインツールで、Gemini CLI とは別のプログラムであり、利用上限も別です。ご自身の Google アカウント（無料、または Google AI Pro・Ultra などのプラン）でログインし、API キーは使いません。</li>
+<li>⑲ インストールコマンドは Windows（PowerShell）が <code>irm https://antigravity.google/cli/install.ps1 | iex</code>、macOS・Linux が <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code> で、インストールボタンも同じ公式スクリプトを使います。<code>agy</code> がすでにインストールされていれば、ボタンは代わりに <code>agy update</code> を実行します。</li>
+<li>ログイン画面には ⑳ <strong>ターミナルでログイン</strong> だけがあり（<code>agy login</code> を実行）、API キー欄はありません。開いたターミナルでログインを完了します。Chickxel はログイン情報を読み取らず、Gemini CLI 用に設定した API キー（<code>GEMINI_API_KEY</code>・<code>GOOGLE_API_KEY</code>）は渡さないため、使用量は常にログインしたアカウントから消費されます。</li>
+<li>Antigravity CLI は自動で更新されるため、入力欄の上に更新の通知は表示されません。手動で更新するには、AI ステータスウィンドウで <strong>インストール/更新</strong> を押します。</li>
+<li>Chickxel は Chickxel の設定フォルダー内の専用フォルダーで Antigravity CLI を起動するため、ご自身の Antigravity の設定・<a class="term" href="#ai-how">MCP</a> サーバー・会話履歴は使わず、変更もしません。</li>
+</ul>
 <h4>Gemini（ベータ）</h4>
 <ul>
 <li>Gemini CLI は <code>npm install -g @google/gemini-cli</code> でインストールします。インストールボタンもこのコマンドを実行します。</li>
-<li>2026年6月18日以降、Gemini CLI では個人の Google アカウント（無料・AI Pro・Ultra）でログインできなくなりました。有料の Gemini APIキー、Vertex AI、または企業向け Gemini Code Assist が必要です。</li>
+<li>2026年6月18日以降、Gemini CLI では個人の Google アカウント（無料・AI Pro・Ultra）でログインできなくなりました。有料の Gemini APIキー、Vertex AI、または企業向け Gemini Code Assist が必要です。個人の Google アカウントや Google AI のプランで使うには、代わりに <strong>Antigravity（ベータ）</strong>を選んでください。</li>
 <li>ログイン画面には<strong>ターミナルでログイン</strong>しかありません。ターミナルで開いた <code>gemini</code> でログイン方法を選ぶか、その下の <strong>API キーを使用</strong> グループに Gemini API キーを入れてください。</li>
 <li>ログイン状態は、Gemini CLI の設定にあるログイン方法、環境変数、<code>~/.gemini/.env</code> のキー、Chickxel に保存したキーから判定します。</li>
 </ul>
@@ -9581,9 +9591,11 @@ chickxel call --help</code></pre>
 </ul>
 
 <h3 id="ai-setup-status">AIステータスと設定ウィンドウ</h3>
-<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="初回使用時に表示される AIステータスウィンドウ：Claude Code はインストール・ログイン済みで CLI の接続確認に成功、Codex CLI は未インストール、Gemini CLI は Gemini APIキーで準備完了（ログアウトボタンなし）、いちばん下の API 接続（ベータ）グループ（キーなし）" width="724" height="796" loading="lazy"><figcaption>⑦ Claude Code はインストール・ログイン済みで MCP 接続確認済み · ⑧ Codex CLI は未インストール · ⑨ 確認してAIを開く · ⑩ API 接続（ベータ）</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="初回使用時に表示される AIステータスウィンドウ：Claude Code はインストール・ログイン済みで CLI の接続確認に成功、Codex CLI は未インストール、Antigravity CLI は Google アカウントでログイン済み。カードの一覧はスクロールでき、Gemini CLI はその下にある" width="724" height="732" loading="lazy"><figcaption>⑦ Claude Code はインストール・ログイン済みで MCP 接続確認済み · ⑧ Codex CLI は未インストール · ⑨ 確認してAIを開く</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-8.png" alt="カードの一覧を下へスクロールした同じウィンドウ：Antigravity CLI はインストール済みで Google アカウントでログイン済み、Gemini CLI は Gemini APIキーで準備完了（ログアウトボタンなし）、いちばん下の API 接続（ベータ）グループ（キーなし）" width="724" height="732" loading="lazy"><figcaption>⑩ Antigravity CLI はインストール済みで Google アカウントでログイン済み · ⑪ API 接続（ベータ）</figcaption></figure>
 <p><strong>AIステータスと設定</strong>ウィンドウでは、CLI のインストール、<a class="term" href="#files-crash-log">ログ</a>イン、エディターとの接続を確認します。モデルへのリクエストは送らないため、AI の使用量は消費しません。</p>
 <p>Chickxel がインストールとログインの状態を確認し（⑦ 準備完了、⑧ 未インストール）、⑨ <strong>確認してAIを開く</strong>でチャットが開きます。</p>
+<p>ウィンドウが小さな画面にも収まるよう、AI カードの一覧だけがスクロールします。下へスクロールすると ⑩ <a class="term" href="#ai-setup">Antigravity CLI</a>、<a class="term" href="#ai-setup">Gemini CLI</a>、⑪ API <a class="term" href="#tilemap-autotile">接続グループ</a>があります。</p>
 <p>このウィンドウはチャットウィンドウを開くたびに最初に表示されます。<strong>AI &gt; AIステータスを開く…</strong>、または<strong>環境設定 &gt; AIステータス</strong>の<strong>AIのステータスと設定を開く</strong>からいつでも開けます。</p>
 <h4>確認項目</h4>
 <div class="table-wrap"><table>
@@ -9592,7 +9604,7 @@ chickxel call --help</code></pre>
 <tr><td><strong><a class="term" href="#ai-how">MCP</a>サーバー</strong></td><td>Chickxel 内の MCPサーバーが応答するか確認します。正常ならツールの数が表示されます。</td></tr>
 <tr><td><strong>CLI/バージョン</strong></td><td><a class="term" href="#tools-select">選択</a>した CLI を実行し、バージョンとフルパスを表示します。PATH 上に別の実行ファイルがある場合は、そのパスも表示します。</td></tr>
 <tr><td><strong>ログイン</strong></td><td>ログインしているかどうかと、<a class="term" href="#start-account">アカウント</a>（またはログイン方法）を表示します。</td></tr>
-<tr><td><strong>MCP接続</strong></td><td><a class="term" href="#ai-setup">Claude Code</a> はチャットと同じ設定で起動し、ツール一覧を受け取ると ⑦ <strong>CLIの実接続に成功 · ツール一覧を取得</strong>と表示します。失敗した場合は、止まった段階と CLI のエラーが表示されます（<a href="#ai-troubleshoot">トラブルシューティング</a>）。<a class="term" href="#ai-setup">Codex CLI</a> は設定を読み込めるかだけを確認し、ツールの接続は最初のメッセージ送信時に確認します。</td></tr>
+<tr><td><strong>MCP接続</strong></td><td><a class="term" href="#ai-setup">Claude Code</a> はチャットと同じ設定で起動し、ツール一覧を受け取ると ⑦ <strong>CLIの実接続に成功 · ツール一覧を取得</strong>と表示します。失敗した場合は、止まった段階と CLI のエラーが表示されます（<a href="#ai-troubleshoot">トラブルシューティング</a>）。<a class="term" href="#ai-setup">Codex CLI</a> は設定を読み込めるかだけを確認し、ツールの接続は最初のメッセージ送信時に確認します。Antigravity CLI はチャットと同じ方法で起動し、メッセージを送らずに空のセッションを開き、Chickxel のツール一覧を取得すれば合格です（その空のセッションは履歴に残りません）。</td></tr>
 </tbody>
 </table></div>
 <h4>ボタン</h4>
@@ -9601,7 +9613,7 @@ chickxel call --help</code></pre>
 <tbody>
 <tr><td><strong>インストール/更新</strong></td><td>実行するコマンドを表示し、承認するとターミナルでインストールまたは<a class="term" href="#start-update">アップデート</a>とログインを行います。完了後、自動で再確認します。</td></tr>
 <tr><td><strong>ログイン</strong></td><td>ターミナルで CLI のログインコマンドを開き、完了後に自動で再確認します。</td></tr>
-<tr><td><strong>ログアウト</strong></td><td>確認してからログアウトします。Chickxel はパスワードやトークンを保存しません。その CLI を API キーで使っている場合は、保存したキーだけを消します（CLI 自体のログインはそのまま）。Gemini のカードには、キーを保存したときだけ表示されます（<a class="term" href="#ai-setup">Gemini CLI</a> にはログアウトコマンドがありません）。</td></tr>
+<tr><td><strong>ログアウト</strong></td><td>確認してからログアウトします。Chickxel はパスワードやトークンを保存しません。その CLI を API キーで使っている場合は、保存したキーだけを消します（CLI 自体のログインはそのまま）。Gemini のカードには、キーを保存したときだけ表示されます（Gemini CLI にはログアウトコマンドがありません）。</td></tr>
 <tr><td><strong>実行ファイルを変更</strong></td><td>使用する CLI の実行ファイルを選択します。</td></tr>
 <tr><td><strong>自動で検索</strong></td><td>選択したパスをクリアし、既知の場所を再検索します。</td></tr>
 <tr><td><strong>すべて再確認</strong></td><td>すべての項目を再確認します。</td></tr>
@@ -9616,7 +9628,7 @@ chickxel call --help</code></pre>
 </tbody>
 </table></div>
 <h4>API 接続（ベータ）</h4>
-<p>⑩ の<a class="term" href="#tilemap-autotile">グループ</a>には、CLI なしで API から呼び出す AI（ベータ）ごとに、キーの状態（<strong>キー保存済み</strong> または <strong>キーなし</strong>）と <strong>キーを削除</strong> ボタンがあります。Ollama はキーの代わりに接続先のアドレスが表示されます。キーは <a class="term" href="#ai">AI チャット</a>ウィンドウでその AI を選ぶと入力できます（<a href="#ai-setup">初回のみ：インストールとログイン</a>）。</p>
+<p>⑪ のグループには、CLI なしで API から呼び出す AI（ベータ）ごとに、キーの状態（<strong>キー保存済み</strong> または <strong>キーなし</strong>）と <strong>キーを削除</strong> ボタンがあります。Ollama はキーの代わりに接続先のアドレスが表示されます。キーは <a class="term" href="#ai">AI チャット</a>ウィンドウでその AI を選ぶと入力できます（<a href="#ai-setup">初回のみ：インストールとログイン</a>）。</p>
 
 <h3 id="ai-open">チャットを開く・AIを選ぶ</h3>
 <p><a class="term" href="#ai">AI チャット</a>ウィンドウを開く方法は3つあります。すでに開いている場合は、同じ操作でウィンドウが前面に出ます。</p>
@@ -9627,7 +9639,7 @@ chickxel call --help</code></pre>
 <li><span class="key" data-cmd="AI/AI 채팅"><kbd>Ctrl</kbd>+<kbd>L</kbd></span>（③の横に表示）</li>
 </ul>
 <p>チャットは独立したウィンドウで、サイズを記憶します。終了時に開いていた場合は、次回も開きます。表示位置は <a href="#ai-setup-status">AIステータスと設定</a> の <strong>中央に表示</strong> に従います。</p>
-<h4>AIを選ぶ：Claude・Codex・Gemini・API の AI</h4>
+<h4>AIを選ぶ：Claude・Codex・Antigravity・Gemini・API の AI</h4>
 <figure class="shot"><img src="../assets/guide/ai-tabs.png" alt="Codexが作業中にヘッダーのAI・モデル選択パネルを開いた様子（左にAI一覧、右にClaudeのモデル一覧）と、Claudeに切り替えて送ったメッセージが入力欄の上のキューで待っている様子" width="520" height="672" loading="lazy"><figcaption>④ AI・モデル選択パネル（左にAI一覧 — 現在のAIの後ろに青い点、右に選んだAIのモデル一覧） · ⑤ キューで待機中のメッセージ</figcaption></figure>
 <p>ヘッダーの ④ AI・モデル<a class="term" href="#tools-select">選択</a>ボタンを押して、使うAIとモデルを選びます。会話はAIに関係なく一つなので、会話の途中でAIを切り替えても同じ会話が続きます。</p>
 <ul>
@@ -9655,6 +9667,7 @@ chickxel call --help</code></pre>
 <tbody>
 <tr><td><a class="term" href="#ai-setup">Claude Code</a></td><td>組み込みツールはWeb検索とWeb取得以外オフになります。設定に登録した他のツールサーバーは使われません。</td></tr>
 <tr><td><a class="term" href="#ai-setup">Codex CLI</a></td><td>シェル、ブラウザー、<a class="term" href="#ai-generate">画像生成</a>はオフになり、ファイルを変更する権限なしで実行されます。<code>AGENTS.md</code>などのプロジェクト文書は読み込まれません。</td></tr>
+<tr><td><a class="term" href="#ai-setup">Antigravity CLI</a></td><td>Chickxel のツールと、調べるよう頼んだときの Web 検索（検索のみで、ページは開かない）だけを使います。ファイルやコマンドのツールはありません。専用の<a class="term" href="#files-settings">設定フォルダー</a>で動くため、ご自身の Antigravity の設定・MCP サーバー・会話履歴とは混ざりません。</td></tr>
 <tr><td><a class="term" href="#ai-setup">Gemini CLI</a></td><td>Chickxelのツールのみ許可され、組み込みツールはWeb検索または読み取りのみです。<code>GEMINI.md</code>などのプロジェクト文書は読み込まれません。</td></tr>
 </tbody>
 </table></div>
@@ -9693,9 +9706,10 @@ chickxel call --help</code></pre>
 <figure class="shot"><img src="../assets/guide/ai-chat-3.png" alt="AI・モデル選択パネルを開いた様子：上に検索欄、左にAI一覧、右にモデル一覧（最初の行はデフォルトと実際に使われるモデル）、下に思考レベルのバー" width="520" height="447" loading="lazy"><figcaption>⑨ 既定値・実際に使われるモデル</figcaption></figure>
 <p>④ ボタンは枠のない平らなボタンで、AI名（薄い文字）・モデル名（太字）・思考レベル（デフォルト以外のとき、薄い文字）が表示されます。押すとパネルが開きます：上の検索欄はすべてのAIのモデルを名前や値で探し（<kbd>Enter</kbd> = 一番上の結果）、左のAI一覧では現在のAIに青い点が付き、<a class="term" href="#files-crash-log">ログ</a>インしていないAIは薄く表示され、右はそのAIのモデル一覧（現在のものにチェック）です。</p>
 <p>⑨ <strong>既定値</strong>はそのCLIで設定されているモデルで、実際の名前とともに表示されます。モデルにマウスを重ねると説明が表示されます。</p>
-<p>パネル下の<strong>思考レベル</strong>バーで、どれだけ長く考えるかを選びます。Claudeは既定·低·中·高·最高·最大、Codexは既定~最高から選び、既定はCLIの設定値です。高いほど良い答えになることがありますが、遅くなり使用量が増えます。GeminiとAPI AIにはありません。</p>
-<p>④ ボタンの右の使用量の円は、今の会話で使った文脈の割合だけ青く満ち（80%を超えると警告色）、文脈がわからないときは最も多く使った使用上限を示します。マウスを乗せると「文脈 56% 使用（112K / 200K トークン）」と、5時間・週間の上限の使用率と回復する時刻が表示されます。Claudeは返信ごと、Codexはターンの後にCodexの記録ファイルから読み取り、Gemini・API AIでは表示されません。会話を切り替えると文脈は空になり（最初の返信の後に再表示）、上限は残ります。</p>
+<p>パネル下の<strong>思考レベル</strong>バーで、どれだけ長く考えるかを選びます。Claudeは既定·低·中·高·最高·最大、Codexは既定~最高から選び、既定はCLIの設定値です。高いほど良い答えになることがありますが、遅くなり使用量が増えます。GeminiとAPI AIにはありません。Antigravity（ベータ）は 既定・低・中・高・最高 から選び、モデルが受け付けない段階は、受け付ける中でいちばん近い低い段階に合わせます（なければモデルの既定値）。</p>
+<p>④ ボタンの右の使用量の円は、今の会話で使った文脈の割合だけ青く満ち（80%を超えると警告色）、文脈がわからないときは最も多く使った使用上限を示します。マウスを乗せると「文脈 56% 使用（112K / 200K トークン）」と、5時間・週間の上限の使用率と回復する時刻が表示されます。Claudeは返信ごと、Codexはターンの後にCodexの記録ファイルから読み取り、Gemini・API AIでは表示されません。会話を切り替えると文脈は空になり（最初の返信の後に再表示）、上限は残ります。Antigravity（ベータ）は文脈と、<code>agy usage</code> で読み取った 5 時間・7 日の上限を表示します。上限はモデルの系統ごとに別です（Gemini のモデルと、Claude などほかのモデル）。</p>
 <p>Gemini（ベータ）のモデルは<strong>既定 (auto)</strong>、Pro、Flash、Flash Liteです。</p>
+<p>Antigravity（ベータ）のモデルは、その<a class="term" href="#start-account">アカウント</a>で使える一覧を <code>agy models</code> で読み取って表示します（Gemini の複数のモデル、Claude Opus・Sonnet など。プランによって異なります）。</p>
 <p>選んだモデルと思考レベルはAIごとに記憶されます。ツールのAIパネル（<a class="term" href="#screen-effect-maker">機能制作</a>の<a class="term" href="#screen-layer-effects">エフェクト</a>・<a class="term" href="#tools-brush">ブラシ形状</a>・ブラシ、3Dモデル、<a class="term" href="#vfx-page">VFX</a>）にもヘッダーに同じ選択ボタンと使用量の円があり、AIを切り替えてもそのパネルの会話が続きます。パネルのログインボタンは、<a class="term" href="#ai">AIチャット</a>ウィンドウをそのAIのログイン画面で開きます。</p>
 <h4>画像の添付：画像チップ</h4>
 <figure class="shot"><img src="../assets/guide/ai-chat-4.png" alt="入力欄の画像チップ（#1）にマウスを重ねると小さなプレビューが表示される" width="520" height="256" loading="lazy"><figcaption>⑩ 入力欄の画像チップ（#1）・⑪ ホバー時のプレビュー</figcaption></figure>
@@ -9940,7 +9954,7 @@ rows:
 <p>生成履歴は最新40件まで保存されます。履歴が消えた画像には、変換の代わりに<a href="#ai-undo">新規レイヤーとして追加</a>が表示されます。</p>
 <h4>Claudeタブの場合</h4>
 <figure class="shot"><img src="../assets/guide/ai-generate-5.png" alt="Claudeタブの描画設定：画像生成の横にある赤い警告アイコンとそのツールチップ" width="422" height="191" loading="lazy"><figcaption>㉑ 赤い警告アイコンとツールチップ</figcaption></figure>
-<p>Claudeは画像を作成できないため常にピクセルを直接描き、<a class="term" href="#ai-generate-settings">描画設定</a>の画像生成の横に ㉑ 赤い警告アイコンが表示されます。画像生成はCodexまたはGemini（ベータ）で使ってください。「Codexに任せて」とはっきり頼むと、その画像だけCodexで生成します。</p>
+<p>Claude・Antigravity（ベータ）・API の AI は画像を作成できないため常にピクセルを直接描き、<a class="term" href="#ai-generate-settings">描画設定</a>の画像生成の横に ㉑ 赤い警告アイコン（「この AI は画像を作成できないため…」）が表示されます。画像生成はCodexまたはGemini（ベータ）で使ってください。「Codexに任せて」とはっきり頼むと、その画像だけCodexで生成します。</p>
 <h4>生成プロンプトカード</h4>
 <figure class="shot"><img src="../assets/guide/ai-generate-6.png" alt="添付した画像を48 pxのピクセルアートにするよう依頼したターンで、生成プロンプトカードを展開した様子" width="468" height="516" loading="lazy"><figcaption>㉒ 生成プロンプトカード · ㉓ 展開した指示の全文</figcaption></figure>
 <ul class="marks">
@@ -10662,11 +10676,12 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#ai-setup-status">AIステータスウィンドウ</a> <span class="term-aka nolink">(AIステータスと設定, AIステータス)</span></td><td>CLI のインストール・バージョン・サインイン・<a class="term" href="#ai-how">MCP</a>接続を確認し、インストールやサインインを行うウィンドウです。</td></tr>
 <tr><td><a href="#ai-edits">AIツール</a> <span class="term-aka nolink">(MCPツール)</span></td><td>AIが画像を読み取り編集するために、ChickxelがMCP経由で公開しているエディター機能です。</td></tr>
 <tr><td><a href="#pixelate">AI画像をピクセル化</a> <span class="term-aka nolink">(ピクセル化)</span></td><td>AI で作った画像や大きな画像を、きれいなピクセルアートに変換するウィンドウです。</td></tr>
+<tr><td><a href="#ai-setup">Antigravity CLI</a></td><td>Google の Antigravity 用コマンドラインツール（<code>agy</code>）です。ご自身の Google <a class="term" href="#start-account">アカウント</a>で<a class="term" href="#files-crash-log">ログ</a>インし、<a class="term" href="#ai">AI チャット</a>の Antigravity（ベータ）で使います。</td></tr>
 <tr><td><a href="#export-terminal">Chickxel ターミナル</a> <span class="term-aka nolink">(chickxel コマンド)</span></td><td>ターミナルで chickxel と入力して開く Chickxel の画面とコマンドで、ウィンドウなしでエクスポートし、画像や <a class="term" href="#vfx-page">VFX</a> を表示・編集します。</td></tr>
-<tr><td><a href="#start-account">Chickxelアカウント</a> <span class="term-aka nolink">(アカウント)</span></td><td>ギャラリーやアセットのアップロードに使う chickxel.com の<a class="term" href="#start-account">アカウント</a>です（Google・GitHub・Discord でサインイン）。</td></tr>
-<tr><td><a href="#ai-setup">Claude Code</a></td><td>Anthropic のコマンドライン AI ツールです。Claude <a class="term" href="#screen-palette">サブ</a>スクリプションでサインインすると、<a class="term" href="#ai">AI チャット</a>の Claude タブで使われます。</td></tr>
+<tr><td><a href="#start-account">Chickxelアカウント</a> <span class="term-aka nolink">(アカウント)</span></td><td>ギャラリーやアセットのアップロードに使う chickxel.com のアカウントです（Google・GitHub・Discord でサインイン）。</td></tr>
+<tr><td><a href="#ai-setup">Claude Code</a></td><td>Anthropic のコマンドライン AI ツールです。Claude <a class="term" href="#screen-palette">サブ</a>スクリプションでサインインすると、AI チャットの Claude タブで使われます。</td></tr>
 <tr><td><a href="#ai-setup">Codex CLI</a></td><td>OpenAI のコマンドライン AI ツールです。ChatGPT サブスクリプションでサインインすると、Codex タブと<a class="term" href="#ai-generate">画像生成</a>で使われます。</td></tr>
-<tr><td><a href="#files-open-media">ffmpeg</a></td><td>動画・AVIF・HEIC ファイルを開くための外部プ<a class="term" href="#files-crash-log">ログ</a>ラムです。Chickxel には同梱されていないため、別途インストールが必要です。</td></tr>
+<tr><td><a href="#files-open-media">ffmpeg</a></td><td>動画・AVIF・HEIC ファイルを開くための外部プログラムです。Chickxel には同梱されていないため、別途インストールが必要です。</td></tr>
 <tr><td><a href="#ai-setup">Gemini CLI</a></td><td>Google のコマンドライン AI ツールです。有料の Gemini APIキーなどで認証すると、AI チャットの Gemini（ベータ）で使われます。</td></tr>
 <tr><td><a href="#screen-gif">GIF アニメーション</a> <span class="term-aka nolink">(アニメーション PNG, APNG, アニメ GIF)</span></td><td><a class="term" href="#screen-export">エクスポートダイアログ</a>で選べる形式で、共有用のアニメーションファイル（GIF または <a class="term" href="#screen-gif">APNG</a>）を1つ作成します。</td></tr>
 <tr><td><a href="#screen-export-unity-import">Import Settings</a> <span class="term-aka nolink">(インポート設定)</span></td><td>.meta ファイルに書き込まれる Unity Texture Importer の設定です。</td></tr>

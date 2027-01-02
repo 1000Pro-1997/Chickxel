@@ -9486,8 +9486,8 @@ chickxel call --help</code></pre>
 </section>
 
 <section class="doc" id="ai">
-<h2>AI chat (Claude · Codex · Gemini)</h2>
-<p>AI chat is a window where you ask <strong><a class="term" href="#ai-setup">Claude Code</a></strong>, <strong><a class="term" href="#ai-setup">Codex CLI</a></strong> or <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta), installed on this computer, to edit the open image in plain words. The AI places pixels, works with <a class="term" href="#screen-timeline">frames</a>, <a class="term" href="#screen-timeline">layers</a>, <a class="term" href="#parts-skins">skins</a> and <a class="term" href="#screen-layer-effects">layer effects</a>, and generates source pictures with Codex or Gemini. Claude and Codex need no API key; usage counts against your own Claude or ChatGPT subscription.</p>
+<h2>AI chat (Claude · Codex · Antigravity · Gemini)</h2>
+<p>AI chat is a window where you ask <strong><a class="term" href="#ai-setup">Claude Code</a></strong>, <strong><a class="term" href="#ai-setup">Codex CLI</a></strong>, <strong><a class="term" href="#ai-setup">Antigravity CLI</a></strong> (beta) or <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta), installed on this computer, to edit the open image in plain words. The AI places pixels, works with <a class="term" href="#screen-timeline">frames</a>, <a class="term" href="#screen-timeline">layers</a>, <a class="term" href="#parts-skins">skins</a> and <a class="term" href="#screen-layer-effects">layer effects</a>, and generates source pictures with Codex or Gemini. Claude and Codex need no API key; usage counts against your own Claude or ChatGPT subscription. Antigravity needs no API key either: it signs in with your Google account (free, or a plan such as Google AI Pro or Ultra).</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Category</th><th>Pages</th></tr></thead>
 <tbody>
@@ -9525,10 +9525,10 @@ chickxel call --help</code></pre>
 </tbody>
 </table></div>
 <h4>What you need</h4>
-<p>Claude and Codex need no API key: Chickxel uses <strong><a class="term" href="#ai-setup">Claude Code</a></strong> (Claude subscription) or <strong><a class="term" href="#ai-setup">Codex CLI</a></strong> (ChatGPT subscription) installed on your computer, and usage counts against that subscription (you can use an API key instead). <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta) needs sign-in such as a paid Gemini API key. OpenRouter, Grok, DeepSeek and Ollama (beta) work without a CLI, with an API key or Ollama on your computer. Pick the AI in the ③ list.</p>
+<p>Claude and Codex need no API key: Chickxel uses <strong><a class="term" href="#ai-setup">Claude Code</a></strong> (Claude subscription) or <strong><a class="term" href="#ai-setup">Codex CLI</a></strong> (ChatGPT subscription) installed on your computer, and usage counts against that subscription (you can use an API key instead). <strong><a class="term" href="#ai-setup">Antigravity CLI</a></strong> (beta) also needs no API key: it signs in with your Google account (free, or a plan such as Google AI Pro or Ultra) and uses that account's limits. <strong><a class="term" href="#ai-setup">Gemini CLI</a></strong> (beta) needs sign-in such as a paid Gemini API key. OpenRouter, Grok, DeepSeek and Ollama (beta) work without a CLI, with an API key or Ollama on your computer. Pick the AI in the ③ list.</p>
 
 <h3 id="ai-setup">One-time setup: install and log in</h3>
-<p>Chickxel doesn't include Claude Code, Codex CLI or Gemini CLI, so install one and sign in once. The chat window's buttons do it.</p>
+<p>Chickxel doesn't include Claude Code, Codex CLI, Antigravity CLI or Gemini CLI, so install one and sign in once. The chat window's buttons do it.</p>
 <h4>Installing a CLI</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup.png" alt="The chat window when Claude Code is not found: install button, install commands with Copy buttons, manual path and Check again" width="520" height="672" loading="lazy"><figcaption>① Install and log in via terminal · ② Copy the command · ③ Set path manually · ④ Check again</figcaption></figure>
 <figure class="shot"><img src="../assets/guide/ai-setup-2.png" alt="The Install AI confirmation shown after pressing the install button: the commands to run and OK" width="514" height="192" loading="lazy"><figcaption>⑤ The commands to run · ⑥ Approve (OK)</figcaption></figure>
@@ -9543,7 +9543,7 @@ chickxel call --help</code></pre>
 </ul>
 <h4>Signing in</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup-4.png" alt="The Codex tab when installed but not logged in: Log in with Codex and Log in via terminal buttons" width="520" height="200" loading="lazy"><figcaption>⑩ Log in with Codex · ⑪ Log in via terminal</figcaption></figure>
-<figure class="shot"><img src="../assets/guide/ai-setup-5.png" alt="The logged-in account shown at the top of the chat window" width="760" height="37" loading="lazy"><figcaption>⑫ Logged-in account</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-5.png" alt="The logged-in account shown at the top of the chat window" width="760" height="36" loading="lazy"><figcaption>⑫ Logged-in account</figcaption></figure>
 <p>If it's installed but not signed in, click ⑩ <strong>Log in with Claude / Log in with Codex</strong> or ⑪ <strong>Log in via terminal</strong>. The signed-in account shows at the top of the window (⑫).</p>
 <h4>Use an API key</h4>
 <figure class="shot"><img src="../assets/guide/ai-setup-6.png" alt="The Use an API key group under the Codex sign-in screen: the key box and the Save and connect and Get a key buttons" width="504" height="158" loading="lazy"><figcaption>⑬ API key box · ⑭ Save and connect · ⑮ Get a key</figcaption></figure>
@@ -9553,7 +9553,7 @@ chickxel call --help</code></pre>
 <li>The key is stored only in <code>ai-keys.json</code> in Chickxel's <a class="term" href="#files-settings">settings folder</a> on this computer. To remove it, press <strong>Sign out</strong> for that AI in the <a href="#ai-setup-status">AI Status and Settings</a> window.</li>
 </ul>
 <h4>AIs used directly through an API (beta)</h4>
-<figure class="shot"><img src="../assets/guide/ai-setup-7.png" alt="The connection screen after choosing Ollama (beta) in the AI list: the Ollama address box with Save and connect, Download Ollama, and the model pull command with Copy" width="520" height="338" loading="lazy"><figcaption>⑯ Ollama address · Save and connect · ⑰ Download Ollama · ⑱ Pull a model (terminal)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-7.png" alt="The connection screen after choosing Ollama (beta) in the AI list: the Ollama address box with Save and connect, Download Ollama, and the model pull command with Copy" width="520" height="368" loading="lazy"><figcaption>⑯ Ollama address · Save and connect · ⑰ Download Ollama · ⑱ Pull a model (terminal)</figcaption></figure>
 <p><strong>OpenRouter</strong>, <strong>Grok</strong>, <strong>DeepSeek</strong> and <strong>Ollama</strong> (all beta) in the AI list talk to the model through its API directly, with no CLI. There's nothing to install; the first time you pick one, a connection screen appears instead of a sign-in. Some models handle the editor tools poorly.</p>
 <ul>
 <li>OpenRouter, Grok, DeepSeek: enter that company's API key in the <strong>Use an API key</strong> group on the connection screen (the same as ⑬–⑮). Usage is billed by that company.</li>
@@ -9565,10 +9565,20 @@ chickxel call --help</code></pre>
 <h4>Updating the CLI</h4>
 <p>When the CLI you use has a new version, a notice appears above the chat input box. Press <strong>Update</strong> and confirm: a terminal updates the CLI only, and the next message uses the new version.</p>
 <p>You stay signed in. You can't update while a reply is coming in, and there is no notice when you're offline.</p>
+<h4>Antigravity (beta)</h4>
+<figure class="shot"><img src="../assets/guide/ai-setup-9.png" alt="The chat window when Antigravity CLI is not found: the install button and the official install commands for Windows and for macOS and Linux" width="520" height="412" loading="lazy"><figcaption>⑲ Official install commands (Windows · macOS and Linux)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-10.png" alt="The Antigravity screen when installed but not signed in: only the Log in via terminal button, with no API key box" width="520" height="200" loading="lazy"><figcaption>⑳ <strong>Log in via terminal</strong></figcaption></figure>
+<ul>
+<li>Antigravity CLI (command <code>agy</code>) is Google's command-line tool for Antigravity. It's a different program from Gemini CLI, with its own limits. It signs in with your Google account (free, or a plan such as Google AI Pro or Ultra) and takes no API key.</li>
+<li>⑲ The install command is <code>irm https://antigravity.google/cli/install.ps1 | iex</code> on Windows (PowerShell) and <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code> on macOS and Linux; the install button runs the same official script. If <code>agy</code> is already installed, the button runs <code>agy update</code> instead.</li>
+<li>The sign-in screen has only ⑳ <strong>Log in via terminal</strong>, which runs <code>agy login</code>; there is no API key box. Finish signing in in the terminal that opens. Chickxel never reads your sign-in details, and API keys set for Gemini CLI (<code>GEMINI_API_KEY</code>, <code>GOOGLE_API_KEY</code>) aren't passed on, so usage always counts against the signed-in account.</li>
+<li>Antigravity CLI updates itself, so no update notice appears above the input box. To update it yourself, press <strong>Install or update</strong> in the <a class="term" href="#ai-setup-status">AI Status window</a>.</li>
+<li>Chickxel starts Antigravity CLI with its own folder inside Chickxel's settings folder, so your own Antigravity settings, <a class="term" href="#ai-how">MCP</a> servers and chat history are neither used nor changed.</li>
+</ul>
 <h4>Gemini (beta)</h4>
 <ul>
 <li>Gemini CLI is installed with <code>npm install -g @google/gemini-cli</code>; the install button runs this command too.</li>
-<li>Since June 18, 2026, Gemini CLI blocks personal Google account sign-in (free, AI Pro, Ultra). You need a paid Gemini API key, Vertex AI or business Gemini Code Assist.</li>
+<li>Since June 18, 2026, Gemini CLI blocks personal Google account sign-in (free, AI Pro, Ultra). You need a paid Gemini API key, Vertex AI or business Gemini Code Assist. To use a personal Google account or a Google AI plan, choose <strong>Antigravity (beta)</strong> instead.</li>
 <li>The sign-in screen has only <strong>Log in via terminal</strong>. Choose the sign-in method in the <code>gemini</code> that opens in the terminal, or enter a Gemini API key in the <strong>Use an API key</strong> group below it.</li>
 <li>Sign-in is detected from the sign-in method in Gemini CLI's settings, environment variables, the key in <code>~/.gemini/.env</code> and a key saved in Chickxel.</li>
 </ul>
@@ -9581,9 +9591,11 @@ chickxel call --help</code></pre>
 </ul>
 
 <h3 id="ai-setup-status">The AI Status and Settings window</h3>
-<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="The AI Status window shown on first use: Claude Code installed, signed in and the live CLI connection passed, Codex CLI not installed, Gemini CLI ready with a Gemini API key (no sign-out button), and the API connections (beta) group at the bottom (no keys)" width="724" height="796" loading="lazy"><figcaption>⑦ Claude Code installed, signed in and connected over MCP · ⑧ Codex CLI not installed · ⑨ Continue to AI · ⑩ API connections (beta)</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-3.png" alt="The AI Status window shown on first use: Claude Code installed, signed in and the live CLI connection passed, Codex CLI not installed, Antigravity CLI signed in with a Google account; the card list scrolls, with Gemini CLI further down" width="724" height="732" loading="lazy"><figcaption>⑦ Claude Code installed, signed in and connected over MCP · ⑧ Codex CLI not installed · ⑨ Continue to AI</figcaption></figure>
+<figure class="shot"><img src="../assets/guide/ai-setup-8.png" alt="The same window with the card list scrolled down: Antigravity CLI installed and signed in with a Google account, Gemini CLI ready with a Gemini API key (no sign-out button), and the API connections (beta) group at the bottom (no keys)" width="724" height="732" loading="lazy"><figcaption>⑩ Antigravity CLI installed and signed in with a Google account · ⑪ API connections (beta)</figcaption></figure>
 <p>The <strong>AI Status and Settings</strong> window checks the CLI installation, sign-in and editor connection. It sends no model request, so it uses no AI usage.</p>
 <p>Chickxel checks the install and login status (⑦ ready, ⑧ not installed); ⑨ <strong>Continue to AI</strong> opens the chat.</p>
+<p>Only the list of AI cards scrolls, so the window fits on a small screen. Scroll down for ⑩ <a class="term" href="#ai-setup">Antigravity CLI</a>, <a class="term" href="#ai-setup">Gemini CLI</a> and the ⑪ API connections group.</p>
 <p>It appears first each time you open the chat window. Open it anytime with <strong>AI &gt; Open AI Status…</strong> or <strong>Open AI status and settings</strong> in <strong>Preferences &gt; AI Status</strong>.</p>
 <h4>Status rows</h4>
 <div class="table-wrap"><table>
@@ -9592,7 +9604,7 @@ chickxel call --help</code></pre>
 <tr><td><strong><a class="term" href="#ai-how">MCP</a> server</strong></td><td>Checks that the MCP server inside Chickxel answers. When it works, the number of tools is shown.</td></tr>
 <tr><td><strong>CLI/version</strong></td><td>Runs the chosen CLI and shows its version and full path. If a different executable is on the PATH, that path is shown too.</td></tr>
 <tr><td><strong>Sign-in</strong></td><td>Shows whether you are signed in and the account (or sign-in method).</td></tr>
-<tr><td><strong>MCP connection</strong></td><td><a class="term" href="#ai-setup">Claude Code</a> is started with the same settings as the chat and shows ⑦ <strong>Live CLI connection passed · tool list received</strong> once its tool list arrives. On failure, the row shows where it stopped and the CLI's error (<a href="#ai-troubleshoot">Troubleshooting</a>). For <a class="term" href="#ai-setup">Codex CLI</a> it only checks that the settings can be read; the tool connection is confirmed on the first message.</td></tr>
+<tr><td><strong>MCP connection</strong></td><td><a class="term" href="#ai-setup">Claude Code</a> is started with the same settings as the chat and shows ⑦ <strong>Live CLI connection passed · tool list received</strong> once its tool list arrives. On failure, the row shows where it stopped and the CLI's error (<a href="#ai-troubleshoot">Troubleshooting</a>). For <a class="term" href="#ai-setup">Codex CLI</a> it only checks that the settings can be read; the tool connection is confirmed on the first message. Antigravity CLI is started the same way as in the chat and opens an empty session without sending a message; it passes once it fetches Chickxel's tool list (the empty session isn't kept).</td></tr>
 </tbody>
 </table></div>
 <h4>Buttons</h4>
@@ -9601,7 +9613,7 @@ chickxel call --help</code></pre>
 <tbody>
 <tr><td><strong>Install or update</strong></td><td>Shows the commands to run and, once you approve, installs or updates and signs in in a terminal. It checks again automatically afterwards.</td></tr>
 <tr><td><strong>Sign in</strong></td><td>Opens the CLI's sign-in command in a terminal, then checks again automatically.</td></tr>
-<tr><td><strong>Sign out</strong></td><td>Signs out after asking. Chickxel doesn't store passwords or tokens. If that CLI runs on a saved API key, only the key is removed (the CLI's own sign-in stays). The Gemini card shows it only when a key is saved (<a class="term" href="#ai-setup">Gemini CLI</a> has no sign-out command).</td></tr>
+<tr><td><strong>Sign out</strong></td><td>Signs out after asking. Chickxel doesn't store passwords or tokens. If that CLI runs on a saved API key, only the key is removed (the CLI's own sign-in stays). The Gemini card shows it only when a key is saved (Gemini CLI has no sign-out command).</td></tr>
 <tr><td><strong>Change executable</strong></td><td>Lets you pick the CLI executable to use.</td></tr>
 <tr><td><strong>Find automatically</strong></td><td>Clears the chosen path and searches the known locations again.</td></tr>
 <tr><td><strong>Check all again</strong></td><td>Checks every row again.</td></tr>
@@ -9616,7 +9628,7 @@ chickxel call --help</code></pre>
 </tbody>
 </table></div>
 <h4>API connections (beta)</h4>
-<p>Group ⑩ lists each AI (beta) that is called through its API without a CLI, with its key state (<strong>Key saved</strong> or <strong>No key</strong>) and a <strong>Remove key</strong> button. Ollama shows the address it connects to instead of a key. Enter a key by choosing that AI in the <a class="term" href="#ai">AI chat</a> window (<a href="#ai-setup">One-time setup: install and log in</a>).</p>
+<p>Group ⑪ lists each AI (beta) that is called through its API without a CLI, with its key state (<strong>Key saved</strong> or <strong>No key</strong>) and a <strong>Remove key</strong> button. Ollama shows the address it connects to instead of a key. Enter a key by choosing that AI in the <a class="term" href="#ai">AI chat</a> window (<a href="#ai-setup">One-time setup: install and log in</a>).</p>
 
 <h3 id="ai-open">Opening the chat and choosing the AI</h3>
 <p>There are three ways to open the <a class="term" href="#ai">AI chat</a> window. If it is already open, the same command brings it to the front.</p>
@@ -9627,7 +9639,7 @@ chickxel call --help</code></pre>
 <li><span class="key" data-cmd="AI/AI 채팅"><kbd>Ctrl</kbd>+<kbd>L</kbd></span> (shown next to ③)</li>
 </ul>
 <p>The chat is a separate window that remembers its size and reopens next time if it was open when you quit. Its position follows <strong>Open in center</strong> in <a href="#ai-setup-status">AI Status and Settings</a>.</p>
-<h4>Choosing the AI: Claude, Codex, Gemini and API AIs</h4>
+<h4>Choosing the AI: Claude, Codex, Antigravity, Gemini and API AIs</h4>
 <figure class="shot"><img src="../assets/guide/ai-tabs.png" alt="The AI and model picker in the header opened while Codex is busy (AI list on the left, Claude's models on the right); a message sent after switching to Claude waits in the queue above the input box" width="520" height="672" loading="lazy"><figcaption>④ AI and model picker (AI list on the left — a blue dot after the current AI; models of the AI you are viewing on the right) · ⑤ Message waiting in the queue</figcaption></figure>
 <p>Click the ④ AI and model picker in the header to choose the AI and model. There is one conversation whatever the AI, so switching AI mid-chat carries on the same conversation.</p>
 <ul>
@@ -9655,6 +9667,7 @@ chickxel call --help</code></pre>
 <tbody>
 <tr><td><a class="term" href="#ai-setup">Claude Code</a></td><td>Built-in tools are off except web search and web fetch. Other tool servers in your settings aren't used.</td></tr>
 <tr><td><a class="term" href="#ai-setup">Codex CLI</a></td><td>The shell, browser and image generation are off, and it runs without permission to change files. Project documents such as <code>AGENTS.md</code> aren't read.</td></tr>
+<tr><td><a class="term" href="#ai-setup">Antigravity CLI</a></td><td>Only Chickxel's tools, plus web search when you ask for it (search only, no opening pages). No file or command tools. It runs with its own <a class="term" href="#files-settings">settings folder</a>, separate from your Antigravity settings, MCP servers and chat history.</td></tr>
 <tr><td><a class="term" href="#ai-setup">Gemini CLI</a></td><td>Only Chickxel's tools are allowed, and of the built-in tools only web search or reading. Project documents such as <code>GEMINI.md</code> aren't read.</td></tr>
 </tbody>
 </table></div>
@@ -9693,9 +9706,10 @@ chickxel call --help</code></pre>
 <figure class="shot"><img src="../assets/guide/ai-chat-3.png" alt="The AI and model picker open: search box at the top, AI list on the left, model list on the right (the first entry is Default with the model actually used), effort bar at the bottom" width="520" height="447" loading="lazy"><figcaption>⑨ Default · the model actually used</figcaption></figure>
 <p>The ④ button is a flat, borderless button showing the AI name (dimmed), the model name (bold) and the effort (dimmed, when not the default). Click it to open the picker: the search box at the top finds models of every AI by name or value (<kbd>Enter</kbd> = the top result), the AI list on the left marks the current AI with a blue dot and dims AIs you aren't signed in to, and the right side lists that AI's models (a check on the current one).</p>
 <p>⑨ <strong>Default</strong> is the model set in that CLI, shown with its real name. Hover a model for its description.</p>
-<p>The <strong>Effort</strong> bar at the bottom sets how long the AI thinks: Default, Low, Medium, High, Extra high, Max for Claude, Default to Extra high for Codex; Default is the CLI's own setting. Higher can give better answers but is slower and uses more of your quota. Gemini and API AIs don't have it.</p>
-<p>The usage ring to the right of ④ fills blue by the share of the context this conversation has used (warning color above 80%); when the context is unknown, it shows the most-used usage limit instead. Hover it for 'Context 56% used (112K / 200K tokens)' plus how much of the 5-hour and weekly limits is used and when they reset. Claude reports it with every reply, Codex after each turn from its session log; it isn't shown for Gemini or API AIs. Switching conversations clears the context (it reappears after the first reply) but keeps the limits.</p>
+<p>The <strong>Effort</strong> bar at the bottom sets how long the AI thinks: Default, Low, Medium, High, Extra high, Max for Claude, Default to Extra high for Codex; Default is the CLI's own setting. Higher can give better answers but is slower and uses more of your quota. Gemini and API AIs don't have it. Antigravity (beta) offers Default, Low, Medium, High and Extra high; a level the model doesn't accept is lowered to the nearest one it does (or the model's default).</p>
+<p>The usage ring to the right of ④ fills blue by the share of the context this conversation has used (warning color above 80%); when the context is unknown, it shows the most-used usage limit instead. Hover it for 'Context 56% used (112K / 200K tokens)' plus how much of the 5-hour and weekly limits is used and when they reset. Claude reports it with every reply, Codex after each turn from its session log; it isn't shown for Gemini or API AIs. Switching conversations clears the context (it reappears after the first reply) but keeps the limits. Antigravity (beta) shows the context plus the 5-hour and 7-day limits read with <code>agy usage</code>; the limits are per model family (Gemini models and other models such as Claude are counted separately).</p>
 <p>Gemini (beta) models are <strong>Default (auto)</strong>, Pro, Flash and Flash Lite.</p>
+<p>Antigravity (beta) lists the models your account can use, read with <code>agy models</code> (several Gemini models, Claude Opus and Sonnet, and so on, depending on your plan).</p>
 <p>The chosen model and effort are remembered per AI. Tool AI panes (effects, brush shapes and brushes in Maker, 3D model, <a class="term" href="#vfx-page">VFX</a>) have the same picker and usage ring in their header, and switching AI there continues that pane's conversation. A sign-in button in a pane opens the <a class="term" href="#ai">AI chat</a> window on that AI's sign-in screen.</p>
 <h4>Attaching images: image chips</h4>
 <figure class="shot"><img src="../assets/guide/ai-chat-4.png" alt="Hovering the image chip (#1) in the input box shows a small preview" width="520" height="256" loading="lazy"><figcaption>⑩ Image chip (#1) in the input box · ⑪ Hover preview</figcaption></figure>
@@ -9940,7 +9954,7 @@ rows:
 <p>The latest 40 generation records are kept. An image whose record is gone shows <a href="#ai-undo">Add as new layer</a> instead of Convert.</p>
 <h4>In the Claude tab</h4>
 <figure class="shot"><img src="../assets/guide/ai-generate-5.png" alt="Drawing settings in the Claude tab: the red alert icon next to Generate image and its tooltip" width="422" height="191" loading="lazy"><figcaption>㉑ Red alert icon and its tooltip</figcaption></figure>
-<p>Claude can't create images, so it always draws pixels directly, and a ㉑ red alert icon shows next to image generation in <a class="term" href="#ai-generate-settings">drawing settings</a>. Use image generation in Codex or Gemini (beta). Explicitly ask it to "let Codex do it" to generate that picture with Codex.</p>
+<p>Claude, Antigravity (beta) and the API AIs can't create images, so they always <a class="term" href="#ai-generate-settings">draw pixels directly</a>, and a ㉑ red alert icon ("This AI can't create images…") shows next to image generation in <a class="term" href="#ai-generate-settings">drawing settings</a>. Use image generation in Codex or Gemini (beta). Explicitly ask it to "let Codex do it" to generate that picture with Codex.</p>
 <h4>Generation prompt card</h4>
 <figure class="shot"><img src="../assets/guide/ai-generate-6.png" alt="The Generation prompt card expanded in a turn asking to turn an attached picture into 48 px pixel art" width="468" height="516" loading="lazy"><figcaption>㉒ Generation prompt card · ㉓ The full instruction, expanded</figcaption></figure>
 <ul class="marks">
@@ -10668,6 +10682,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#animation-backdrop">animation backdrop</a> <span class="term-aka nolink">(backdrop picture)</span></td><td>A view-only reference picture laid behind the animation scene.</td></tr>
 <tr><td><a href="#animation-playback">animation clip</a> <span class="term-aka nolink">(animation clips)</span></td><td>One motion (walk, attack and so on) of several that an animation file can hold; it shares the objects, has its own keys, and becomes one clip in a game engine.</td></tr>
 <tr><td><a href="#animation">Animation tab</a> <span class="term-aka nolink">(animation workspace)</span></td><td>The workspace where you place pictures on a stage as objects, animate them with keyframes and export them to a game engine.</td></tr>
+<tr><td><a href="#ai-setup">Antigravity CLI</a></td><td>Google's Antigravity command-line tool (<code>agy</code>). Signed in with your Google account, it powers Antigravity (beta) in <a class="term" href="#ai">AI chat</a>.</td></tr>
 <tr><td><a href="#screen-file-browser">app trash</a></td><td>Chickxel's own trash that keeps deleted files and old export outputs for a while (separate from the Windows or macOS trash; File &gt; View <a class="term" href="#screen-file-browser">app trash</a>…).</td></tr>
 <tr><td><a href="#screen-layer-effects">apply effect permanently</a> <span class="term-aka nolink">(apply permanently, applied permanently)</span></td><td>Bakes an effect into the <a class="term" href="#screen-timeline">cel</a> pixels and removes it from the effect list.</td></tr>
 <tr><td><a href="#tools-brush-frames">Apply to frames</a> <span class="term-aka nolink">(frame range)</span></td><td>A brush tool setting that applies a stroke to the other frames in a chosen range at the same spot as on the current frame.</td></tr>
@@ -10696,7 +10711,7 @@ tool_timeout_sec = 3600</code></pre>
 <tr><td><a href="#export-terminal">Chickxel terminal</a> <span class="term-aka nolink">(chickxel command)</span></td><td>Chickxel's screen and commands opened with chickxel in a terminal, for exporting and for viewing and editing images and <a class="term" href="#vfx-page">VFX</a> without a window.</td></tr>
 <tr><td><a href="#parts-concept">child layer</a> <span class="term-aka nolink">(child layers)</span></td><td>A layer nested under another layer. It has its own size and position and is drawn above its parent's picture.</td></tr>
 <tr><td><a href="#start-help">Choose help on screen</a> <span class="term-aka nolink">(help picker)</span></td><td>Press F1, then click a button or panel on screen to open its guide page.</td></tr>
-<tr><td><a href="#ai-setup">Claude Code</a></td><td>Anthropic's command-line AI tool. Signed in with a Claude subscription, it powers the Claude tab of <a class="term" href="#ai">AI chat</a>.</td></tr>
+<tr><td><a href="#ai-setup">Claude Code</a></td><td>Anthropic's command-line AI tool. Signed in with a Claude subscription, it powers the Claude tab of AI chat.</td></tr>
 <tr><td><a href="#tools-line-cleanup">Clean up lines</a> <span class="term-aka nolink">(line cleanup)</span></td><td>An Edit menu command that finds the outlines and inner lines of the current layer and redraws them as clean 1 px lines and arcs with even steps.</td></tr>
 <tr><td><a href="#screen-layer-blend">Clip to Layer Below</a> <span class="term-aka nolink">(clip to the layer below, clipped to the layer below)</span></td><td>A setting that shows a layer only where the base layer below it is drawn.</td></tr>
 <tr><td><a href="#screen-effect-colors">clipping</a> <span class="term-aka nolink">(clip to effect above)</span></td><td>A setting that applies an effect only to the pixels made by the effect above it.</td></tr>
