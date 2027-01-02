@@ -2,6 +2,20 @@
 
 File ini adalah terjemahan dari CHANGELOG.md (teks asli berbahasa Inggris) yang menggunakan judul versi yang sama.
 
+## v1.14.182 (2027-01-02)
+
+### Petunjuk ukuran kanvas dan transformasi langsung di kanvas
+- Saat Anda mengubah ukuran kanvas atau mentransformasi, petunjuk tampil di kiri bawah kanvas: menyeret handle ikut meregangkan gambar, sedangkan menyeret dengan tombol kanan hanya mengubah ukuran.
+- Saat ada piksel yang dipilih, pintasan ubah ukuran dan putar tampil di tempat yang sama: Ctrl+T untuk seleksi dan Alt+Shift+C untuk seleksi di semua frame. Pintasan yang Anda ubah ditampilkan sesuai pengaturan.
+
+### Cara baru membuka ukuran kanvas
+- Ada tombol baru **Ukuran kanvas** dan **Transformasi seluruh layer** di bagian bawah bilah alat kiri. Tombol ini hanya tampil bila jendela cukup tinggi.
+- **Ukuran kanvas…** juga bisa dipilih dari menu klik kanan gambar pratinjau dan tab dokumen.
+
+### Alat Wilayah kini bernama Hitbox
+- Nama alat, jendela, dan menunya kini **Hitbox**. Cara pakai, pintasan Anda, dan file tersimpan tetap sama.
+- Panduan pengguna juga memakai nama baru, dengan gambar baru berupa frame serangan.
+
 ## v1.14.181 (2027-01-02)
 
 ### Pasang tulang dan gerakkan dengan meminta AI

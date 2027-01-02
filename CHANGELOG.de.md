@@ -2,6 +2,20 @@
 
 Dies ist eine Übersetzung von CHANGELOG.md (englisches Original) mit denselben Versionsüberschriften.
 
+## v1.14.182 (2027-01-02)
+
+### Hinweise zu Leinwandgröße und Transformieren direkt auf der Leinwand
+- Beim Ändern der Leinwandgröße und beim Transformieren stehen unten links auf der Leinwand Hinweise: Einen Griff zu ziehen streckt das Bild mit, mit der rechten Taste ändert sich nur die Größe.
+- Sind Pixel ausgewählt, stehen dort die Tastenkürzel zum Skalieren und Drehen: Strg+T für die Auswahl und Alt+Umschalt+C für die Auswahl in allen Frames. Geänderte Tastenkürzel werden so angezeigt, wie du sie eingestellt hast.
+
+### Mehr Wege zur Leinwandgröße
+- Unten in der linken Werkzeugleiste gibt es jetzt die Schaltflächen **Leinwandgröße** und **Ganze Ebene transformieren**. Sie erscheinen nur, wenn das Fenster hoch genug ist.
+- Auch im Rechtsklickmenü der Vorschau und der Dokument-Tabs kannst du **Leinwandgröße…** wählen.
+
+### Das Werkzeug „Region“ heißt jetzt „Hitbox“
+- Werkzeug, Fenster und Menüs heißen jetzt **Hitbox** oder **Hitboxen**. Bedienung, deine Tastenkürzel und gespeicherte Dateien bleiben gleich.
+- Auch das Handbuch verwendet den neuen Namen und zeigt ein neues Bild eines Angriffs-Frames.
+
 ## v1.14.181 (2027-01-02)
 
 ### Knochen setzen und animieren per KI-Chat

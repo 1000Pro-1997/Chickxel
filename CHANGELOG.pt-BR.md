@@ -2,6 +2,20 @@
 
 Esta é uma tradução do CHANGELOG.md (original em inglês) com os mesmos títulos de versão.
 
+## v1.14.182 (2027-01-02)
+
+### Atalhos de tamanho do canvas e transformação visíveis no canvas
+- Enquanto você muda o tamanho do canvas ou transforma, dicas aparecem no canto inferior esquerdo do canvas: arrastar uma alça estica a arte também, e arrastar com o botão direito muda só o tamanho.
+- Com pixels selecionados, os atalhos para redimensionar e girar aparecem no mesmo lugar: Ctrl+T para a seleção e Alt+Shift+C para a seleção em todos os frames. Atalhos que você mudou aparecem como foram definidos.
+
+### Mais formas de abrir o tamanho do canvas
+- Há botões novos, **Tamanho do canvas** e **Transformar layer inteira**, no fim da barra de ferramentas esquerda. Só aparecem quando a janela é alta o bastante.
+- Também dá para escolher **Tamanho do canvas…** no menu do clique direito da prévia e das abas de documento.
+
+### A ferramenta Região agora se chama Hitbox
+- A ferramenta, a janela e os menus agora se chamam **Hitbox** ou **Hitboxes**. O uso, seus atalhos e os arquivos salvos continuam iguais.
+- O guia do usuário também usa o nome novo e ganhou uma imagem de um frame de ataque.
+
 ## v1.14.181 (2027-01-02)
 
 ### Colocar ossos e animar pedindo à IA

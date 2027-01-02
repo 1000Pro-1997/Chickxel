@@ -2,6 +2,20 @@
 
 Bu dosya, CHANGELOG.md dosyasının (İngilizce asıl metin) aynı sürüm başlıklarını kullanan çevirisidir.
 
+## v1.14.182 (2027-01-02)
+
+### Tuval boyutu ve dönüştürme ipuçları doğrudan tuvalde
+- Tuval boyutunu değiştirirken veya dönüştürürken tuvalin sol altında ipuçları görünür: tutamacı sürüklemek çizimi de uzatır, sağ tuşla sürüklemek yalnızca boyutu değiştirir.
+- Pikseller seçiliyken aynı yerde boyutlandırma ve döndürme kısayolları görünür: seçim için Ctrl+T, tüm karelerdeki seçim için Alt+Shift+C. Değiştirdiğiniz kısayollar ayarladığınız gibi gösterilir.
+
+### Tuval boyutunu açmanın yeni yolları
+- Soldaki araç çubuğunun altına **Tuval boyutu** ve **Tüm katmanı dönüştür** düğmeleri eklendi. Yalnızca pencere yeterince yüksekse görünürler.
+- Önizleme görselinin ve belge sekmelerinin sağ tık menüsünden de **Tuval boyutu…** seçilebilir.
+
+### Bölge aracının adı artık Hitbox
+- Araç, pencere ve menülerin adı artık **Hitbox** veya **Hitbox'lar**. Kullanımı, kısayollarınız ve kayıtlı dosyalar aynı kalır.
+- Kullanım kılavuzu da yeni adı kullanıyor ve bir saldırı karesi görseli eklendi.
+
 ## v1.14.181 (2027-01-02)
 
 ### Yapay zekâdan isteyerek kemik yerleştirme ve canlandırma

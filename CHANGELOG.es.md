@@ -2,6 +2,20 @@
 
 Esta es una traducción de CHANGELOG.md (original en inglés) con los mismos encabezados de versión.
 
+## v1.14.182 (2027-01-02)
+
+### Atajos de tamaño del lienzo y transformación a la vista en el lienzo
+- Mientras cambias el tamaño del lienzo o transformas, abajo a la izquierda del lienzo se ven indicaciones: arrastrar un tirador también estira el dibujo, y arrastrarlo con el botón derecho solo cambia el tamaño.
+- Con píxeles seleccionados, en el mismo lugar se ven los atajos para cambiar el tamaño y girar: Ctrl+T para la selección y Alt+Shift+C para la selección en todos los frames. Los atajos que hayas cambiado aparecen tal como los definiste.
+
+### Más formas de abrir el tamaño del lienzo
+- Hay botones nuevos, **Tamaño del lienzo** y **Transformar toda la capa**, al final de la barra de herramientas izquierda. Solo aparecen cuando la ventana es lo bastante alta.
+- También puedes elegir **Tamaño del lienzo…** en el menú del clic derecho de la vista previa y de las pestañas de documento.
+
+### La herramienta Región ahora se llama Hitbox
+- La herramienta, la ventana y los menús se llaman ahora **Hitbox** o **Hitboxes**. El uso, tus atajos y los archivos guardados no cambian.
+- La guía de uso también emplea el nombre nuevo e incluye una imagen de un frame de ataque.
+
 ## v1.14.181 (2027-01-02)
 
 ### Poner huesos y animar pidiéndoselo a la IA

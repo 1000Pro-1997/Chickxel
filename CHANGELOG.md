@@ -2,6 +2,20 @@
 
 When releasing a new version, add a `## vX.Y.Z (date)` section at the top. This English file is the original; write the same section in Korean in `CHANGELOG.ko.md` with the same heading (`## vX.Y.Z (date)`). Optional `CHANGELOG.<language>.md` files use the same headings. Inside a section, give each change a one-line summary subheading (`### Subheading`) followed directly by two to five short bullet points (`- Sentence`). The release notes and the app's update window read these version sections, preferring the selected UI language and falling back to English.
 
+## v1.14.182 (2027-01-02)
+
+### Canvas size and transform shortcuts shown on the canvas
+- While you change the canvas size or transform, hints show at the bottom left of the canvas: dragging a handle stretches the art too, and right-dragging changes only the size.
+- With pixels selected, the resize and rotate shortcuts show in the same spot: Ctrl+T for the selection and Alt+Shift+C for the selection in all frames. Shortcuts you changed are shown as you set them.
+
+### More ways to open Canvas size
+- **Canvas size** and **Transform whole layer** buttons are now at the bottom of the left toolbar. They show only when the window is tall enough to leave room.
+- You can also choose **Canvas size…** from the right-click menu of the preview image and of document tabs.
+
+### The Region tool is now called Hitbox
+- The tool, window and menus are all named **Hitbox** or **Hitboxes**. How it works, your shortcuts and saved files stay the same.
+- The user guide uses the new name too, with a new picture of an attack frame.
+
 ## v1.14.181 (2027-01-02)
 
 ### Rig and animate by asking the AI

@@ -2,6 +2,20 @@
 
 Ceci est une traduction de CHANGELOG.md (original en anglais) avec les mêmes titres de version.
 
+## v1.14.182 (2027-01-02)
+
+### Raccourcis de taille du canevas et de transformation affichés sur le canevas
+- Pendant que vous changez la taille du canevas ou transformez, des indications s'affichent en bas à gauche du canevas : glisser une poignée étire aussi le dessin, et la glisser avec le bouton droit change seulement la taille.
+- Quand des pixels sont sélectionnés, les raccourcis pour redimensionner et pivoter s'affichent au même endroit : Ctrl+T pour la sélection et Alt+Shift+C pour la sélection dans toutes les frames. Les raccourcis modifiés s'affichent tels que vous les avez définis.
+
+### D'autres façons d'ouvrir la taille du canevas
+- De nouveaux boutons, **Taille du canevas** et **Transformer tout le calque**, se trouvent en bas de la barre d'outils de gauche. Ils n'apparaissent que si la fenêtre est assez haute.
+- Vous pouvez aussi choisir **Taille du canevas…** dans le menu du clic droit de l'aperçu et des onglets de document.
+
+### L'outil Zone s'appelle désormais Hitbox
+- L'outil, la fenêtre et les menus s'appellent maintenant **Hitbox**. Le fonctionnement, vos raccourcis et les fichiers enregistrés ne changent pas.
+- Le guide d'utilisation emploie aussi le nouveau nom, avec une nouvelle image d'une frame d'attaque.
+
 ## v1.14.181 (2027-01-02)
 
 ### Poser des os et animer en le demandant à l’IA

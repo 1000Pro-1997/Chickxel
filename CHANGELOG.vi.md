@@ -2,6 +2,20 @@
 
 Tệp này là bản dịch của CHANGELOG.md (bản gốc tiếng Anh) và dùng cùng các tiêu đề phiên bản.
 
+## v1.14.182 (2027-01-02)
+
+### Gợi ý kích thước canvas và biến đổi ngay trên canvas
+- Khi bạn đổi kích thước canvas hoặc biến đổi, gợi ý hiện ở góc dưới bên trái canvas: kéo tay cầm thì hình vẽ giãn theo, kéo bằng chuột phải thì chỉ đổi kích thước.
+- Khi đang chọn điểm ảnh, phím tắt đổi kích thước và xoay hiện ở cùng chỗ: Ctrl+T cho vùng chọn và Alt+Shift+C cho vùng chọn ở mọi khung hình. Phím tắt bạn đã đổi được hiện đúng như đã đặt.
+
+### Thêm cách mở kích thước canvas
+- Có thêm nút **Kích thước canvas** và **Biến đổi toàn bộ lớp** ở cuối thanh công cụ bên trái. Chúng chỉ hiện khi cửa sổ đủ cao.
+- Bạn cũng có thể chọn **Kích thước canvas…** từ menu chuột phải của hình xem trước và thẻ tài liệu.
+
+### Công cụ Vùng nay có tên Hitbox
+- Công cụ, cửa sổ và menu đều đổi tên thành **Hitbox**. Cách dùng, phím tắt và các tệp đã lưu vẫn như cũ.
+- Hướng dẫn sử dụng cũng dùng tên mới và có thêm hình một khung hình tấn công.
+
 ## v1.14.181 (2027-01-02)
 
 ### Gắn xương và cho chuyển động bằng cách nhờ AI
